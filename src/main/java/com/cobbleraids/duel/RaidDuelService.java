@@ -296,6 +296,8 @@ public final class RaidDuelService {
             raid.duelStarted.remove(playerId);
             raid.pausedTicks.remove(playerId);
             boolean timedOut = raid.timedOut.remove(playerId);
+            String duelOutcome = timedOut ? "timed_out" : result.outcome() == EncounterOutcome.VICTORY ? "won" : "lost";
+            RaidFaultBarrier.guard("duel-raid:dev-stats", () -> com.cobbleraids.stats.RaidStatsLog.duelEnded(playerId, raid.definition.id(), duelOutcome));
             if (raid.finished) return;
             MinecraftServer server = raid.boss.getServer();
             if (server == null) return;

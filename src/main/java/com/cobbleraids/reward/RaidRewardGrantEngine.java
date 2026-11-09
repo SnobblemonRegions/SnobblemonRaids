@@ -68,6 +68,9 @@ public final class RaidRewardGrantEngine {
         if (plan instanceof RewardPlan.Policy policy && policy.megaCapable()) {
             recordMegaCapableClaim(player, result, sinceStone);
         }
+        final RewardGrantResult granted = result;
+        RaidFaultBarrier.guard("stats:reward", () -> com.cobbleraids.stats.RaidStatsLog.rewardClaimed(player, pending,
+                choice == null ? null : choice.id(), granted));
         if (CobbleRaidsConfigManager.get().debugLogging()) {
             RaidLog.info("" + definitionId + " granted via the " + plan.mode() + " path: "
                     + plan.lootTables().size() + " table roll(s)");

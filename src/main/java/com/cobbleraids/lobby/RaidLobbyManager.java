@@ -102,6 +102,9 @@ public final class RaidLobbyManager {
             return JoinResult.FULL;
         }
         if (!lobby.join(player.getUUID())) return JoinResult.UNAVAILABLE;
+        final RaidLobby joined = lobby;
+        final boolean opened = created;
+        RaidFaultBarrier.guard("stats:lobby-join", () -> com.cobbleraids.stats.RaidStatsLog.lobbyJoined(player, definition, joined.id(), opened, joined.joinedCount()));
 
         long seconds = Math.max(0L, (lobby.closesAtTick() - now + 19L) / 20L);
         player.sendSystemMessage(Component.literal("Joined raid: " + lobby.joinedCount() + "/" + com.cobbleraids.duel.RaidDuelRules.MAX_PLAYERS
@@ -143,6 +146,7 @@ public final class RaidLobbyManager {
             if (lobby.status() != RaidRecruitmentRoster.Status.RECRUITING) continue;
             PokemonEntity boss = lobby.boss();
             if (boss.isRemoved() || !RaidBossEntityMarker.isRaidBoss(boss)) {
+                recordClose(lobby, "boss_gone", 0, boss.level().getGameTime());
                 lobby.cancel();
                 BY_BOSS.remove(boss.getUUID(), lobby);
                 continue;
@@ -165,6 +169,12 @@ public final class RaidLobbyManager {
         }
     }
 
+    /** Developer stats: how a lobby closed and how long it was open. Contained; never stops a lobby closing. */
+    private static void recordClose(RaidLobby lobby, String result, int eligible, long nowTick) {
+        RaidFaultBarrier.guard("stats:lobby-close", () -> com.cobbleraids.stats.RaidStatsLog.lobbyClosed(lobby.definition(), lobby.id(), result,
+                List.copyOf(lobby.optedIn()), eligible, Math.max(0L, (nowTick - lobby.openedAtTick()) / 20L)));
+    }
+
     private static void freezeAndStart(MinecraftServer server, RaidLobby lobby) {
         lobby.starting();
         PokemonEntity boss = lobby.boss();
@@ -177,6 +187,7 @@ public final class RaidLobbyManager {
         }
 
         if (eligible.isEmpty()) {
+            recordClose(lobby, "no_eligible", 0, boss.level().getGameTime());
             lobby.cancel();
             BY_BOSS.remove(boss.getUUID(), lobby);
             broadcastNearby(lobby, Component.literal("Raid cancelled: no eligible players remained nearby.").withStyle(ChatFormatting.RED));
@@ -197,8 +208,13 @@ public final class RaidLobbyManager {
             // After the raid exists, so a raid that failed to start never counts as one that began.
             RaidFaultBarrier.guard("stats:start", () ->
                     RaidStats.onRaidStarted(server, eligible.stream().map(ServerPlayer::getUUID).toList()));
+            recordClose(lobby, "started", eligible.size(), boss.level().getGameTime());
+            RaidFaultBarrier.guard("stats:raid-start", () -> com.cobbleraids.stats.RaidStatsLog.raidStarted(definition, lobby.id(),
+                    boss.getPokemon().getSpecies().getResourceIdentifier().getPath(), bossLevel,
+                    com.cobbleraids.renown.RaidRenownMarker.read(boss).isPresent(), eligible));
             BY_BOSS.remove(boss.getUUID(), lobby);
         } catch (RuntimeException ex) {
+            recordClose(lobby, "start_failed", eligible.size(), boss.level().getGameTime());
             lobby.cancel();
             BY_BOSS.remove(boss.getUUID(), lobby);
             broadcastNearby(lobby, Component.literal("Raid could not start; the boss remains available.").withStyle(ChatFormatting.RED));

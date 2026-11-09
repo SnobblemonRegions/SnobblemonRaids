@@ -42,6 +42,14 @@ public final class ShopPurchaseService {
 
     /** Buys an entry that is already resolved: a catalogue one, or one of the rotating listings. */
     static ShopPurchaseResult purchase(ServerPlayer player, ShopEntry entry, Instant now) {
+        long before = RaidPointsStore.balance(player.getUUID());
+        ShopPurchaseResult result = attempt(player, entry, now);
+        com.cobbleraids.fault.RaidFaultBarrier.guard("stats:shop", () ->
+                com.cobbleraids.stats.RaidStatsLog.shopPurchase(player, entry == null ? "unknown" : entry.id(), entry, result, before));
+        return result;
+    }
+
+    private static ShopPurchaseResult attempt(ServerPlayer player, ShopEntry entry, Instant now) {
         ShopPurchaseResult blocked = ShopPurchaseRules.check(
                 entry,
                 balance(player, entry),

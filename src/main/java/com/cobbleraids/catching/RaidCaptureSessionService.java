@@ -283,6 +283,9 @@ public final class RaidCaptureSessionService {
             if (session == null || session.phase() != RaidCaptureSession.CapturePhase.AWAITING_CHOICE) return;
             warnOnRaidIdMismatch(player, raidIdEcho, session.raidId());
 
+            final RaidCaptureSession chosen = session;
+            RaidFaultBarrier.guard("stats:capture-choice", () ->
+                    com.cobbleraids.stats.RaidStatsLog.captureChoice(player.getUUID(), String.valueOf(chosen.species()), attempt));
             if (attempt) {
                 CobbleRaidsConfig.Catching config = CobbleRaidsConfigManager.get().catching();
                 RaidCaptureSession started = session.withAttemptStarted(System.currentTimeMillis(),
@@ -338,6 +341,9 @@ public final class RaidCaptureSessionService {
                     tierConfig.throwPerfectZoneWidthMs());
 
             RaidCaptureSession resolved = rollAndAttachPokemon(server, session, throwScore, tierConfig);
+            RaidFaultBarrier.guard("stats:capture-result", () -> com.cobbleraids.stats.RaidStatsLog.captureResult(player.getUUID(),
+                    String.valueOf(resolved.species()), resolved.rollSucceeded(), resolved.finalChanceUsed(), resolved.throwScore(),
+                    resolved.shiny(), String.valueOf(resolved.tier())));
             replaceInQueue(queue, session, resolved);
             persistNow(server);
             settle(server, queue, resolved);
