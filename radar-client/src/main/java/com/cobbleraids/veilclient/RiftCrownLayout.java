@@ -21,5 +21,9 @@ final class RiftCrownLayout {
                 Math.max(1,(int)Math.round(189*scale)),Math.max(1,(int)Math.round(6*scale)),
                 y+(int)Math.round(82*scale));
     }
+    static float battleHintY(int guiWidth,float original,boolean owned,String key) {
+        if(!owned || guiWidth<240 || !"cobblemon.battle.ui.hide_label".equals(key)) return original;
+        return Math.max(original,at(guiWidth).reserve(2)+6);
+    }
     private RiftCrownLayout() {}
 }

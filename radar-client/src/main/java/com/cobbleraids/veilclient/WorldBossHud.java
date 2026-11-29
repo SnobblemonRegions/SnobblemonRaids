@@ -11,6 +11,8 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.locale.Language;
 import net.minecraft.network.chat.Component;
+import net.minecraft.network.chat.MutableComponent;
+import net.minecraft.network.chat.contents.TranslatableContents;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.BossEvent;
 
@@ -47,6 +49,10 @@ public final class WorldBossHud {
             frame = null; MOTION.clear(); return null;
         }
         return frame.bar();
+    }
+    public static Number battleHintY(GuiGraphics gui,MutableComponent text,Number original) {
+        String key=text.getContents() instanceof TranslatableContents translated ? translated.getKey() : null;
+        return RiftCrownLayout.battleHintY(gui.guiWidth(),original.floatValue(),owned()!=null,key);
     }
     /** Returns the space reserved above any remaining vanilla bars. */
     public static int draw(GuiGraphics gui, BossEvent event) {

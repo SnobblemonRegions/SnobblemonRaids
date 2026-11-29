@@ -8,7 +8,8 @@
     "WorldBossBoundsMixin",
     "WorldBossWingRenderMixin",
     "WorldBossWingPartMixin",
-    "WorldBossHudMixin"
+    "WorldBossHudMixin",
+    "WorldBossBattleHintMixin"
   ],
   "injectors": {
     "defaultRequire": 1

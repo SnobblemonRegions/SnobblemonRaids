@@ -1,0 +1,85 @@
+{
+  "scope": "five one-Pokemon native TEST fighters; ward surface walk only; no reward/capacity/FPS acceptance",
+  "checks": [
+    {
+      "label": "five headless native clients connected",
+      "passed": true,
+      "evidence": [
+        "SA83f50",
+        "SA83f51",
+        "SA83f52",
+        "SA83f53",
+        "SA83f54"
+      ]
+    },
+    {
+      "label": "TEST preparation accepted",
+      "passed": true,
+      "evidence": "No live season or economic callbacks"
+    },
+    {
+      "label": "all five native battles initialized",
+      "passed": true,
+      "evidence": [
+        "SA83f50",
+        "SA83f51",
+        "SA83f52",
+        "SA83f53",
+        "SA83f54"
+      ]
+    },
+    {
+      "label": "all five fighters submitted moves",
+      "passed": true,
+      "evidence": [
+        "SA83f50",
+        "SA83f51",
+        "SA83f52",
+        "SA83f53",
+        "SA83f54"
+      ]
+    },
+    {
+      "label": "native encounter remains active",
+      "passed": true,
+      "evidence": "Enabled: true; live launches require an activated daily season.World Boss control save: noneWorld Boss arena recovery: readyNo active season.No staged season.Daily launches: false (12:00 and 20:00 America/New_York)Archived/active seasons: 0, occurrence receipts: 0Boss cobbleraids:giratina (12eff05e-5896-4793-9b71-0f64216fa2c6)TEST encounter: live rewards and world-boss outcome listeners are disabled.Pool 38237 / 40000 (96% left)Opening roster locked: 5, fixed HP: 40000, calibration: TEST_ONLY_UNCALIBRATEDAt about X 1025, Z 1025 in minecraft:overworld, 15 active min remainingTiming: ACTIVE, reason: NONE, recovery count: 0/2, conservative offline ms: 0Players who hit it: 4, duelling now: 5, chained: 0Participant slots: 5/50, ready queue: 0, paused: 0"
+    },
+    {
+      "label": "native combat capture saved",
+      "passed": true,
+      "evidence": "Actual native client, no HUD progress override"
+    },
+    {
+      "label": "native duel teardown acknowledged",
+      "passed": true,
+      "evidence": [
+        "SA83f50",
+        "SA83f51",
+        "SA83f52",
+        "SA83f53",
+        "SA83f54"
+      ]
+    },
+    {
+      "label": "physics-driven relay walk reaches Z1024.5",
+      "passed": true,
+      "evidence": "rs act in battle only with CobbleRaids installed.\n[SA83f50] MSG [World Boss] A duel against the World Boss begins! Stay in place until your duel ends.\n[SA83f50] MSG [Pause Battles]\n[SA83f50] BATTLE_INIT\n[SA83f50] REQUEST moves=lastresort,blizzard,mirrorcoat,freezedry\n[SA83f50] PROMPT\n[SA83f50] SENT blizzard\n[SA83f50] PROMPT\n[SA83f50] SENT blizzard\n[SA83f50] REQUEST moves=lastresort,blizzard,mirrorcoat,freezedry\n[SA83f50] BATTLE_END\n[SA83f50] WALK_DONE {\"x\":1094.5,\"y\":128,\"z\":1024.3460459872963}\n"
+    },
+    {
+      "label": "relay walker stayed at floor Y128",
+      "passed": true,
+      "evidence": "SA83f50 has the following entity data: [1094.5d, 128.0d, 1024.5825758767176d]"
+    },
+    {
+      "label": "physics-driven relay walk reaches Z1040.5",
+      "passed": true,
+      "evidence": "[World Boss] A duel against the World Boss begins! Stay in place until your duel ends.\n[SA83f50] MSG [Pause Battles]\n[SA83f50] BATTLE_INIT\n[SA83f50] REQUEST moves=lastresort,blizzard,mirrorcoat,freezedry\n[SA83f50] PROMPT\n[SA83f50] SENT blizzard\n[SA83f50] PROMPT\n[SA83f50] SENT blizzard\n[SA83f50] REQUEST moves=lastresort,blizzard,mirrorcoat,freezedry\n[SA83f50] BATTLE_END\n[SA83f50] WALK_DONE {\"x\":1094.5,\"y\":128,\"z\":1024.3460459872963}\n[SA83f50] WALK_DONE {\"x\":1094.5,\"y\":128,\"z\":1040.3196205498773}\n"
+    },
+    {
+      "label": "relay walker stayed at floor Y128",
+      "passed": true,
+      "evidence": "SA83f50 has the following entity data: [1094.5d, 128.0d, 1040.5723440277093d]"
+    }
+  ],
+  "result": "PASS"
+}

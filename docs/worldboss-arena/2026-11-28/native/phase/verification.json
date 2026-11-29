@@ -1,0 +1,33 @@
+{
+  "date": "2026-11-29",
+  "scope": "private TEST only; no production approval",
+  "core_sha256": "2211748264426e1a2c8d1c0f0d5c1883d2f43b2a859a828885d0d1e2c1562cf5",
+  "core_tests": {
+    "tests": 1421,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "optional_client_tests": {
+    "tests": 30,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "geometry_regressions": 4,
+  "native_active_ward_checks": 25,
+  "graphics_compatibility": {
+    "passed": true,
+    "shader": "ComplementaryUnbound_r5.1.1",
+    "checks": [
+      "mainhand real geometry",
+      "H flat fallback",
+      "offhand real geometry"
+    ]
+  },
+  "graphics_scope": "Existing Radar Iris/Complementary harness; not sanctuary shader or performance approval",
+  "phase_screenshots": "Deferred in headless trial; actual authoritative palette checked natively",
+  "authored_review": "Actual Adventure observer Full/Off and external arrival screenshots",
+  "private_view_distance": 14,
+  "production_deployed": false
+}

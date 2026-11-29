@@ -1,0 +1,158 @@
+{
+  "scope": "native TEST scoring and phase materials; one level-100 Glaceon per account; no HP or ward-state injection",
+  "checks": [
+    {
+      "label": "five fighters and one support client ready",
+      "passed": true,
+      "evidence": [
+        "SWfbbd0",
+        "SWfbbd1",
+        "SWfbbd2",
+        "SWfbbd3",
+        "SWfbbd4",
+        "SWfbbd5"
+      ]
+    },
+    {
+      "label": "reward-free TEST preparation",
+      "passed": true,
+      "evidence": ""
+    },
+    {
+      "label": "preparation windows remain gold",
+      "passed": true,
+      "evidence": ""
+    },
+    {
+      "label": "all native duels start",
+      "passed": true,
+      "evidence": ""
+    },
+    {
+      "label": "first ward opens from actual combat damage",
+      "passed": true,
+      "evidence": ""
+    },
+    {
+      "label": "first ward windows become violet",
+      "passed": true,
+      "evidence": ""
+    },
+    {
+      "label": "ward support admission and six-second focus accepted",
+      "passed": true,
+      "evidence": ""
+    },
+    {
+      "label": "support enters without a native duel",
+      "passed": true,
+      "evidence": ""
+    },
+    {
+      "label": "focus contribution durably acknowledged",
+      "passed": true,
+      "evidence": "\n[SWfbbd5] MSG World Boss: you are enrolled automatically while ready inside the bubble. [Pause Battles]\n[SWfbbd5] MSG Focus started. Stand still for six seconds.\n[SWfbbd5] MSG Ward 1: 1/3 charge | 1/1 helpers | 45s | Focus 6s\n[SWfbbd5] MSG Ward 1: 1/3 charge | 1/1 helpers | 44s | Focus 5s\n[SWfbbd5] MSG Ward 1: 1/3 charge | 1/1 helpers | 43s | Focus 4s\n[SWfbbd5] MSG Ward 1: 1/3 charge | 1/1 helpers | 42s | Focus 3s\n[SWfbbd5] MSG Ward 1: 1/3 charge | 1/1 helpers | 41s | Focus 2s\n[SWfbbd5] MSG Ward 1: 1/3 charge | 1/1 helpers | 40s | Focus 1s\n[SWfbbd5] MSG Ward contribution saved. Merit 20/100.\n"
+    },
+    {
+      "label": "duplicate focus refused",
+      "passed": true,
+      "evidence": "You already focused this ward. Your progress is saved."
+    },
+    {
+      "label": "support walks to cache",
+      "passed": true,
+      "evidence": ""
+    },
+    {
+      "label": "spark collected",
+      "passed": true,
+      "evidence": ""
+    },
+    {
+      "label": "native relay leg reaches 1024.5",
+      "passed": true,
+      "evidence": ""
+    },
+    {
+      "label": "native relay leg reaches 1040.5",
+      "passed": true,
+      "evidence": ""
+    },
+    {
+      "label": "route proof reached pylon",
+      "passed": true,
+      "evidence": ""
+    },
+    {
+      "label": "relay contribution durably acknowledged",
+      "passed": true,
+      "evidence": "1 helpers | 25s | Spark > 1094, 128, 1040\n[SWfbbd5] MSG Pylon reached. Stop moving, then [Deliver Spark] to channel for six seconds.\n[SWfbbd5] WALK_DONE {\"x\":1094.5,\"y\":128,\"z\":1040.2403985084213}\n[SWfbbd5] MSG Spark channel started. Stand still for six seconds.\n[SWfbbd5] MSG Ward 1: 2/3 charge | 2/1 helpers | 24s | Spark 6s\n[SWfbbd5] MSG Ward 1: 2/3 charge | 2/1 helpers | 23s | Spark 5s\n[SWfbbd5] MSG Ward 1: 2/3 charge | 2/1 helpers | 22s | Spark 4s\n[SWfbbd5] MSG Ward 1: 2/3 charge | 2/1 helpers | 21s | Spark 3s\n[SWfbbd5] MSG Ward 1: 2/3 charge | 2/1 helpers | 20s | Spark 2s\n[SWfbbd5] MSG Ward 1: 2/3 charge | 2/1 helpers | 19s | Spark 1s\n[SWfbbd5] MSG Ward contribution saved. Merit 50/100.\n"
+    },
+    {
+      "label": "duplicate relay refused",
+      "passed": true,
+      "evidence": "You already delivered a spark for this ward. Your progress is saved."
+    },
+    {
+      "label": "exactly one focus and relay receipt in acknowledged journal",
+      "passed": true,
+      "evidence": {
+        "focuses": 1,
+        "relays": 1
+      }
+    },
+    {
+      "label": "ward-one receipts agree with Merit",
+      "passed": true,
+      "evidence": ""
+    },
+    {
+      "label": "successful ward closure gives gold response",
+      "passed": true,
+      "evidence": ""
+    },
+    {
+      "label": "second ward opens from continued native damage",
+      "passed": true,
+      "evidence": ""
+    },
+    {
+      "label": "final phase windows become crimson",
+      "passed": true,
+      "evidence": ""
+    },
+    {
+      "label": "hold suppresses escalation with dim windows",
+      "passed": true,
+      "evidence": ""
+    },
+    {
+      "label": "stop restores authored gold baseline",
+      "passed": true,
+      "evidence": ""
+    },
+    {
+      "label": "focus and relay receipts survive event stop",
+      "passed": true,
+      "evidence": ""
+    }
+  ],
+  "deferred_visual_captures": [
+    "sanctuary-active-ward-one",
+    "sanctuary-ward-success",
+    "sanctuary-final-ward"
+  ],
+  "result": "PASS",
+  "players": [
+    "SWfbbd0",
+    "SWfbbd1",
+    "SWfbbd2",
+    "SWfbbd3",
+    "SWfbbd4",
+    "SWfbbd5"
+  ],
+  "journal_receipts": {
+    "focus": 1,
+    "relay": 1
+  }
+}

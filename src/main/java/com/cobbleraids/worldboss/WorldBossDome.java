@@ -127,6 +127,7 @@ final class WorldBossDome {
 
     /** Takes the dome away from everyone and forgets it: the boss ended, the dome was turned off, or the server is stopping. */
     static void clear(MinecraftServer server) {
+        SanctuaryLightingPrototype.clear();
         DistortionVeilPrototype.clear(server);
         SovereignSealPrototype.clear(server);
         if (!SHOWN.isEmpty() || !FLASHES.isEmpty()) {

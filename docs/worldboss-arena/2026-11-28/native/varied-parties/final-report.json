@@ -1,0 +1,484 @@
+{
+  "scope": "five retained six-Pokemon parties; first turns and updated GUI camera; not switching/faint/capacity/performance approval",
+  "checks": [
+    {
+      "label": "owned sanctuary GUI is the only existing player",
+      "passed": true,
+      "evidence": ""
+    },
+    {
+      "label": "five physics-enabled native clients ready",
+      "passed": true,
+      "evidence": [
+        "SV69e50",
+        "SV69e51",
+        "SV69e52",
+        "SV69e53",
+        "SV69e54"
+      ]
+    },
+    {
+      "label": "retained roster matches SV69e50",
+      "passed": true,
+      "evidence": ""
+    },
+    {
+      "label": "retained roster matches SV69e51",
+      "passed": true,
+      "evidence": ""
+    },
+    {
+      "label": "retained roster matches SV69e52",
+      "passed": true,
+      "evidence": ""
+    },
+    {
+      "label": "retained roster matches SV69e53",
+      "passed": true,
+      "evidence": ""
+    },
+    {
+      "label": "retained roster matches SV69e54",
+      "passed": true,
+      "evidence": ""
+    },
+    {
+      "label": "reward-free preparation starts",
+      "passed": true,
+      "evidence": ""
+    },
+    {
+      "label": "all five varied leads enter native battles",
+      "passed": true,
+      "evidence": ""
+    },
+    {
+      "label": "GUI fighter joins sixth native duel",
+      "passed": true,
+      "evidence": ""
+    },
+    {
+      "label": "five varied leads receive moves and submit choices",
+      "passed": true,
+      "evidence": ""
+    },
+    {
+      "label": "all five leads resolve a turn and receive another prompt",
+      "passed": true,
+      "evidence": ""
+    },
+    {
+      "label": "actual GUI battle camera captured",
+      "passed": true,
+      "evidence": "sanctuary-varied-party-battle-sv2693.png"
+    },
+    {
+      "label": "all five full-party native duels tear down",
+      "passed": true,
+      "evidence": ""
+    },
+    {
+      "label": "six party slots persisted for every native fighter",
+      "passed": true,
+      "evidence": ""
+    },
+    {
+      "label": "all thirty identities/species/levels retained",
+      "passed": true,
+      "evidence": ""
+    },
+    {
+      "label": "all admitted party members alive after teardown",
+      "passed": true,
+      "evidence": ""
+    }
+  ],
+  "reused_from": "C:\\Users\\Facel\\SnobblemonRaids\\build\\sanctuary-native\\varied-parties-1795931756735883100\\report.json",
+  "rosters": {
+    "SV69e50": [
+      "glaceon",
+      "garchomp",
+      "venusaur",
+      "corviknight",
+      "wailord",
+      "snorlax"
+    ],
+    "SV69e51": [
+      "garchomp",
+      "venusaur",
+      "corviknight",
+      "wailord",
+      "snorlax",
+      "glaceon"
+    ],
+    "SV69e52": [
+      "venusaur",
+      "corviknight",
+      "wailord",
+      "snorlax",
+      "glaceon",
+      "garchomp"
+    ],
+    "SV69e53": [
+      "corviknight",
+      "wailord",
+      "snorlax",
+      "glaceon",
+      "garchomp",
+      "venusaur"
+    ],
+    "SV69e54": [
+      "wailord",
+      "snorlax",
+      "glaceon",
+      "garchomp",
+      "venusaur",
+      "corviknight"
+    ]
+  },
+  "combat_status": "Enabled: true; live launches require an activated daily season.World Boss control save: noneWorld Boss arena recovery: readyNo active season.No staged season.Daily launches: false (12:00 and 20:00 America/New_York)Archived/active seasons: 0, occurrence receipts: 0Boss cobbleraids:giratina (29b64d78-060a-472a-966f-9cb2e14359d1)TEST encounter: live rewards and world-boss outcome listeners are disabled.Pool 47089 / 48000 (98% left)Opening roster locked: 6, fixed HP: 48000, calibration: TEST_ONLY_UNCALIBRATEDAt about X 1025, Z 1025 in minecraft:overworld, 15 active min remainingTiming: ACTIVE, reason: NONE, recovery count: 0/2, conservative offline ms: 0Players who hit it: 4, duelling now: 6, chained: 0Participant slots: 6/50, ready queue: 0, paused: 0",
+  "camera_capture": "sanctuary-varied-party-battle-sv2693.png",
+  "durable_parties": {
+    "SV69e50": [
+      {
+        "species": "cobblemon:glaceon",
+        "level": 100,
+        "uuid": [
+          -253206451,
+          -341029947,
+          -1752742385,
+          -2144584435
+        ],
+        "health": 244
+      },
+      {
+        "species": "cobblemon:garchomp",
+        "level": 100,
+        "uuid": [
+          49985382,
+          206127578,
+          -1164420949,
+          1106162086
+        ],
+        "health": 339
+      },
+      {
+        "species": "cobblemon:venusaur",
+        "level": 100,
+        "uuid": [
+          -305176244,
+          -780776549,
+          -1154847671,
+          1269510577
+        ],
+        "health": 272
+      },
+      {
+        "species": "cobblemon:corviknight",
+        "level": 100,
+        "uuid": [
+          -1622162069,
+          -1401011661,
+          -1120704440,
+          -1239219313
+        ],
+        "health": 328
+      },
+      {
+        "species": "cobblemon:wailord",
+        "level": 100,
+        "uuid": [
+          91358443,
+          1801931770,
+          -1786115975,
+          589630877
+        ],
+        "health": 478
+      },
+      {
+        "species": "cobblemon:snorlax",
+        "level": 100,
+        "uuid": [
+          -1597948112,
+          -1760869331,
+          -1464264151,
+          432747138
+        ],
+        "health": 443
+      }
+    ],
+    "SV69e51": [
+      {
+        "species": "cobblemon:garchomp",
+        "level": 100,
+        "uuid": [
+          -1814045164,
+          677465392,
+          -2133987168,
+          751222986
+        ],
+        "health": 334
+      },
+      {
+        "species": "cobblemon:venusaur",
+        "level": 100,
+        "uuid": [
+          -929819024,
+          -1090958021,
+          -1543917854,
+          896809052
+        ],
+        "health": 293
+      },
+      {
+        "species": "cobblemon:corviknight",
+        "level": 100,
+        "uuid": [
+          -1353684541,
+          -549305688,
+          -2033785028,
+          987622698
+        ],
+        "health": 321
+      },
+      {
+        "species": "cobblemon:wailord",
+        "level": 100,
+        "uuid": [
+          -551414882,
+          -1079949315,
+          -1577136068,
+          -1510183250
+        ],
+        "health": 461
+      },
+      {
+        "species": "cobblemon:snorlax",
+        "level": 100,
+        "uuid": [
+          -648588822,
+          -1403172536,
+          -1693086405,
+          -451775751
+        ],
+        "health": 449
+      },
+      {
+        "species": "cobblemon:glaceon",
+        "level": 100,
+        "uuid": [
+          -1795831564,
+          -1028438363,
+          -1093000077,
+          -1799487768
+        ],
+        "health": 246
+      }
+    ],
+    "SV69e52": [
+      {
+        "species": "cobblemon:venusaur",
+        "level": 100,
+        "uuid": [
+          2031422779,
+          -815707874,
+          -1560696356,
+          -1288767753
+        ],
+        "health": 293
+      },
+      {
+        "species": "cobblemon:corviknight",
+        "level": 100,
+        "uuid": [
+          -5173038,
+          1291798506,
+          -1266577175,
+          -232383105
+        ],
+        "health": 306
+      },
+      {
+        "species": "cobblemon:wailord",
+        "level": 100,
+        "uuid": [
+          -887461219,
+          -1826143143,
+          -1805195968,
+          -343262640
+        ],
+        "health": 474
+      },
+      {
+        "species": "cobblemon:snorlax",
+        "level": 100,
+        "uuid": [
+          102400405,
+          1120620481,
+          -1238330320,
+          1849273033
+        ],
+        "health": 448
+      },
+      {
+        "species": "cobblemon:glaceon",
+        "level": 100,
+        "uuid": [
+          1878453493,
+          874137017,
+          -1766173345,
+          801512125
+        ],
+        "health": 246
+      },
+      {
+        "species": "cobblemon:garchomp",
+        "level": 100,
+        "uuid": [
+          -111032961,
+          -1158921000,
+          -1687493006,
+          1384711340
+        ],
+        "health": 351
+      }
+    ],
+    "SV69e53": [
+      {
+        "species": "cobblemon:corviknight",
+        "level": 100,
+        "uuid": [
+          -1777329143,
+          -1158656228,
+          -2099095690,
+          2082018725
+        ],
+        "health": 335
+      },
+      {
+        "species": "cobblemon:wailord",
+        "level": 100,
+        "uuid": [
+          1624700677,
+          2009943194,
+          -1329216636,
+          -195814905
+        ],
+        "health": 474
+      },
+      {
+        "species": "cobblemon:snorlax",
+        "level": 100,
+        "uuid": [
+          1696938064,
+          -1754906372,
+          -1651653142,
+          -314624351
+        ],
+        "health": 453
+      },
+      {
+        "species": "cobblemon:glaceon",
+        "level": 100,
+        "uuid": [
+          323229553,
+          2049000451,
+          -2037879322,
+          337574735
+        ],
+        "health": 250
+      },
+      {
+        "species": "cobblemon:garchomp",
+        "level": 100,
+        "uuid": [
+          1626850886,
+          1217875124,
+          -1122797166,
+          2099068616
+        ],
+        "health": 345
+      },
+      {
+        "species": "cobblemon:venusaur",
+        "level": 100,
+        "uuid": [
+          -554524193,
+          -526824653,
+          -2105794546,
+          -1304758548
+        ],
+        "health": 270
+      }
+    ],
+    "SV69e54": [
+      {
+        "species": "cobblemon:wailord",
+        "level": 100,
+        "uuid": [
+          154879263,
+          -2075112370,
+          -1839774929,
+          -1466034311
+        ],
+        "health": 455
+      },
+      {
+        "species": "cobblemon:snorlax",
+        "level": 100,
+        "uuid": [
+          1981196080,
+          1081754829,
+          -1737745624,
+          1719885826
+        ],
+        "health": 440
+      },
+      {
+        "species": "cobblemon:glaceon",
+        "level": 100,
+        "uuid": [
+          1854235326,
+          -807517364,
+          -1856402131,
+          -1605006865
+        ],
+        "health": 255
+      },
+      {
+        "species": "cobblemon:garchomp",
+        "level": 100,
+        "uuid": [
+          -446109131,
+          -1499508797,
+          -1696849159,
+          -1582789429
+        ],
+        "health": 344
+      },
+      {
+        "species": "cobblemon:venusaur",
+        "level": 100,
+        "uuid": [
+          -1582461579,
+          1789543925,
+          -1458488100,
+          106851212
+        ],
+        "health": 286
+      },
+      {
+        "species": "cobblemon:corviknight",
+        "level": 100,
+        "uuid": [
+          -1559760694,
+          -13481233,
+          -1779403602,
+          -827524960
+        ],
+        "health": 324
+      }
+    ]
+  },
+  "result": "PASS"
+}

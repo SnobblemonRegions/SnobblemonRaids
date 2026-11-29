@@ -7,6 +7,7 @@ import java.nio.file.Path;
 import java.util.Optional;
 import net.fabricmc.api.ClientModInitializer;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
+import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientLifecycleEvents;
 import net.minecraft.client.KeyMapping;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.Screenshot;
@@ -25,6 +26,9 @@ public final class HologramGraphicalProbe implements ClientModInitializer {
     @Override public void onInitializeClient() {
         if (Boolean.getBoolean("cobbleraids.veil.capture") || System.getProperty("cobbleraids.radar.smoke.output") == null) return;
         output=Path.of(System.getProperty("cobbleraids.radar.smoke.output"));
+        ClientLifecycleEvents.CLIENT_STOPPING.register(client -> {
+            System.out.println("RADAR STOP DIAGNOSTIC stage="+stage+" ticks="+ticks+" windowClose="+GLFW.glfwWindowShouldClose(client.getWindow().getWindow()));
+        });
         ClientTickEvents.END_CLIENT_TICK.register(client->{
             try { tick(client); }
             catch(Throwable error) {

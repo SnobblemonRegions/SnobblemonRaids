@@ -1,0 +1,28 @@
+{
+  "date": "2026-11-29",
+  "core_sha256": "f8fcc87b3615eacd60f2d0bdd98a92be0a86832273ad0e309b1233fa16bb35bd",
+  "optional_client_sha256": "354477157e8bc56ef0a65d04f4ee025c4bdcd047928add722919a0766238ee68",
+  "core_tests": {
+    "tests": 1422,
+    "errors": 0,
+    "failures": 0,
+    "skipped": 0
+  },
+  "optional_client_tests": {
+    "tests": 31,
+    "errors": 0,
+    "failures": 0,
+    "skipped": 0
+  },
+  "ci": "WINDOWS CI-EQUIVALENT CHECKS: PASS",
+  "lighting_tests": 7,
+  "regression": "Manual edit retained across stop and repeated inactive ticks; active and teardown-only detection",
+  "review": {
+    "standards": "direct review; no blocking finding",
+    "spec": "one P2 corrected; independent follow-up confirmed resolved"
+  },
+  "native_running_core_sha256": "2211748264426e1a2c8d1c0f0d5c1883d2f43b2a859a828885d0d1e2c1562cf5",
+  "final_lifecycle_fix_native_replayed": false,
+  "production_approved": false,
+  "graphical_scope": "Actual sanctuary/battle replay for unchanged companion; Radar harness not reopened; shader approval open"
+}

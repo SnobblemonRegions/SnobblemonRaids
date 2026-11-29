@@ -462,6 +462,7 @@ public final class WorldBossService {
         if (tickCounter % BORDER_TICKS == 0) {
             WorldBossState live = state;
             WorldBossConfig visual = WorldBossConfigManager.get();
+            RaidFaultBarrier.safeTick("worldboss-sanctuary-lighting", current, ignored -> SanctuaryLightingPrototype.tick(current,live,visual));
             boolean running = live.active() && live.pool() != null && !live.pool().isDefeated();
             if (running) WorldBossDome.tick(current, live, visual);
             else WorldBossDome.clear(current);

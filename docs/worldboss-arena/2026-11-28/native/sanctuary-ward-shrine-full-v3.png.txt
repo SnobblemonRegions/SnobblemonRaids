@@ -1,0 +1,1 @@
+guiWidth=1280 guiHeight=706 hudOwner=3da2cf61-0116-4111-81d6-86d940668cf1 width=1.0 height=1.0 position=(1024.5, 128.0, 1024.5) render=true bounds=AABB[998.5, 125.6, 998.5] -> [1050.5, 164.0, 1050.5] captured=0 binding=none

@@ -1,0 +1,14 @@
+{
+  "result": "PASS",
+  "lanes": 50,
+  "overlap_pairs": 0,
+  "lane_clear_height": 8,
+  "relay_legs": [
+    16,
+    16
+  ],
+  "court_supported": true,
+  "export_roundtrip": "Sponge v3 dimensions verified",
+  "native_runtime_verified": false,
+  "phase_effects_implemented": false
+}

@@ -1,0 +1,32 @@
+[
+  {
+    "name": "01-arrival-blockout",
+    "pos": [
+      124.5,
+      18.62,
+      216.5
+    ],
+    "yaw": 0,
+    "pitch": 9
+  },
+  {
+    "name": "02-court-blockout",
+    "pos": [
+      144.5,
+      18.62,
+      172.5
+    ],
+    "yaw": -12,
+    "pitch": 13
+  },
+  {
+    "name": "03-architecture-overview",
+    "pos": [
+      233,
+      82,
+      233
+    ],
+    "yaw": -45,
+    "pitch": -24
+  }
+]

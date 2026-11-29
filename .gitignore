@@ -34,3 +34,6 @@ __pycache__/
 
 # Disposable rehearsal installations contain worlds and private RCON settings.
 /.rehearsals/
+
+# User-supplied arena toolkit is installed locally; redistribution rights unestablished.
+/tools/worldboss_arena/vendor/
