@@ -1,5 +1,11 @@
 # CobbleRaids changelog
 
+## 0.8.210 (2026-11-29)
+
+### Fixed
+- The Daily Boss stays for its whole fight instead of leaving the moment it should begin, announces itself by name when it goes, and no longer plays the Halloween music.
+- The Coin Album has its own tile on the raid hub, and the Renown Vendor is the raid shop's last page. Needs Snobblemon Client 2.26.0.
+
 ## 0.8.209 (2026-11-27)
 
 ### New
