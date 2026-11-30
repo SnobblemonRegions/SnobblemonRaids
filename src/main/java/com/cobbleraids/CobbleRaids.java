@@ -80,6 +80,7 @@ public final class CobbleRaids implements ModInitializer {
         com.cobbleraids.item.RaidCreativeTab.register();
         com.cobbleraids.radar.RadarHologramNetworking.register();
         com.cobbleraids.worldboss.DistortionVeilPrototype.register();
+        com.cobbleraids.worldboss.WorldBossBattleBridge.register();
 
         RaidInstructionRegistrar.register();
         RaidBattleEventCoordinator.register();

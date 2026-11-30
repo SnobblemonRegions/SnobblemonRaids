@@ -72,7 +72,8 @@ public final class VeilCaptureProbe implements ClientModInitializer {
     if (!Files.exists(request)) return;
     String name = Files.readString(request).strip();
     if (name.equals(previous) || !name.matches("[a-z0-9-]{1,64}\\.png")) return;
-    client.setScreen(null); client.getToasts().clear();
+    if (!Boolean.getBoolean("cobbleraids.veil.capture.keepScreen")) client.setScreen(null);
+    client.getToasts().clear();
     Screenshot.grab(output.toFile(), name, client.getMainRenderTarget(), message -> {});
     var accessor = Class.forName("com.cobbleraids.veilclient.DistortionVeilClient").getDeclaredMethod("frame");
     accessor.setAccessible(true);

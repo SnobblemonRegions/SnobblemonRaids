@@ -51,6 +51,12 @@ def validate_physical_side_boundary() -> None:
                 assert "PayloadTypeRegistry.playS2C()" in text
                 assert "registerGlobalReceiver" not in text
                 assert "playC2S" not in text
+            elif path == JAVA / "worldboss/WorldBossBattleBridge.java":
+                assert re.search(r"ServerPlayNetworking\.canSend\(player,\s*WorldBossBattlePayload\.TYPE\)", text)
+                assert "PayloadTypeRegistry.playS2C()" in text
+                assert "WorldBossService.battlePresentation(player)" in text
+                assert "registerGlobalReceiver" not in text
+                assert "playC2S" not in text
             else:
                 assert path == JAVA / "worldboss/DistortionVeilPrototype.java", f"{path} registers an unexpected packet"
                 assert "ServerPlayNetworking.canSend(player, VeilPayload.TYPE)" in text

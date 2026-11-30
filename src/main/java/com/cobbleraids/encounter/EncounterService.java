@@ -187,6 +187,12 @@ public final class EncounterService {
         return session;
     }
 
+    /** Immutable presentation identity, only for an active participant in this exact owned encounter. */
+    public static UUID activeBattleIdOf(UUID encounterId,ServerPlayer player) {
+        var session=participantEncounter(encounterId,player);
+        return session==null || !session.isActiveParticipant(player.getUUID()) ? null : session.getBattle().getBattleId();
+    }
+
     /** The boss entity of an active owned encounter, or null. For the owner's presentation only (a size, a nameplate); never a handle to the battle. */
     public static PokemonEntity bossOf(UUID encounterId) {
         RaidSession session = encounterId == null ? null : ACTIVE.get(encounterId);

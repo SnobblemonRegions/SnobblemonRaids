@@ -460,6 +460,7 @@ public final class WorldBossService {
         }
         if (tickCounter % BAR_UPDATE_TICKS == 0 && barDirty) refreshBar(current);
         if (tickCounter % BORDER_TICKS == 0) {
+            RaidFaultBarrier.safeTick("worldboss-battle-ui",current,ignored->WorldBossBattleBridge.tick(current));
             WorldBossState live = state;
             WorldBossConfig visual = WorldBossConfigManager.get();
             RaidFaultBarrier.safeTick("worldboss-sanctuary-lighting", current, ignored -> SanctuaryLightingPrototype.tick(current,live,visual));
@@ -1375,6 +1376,7 @@ public final class WorldBossService {
         PokemonEntity duelBoss = EncounterService.bossOf(encounterId);
         if (duelBoss != null) duelBoss.getPokemon().setScaleModifier(config.duelBossScale());
         if (duelBoss != null && config.look().duelBossInvisible()) hideDuelBoss(duelBoss);
+        WorldBossBattleBridge.publish(player);
         // Written for the one case that matters: a duel that is followed by a frozen server leaves this line as the last thing it said.
         RaidLog.debug("World Boss duel {}: player {} at ({}, {}, {}), boss asked for ({}, {}, {}) and now at {}, size x{}, party of {}",
                 encounterId, player.getGameProfile().getName(), Math.round(player.getX()), Math.round(player.getY()), Math.round(player.getZ()),
@@ -1981,6 +1983,7 @@ public final class WorldBossService {
     /** A missing/delayed end callback cannot strand a slot; a stale callback cannot release its successor. */
     private static void releaseEndedDuel(UUID playerId, Duel duel) {
         if (!DUELS.remove(playerId, duel)) return;
+        WorldBossBattleBridge.revoke(playerId);
         DUEL_SPACE.release(duel.admission());
         DUEL_PLAYER.remove(duel.encounterId(), playerId);
         if (admissions != null) admissions.ended(duel.admission(), System.currentTimeMillis(), false);
@@ -2105,6 +2108,17 @@ public final class WorldBossService {
     static boolean audienceObserver(ServerPlayer player) { return WorldBossArrivals.observer(player); }
     static boolean arrivalPending(UUID player) { return WorldBossArrivals.pending(player); }
     static boolean hasOwnedDuel(UUID player) { return DUELS.containsKey(player); }
+    record BattlePresentation(UUID event,UUID battle,String dimension) {}
+    static BattlePresentation battlePresentation(ServerPlayer player) {
+        var s=state;
+        if(s==null || !s.active() || s.isQuarantined() || s.pool()==null || s.pool().isDefeated()
+                || s.closeReason()!=null || player.isSpectator()
+                || !s.dimension().equals(player.serverLevel().dimension().location().toString())) return null;
+        var duel=DUELS.get(player.getUUID());
+        if(duel==null || !duel.bossId().equals(s.bossId())) return null;
+        var nativeId=EncounterService.activeBattleIdOf(duel.encounterId(),player);
+        return nativeId==null ? null : new BattlePresentation(s.bossId(),nativeId,s.dimension());
+    }
     static WorldBossDuelSpace duelSpace() { return DUEL_SPACE; }
     static String arrivalProblem(ServerPlayer player) {
         if (!player.server.isSameThread()) throw new IllegalStateException("World Boss arrivals require the server thread");
@@ -2217,6 +2231,7 @@ public final class WorldBossService {
     }
 
     private static void clearBar() {
+        WorldBossBattleBridge.clear();
         WorldBossHudBridge.clear();
         ServerBossEvent current = bar;
         if (current != null) current.removeAllPlayers();

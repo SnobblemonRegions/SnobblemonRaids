@@ -89,6 +89,8 @@ public final class WorldBossHud {
             centered(gui,title,layout.center(),layout.titleY(),layout.nameWidth(),0xFFF0CD,true,titleScale);
             String status = BossHudText.status(frame.status());
             String numbers=compact(state.health()*frame.maximum())+"/"+compact(frame.maximum())+" · "+Math.round(state.health()*100)+"%";
+            String community="COMMUNITY · "+numbers;
+            if(font.width(community)<=width) numbers=community;
             int numbersWidth=font.width(numbers),statusWidth=font.width(status);
             rows=layout.rows(numbersWidth,statusWidth,frame.preparing());
             gui.fill(left-1,layout.infoY()-1,left+width+1,layout.infoY()+rows*10-1,0xE8181024);
