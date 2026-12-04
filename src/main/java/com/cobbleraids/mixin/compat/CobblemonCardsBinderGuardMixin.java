@@ -1,5 +1,6 @@
 package com.cobbleraids.mixin.compat;
 
+import com.cobbleraids.fault.RaidFaultBarrier;
 import com.cobbleraids.spawn.RaidBossEntityMarker;
 import com.cobbleraids.spawn.RaidBossSpawner;
 import com.cobblemon.mod.common.entity.pokemon.PokemonEntity;
@@ -22,6 +23,11 @@ public abstract class CobblemonCardsBinderGuardMixin {
 
     @Inject(method = "onEntityLoad", at = @At("HEAD"), cancellable = true, require = 0, remap = false)
     private static void cobbleraids$keepBossSpecies(PokemonEntity entity, ServerLevel level, CallbackInfo ci) {
-        if (RaidBossSpawner.isSpawning() || RaidBossEntityMarker.isRaidBoss(entity)) ci.cancel();
+        // Fails open: if the check throws, the Binder runs as its mod wrote it.
+        try {
+            if (RaidBossSpawner.isSpawning() || RaidBossEntityMarker.isRaidBoss(entity)) ci.cancel();
+        } catch (Exception ex) {
+            RaidFaultBarrier.report("mixin:cardsBinderGuard", ex);
+        }
     }
 }
