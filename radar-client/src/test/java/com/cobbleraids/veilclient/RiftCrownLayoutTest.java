@@ -4,6 +4,27 @@ import static org.junit.jupiter.api.Assertions.*;
 import org.junit.jupiter.api.Test;
 
 class RiftCrownLayoutTest {
+    @Test void normalPhaseBadgeClearsThePartyPanelAndCentralActorSilhouette() {
+        for(int width:new int[]{640,960,1280})for(int half:new int[]{80,100}) {
+            int center=RiftCrownLayout.wardTitleCenter(width,half);
+            assertTrue(center-half>=64);
+            assertTrue(center+half<=width/2-32);
+        }
+        assertEquals(213,RiftCrownLayout.wardTitleCenter(426,100));
+        assertEquals(320,RiftCrownLayout.wardTitleCenter(640,200),"an unexpectedly wide label retains the centered fallback");
+    }
+    @Test void phaseTitleAndMovementHintClearBothCommunityCaptionRows() {
+        String key="cobblemon.battle.ui.hide_label";
+        for(int width:new int[]{240,320,426,640,1280}) {
+            int y=RiftCrownLayout.wardTitleY(width,true);
+            assertTrue(y-6>=RiftCrownLayout.at(width).reserve(2)+6);
+            assertTrue(RiftCrownLayout.battleHintY(width,72,true,key,true)>=y+18);
+            assertEquals(72,RiftCrownLayout.battleHintY(width,72,true,"other",true));
+        }
+        assertEquals(108,RiftCrownLayout.wardTitleY(640,false));
+        assertEquals(108,RiftCrownLayout.wardTitleY(239,true));
+        assertEquals(72,RiftCrownLayout.battleHintY(640,72,false,key,true));
+    }
     @Test void nativeMovementHintClearsTheOwnedHudWithoutChangingOtherBattleText() {
         String key="cobblemon.battle.ui.hide_label";
         for(int width:new int[]{240,320,426,640,1280}) {

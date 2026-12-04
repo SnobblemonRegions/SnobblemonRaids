@@ -240,6 +240,8 @@ public final class WorldBossAdmission {
     public boolean isPaused(UUID player) { return paused.contains(player); }
     public int occupied() { return slots.size(); }
     public Map<UUID, Slot> slots() { return Map.copyOf(slots); }
+    /** Immutable individual view for per-viewer guidance, without copying the full roster. */
+    Slot slot(UUID player) { return slots.get(player); }
     public Set<UUID> pausedPlayers() { return Set.copyOf(paused); }
     public List<UUID> waiting() { return List.copyOf(queue); }
     public int queuePosition(UUID player) {

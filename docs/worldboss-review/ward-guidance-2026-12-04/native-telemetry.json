@@ -1,0 +1,1603 @@
+{
+  "result": "PASS",
+  "scope": "Real graphical support participant and native Use/walking, plus protocol fighter; TEST pool only, not balance/capacity approval.",
+  "captures": {
+    "pylon-from-boss-view": {
+      "wardGuidance": {
+        "serial": 1,
+        "panelBottom": 154,
+        "remaining": 43425,
+        "active": true,
+        "quads": 36,
+        "charge": 1,
+        "role": "PYLON",
+        "helpers": 1,
+        "target": [
+          1094.5,
+          128.0,
+          1040.5
+        ],
+        "channel": 0
+      },
+      "nativeBattle": false,
+      "screen": "",
+      "playerX": 1024.5,
+      "playerY": 128.0,
+      "playerZ": 1092.5,
+      "viewerSpectator": false,
+      "entranceCamera": {
+        "name": "",
+        "elapsed": -1,
+        "subtitles": false,
+        "reason": "idle",
+        "subtitlesDrawn": false,
+        "overrides": 0,
+        "overriding": false,
+        "line": "",
+        "presentationElapsed": -1
+      }
+    },
+    "destination-beacon": {
+      "wardGuidance": {
+        "serial": 1,
+        "panelBottom": 154,
+        "remaining": 42433,
+        "active": true,
+        "quads": 36,
+        "charge": 1,
+        "role": "PYLON",
+        "helpers": 1,
+        "target": [
+          1094.5,
+          128.0,
+          1040.5
+        ],
+        "channel": 0
+      },
+      "nativeBattle": false,
+      "screen": "",
+      "playerX": 1024.5,
+      "playerY": 128.0,
+      "playerZ": 1092.5,
+      "viewerSpectator": false,
+      "entranceCamera": {
+        "name": "",
+        "elapsed": -1,
+        "subtitles": false,
+        "reason": "idle",
+        "subtitlesDrawn": false,
+        "overrides": 0,
+        "overriding": false,
+        "line": "",
+        "presentationElapsed": -1
+      }
+    },
+    "destination-off": {
+      "wardGuidance": {
+        "serial": 1,
+        "panelBottom": 154,
+        "remaining": 41437,
+        "active": true,
+        "quads": 0,
+        "charge": 1,
+        "role": "PYLON",
+        "helpers": 1,
+        "target": [
+          1094.5,
+          128.0,
+          1040.5
+        ],
+        "channel": 0
+      },
+      "nativeBattle": false,
+      "screen": "",
+      "playerX": 1024.5,
+      "playerY": 128.0,
+      "playerZ": 1092.5,
+      "viewerSpectator": false,
+      "entranceCamera": {
+        "name": "",
+        "elapsed": -1,
+        "subtitles": false,
+        "reason": "idle",
+        "subtitlesDrawn": false,
+        "overrides": 0,
+        "overriding": false,
+        "line": "",
+        "presentationElapsed": -1
+      }
+    },
+    "destination-minimal": {
+      "wardGuidance": {
+        "serial": 1,
+        "panelBottom": 154,
+        "remaining": 40438,
+        "active": true,
+        "quads": 15,
+        "charge": 1,
+        "role": "PYLON",
+        "helpers": 1,
+        "target": [
+          1094.5,
+          128.0,
+          1040.5
+        ],
+        "channel": 0
+      },
+      "nativeBattle": false,
+      "screen": "",
+      "playerX": 1024.5,
+      "playerY": 128.0,
+      "playerZ": 1092.5,
+      "viewerSpectator": false,
+      "entranceCamera": {
+        "name": "",
+        "elapsed": -1,
+        "subtitles": false,
+        "reason": "idle",
+        "subtitlesDrawn": false,
+        "overrides": 0,
+        "overriding": false,
+        "line": "",
+        "presentationElapsed": -1
+      }
+    },
+    "destination-full": {
+      "wardGuidance": {
+        "serial": 1,
+        "panelBottom": 154,
+        "remaining": 39428,
+        "active": true,
+        "quads": 36,
+        "charge": 1,
+        "role": "PYLON",
+        "helpers": 1,
+        "target": [
+          1094.5,
+          128.0,
+          1040.5
+        ],
+        "channel": 0
+      },
+      "nativeBattle": false,
+      "screen": "",
+      "playerX": 1024.5,
+      "playerY": 128.0,
+      "playerZ": 1092.5,
+      "viewerSpectator": false,
+      "entranceCamera": {
+        "name": "",
+        "elapsed": -1,
+        "subtitles": false,
+        "reason": "idle",
+        "subtitlesDrawn": false,
+        "overrides": 0,
+        "overriding": false,
+        "line": "",
+        "presentationElapsed": -1
+      }
+    },
+    "ward-1-focus-ready": {
+      "wardGuidance": {
+        "serial": 1,
+        "panelBottom": 154,
+        "remaining": 38435,
+        "active": true,
+        "quads": 36,
+        "charge": 1,
+        "role": "FOCUS",
+        "helpers": 1,
+        "target": [
+          1094.5,
+          128.0,
+          1040.5
+        ],
+        "channel": 0
+      },
+      "nativeBattle": false,
+      "screen": "",
+      "playerX": 1092.7648510227243,
+      "playerY": 128.0,
+      "playerZ": 1041.1027149959195,
+      "viewerSpectator": false,
+      "entranceCamera": {
+        "name": "",
+        "elapsed": -1,
+        "subtitles": false,
+        "reason": "idle",
+        "subtitlesDrawn": false,
+        "overrides": 0,
+        "overriding": false,
+        "line": "",
+        "presentationElapsed": -1
+      }
+    },
+    "ward-1-focusing": {
+      "wardGuidance": {
+        "serial": 1,
+        "panelBottom": 154,
+        "remaining": 37927,
+        "active": true,
+        "quads": 36,
+        "charge": 1,
+        "role": "FOCUSING",
+        "helpers": 1,
+        "target": [
+          1094.5,
+          128.0,
+          1040.5
+        ],
+        "channel": 5696
+      },
+      "nativeBattle": false,
+      "screen": "",
+      "playerX": 1092.7648510227243,
+      "playerY": 128.0,
+      "playerZ": 1041.1027149959195,
+      "viewerSpectator": false,
+      "entranceCamera": {
+        "name": "",
+        "elapsed": -1,
+        "subtitles": false,
+        "reason": "idle",
+        "subtitlesDrawn": false,
+        "overrides": 0,
+        "overriding": false,
+        "line": "",
+        "presentationElapsed": -1
+      }
+    },
+    "focus-interrupted": {
+      "wardGuidance": {
+        "serial": 1,
+        "panelBottom": 154,
+        "remaining": 36930,
+        "active": true,
+        "quads": 36,
+        "charge": 1,
+        "role": "FOCUS",
+        "helpers": 1,
+        "target": [
+          1094.5,
+          128.0,
+          1040.5
+        ],
+        "channel": 0
+      },
+      "nativeBattle": false,
+      "screen": "",
+      "playerX": 1093.2648510227243,
+      "playerY": 128.0,
+      "playerZ": 1041.1027149959195,
+      "viewerSpectator": false,
+      "entranceCamera": {
+        "name": "",
+        "elapsed": -1,
+        "subtitles": false,
+        "reason": "idle",
+        "subtitlesDrawn": false,
+        "overrides": 0,
+        "overriding": false,
+        "line": "",
+        "presentationElapsed": -1
+      }
+    },
+    "focus-retry": {
+      "wardGuidance": {
+        "serial": 1,
+        "panelBottom": 154,
+        "remaining": 36428,
+        "active": true,
+        "quads": 36,
+        "charge": 1,
+        "role": "FOCUSING",
+        "helpers": 1,
+        "target": [
+          1094.5,
+          128.0,
+          1040.5
+        ],
+        "channel": 5702
+      },
+      "nativeBattle": false,
+      "screen": "",
+      "playerX": 1093.2648510227243,
+      "playerY": 128.0,
+      "playerZ": 1041.1027149959195,
+      "viewerSpectator": false,
+      "entranceCamera": {
+        "name": "",
+        "elapsed": -1,
+        "subtitles": false,
+        "reason": "idle",
+        "subtitlesDrawn": false,
+        "overrides": 0,
+        "overriding": false,
+        "line": "",
+        "presentationElapsed": -1
+      }
+    },
+    "ward-1-focus-progress": {
+      "wardGuidance": {
+        "serial": 1,
+        "panelBottom": 154,
+        "remaining": 33934,
+        "active": true,
+        "quads": 36,
+        "charge": 1,
+        "role": "FOCUSING",
+        "helpers": 1,
+        "target": [
+          1094.5,
+          128.0,
+          1040.5
+        ],
+        "channel": 3208
+      },
+      "nativeBattle": false,
+      "screen": "",
+      "playerX": 1093.2648510227243,
+      "playerY": 128.0,
+      "playerZ": 1041.1027149959195,
+      "viewerSpectator": false,
+      "entranceCamera": {
+        "name": "",
+        "elapsed": -1,
+        "subtitles": false,
+        "reason": "idle",
+        "subtitlesDrawn": false,
+        "overrides": 0,
+        "overriding": false,
+        "line": "",
+        "presentationElapsed": -1
+      }
+    },
+    "ward-1-cache-target": {
+      "wardGuidance": {
+        "serial": 1,
+        "panelBottom": 154,
+        "remaining": 29433,
+        "active": true,
+        "quads": 36,
+        "charge": 2,
+        "role": "CACHE",
+        "helpers": 1,
+        "target": [
+          1094.5,
+          128.0,
+          1008.5
+        ],
+        "channel": 0
+      },
+      "nativeBattle": false,
+      "screen": "",
+      "playerX": 1093.2648510227243,
+      "playerY": 128.0,
+      "playerZ": 1041.1027149959195,
+      "viewerSpectator": false,
+      "entranceCamera": {
+        "name": "",
+        "elapsed": -1,
+        "subtitles": false,
+        "reason": "idle",
+        "subtitlesDrawn": false,
+        "overrides": 0,
+        "overriding": false,
+        "line": "",
+        "presentationElapsed": -1
+      }
+    },
+    "ward-1-walk-cache": {
+      "wardGuidance": {
+        "serial": 1,
+        "panelBottom": 154,
+        "remaining": 21433,
+        "active": true,
+        "quads": 36,
+        "charge": 2,
+        "role": "COLLECT",
+        "helpers": 1,
+        "target": [
+          1094.5,
+          128.0,
+          1008.5
+        ],
+        "channel": 0
+      },
+      "nativeBattle": false,
+      "screen": "",
+      "playerX": 1094.5050285979205,
+      "playerY": 128.0,
+      "playerZ": 1008.3585492922075,
+      "viewerSpectator": false,
+      "entranceCamera": {
+        "name": "",
+        "elapsed": -1,
+        "subtitles": false,
+        "reason": "idle",
+        "subtitlesDrawn": false,
+        "overrides": 0,
+        "overriding": false,
+        "line": "",
+        "presentationElapsed": -1
+      }
+    },
+    "ward-1-collect-ready": {
+      "wardGuidance": {
+        "serial": 1,
+        "panelBottom": 154,
+        "remaining": 20931,
+        "active": true,
+        "quads": 36,
+        "charge": 2,
+        "role": "COLLECT",
+        "helpers": 1,
+        "target": [
+          1094.5,
+          128.0,
+          1008.5
+        ],
+        "channel": 0
+      },
+      "nativeBattle": false,
+      "screen": "",
+      "playerX": 1094.5050285979205,
+      "playerY": 128.0,
+      "playerZ": 1008.3392647668223,
+      "viewerSpectator": false,
+      "entranceCamera": {
+        "name": "",
+        "elapsed": -1,
+        "subtitles": false,
+        "reason": "idle",
+        "subtitlesDrawn": false,
+        "overrides": 0,
+        "overriding": false,
+        "line": "",
+        "presentationElapsed": -1
+      }
+    },
+    "ward-1-checkpoint-target": {
+      "wardGuidance": {
+        "serial": 1,
+        "panelBottom": 154,
+        "remaining": 20429,
+        "active": true,
+        "quads": 36,
+        "charge": 2,
+        "role": "CHECKPOINT",
+        "helpers": 1,
+        "target": [
+          1094.5,
+          128.0,
+          1024.5
+        ],
+        "channel": 0
+      },
+      "nativeBattle": false,
+      "screen": "",
+      "playerX": 1094.5050285979205,
+      "playerY": 128.0,
+      "playerZ": 1008.3392647668223,
+      "viewerSpectator": false,
+      "entranceCamera": {
+        "name": "",
+        "elapsed": -1,
+        "subtitles": false,
+        "reason": "idle",
+        "subtitlesDrawn": false,
+        "overrides": 0,
+        "overriding": false,
+        "line": "",
+        "presentationElapsed": -1
+      }
+    },
+    "ward-1-walk-checkpoint": {
+      "wardGuidance": {
+        "serial": 1,
+        "panelBottom": 154,
+        "remaining": 16435,
+        "active": true,
+        "quads": 36,
+        "charge": 2,
+        "role": "SPARK_PYLON",
+        "helpers": 1,
+        "target": [
+          1094.5,
+          128.0,
+          1040.5
+        ],
+        "channel": 0
+      },
+      "nativeBattle": false,
+      "screen": "",
+      "playerX": 1094.5009039159795,
+      "playerY": 128.0,
+      "playerZ": 1024.2690900393889,
+      "viewerSpectator": false,
+      "entranceCamera": {
+        "name": "",
+        "elapsed": -1,
+        "subtitles": false,
+        "reason": "idle",
+        "subtitlesDrawn": false,
+        "overrides": 0,
+        "overriding": false,
+        "line": "",
+        "presentationElapsed": -1
+      }
+    },
+    "ward-1-pylon-target": {
+      "wardGuidance": {
+        "serial": 1,
+        "panelBottom": 154,
+        "remaining": 15930,
+        "active": true,
+        "quads": 36,
+        "charge": 2,
+        "role": "SPARK_PYLON",
+        "helpers": 1,
+        "target": [
+          1094.5,
+          128.0,
+          1040.5
+        ],
+        "channel": 0
+      },
+      "nativeBattle": false,
+      "screen": "",
+      "playerX": 1094.5009039159795,
+      "playerY": 128.0,
+      "playerZ": 1024.5249355447088,
+      "viewerSpectator": false,
+      "entranceCamera": {
+        "name": "",
+        "elapsed": -1,
+        "subtitles": false,
+        "reason": "idle",
+        "subtitlesDrawn": false,
+        "overrides": 0,
+        "overriding": false,
+        "line": "",
+        "presentationElapsed": -1
+      }
+    },
+    "ward-1-walk-delivery": {
+      "wardGuidance": {
+        "serial": 1,
+        "panelBottom": 154,
+        "remaining": 11934,
+        "active": true,
+        "quads": 36,
+        "charge": 2,
+        "role": "DELIVER",
+        "helpers": 1,
+        "target": [
+          1094.5,
+          128.0,
+          1040.5
+        ],
+        "channel": 0
+      },
+      "nativeBattle": false,
+      "screen": "",
+      "playerX": 1093.510947959675,
+      "playerY": 128.0,
+      "playerZ": 1040.3257830042523,
+      "viewerSpectator": false,
+      "entranceCamera": {
+        "name": "",
+        "elapsed": -1,
+        "subtitles": false,
+        "reason": "idle",
+        "subtitlesDrawn": false,
+        "overrides": 0,
+        "overriding": false,
+        "line": "",
+        "presentationElapsed": -1
+      }
+    },
+    "ward-1-deliver-ready": {
+      "wardGuidance": {
+        "serial": 1,
+        "panelBottom": 154,
+        "remaining": 11435,
+        "active": true,
+        "quads": 36,
+        "charge": 2,
+        "role": "DELIVER",
+        "helpers": 1,
+        "target": [
+          1094.5,
+          128.0,
+          1040.5
+        ],
+        "channel": 0
+      },
+      "nativeBattle": false,
+      "screen": "",
+      "playerX": 1093.5069218550457,
+      "playerY": 128.0,
+      "playerZ": 1040.4634997132246,
+      "viewerSpectator": false,
+      "entranceCamera": {
+        "name": "",
+        "elapsed": -1,
+        "subtitles": false,
+        "reason": "idle",
+        "subtitlesDrawn": false,
+        "overrides": 0,
+        "overriding": false,
+        "line": "",
+        "presentationElapsed": -1
+      }
+    },
+    "ward-1-delivering": {
+      "wardGuidance": {
+        "serial": 1,
+        "panelBottom": 154,
+        "remaining": 10437,
+        "active": true,
+        "quads": 36,
+        "charge": 2,
+        "role": "DELIVERING",
+        "helpers": 1,
+        "target": [
+          1094.5,
+          128.0,
+          1040.5
+        ],
+        "channel": 5305
+      },
+      "nativeBattle": false,
+      "screen": "",
+      "playerX": 1093.5069218550457,
+      "playerY": 128.0,
+      "playerZ": 1040.4634997132246,
+      "viewerSpectator": false,
+      "entranceCamera": {
+        "name": "",
+        "elapsed": -1,
+        "subtitles": false,
+        "reason": "idle",
+        "subtitlesDrawn": false,
+        "overrides": 0,
+        "overriding": false,
+        "line": "",
+        "presentationElapsed": -1
+      }
+    },
+    "ward-1-delivery-progress": {
+      "wardGuidance": {
+        "serial": 1,
+        "panelBottom": 154,
+        "remaining": 7932,
+        "active": true,
+        "quads": 36,
+        "charge": 2,
+        "role": "DELIVERING",
+        "helpers": 1,
+        "target": [
+          1094.5,
+          128.0,
+          1040.5
+        ],
+        "channel": 2800
+      },
+      "nativeBattle": false,
+      "screen": "",
+      "playerX": 1093.5069218550457,
+      "playerY": 128.0,
+      "playerZ": 1040.4634997132246,
+      "viewerSpectator": false,
+      "entranceCamera": {
+        "name": "",
+        "elapsed": -1,
+        "subtitles": false,
+        "reason": "idle",
+        "subtitlesDrawn": false,
+        "overrides": 0,
+        "overriding": false,
+        "line": "",
+        "presentationElapsed": -1
+      }
+    },
+    "ward-1-complete": {
+      "wardGuidance": {
+        "serial": 1,
+        "panelBottom": 154,
+        "remaining": 2931,
+        "active": true,
+        "quads": 0,
+        "charge": 3,
+        "role": "COMPLETE",
+        "helpers": 1,
+        "target": [],
+        "channel": 0
+      },
+      "nativeBattle": false,
+      "screen": "",
+      "playerX": 1093.5069218550457,
+      "playerY": 128.0,
+      "playerZ": 1040.4634997132246,
+      "viewerSpectator": false,
+      "entranceCamera": {
+        "name": "",
+        "elapsed": -1,
+        "subtitles": false,
+        "reason": "idle",
+        "subtitlesDrawn": false,
+        "overrides": 0,
+        "overriding": false,
+        "line": "",
+        "presentationElapsed": -1
+      }
+    },
+    "paused-cleared": {
+      "wardGuidance": {
+        "serial": 0,
+        "panelBottom": -1,
+        "remaining": 0,
+        "active": false,
+        "quads": 0,
+        "charge": 0,
+        "role": "NONE",
+        "helpers": 0,
+        "target": [],
+        "channel": 0
+      },
+      "nativeBattle": false,
+      "screen": "",
+      "playerX": 1093.5069218550457,
+      "playerY": 128.0,
+      "playerZ": 1040.4634997132246,
+      "viewerSpectator": false,
+      "entranceCamera": {
+        "name": "",
+        "elapsed": -1,
+        "subtitles": false,
+        "reason": "idle",
+        "subtitlesDrawn": false,
+        "overrides": 0,
+        "overriding": false,
+        "line": "",
+        "presentationElapsed": -1
+      }
+    },
+    "second-window-active": {
+      "wardGuidance": {
+        "serial": 2,
+        "panelBottom": 154,
+        "remaining": 42428,
+        "active": true,
+        "quads": 36,
+        "charge": 1,
+        "role": "FOCUS",
+        "helpers": 1,
+        "target": [
+          1094.5,
+          128.0,
+          1040.5
+        ],
+        "channel": 0
+      },
+      "nativeBattle": false,
+      "screen": "",
+      "playerX": 1093.5069218550457,
+      "playerY": 128.0,
+      "playerZ": 1040.4634997132246,
+      "viewerSpectator": false,
+      "entranceCamera": {
+        "name": "",
+        "elapsed": -1,
+        "subtitles": false,
+        "reason": "idle",
+        "subtitlesDrawn": false,
+        "overrides": 0,
+        "overriding": false,
+        "line": "",
+        "presentationElapsed": -1
+      }
+    },
+    "ward-2-focus-ready": {
+      "wardGuidance": {
+        "serial": 2,
+        "panelBottom": 154,
+        "remaining": 41432,
+        "active": true,
+        "quads": 36,
+        "charge": 1,
+        "role": "FOCUS",
+        "helpers": 1,
+        "target": [
+          1094.5,
+          128.0,
+          1040.5
+        ],
+        "channel": 0
+      },
+      "nativeBattle": false,
+      "screen": "",
+      "playerX": 1092.5,
+      "playerY": 128.0,
+      "playerZ": 1041.5,
+      "viewerSpectator": false,
+      "entranceCamera": {
+        "name": "",
+        "elapsed": -1,
+        "subtitles": false,
+        "reason": "idle",
+        "subtitlesDrawn": false,
+        "overrides": 0,
+        "overriding": false,
+        "line": "",
+        "presentationElapsed": -1
+      }
+    },
+    "ward-2-focusing": {
+      "wardGuidance": {
+        "serial": 2,
+        "panelBottom": 154,
+        "remaining": 40928,
+        "active": true,
+        "quads": 36,
+        "charge": 1,
+        "role": "FOCUSING",
+        "helpers": 1,
+        "target": [
+          1094.5,
+          128.0,
+          1040.5
+        ],
+        "channel": 5804
+      },
+      "nativeBattle": false,
+      "screen": "",
+      "playerX": 1092.5,
+      "playerY": 128.0,
+      "playerZ": 1041.5,
+      "viewerSpectator": false,
+      "entranceCamera": {
+        "name": "",
+        "elapsed": -1,
+        "subtitles": false,
+        "reason": "idle",
+        "subtitlesDrawn": false,
+        "overrides": 0,
+        "overriding": false,
+        "line": "",
+        "presentationElapsed": -1
+      }
+    },
+    "ward-2-focus-progress": {
+      "wardGuidance": {
+        "serial": 2,
+        "panelBottom": 154,
+        "remaining": 38433,
+        "active": true,
+        "quads": 36,
+        "charge": 1,
+        "role": "FOCUSING",
+        "helpers": 1,
+        "target": [
+          1094.5,
+          128.0,
+          1040.5
+        ],
+        "channel": 3309
+      },
+      "nativeBattle": false,
+      "screen": "",
+      "playerX": 1092.5,
+      "playerY": 128.0,
+      "playerZ": 1041.5,
+      "viewerSpectator": false,
+      "entranceCamera": {
+        "name": "",
+        "elapsed": -1,
+        "subtitles": false,
+        "reason": "idle",
+        "subtitlesDrawn": false,
+        "overrides": 0,
+        "overriding": false,
+        "line": "",
+        "presentationElapsed": -1
+      }
+    },
+    "ward-2-cache-target": {
+      "wardGuidance": {
+        "serial": 2,
+        "panelBottom": 154,
+        "remaining": 33927,
+        "active": true,
+        "quads": 36,
+        "charge": 2,
+        "role": "CACHE",
+        "helpers": 1,
+        "target": [
+          1094.5,
+          128.0,
+          1008.5
+        ],
+        "channel": 0
+      },
+      "nativeBattle": false,
+      "screen": "",
+      "playerX": 1092.5,
+      "playerY": 128.0,
+      "playerZ": 1041.5,
+      "viewerSpectator": false,
+      "entranceCamera": {
+        "name": "",
+        "elapsed": -1,
+        "subtitles": false,
+        "reason": "idle",
+        "subtitlesDrawn": false,
+        "overrides": 0,
+        "overriding": false,
+        "line": "",
+        "presentationElapsed": -1
+      }
+    },
+    "ward-2-walk-cache": {
+      "wardGuidance": {
+        "serial": 2,
+        "panelBottom": 154,
+        "remaining": 25935,
+        "active": true,
+        "quads": 36,
+        "charge": 2,
+        "role": "COLLECT",
+        "helpers": 1,
+        "target": [
+          1094.5,
+          128.0,
+          1008.5
+        ],
+        "channel": 0
+      },
+      "nativeBattle": false,
+      "screen": "",
+      "playerX": 1094.493300729314,
+      "playerY": 128.0,
+      "playerZ": 1008.5570824599494,
+      "viewerSpectator": false,
+      "entranceCamera": {
+        "name": "",
+        "elapsed": -1,
+        "subtitles": false,
+        "reason": "idle",
+        "subtitlesDrawn": false,
+        "overrides": 0,
+        "overriding": false,
+        "line": "",
+        "presentationElapsed": -1
+      }
+    },
+    "ward-2-collect-ready": {
+      "wardGuidance": {
+        "serial": 2,
+        "panelBottom": 154,
+        "remaining": 24934,
+        "active": true,
+        "quads": 36,
+        "charge": 2,
+        "role": "COLLECT",
+        "helpers": 1,
+        "target": [
+          1094.5,
+          128.0,
+          1008.5
+        ],
+        "channel": 0
+      },
+      "nativeBattle": false,
+      "screen": "",
+      "playerX": 1094.493300729314,
+      "playerY": 128.0,
+      "playerZ": 1008.5378015805787,
+      "viewerSpectator": false,
+      "entranceCamera": {
+        "name": "",
+        "elapsed": -1,
+        "subtitles": false,
+        "reason": "idle",
+        "subtitlesDrawn": false,
+        "overrides": 0,
+        "overriding": false,
+        "line": "",
+        "presentationElapsed": -1
+      }
+    },
+    "ward-2-checkpoint-target": {
+      "wardGuidance": {
+        "serial": 2,
+        "panelBottom": 154,
+        "remaining": 24393,
+        "active": true,
+        "quads": 36,
+        "charge": 2,
+        "role": "CHECKPOINT",
+        "helpers": 1,
+        "target": [
+          1094.5,
+          128.0,
+          1024.5
+        ],
+        "channel": 0
+      },
+      "nativeBattle": false,
+      "screen": "",
+      "playerX": 1094.493300729314,
+      "playerY": 128.0,
+      "playerZ": 1008.5378015805787,
+      "viewerSpectator": false,
+      "entranceCamera": {
+        "name": "",
+        "elapsed": -1,
+        "subtitles": false,
+        "reason": "idle",
+        "subtitlesDrawn": false,
+        "overrides": 0,
+        "overriding": false,
+        "line": "",
+        "presentationElapsed": -1
+      }
+    },
+    "ward-2-walk-checkpoint": {
+      "wardGuidance": {
+        "serial": 2,
+        "panelBottom": 154,
+        "remaining": 20437,
+        "active": true,
+        "quads": 36,
+        "charge": 2,
+        "role": "SPARK_PYLON",
+        "helpers": 1,
+        "target": [
+          1094.5,
+          128.0,
+          1040.5
+        ],
+        "channel": 0
+      },
+      "nativeBattle": false,
+      "screen": "",
+      "playerX": 1094.4987877770175,
+      "playerY": 128.0,
+      "playerZ": 1024.2517641163643,
+      "viewerSpectator": false,
+      "entranceCamera": {
+        "name": "",
+        "elapsed": -1,
+        "subtitles": false,
+        "reason": "idle",
+        "subtitlesDrawn": false,
+        "overrides": 0,
+        "overriding": false,
+        "line": "",
+        "presentationElapsed": -1
+      }
+    },
+    "ward-2-pylon-target": {
+      "wardGuidance": {
+        "serial": 2,
+        "panelBottom": 154,
+        "remaining": 19925,
+        "active": true,
+        "quads": 36,
+        "charge": 2,
+        "role": "SPARK_PYLON",
+        "helpers": 1,
+        "target": [
+          1094.5,
+          128.0,
+          1040.5
+        ],
+        "channel": 0
+      },
+      "nativeBattle": false,
+      "screen": "",
+      "playerX": 1094.4987877770175,
+      "playerY": 128.0,
+      "playerZ": 1024.5076091793653,
+      "viewerSpectator": false,
+      "entranceCamera": {
+        "name": "",
+        "elapsed": -1,
+        "subtitles": false,
+        "reason": "idle",
+        "subtitlesDrawn": false,
+        "overrides": 0,
+        "overriding": false,
+        "line": "",
+        "presentationElapsed": -1
+      }
+    },
+    "ward-2-walk-delivery": {
+      "wardGuidance": {
+        "serial": 2,
+        "panelBottom": 154,
+        "remaining": 15427,
+        "active": true,
+        "quads": 36,
+        "charge": 2,
+        "role": "DELIVER",
+        "helpers": 1,
+        "target": [
+          1094.5,
+          128.0,
+          1040.5
+        ],
+        "channel": 0
+      },
+      "nativeBattle": false,
+      "screen": "",
+      "playerX": 1093.4945079015151,
+      "playerY": 128.0,
+      "playerZ": 1040.6618111626676,
+      "viewerSpectator": false,
+      "entranceCamera": {
+        "name": "",
+        "elapsed": -1,
+        "subtitles": false,
+        "reason": "idle",
+        "subtitlesDrawn": false,
+        "overrides": 0,
+        "overriding": false,
+        "line": "",
+        "presentationElapsed": -1
+      }
+    },
+    "ward-2-deliver-ready": {
+      "wardGuidance": {
+        "serial": 2,
+        "panelBottom": 154,
+        "remaining": 14431,
+        "active": true,
+        "quads": 36,
+        "charge": 2,
+        "role": "DELIVER",
+        "helpers": 1,
+        "target": [
+          1094.5,
+          128.0,
+          1040.5
+        ],
+        "channel": 0
+      },
+      "nativeBattle": false,
+      "screen": "",
+      "playerX": 1093.4945079015151,
+      "playerY": 128.0,
+      "playerZ": 1040.6618111626676,
+      "viewerSpectator": false,
+      "entranceCamera": {
+        "name": "",
+        "elapsed": -1,
+        "subtitles": false,
+        "reason": "idle",
+        "subtitlesDrawn": false,
+        "overrides": 0,
+        "overriding": false,
+        "line": "",
+        "presentationElapsed": -1
+      }
+    },
+    "ward-2-delivering": {
+      "wardGuidance": {
+        "serial": 2,
+        "panelBottom": 154,
+        "remaining": 13432,
+        "active": true,
+        "quads": 36,
+        "charge": 2,
+        "role": "DELIVERING",
+        "helpers": 1,
+        "target": [
+          1094.5,
+          128.0,
+          1040.5
+        ],
+        "channel": 5458
+      },
+      "nativeBattle": false,
+      "screen": "",
+      "playerX": 1093.4945079015151,
+      "playerY": 128.0,
+      "playerZ": 1040.6618111626676,
+      "viewerSpectator": false,
+      "entranceCamera": {
+        "name": "",
+        "elapsed": -1,
+        "subtitles": false,
+        "reason": "idle",
+        "subtitlesDrawn": false,
+        "overrides": 0,
+        "overriding": false,
+        "line": "",
+        "presentationElapsed": -1
+      }
+    },
+    "ward-2-delivery-progress": {
+      "wardGuidance": {
+        "serial": 2,
+        "panelBottom": 154,
+        "remaining": 10931,
+        "active": true,
+        "quads": 36,
+        "charge": 2,
+        "role": "DELIVERING",
+        "helpers": 1,
+        "target": [
+          1094.5,
+          128.0,
+          1040.5
+        ],
+        "channel": 2957
+      },
+      "nativeBattle": false,
+      "screen": "",
+      "playerX": 1093.4945079015151,
+      "playerY": 128.0,
+      "playerZ": 1040.6618111626676,
+      "viewerSpectator": false,
+      "entranceCamera": {
+        "name": "",
+        "elapsed": -1,
+        "subtitles": false,
+        "reason": "idle",
+        "subtitlesDrawn": false,
+        "overrides": 0,
+        "overriding": false,
+        "line": "",
+        "presentationElapsed": -1
+      }
+    },
+    "ward-2-complete": {
+      "wardGuidance": {
+        "serial": 2,
+        "panelBottom": 154,
+        "remaining": 5920,
+        "active": true,
+        "quads": 0,
+        "charge": 3,
+        "role": "COMPLETE",
+        "helpers": 1,
+        "target": [],
+        "channel": 0
+      },
+      "nativeBattle": false,
+      "screen": "",
+      "playerX": 1093.4945079015151,
+      "playerY": 128.0,
+      "playerZ": 1040.6618111626676,
+      "viewerSpectator": false,
+      "entranceCamera": {
+        "name": "",
+        "elapsed": -1,
+        "subtitles": false,
+        "reason": "idle",
+        "subtitlesDrawn": false,
+        "overrides": 0,
+        "overriding": false,
+        "line": "",
+        "presentationElapsed": -1
+      }
+    },
+    "stopped-cleared": {
+      "wardGuidance": {
+        "serial": 0,
+        "panelBottom": -1,
+        "remaining": 0,
+        "active": false,
+        "quads": 0,
+        "charge": 0,
+        "role": "NONE",
+        "helpers": 0,
+        "target": [],
+        "channel": 0
+      },
+      "nativeBattle": false,
+      "screen": "",
+      "playerX": 1093.4945079015151,
+      "playerY": 128.0,
+      "playerZ": 1040.6618111626676,
+      "viewerSpectator": false,
+      "entranceCamera": {
+        "name": "",
+        "elapsed": -1,
+        "subtitles": false,
+        "reason": "idle",
+        "subtitlesDrawn": false,
+        "overrides": 0,
+        "overriding": false,
+        "line": "",
+        "presentationElapsed": -1
+      }
+    },
+    "real-battle-fighter": {
+      "wardGuidance": {
+        "helpers": 1,
+        "role": "FIGHT",
+        "charge": 1,
+        "quads": 0,
+        "active": true,
+        "remaining": 42884,
+        "panelBottom": 154,
+        "serial": 1,
+        "channel": 0,
+        "target": []
+      },
+      "nativeBattle": true,
+      "screen": "com.cobblemon.mod.common.client.gui.battle.BattleGUI",
+      "playerX": 1024.5,
+      "playerY": 128.0,
+      "playerZ": 1092.5,
+      "viewerSpectator": false,
+      "entranceCamera": {
+        "overriding": false,
+        "overrides": 0,
+        "subtitlesDrawn": false,
+        "reason": "idle",
+        "subtitles": false,
+        "elapsed": -1,
+        "name": "",
+        "presentationElapsed": -1,
+        "line": ""
+      }
+    },
+    "compact-battle-fighter": {
+      "wardGuidance": {
+        "helpers": 1,
+        "role": "FIGHT",
+        "charge": 1,
+        "quads": 0,
+        "active": true,
+        "remaining": 41886,
+        "panelBottom": 136,
+        "serial": 1,
+        "channel": 0,
+        "target": []
+      },
+      "nativeBattle": true,
+      "screen": "com.cobblemon.mod.common.client.gui.battle.BattleGUI",
+      "playerX": 1024.5,
+      "playerY": 128.0,
+      "playerZ": 1092.5,
+      "viewerSpectator": false,
+      "entranceCamera": {
+        "overriding": false,
+        "overrides": 0,
+        "subtitlesDrawn": false,
+        "reason": "idle",
+        "subtitles": false,
+        "elapsed": -1,
+        "name": "",
+        "presentationElapsed": -1,
+        "line": ""
+      }
+    },
+    "held-cleared": {
+      "wardGuidance": {
+        "helpers": 0,
+        "role": "NONE",
+        "charge": 0,
+        "quads": 0,
+        "active": false,
+        "remaining": 0,
+        "panelBottom": -1,
+        "serial": 0,
+        "channel": 0,
+        "target": []
+      },
+      "nativeBattle": false,
+      "screen": "",
+      "playerX": 1024.5,
+      "playerY": 128.0,
+      "playerZ": 1092.5,
+      "viewerSpectator": false,
+      "entranceCamera": {
+        "overriding": false,
+        "overrides": 0,
+        "subtitlesDrawn": false,
+        "reason": "idle",
+        "subtitles": false,
+        "elapsed": -1,
+        "name": "",
+        "presentationElapsed": -1,
+        "line": ""
+      }
+    },
+    "held-no-replay": {
+      "wardGuidance": {
+        "helpers": 0,
+        "role": "NONE",
+        "charge": 0,
+        "quads": 0,
+        "active": false,
+        "remaining": 0,
+        "panelBottom": -1,
+        "serial": 0,
+        "channel": 0,
+        "target": []
+      },
+      "nativeBattle": false,
+      "screen": "",
+      "playerX": 1024.5,
+      "playerY": 128.0,
+      "playerZ": 1092.5,
+      "viewerSpectator": false,
+      "entranceCamera": {
+        "overriding": false,
+        "overrides": 0,
+        "subtitlesDrawn": false,
+        "reason": "idle",
+        "subtitles": false,
+        "elapsed": -1,
+        "name": "",
+        "presentationElapsed": -1,
+        "line": ""
+      }
+    }
+  },
+  "physical_uses": [
+    {
+      "z": 1041,
+      "clientResult": "PASS",
+      "x": 1092,
+      "y": 127
+    },
+    {
+      "z": 1041,
+      "clientResult": "PASS",
+      "x": 1093,
+      "y": 127
+    },
+    {
+      "z": 1008,
+      "clientResult": "PASS",
+      "x": 1094,
+      "y": 128
+    },
+    {
+      "z": 1040,
+      "clientResult": "PASS",
+      "x": 1093,
+      "y": 127
+    },
+    {
+      "z": 1041,
+      "clientResult": "PASS",
+      "x": 1092,
+      "y": 127
+    },
+    {
+      "z": 1008,
+      "clientResult": "PASS",
+      "x": 1094,
+      "y": 128
+    },
+    {
+      "z": 1040,
+      "clientResult": "PASS",
+      "x": 1093,
+      "y": 127
+    }
+  ],
+  "support_receipts": [
+    {
+      "cancellation": 200,
+      "victory": 200,
+      "relays": [
+        {
+          "window": 1,
+          "player": [
+            234823569,
+            1411135978,
+            -1884989674,
+            -1485869356
+          ]
+        }
+      ],
+      "focuses": [
+        {
+          "window": 1,
+          "player": [
+            234823569,
+            1411135978,
+            -1884989674,
+            -1485869356
+          ]
+        }
+      ],
+      "duels": [
+        {
+          "sequence": 3,
+          "encounter": [
+            -379556849,
+            -653704344,
+            -2043813665,
+            -1831807824
+          ],
+          "turn": 3,
+          "scored": 3,
+          "player": [
+            1177868947,
+            1399338903,
+            -1383373376,
+            313554810
+          ]
+        }
+      ],
+      "version": 2,
+      "timeout": 50
+    },
+    {
+      "cancellation": 200,
+      "victory": 200,
+      "relays": [
+        {
+          "window": 2,
+          "player": [
+            234823569,
+            1411135978,
+            -1884989674,
+            -1485869356
+          ]
+        },
+        {
+          "window": 1,
+          "player": [
+            234823569,
+            1411135978,
+            -1884989674,
+            -1485869356
+          ]
+        }
+      ],
+      "focuses": [
+        {
+          "window": 2,
+          "player": [
+            234823569,
+            1411135978,
+            -1884989674,
+            -1485869356
+          ]
+        },
+        {
+          "window": 1,
+          "player": [
+            234823569,
+            1411135978,
+            -1884989674,
+            -1485869356
+          ]
+        }
+      ],
+      "duels": [
+        {
+          "sequence": 7,
+          "encounter": [
+            -379556849,
+            -653704344,
+            -2043813665,
+            -1831807824
+          ],
+          "turn": 7,
+          "scored": 5,
+          "player": [
+            1177868947,
+            1399338903,
+            -1383373376,
+            313554810
+          ]
+        }
+      ],
+      "version": 2,
+      "timeout": 50
+    }
+  ],
+  "config_restored_sha256": "f91e086006aab6164585c75e503801727f74d5dec21009f0f5f85675d652f800"
+}

@@ -31,6 +31,7 @@ final class WorldBossRelay {
         this.route = route; this.pylon = pylon; last = start; lastRemaining = remaining;
     }
     Phase phase() { return phase; }
+    int channelRemaining(long remaining) {return phase==Phase.CHANNEL?(int)Math.clamp(remaining-finishRemaining,0,6000):0;}
     long finishRemaining() { return finishRemaining; }
     boolean channel(Point point, long remaining) {
         if (phase != Phase.READY || remaining < 6_000 || sample(point, remaining) != Phase.READY) return false;

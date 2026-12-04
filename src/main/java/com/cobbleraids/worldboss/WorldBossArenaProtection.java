@@ -139,7 +139,12 @@ public final class WorldBossArenaProtection {
             catch (RuntimeException failure) { RaidFaultBarrier.report("worldboss:attack-block", failure); return InteractionResult.FAIL; }
         });
         UseBlockCallback.EVENT.register((player, level, hand, hit) -> {
-            try { return deny(player, level, hit.getBlockPos()) || deny(player, level, hit.getBlockPos().relative(hit.getDirection())) ? InteractionResult.FAIL : InteractionResult.PASS; }
+            try {
+                if(!maintenance(player) && hand==net.minecraft.world.InteractionHand.MAIN_HAND && player instanceof ServerPlayer serverPlayer) {
+                    var ward=WorldBossWardService.interact(serverPlayer,hit.getBlockPos());if(ward!=InteractionResult.PASS)return ward;
+                }
+                return deny(player, level, hit.getBlockPos()) || deny(player, level, hit.getBlockPos().relative(hit.getDirection())) ? InteractionResult.FAIL : InteractionResult.PASS;
+            }
             catch (RuntimeException failure) { RaidFaultBarrier.report("worldboss:use-block", failure); return InteractionResult.FAIL; }
         });
         UseItemCallback.EVENT.register((player, level, hand) -> {

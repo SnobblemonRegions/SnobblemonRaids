@@ -24,6 +24,7 @@ public final class DistortionVeilPrototype {
     private static long started, sequence;
     private DistortionVeilPrototype() {}
     public static void register() {
+        WorldBossWardGuidanceBridge.register();
         WorldBossHudBridge.register();
         WorldBossEntrancePreview.register();
         WorldBossWardPresentationBridge.register();

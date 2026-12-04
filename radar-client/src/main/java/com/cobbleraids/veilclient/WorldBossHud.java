@@ -52,7 +52,9 @@ public final class WorldBossHud {
     }
     public static Number battleHintY(GuiGraphics gui,MutableComponent text,Number original) {
         String key=text.getContents() instanceof TranslatableContents translated ? translated.getKey() : null;
-        return RiftCrownLayout.battleHintY(gui.guiWidth(),original.floatValue(),owned()!=null,key);
+        float y=RiftCrownLayout.battleHintY(gui.guiWidth(),original.floatValue(),owned()!=null,key,WardPresentationClient.age()>=0);
+        var guide=WardGuidanceClient.panel();
+        return guide!=null && "cobblemon.battle.ui.hide_label".equals(key)?Math.max(y,guide.hintY()):y;
     }
     /** Returns the space reserved above any remaining vanilla bars. */
     public static int draw(GuiGraphics gui, BossEvent event) {

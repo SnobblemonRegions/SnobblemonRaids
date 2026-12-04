@@ -1,0 +1,34 @@
+To honour the JVM settings for this build a single-use Daemon process will be forked. For more on this, please refer to https://docs.gradle.org/8.14.3/userguide/gradle_daemon.html#sec:disabling_the_daemon in the Gradle documentation.
+Daemon will be stopped at the end of the build
+
+> Configure project :
+Fabric Loom: 1.13.6
+
+> Configure project :radar-client
+Fabric Loom: 1.13.6
+
+> Task :radar-client:compileJava UP-TO-DATE
+> Task :radar-client:processResources UP-TO-DATE
+> Task :radar-client:classes UP-TO-DATE
+> Task :radar-client:compileTestJava
+> Task :radar-client:processTestResources NO-SOURCE
+> Task :radar-client:testClasses
+
+> Task :radar-client:test FAILED
+
+WardActorTrackTest > securedWardsFlinchThenYieldIntoTheBinding() FAILED
+    org.opentest4j.AssertionFailedError at WardActorTrackTest.java:10
+
+4 tests completed, 1 failed
+
+FAILURE: Build failed with an exception.
+
+* What went wrong:
+Execution failed for task ':radar-client:test'.
+> There were failing tests. See the report at: file:///C:/Users/Facel/SnobblemonRaids/build/latest-mods-2026-11-26/SnobblemonRaids/radar-client/build/reports/tests/test/index.html
+
+* Try:
+> Run with --scan to get full insights.
+
+BUILD FAILED in 19s
+4 actionable tasks: 2 executed, 2 up-to-date

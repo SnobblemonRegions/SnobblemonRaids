@@ -1,0 +1,31 @@
+{
+  "tests": {
+    "core": {
+      "tests": 1459,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "companion": {
+      "tests": 113,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    }
+  },
+  "ci": "WINDOWS CI-EQUIVALENT CHECKS: PASS for 0.8.211-worldboss-playtest",
+  "review": {
+    "standards": "no actionable findings",
+    "spec": "one P2 corrected and re-reviewed; none remaining"
+  },
+  "artifacts": [
+    {
+      "name": "CobbleRaids-0.8.211-worldboss-playtest.jar",
+      "sha256": "f26f33df00351e2f597fdc57df042bdc279402d06a98cd949d8d3177681b988f"
+    },
+    {
+      "name": "CobbleRaids-Radar-Client-0.4.2+1.21.1.jar",
+      "sha256": "050d82a68ccef052e73224bb4898aa85eb09027cafbc1402903894a058bd4e41"
+    }
+  ]
+}

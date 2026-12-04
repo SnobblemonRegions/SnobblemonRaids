@@ -21,6 +21,7 @@ public final class DistortionVeilClient implements ClientModInitializer {
         HiddenDuelClient.register();
         EntrancePreviewClient.register();
         WardPresentationClient.register();
+        WardGuidanceClient.register();
         WardAftermathClient.register();
         FinaleClient.register();
         WorldBossVoidSky.register();
@@ -40,6 +41,7 @@ public final class DistortionVeilClient implements ClientModInitializer {
             DistortionVeilRenderer.render(context);
             EntranceRitualRenderer.render(context);
             WardRitualRenderer.render(context);
+            WardGuidanceRenderer.render(context);
             WardAftermathRenderer.render(context);
             FinaleRenderer.render(context);
         });

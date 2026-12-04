@@ -1,0 +1,34 @@
+{
+  "tests": {
+    "core": {
+      "tests": 1458,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "companion": {
+      "tests": 113,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    }
+  },
+  "ci": "PASS",
+  "native_cases": 31,
+  "install": {
+    "mods": [
+      {
+        "name": "CobbleRaids-Radar-Client-0.4.2+1.21.1.jar",
+        "sha256": "050d82a68ccef052e73224bb4898aa85eb09027cafbc1402903894a058bd4e41"
+      },
+      {
+        "name": "CobbleRaids-Radar-Probe.jar",
+        "sha256": "7bcce9497fe8353a4f7df6ffb477ae68f086474ba775cd0912fab6f1c71fc7ac"
+      }
+    ],
+    "client_pid": 39236,
+    "log": "C:\\Users\\Facel\\SnobblemonRaids\\build\\latest-mods-2026-11-26\\client\\console-polish-1796425885772151300.log",
+    "server_unchanged": true
+  },
+  "scope": "isolated Giratina TEST only; no production reward, capacity or target-GPU acceptance"
+}

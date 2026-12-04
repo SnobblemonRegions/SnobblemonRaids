@@ -1,0 +1,1702 @@
+{
+  "result": "PASS",
+  "scope": "one real protocol fighter plus graphical observer; synthetic TEST pool, not balance/capacity approval",
+  "fighter": "Warde7edcdb6",
+  "samples": [
+    {
+      "sequence": 2257,
+      "event": [
+        -1517159201,
+        827934709,
+        -1166517311,
+        767353474
+      ],
+      "active": true,
+      "test": true,
+      "phase": "ACTIVE",
+      "remaining": 900000,
+      "health": {
+        "damage_units": [],
+        "max_units": 1000000,
+        "current_units": 1000000,
+        "fractional_units": [],
+        "version": 1
+      },
+      "wards": {
+        "pylon": {
+          "x": 1094,
+          "y": 128,
+          "z": 1040,
+          "dimension": "cobbleraids:world_boss_realm"
+        },
+        "stopped": 0,
+        "route": {
+          "checkpoint": {
+            "x": 1094,
+            "y": 128,
+            "z": 1024,
+            "dimension": "cobbleraids:world_boss_realm"
+          },
+          "cache": {
+            "x": 1094,
+            "y": 128,
+            "z": 1008,
+            "dimension": "cobbleraids:world_boss_realm"
+          }
+        },
+        "relay_enabled": 1,
+        "completed": [],
+        "crossed": 0,
+        "version": 2
+      },
+      "roster": [
+        {
+          "player": [
+            -373364728,
+            -1845022016,
+            -1746239100,
+            -448421563
+          ]
+        }
+      ]
+    },
+    {
+      "sequence": 2257,
+      "event": [
+        -1517159201,
+        827934709,
+        -1166517311,
+        767353474
+      ],
+      "active": true,
+      "test": true,
+      "phase": "ACTIVE",
+      "remaining": 900000,
+      "health": {
+        "damage_units": [],
+        "max_units": 1000000,
+        "current_units": 1000000,
+        "fractional_units": [],
+        "version": 1
+      },
+      "wards": {
+        "pylon": {
+          "x": 1094,
+          "y": 128,
+          "z": 1040,
+          "dimension": "cobbleraids:world_boss_realm"
+        },
+        "stopped": 0,
+        "route": {
+          "checkpoint": {
+            "x": 1094,
+            "y": 128,
+            "z": 1024,
+            "dimension": "cobbleraids:world_boss_realm"
+          },
+          "cache": {
+            "x": 1094,
+            "y": 128,
+            "z": 1008,
+            "dimension": "cobbleraids:world_boss_realm"
+          }
+        },
+        "relay_enabled": 1,
+        "completed": [],
+        "crossed": 0,
+        "version": 2
+      },
+      "roster": [
+        {
+          "player": [
+            -373364728,
+            -1845022016,
+            -1746239100,
+            -448421563
+          ]
+        }
+      ]
+    },
+    {
+      "sequence": 2257,
+      "event": [
+        -1517159201,
+        827934709,
+        -1166517311,
+        767353474
+      ],
+      "active": true,
+      "test": true,
+      "phase": "ACTIVE",
+      "remaining": 900000,
+      "health": {
+        "damage_units": [],
+        "max_units": 1000000,
+        "current_units": 1000000,
+        "fractional_units": [],
+        "version": 1
+      },
+      "wards": {
+        "pylon": {
+          "x": 1094,
+          "y": 128,
+          "z": 1040,
+          "dimension": "cobbleraids:world_boss_realm"
+        },
+        "stopped": 0,
+        "route": {
+          "checkpoint": {
+            "x": 1094,
+            "y": 128,
+            "z": 1024,
+            "dimension": "cobbleraids:world_boss_realm"
+          },
+          "cache": {
+            "x": 1094,
+            "y": 128,
+            "z": 1008,
+            "dimension": "cobbleraids:world_boss_realm"
+          }
+        },
+        "relay_enabled": 1,
+        "completed": [],
+        "crossed": 0,
+        "version": 2
+      },
+      "roster": [
+        {
+          "player": [
+            -373364728,
+            -1845022016,
+            -1746239100,
+            -448421563
+          ]
+        }
+      ]
+    },
+    {
+      "sequence": 2258,
+      "event": [
+        -1517159201,
+        827934709,
+        -1166517311,
+        767353474
+      ],
+      "active": true,
+      "test": true,
+      "phase": "ACTIVE",
+      "remaining": 898000,
+      "health": {
+        "damage_units": [],
+        "max_units": 1000000,
+        "current_units": 1000000,
+        "fractional_units": [],
+        "version": 1
+      },
+      "wards": {
+        "pylon": {
+          "x": 1094,
+          "y": 128,
+          "z": 1040,
+          "dimension": "cobbleraids:world_boss_realm"
+        },
+        "stopped": 0,
+        "route": {
+          "checkpoint": {
+            "x": 1094,
+            "y": 128,
+            "z": 1024,
+            "dimension": "cobbleraids:world_boss_realm"
+          },
+          "cache": {
+            "x": 1094,
+            "y": 128,
+            "z": 1008,
+            "dimension": "cobbleraids:world_boss_realm"
+          }
+        },
+        "relay_enabled": 1,
+        "completed": [],
+        "crossed": 0,
+        "version": 2
+      },
+      "roster": [
+        {
+          "player": [
+            -373364728,
+            -1845022016,
+            -1746239100,
+            -448421563
+          ]
+        }
+      ]
+    },
+    {
+      "sequence": 2258,
+      "event": [
+        -1517159201,
+        827934709,
+        -1166517311,
+        767353474
+      ],
+      "active": true,
+      "test": true,
+      "phase": "ACTIVE",
+      "remaining": 898000,
+      "health": {
+        "damage_units": [],
+        "max_units": 1000000,
+        "current_units": 1000000,
+        "fractional_units": [],
+        "version": 1
+      },
+      "wards": {
+        "pylon": {
+          "x": 1094,
+          "y": 128,
+          "z": 1040,
+          "dimension": "cobbleraids:world_boss_realm"
+        },
+        "stopped": 0,
+        "route": {
+          "checkpoint": {
+            "x": 1094,
+            "y": 128,
+            "z": 1024,
+            "dimension": "cobbleraids:world_boss_realm"
+          },
+          "cache": {
+            "x": 1094,
+            "y": 128,
+            "z": 1008,
+            "dimension": "cobbleraids:world_boss_realm"
+          }
+        },
+        "relay_enabled": 1,
+        "completed": [],
+        "crossed": 0,
+        "version": 2
+      },
+      "roster": [
+        {
+          "player": [
+            -373364728,
+            -1845022016,
+            -1746239100,
+            -448421563
+          ]
+        }
+      ]
+    },
+    {
+      "sequence": 2258,
+      "event": [
+        -1517159201,
+        827934709,
+        -1166517311,
+        767353474
+      ],
+      "active": true,
+      "test": true,
+      "phase": "ACTIVE",
+      "remaining": 898000,
+      "health": {
+        "damage_units": [],
+        "max_units": 1000000,
+        "current_units": 1000000,
+        "fractional_units": [],
+        "version": 1
+      },
+      "wards": {
+        "pylon": {
+          "x": 1094,
+          "y": 128,
+          "z": 1040,
+          "dimension": "cobbleraids:world_boss_realm"
+        },
+        "stopped": 0,
+        "route": {
+          "checkpoint": {
+            "x": 1094,
+            "y": 128,
+            "z": 1024,
+            "dimension": "cobbleraids:world_boss_realm"
+          },
+          "cache": {
+            "x": 1094,
+            "y": 128,
+            "z": 1008,
+            "dimension": "cobbleraids:world_boss_realm"
+          }
+        },
+        "relay_enabled": 1,
+        "completed": [],
+        "crossed": 0,
+        "version": 2
+      },
+      "roster": [
+        {
+          "player": [
+            -373364728,
+            -1845022016,
+            -1746239100,
+            -448421563
+          ]
+        }
+      ]
+    },
+    {
+      "sequence": 2259,
+      "event": [
+        -1517159201,
+        827934709,
+        -1166517311,
+        767353474
+      ],
+      "active": true,
+      "test": true,
+      "phase": "ACTIVE",
+      "remaining": 896000,
+      "health": {
+        "damage_units": [
+          {
+            "units": 135000,
+            "player": [
+              -373364728,
+              -1845022016,
+              -1746239100,
+              -448421563
+            ]
+          }
+        ],
+        "max_units": 1000000,
+        "current_units": 865000,
+        "fractional_units": [],
+        "version": 1
+      },
+      "wards": {
+        "pylon": {
+          "x": 1094,
+          "y": 128,
+          "z": 1040,
+          "dimension": "cobbleraids:world_boss_realm"
+        },
+        "stopped": 0,
+        "route": {
+          "checkpoint": {
+            "x": 1094,
+            "y": 128,
+            "z": 1024,
+            "dimension": "cobbleraids:world_boss_realm"
+          },
+          "cache": {
+            "x": 1094,
+            "y": 128,
+            "z": 1008,
+            "dimension": "cobbleraids:world_boss_realm"
+          }
+        },
+        "relay_enabled": 1,
+        "completed": [],
+        "crossed": 0,
+        "version": 2
+      },
+      "roster": [
+        {
+          "player": [
+            -373364728,
+            -1845022016,
+            -1746239100,
+            -448421563
+          ]
+        }
+      ]
+    },
+    {
+      "sequence": 2259,
+      "event": [
+        -1517159201,
+        827934709,
+        -1166517311,
+        767353474
+      ],
+      "active": true,
+      "test": true,
+      "phase": "ACTIVE",
+      "remaining": 896000,
+      "health": {
+        "damage_units": [
+          {
+            "units": 135000,
+            "player": [
+              -373364728,
+              -1845022016,
+              -1746239100,
+              -448421563
+            ]
+          }
+        ],
+        "max_units": 1000000,
+        "current_units": 865000,
+        "fractional_units": [],
+        "version": 1
+      },
+      "wards": {
+        "pylon": {
+          "x": 1094,
+          "y": 128,
+          "z": 1040,
+          "dimension": "cobbleraids:world_boss_realm"
+        },
+        "stopped": 0,
+        "route": {
+          "checkpoint": {
+            "x": 1094,
+            "y": 128,
+            "z": 1024,
+            "dimension": "cobbleraids:world_boss_realm"
+          },
+          "cache": {
+            "x": 1094,
+            "y": 128,
+            "z": 1008,
+            "dimension": "cobbleraids:world_boss_realm"
+          }
+        },
+        "relay_enabled": 1,
+        "completed": [],
+        "crossed": 0,
+        "version": 2
+      },
+      "roster": [
+        {
+          "player": [
+            -373364728,
+            -1845022016,
+            -1746239100,
+            -448421563
+          ]
+        }
+      ]
+    },
+    {
+      "sequence": 2259,
+      "event": [
+        -1517159201,
+        827934709,
+        -1166517311,
+        767353474
+      ],
+      "active": true,
+      "test": true,
+      "phase": "ACTIVE",
+      "remaining": 896000,
+      "health": {
+        "damage_units": [
+          {
+            "units": 135000,
+            "player": [
+              -373364728,
+              -1845022016,
+              -1746239100,
+              -448421563
+            ]
+          }
+        ],
+        "max_units": 1000000,
+        "current_units": 865000,
+        "fractional_units": [],
+        "version": 1
+      },
+      "wards": {
+        "pylon": {
+          "x": 1094,
+          "y": 128,
+          "z": 1040,
+          "dimension": "cobbleraids:world_boss_realm"
+        },
+        "stopped": 0,
+        "route": {
+          "checkpoint": {
+            "x": 1094,
+            "y": 128,
+            "z": 1024,
+            "dimension": "cobbleraids:world_boss_realm"
+          },
+          "cache": {
+            "x": 1094,
+            "y": 128,
+            "z": 1008,
+            "dimension": "cobbleraids:world_boss_realm"
+          }
+        },
+        "relay_enabled": 1,
+        "completed": [],
+        "crossed": 0,
+        "version": 2
+      },
+      "roster": [
+        {
+          "player": [
+            -373364728,
+            -1845022016,
+            -1746239100,
+            -448421563
+          ]
+        }
+      ]
+    },
+    {
+      "sequence": 2260,
+      "event": [
+        -1517159201,
+        827934709,
+        -1166517311,
+        767353474
+      ],
+      "active": true,
+      "test": true,
+      "phase": "ACTIVE",
+      "remaining": 894000,
+      "health": {
+        "damage_units": [
+          {
+            "units": 135000,
+            "player": [
+              -373364728,
+              -1845022016,
+              -1746239100,
+              -448421563
+            ]
+          }
+        ],
+        "max_units": 1000000,
+        "current_units": 865000,
+        "fractional_units": [],
+        "version": 1
+      },
+      "wards": {
+        "pylon": {
+          "x": 1094,
+          "y": 128,
+          "z": 1040,
+          "dimension": "cobbleraids:world_boss_realm"
+        },
+        "stopped": 0,
+        "route": {
+          "checkpoint": {
+            "x": 1094,
+            "y": 128,
+            "z": 1024,
+            "dimension": "cobbleraids:world_boss_realm"
+          },
+          "cache": {
+            "x": 1094,
+            "y": 128,
+            "z": 1008,
+            "dimension": "cobbleraids:world_boss_realm"
+          }
+        },
+        "relay_enabled": 1,
+        "completed": [],
+        "crossed": 0,
+        "version": 2
+      },
+      "roster": [
+        {
+          "player": [
+            -373364728,
+            -1845022016,
+            -1746239100,
+            -448421563
+          ]
+        }
+      ]
+    },
+    {
+      "sequence": 2260,
+      "event": [
+        -1517159201,
+        827934709,
+        -1166517311,
+        767353474
+      ],
+      "active": true,
+      "test": true,
+      "phase": "ACTIVE",
+      "remaining": 894000,
+      "health": {
+        "damage_units": [
+          {
+            "units": 135000,
+            "player": [
+              -373364728,
+              -1845022016,
+              -1746239100,
+              -448421563
+            ]
+          }
+        ],
+        "max_units": 1000000,
+        "current_units": 865000,
+        "fractional_units": [],
+        "version": 1
+      },
+      "wards": {
+        "pylon": {
+          "x": 1094,
+          "y": 128,
+          "z": 1040,
+          "dimension": "cobbleraids:world_boss_realm"
+        },
+        "stopped": 0,
+        "route": {
+          "checkpoint": {
+            "x": 1094,
+            "y": 128,
+            "z": 1024,
+            "dimension": "cobbleraids:world_boss_realm"
+          },
+          "cache": {
+            "x": 1094,
+            "y": 128,
+            "z": 1008,
+            "dimension": "cobbleraids:world_boss_realm"
+          }
+        },
+        "relay_enabled": 1,
+        "completed": [],
+        "crossed": 0,
+        "version": 2
+      },
+      "roster": [
+        {
+          "player": [
+            -373364728,
+            -1845022016,
+            -1746239100,
+            -448421563
+          ]
+        }
+      ]
+    },
+    {
+      "sequence": 2260,
+      "event": [
+        -1517159201,
+        827934709,
+        -1166517311,
+        767353474
+      ],
+      "active": true,
+      "test": true,
+      "phase": "ACTIVE",
+      "remaining": 894000,
+      "health": {
+        "damage_units": [
+          {
+            "units": 135000,
+            "player": [
+              -373364728,
+              -1845022016,
+              -1746239100,
+              -448421563
+            ]
+          }
+        ],
+        "max_units": 1000000,
+        "current_units": 865000,
+        "fractional_units": [],
+        "version": 1
+      },
+      "wards": {
+        "pylon": {
+          "x": 1094,
+          "y": 128,
+          "z": 1040,
+          "dimension": "cobbleraids:world_boss_realm"
+        },
+        "stopped": 0,
+        "route": {
+          "checkpoint": {
+            "x": 1094,
+            "y": 128,
+            "z": 1024,
+            "dimension": "cobbleraids:world_boss_realm"
+          },
+          "cache": {
+            "x": 1094,
+            "y": 128,
+            "z": 1008,
+            "dimension": "cobbleraids:world_boss_realm"
+          }
+        },
+        "relay_enabled": 1,
+        "completed": [],
+        "crossed": 0,
+        "version": 2
+      },
+      "roster": [
+        {
+          "player": [
+            -373364728,
+            -1845022016,
+            -1746239100,
+            -448421563
+          ]
+        }
+      ]
+    },
+    {
+      "sequence": 2260,
+      "event": [
+        -1517159201,
+        827934709,
+        -1166517311,
+        767353474
+      ],
+      "active": true,
+      "test": true,
+      "phase": "ACTIVE",
+      "remaining": 894000,
+      "health": {
+        "damage_units": [
+          {
+            "units": 135000,
+            "player": [
+              -373364728,
+              -1845022016,
+              -1746239100,
+              -448421563
+            ]
+          }
+        ],
+        "max_units": 1000000,
+        "current_units": 865000,
+        "fractional_units": [],
+        "version": 1
+      },
+      "wards": {
+        "pylon": {
+          "x": 1094,
+          "y": 128,
+          "z": 1040,
+          "dimension": "cobbleraids:world_boss_realm"
+        },
+        "stopped": 0,
+        "route": {
+          "checkpoint": {
+            "x": 1094,
+            "y": 128,
+            "z": 1024,
+            "dimension": "cobbleraids:world_boss_realm"
+          },
+          "cache": {
+            "x": 1094,
+            "y": 128,
+            "z": 1008,
+            "dimension": "cobbleraids:world_boss_realm"
+          }
+        },
+        "relay_enabled": 1,
+        "completed": [],
+        "crossed": 0,
+        "version": 2
+      },
+      "roster": [
+        {
+          "player": [
+            -373364728,
+            -1845022016,
+            -1746239100,
+            -448421563
+          ]
+        }
+      ]
+    },
+    {
+      "sequence": 2261,
+      "event": [
+        -1517159201,
+        827934709,
+        -1166517311,
+        767353474
+      ],
+      "active": true,
+      "test": true,
+      "phase": "ACTIVE",
+      "remaining": 891999,
+      "health": {
+        "damage_units": [
+          {
+            "units": 135000,
+            "player": [
+              -373364728,
+              -1845022016,
+              -1746239100,
+              -448421563
+            ]
+          }
+        ],
+        "max_units": 1000000,
+        "current_units": 865000,
+        "fractional_units": [],
+        "version": 1
+      },
+      "wards": {
+        "pylon": {
+          "x": 1094,
+          "y": 128,
+          "z": 1040,
+          "dimension": "cobbleraids:world_boss_realm"
+        },
+        "stopped": 0,
+        "route": {
+          "checkpoint": {
+            "x": 1094,
+            "y": 128,
+            "z": 1024,
+            "dimension": "cobbleraids:world_boss_realm"
+          },
+          "cache": {
+            "x": 1094,
+            "y": 128,
+            "z": 1008,
+            "dimension": "cobbleraids:world_boss_realm"
+          }
+        },
+        "relay_enabled": 1,
+        "completed": [],
+        "crossed": 0,
+        "version": 2
+      },
+      "roster": [
+        {
+          "player": [
+            -373364728,
+            -1845022016,
+            -1746239100,
+            -448421563
+          ]
+        }
+      ]
+    },
+    {
+      "sequence": 2261,
+      "event": [
+        -1517159201,
+        827934709,
+        -1166517311,
+        767353474
+      ],
+      "active": true,
+      "test": true,
+      "phase": "ACTIVE",
+      "remaining": 891999,
+      "health": {
+        "damage_units": [
+          {
+            "units": 135000,
+            "player": [
+              -373364728,
+              -1845022016,
+              -1746239100,
+              -448421563
+            ]
+          }
+        ],
+        "max_units": 1000000,
+        "current_units": 865000,
+        "fractional_units": [],
+        "version": 1
+      },
+      "wards": {
+        "pylon": {
+          "x": 1094,
+          "y": 128,
+          "z": 1040,
+          "dimension": "cobbleraids:world_boss_realm"
+        },
+        "stopped": 0,
+        "route": {
+          "checkpoint": {
+            "x": 1094,
+            "y": 128,
+            "z": 1024,
+            "dimension": "cobbleraids:world_boss_realm"
+          },
+          "cache": {
+            "x": 1094,
+            "y": 128,
+            "z": 1008,
+            "dimension": "cobbleraids:world_boss_realm"
+          }
+        },
+        "relay_enabled": 1,
+        "completed": [],
+        "crossed": 0,
+        "version": 2
+      },
+      "roster": [
+        {
+          "player": [
+            -373364728,
+            -1845022016,
+            -1746239100,
+            -448421563
+          ]
+        }
+      ]
+    },
+    {
+      "sequence": 2261,
+      "event": [
+        -1517159201,
+        827934709,
+        -1166517311,
+        767353474
+      ],
+      "active": true,
+      "test": true,
+      "phase": "ACTIVE",
+      "remaining": 891999,
+      "health": {
+        "damage_units": [
+          {
+            "units": 135000,
+            "player": [
+              -373364728,
+              -1845022016,
+              -1746239100,
+              -448421563
+            ]
+          }
+        ],
+        "max_units": 1000000,
+        "current_units": 865000,
+        "fractional_units": [],
+        "version": 1
+      },
+      "wards": {
+        "pylon": {
+          "x": 1094,
+          "y": 128,
+          "z": 1040,
+          "dimension": "cobbleraids:world_boss_realm"
+        },
+        "stopped": 0,
+        "route": {
+          "checkpoint": {
+            "x": 1094,
+            "y": 128,
+            "z": 1024,
+            "dimension": "cobbleraids:world_boss_realm"
+          },
+          "cache": {
+            "x": 1094,
+            "y": 128,
+            "z": 1008,
+            "dimension": "cobbleraids:world_boss_realm"
+          }
+        },
+        "relay_enabled": 1,
+        "completed": [],
+        "crossed": 0,
+        "version": 2
+      },
+      "roster": [
+        {
+          "player": [
+            -373364728,
+            -1845022016,
+            -1746239100,
+            -448421563
+          ]
+        }
+      ]
+    },
+    {
+      "sequence": 2262,
+      "event": [
+        -1517159201,
+        827934709,
+        -1166517311,
+        767353474
+      ],
+      "active": true,
+      "test": true,
+      "phase": "ACTIVE",
+      "remaining": 889998,
+      "health": {
+        "damage_units": [
+          {
+            "units": 135000,
+            "player": [
+              -373364728,
+              -1845022016,
+              -1746239100,
+              -448421563
+            ]
+          }
+        ],
+        "max_units": 1000000,
+        "current_units": 865000,
+        "fractional_units": [],
+        "version": 1
+      },
+      "wards": {
+        "pylon": {
+          "x": 1094,
+          "y": 128,
+          "z": 1040,
+          "dimension": "cobbleraids:world_boss_realm"
+        },
+        "stopped": 0,
+        "route": {
+          "checkpoint": {
+            "x": 1094,
+            "y": 128,
+            "z": 1024,
+            "dimension": "cobbleraids:world_boss_realm"
+          },
+          "cache": {
+            "x": 1094,
+            "y": 128,
+            "z": 1008,
+            "dimension": "cobbleraids:world_boss_realm"
+          }
+        },
+        "relay_enabled": 1,
+        "completed": [],
+        "crossed": 0,
+        "version": 2
+      },
+      "roster": [
+        {
+          "player": [
+            -373364728,
+            -1845022016,
+            -1746239100,
+            -448421563
+          ]
+        }
+      ]
+    },
+    {
+      "sequence": 2262,
+      "event": [
+        -1517159201,
+        827934709,
+        -1166517311,
+        767353474
+      ],
+      "active": true,
+      "test": true,
+      "phase": "ACTIVE",
+      "remaining": 889998,
+      "health": {
+        "damage_units": [
+          {
+            "units": 135000,
+            "player": [
+              -373364728,
+              -1845022016,
+              -1746239100,
+              -448421563
+            ]
+          }
+        ],
+        "max_units": 1000000,
+        "current_units": 865000,
+        "fractional_units": [],
+        "version": 1
+      },
+      "wards": {
+        "pylon": {
+          "x": 1094,
+          "y": 128,
+          "z": 1040,
+          "dimension": "cobbleraids:world_boss_realm"
+        },
+        "stopped": 0,
+        "route": {
+          "checkpoint": {
+            "x": 1094,
+            "y": 128,
+            "z": 1024,
+            "dimension": "cobbleraids:world_boss_realm"
+          },
+          "cache": {
+            "x": 1094,
+            "y": 128,
+            "z": 1008,
+            "dimension": "cobbleraids:world_boss_realm"
+          }
+        },
+        "relay_enabled": 1,
+        "completed": [],
+        "crossed": 0,
+        "version": 2
+      },
+      "roster": [
+        {
+          "player": [
+            -373364728,
+            -1845022016,
+            -1746239100,
+            -448421563
+          ]
+        }
+      ]
+    },
+    {
+      "sequence": 2262,
+      "event": [
+        -1517159201,
+        827934709,
+        -1166517311,
+        767353474
+      ],
+      "active": true,
+      "test": true,
+      "phase": "ACTIVE",
+      "remaining": 889998,
+      "health": {
+        "damage_units": [
+          {
+            "units": 135000,
+            "player": [
+              -373364728,
+              -1845022016,
+              -1746239100,
+              -448421563
+            ]
+          }
+        ],
+        "max_units": 1000000,
+        "current_units": 865000,
+        "fractional_units": [],
+        "version": 1
+      },
+      "wards": {
+        "pylon": {
+          "x": 1094,
+          "y": 128,
+          "z": 1040,
+          "dimension": "cobbleraids:world_boss_realm"
+        },
+        "stopped": 0,
+        "route": {
+          "checkpoint": {
+            "x": 1094,
+            "y": 128,
+            "z": 1024,
+            "dimension": "cobbleraids:world_boss_realm"
+          },
+          "cache": {
+            "x": 1094,
+            "y": 128,
+            "z": 1008,
+            "dimension": "cobbleraids:world_boss_realm"
+          }
+        },
+        "relay_enabled": 1,
+        "completed": [],
+        "crossed": 0,
+        "version": 2
+      },
+      "roster": [
+        {
+          "player": [
+            -373364728,
+            -1845022016,
+            -1746239100,
+            -448421563
+          ]
+        }
+      ]
+    },
+    {
+      "sequence": 2263,
+      "event": [
+        -1517159201,
+        827934709,
+        -1166517311,
+        767353474
+      ],
+      "active": true,
+      "test": true,
+      "phase": "ACTIVE",
+      "remaining": 887950,
+      "health": {
+        "damage_units": [
+          {
+            "units": 135000,
+            "player": [
+              -373364728,
+              -1845022016,
+              -1746239100,
+              -448421563
+            ]
+          }
+        ],
+        "max_units": 1000000,
+        "current_units": 865000,
+        "fractional_units": [],
+        "version": 1
+      },
+      "wards": {
+        "pylon": {
+          "x": 1094,
+          "y": 128,
+          "z": 1040,
+          "dimension": "cobbleraids:world_boss_realm"
+        },
+        "stopped": 0,
+        "route": {
+          "checkpoint": {
+            "x": 1094,
+            "y": 128,
+            "z": 1024,
+            "dimension": "cobbleraids:world_boss_realm"
+          },
+          "cache": {
+            "x": 1094,
+            "y": 128,
+            "z": 1008,
+            "dimension": "cobbleraids:world_boss_realm"
+          }
+        },
+        "relay_enabled": 1,
+        "completed": [],
+        "crossed": 0,
+        "version": 2
+      },
+      "roster": [
+        {
+          "player": [
+            -373364728,
+            -1845022016,
+            -1746239100,
+            -448421563
+          ]
+        }
+      ]
+    },
+    {
+      "sequence": 2263,
+      "event": [
+        -1517159201,
+        827934709,
+        -1166517311,
+        767353474
+      ],
+      "active": true,
+      "test": true,
+      "phase": "ACTIVE",
+      "remaining": 887950,
+      "health": {
+        "damage_units": [
+          {
+            "units": 135000,
+            "player": [
+              -373364728,
+              -1845022016,
+              -1746239100,
+              -448421563
+            ]
+          }
+        ],
+        "max_units": 1000000,
+        "current_units": 865000,
+        "fractional_units": [],
+        "version": 1
+      },
+      "wards": {
+        "pylon": {
+          "x": 1094,
+          "y": 128,
+          "z": 1040,
+          "dimension": "cobbleraids:world_boss_realm"
+        },
+        "stopped": 0,
+        "route": {
+          "checkpoint": {
+            "x": 1094,
+            "y": 128,
+            "z": 1024,
+            "dimension": "cobbleraids:world_boss_realm"
+          },
+          "cache": {
+            "x": 1094,
+            "y": 128,
+            "z": 1008,
+            "dimension": "cobbleraids:world_boss_realm"
+          }
+        },
+        "relay_enabled": 1,
+        "completed": [],
+        "crossed": 0,
+        "version": 2
+      },
+      "roster": [
+        {
+          "player": [
+            -373364728,
+            -1845022016,
+            -1746239100,
+            -448421563
+          ]
+        }
+      ]
+    },
+    {
+      "sequence": 2263,
+      "event": [
+        -1517159201,
+        827934709,
+        -1166517311,
+        767353474
+      ],
+      "active": true,
+      "test": true,
+      "phase": "ACTIVE",
+      "remaining": 887950,
+      "health": {
+        "damage_units": [
+          {
+            "units": 135000,
+            "player": [
+              -373364728,
+              -1845022016,
+              -1746239100,
+              -448421563
+            ]
+          }
+        ],
+        "max_units": 1000000,
+        "current_units": 865000,
+        "fractional_units": [],
+        "version": 1
+      },
+      "wards": {
+        "pylon": {
+          "x": 1094,
+          "y": 128,
+          "z": 1040,
+          "dimension": "cobbleraids:world_boss_realm"
+        },
+        "stopped": 0,
+        "route": {
+          "checkpoint": {
+            "x": 1094,
+            "y": 128,
+            "z": 1024,
+            "dimension": "cobbleraids:world_boss_realm"
+          },
+          "cache": {
+            "x": 1094,
+            "y": 128,
+            "z": 1008,
+            "dimension": "cobbleraids:world_boss_realm"
+          }
+        },
+        "relay_enabled": 1,
+        "completed": [],
+        "crossed": 0,
+        "version": 2
+      },
+      "roster": [
+        {
+          "player": [
+            -373364728,
+            -1845022016,
+            -1746239100,
+            -448421563
+          ]
+        }
+      ]
+    }
+  ],
+  "captures": {
+    "open-1": {
+      "dimension": "cobbleraids:world_boss_realm",
+      "x": 1024.5,
+      "y": 129.61999988555908,
+      "z": 1092.5,
+      "perspective": "FIRST_PERSON",
+      "cameraDetached": false,
+      "eyeDistance": 1.1920928955078125e-07,
+      "yaw": -180.0,
+      "pitch": -8.0,
+      "capturedEpochMillis": 1796407461530,
+      "notifications": {
+        "keepToasts": true,
+        "clock": 161212,
+        "visible": 1,
+        "queued": 0,
+        "beforePresent": false,
+        "duringPresent": false,
+        "fixtures": []
+      },
+      "reloadOverlay": false,
+      "screen": "",
+      "nativeBattle": false,
+      "viewerSpectator": false,
+      "playerX": 1024.5,
+      "playerY": 128.0,
+      "playerZ": 1092.5,
+      "entranceActor": {
+        "headPitch": -0.20943951023931956,
+        "draws": 1841,
+        "supported": true,
+        "applied": false,
+        "elapsed": 1717,
+        "track": "ward-opening",
+        "restores": 1841,
+        "wingYaw": 0.3839724354387525
+      },
+      "wingMotion": {
+        "error": 0.07898487267448519,
+        "choreography": "64e2662b-21ef-4c41-a9e9-8be54daea4f4",
+        "resets": 25,
+        "resetReason": "pose-change"
+      },
+      "wingLight": {
+        "before": 0,
+        "elapsed": -1,
+        "after": 0,
+        "changes": 0
+      },
+      "cameraClearance": {
+        "travel": 0.0,
+        "to": "",
+        "collision": "",
+        "from": "",
+        "reason": "idle",
+        "checks": 0,
+        "radius": 0.0
+      },
+      "finaleLayout": {
+        "headerTop": 8,
+        "battleDock": false
+      },
+      "entranceCamera": {
+        "name": "",
+        "presentationElapsed": -1,
+        "line": "",
+        "overriding": false,
+        "overrides": 0,
+        "subtitlesDrawn": false,
+        "reason": "idle",
+        "subtitles": false,
+        "elapsed": -1
+      },
+      "wardPresentation": {
+        "rehearsal": false,
+        "quads": 333,
+        "serial": 1,
+        "kind": 0,
+        "elapsed": 1728
+      },
+      "wardAftermath": {
+        "second": 0,
+        "opacity": 1.0,
+        "quads": 0,
+        "held": false,
+        "first": 0
+      },
+      "finale": {
+        "line": "",
+        "detail": 0,
+        "title": "",
+        "quads": 0,
+        "caption": false,
+        "kind": -1,
+        "elapsed": -1,
+        "rehearsal": false,
+        "cue": "",
+        "event": ""
+      },
+      "entranceScore": {
+        "strength": 0.0,
+        "veilOpacity": 1.0,
+        "mantleOpacity": 1.0,
+        "sealEnergy": 0.0,
+        "roseEnergy": 0.0,
+        "processionHead": 0.0,
+        "riftEnergy": 0.0
+      },
+      "entranceRitualQuads": 0
+    },
+    "open-1-ended": {
+      "dimension": "cobbleraids:world_boss_realm",
+      "x": 1024.5,
+      "y": 129.61999988555908,
+      "z": 1092.5,
+      "perspective": "FIRST_PERSON",
+      "cameraDetached": false,
+      "eyeDistance": 1.1920928955078125e-07,
+      "yaw": -180.0,
+      "pitch": -8.0,
+      "capturedEpochMillis": 1796407465028,
+      "notifications": {
+        "keepToasts": true,
+        "clock": 164710,
+        "visible": 1,
+        "queued": 0,
+        "beforePresent": false,
+        "duringPresent": false,
+        "fixtures": []
+      },
+      "reloadOverlay": false,
+      "screen": "",
+      "nativeBattle": false,
+      "viewerSpectator": false,
+      "playerX": 1024.5,
+      "playerY": 128.0,
+      "playerZ": 1092.5,
+      "entranceActor": {
+        "headPitch": -1.6704935550459977e-08,
+        "draws": 2006,
+        "supported": true,
+        "applied": false,
+        "elapsed": -1,
+        "track": "native",
+        "restores": 2006,
+        "wingYaw": 3.062571517584329e-08
+      },
+      "wingMotion": {
+        "error": 0.20596618716633483,
+        "choreography": "",
+        "resets": 26,
+        "resetReason": "pose-change"
+      },
+      "wingLight": {
+        "before": 0,
+        "elapsed": -1,
+        "after": 0,
+        "changes": 0
+      },
+      "cameraClearance": {
+        "travel": 0.0,
+        "to": "",
+        "collision": "",
+        "from": "",
+        "reason": "idle",
+        "checks": 0,
+        "radius": 0.0
+      },
+      "finaleLayout": {
+        "headerTop": 8,
+        "battleDock": false
+      },
+      "entranceCamera": {
+        "name": "",
+        "presentationElapsed": -1,
+        "line": "",
+        "overriding": false,
+        "overrides": 0,
+        "subtitlesDrawn": false,
+        "reason": "idle",
+        "subtitles": false,
+        "elapsed": -1
+      },
+      "wardPresentation": {
+        "rehearsal": false,
+        "quads": 0,
+        "serial": 1,
+        "kind": 0,
+        "elapsed": -1
+      },
+      "wardAftermath": {
+        "second": 0,
+        "opacity": 1.0,
+        "quads": 0,
+        "held": false,
+        "first": 0
+      },
+      "finale": {
+        "line": "",
+        "detail": 0,
+        "title": "",
+        "quads": 0,
+        "caption": false,
+        "kind": -1,
+        "elapsed": -1,
+        "rehearsal": false,
+        "cue": "",
+        "event": ""
+      },
+      "entranceScore": {
+        "strength": 0.0,
+        "veilOpacity": 1.0,
+        "mantleOpacity": 1.0,
+        "sealEnergy": 0.0,
+        "roseEnergy": 0.0,
+        "processionHead": 0.0,
+        "riftEnergy": 0.0
+      },
+      "entranceRitualQuads": 0
+    }
+  },
+  "opening": {
+    "sequence": 2257,
+    "event": [
+      -1517159201,
+      827934709,
+      -1166517311,
+      767353474
+    ],
+    "active": true,
+    "test": true,
+    "phase": "ACTIVE",
+    "remaining": 900000,
+    "health": {
+      "damage_units": [],
+      "max_units": 1000000,
+      "current_units": 1000000,
+      "fractional_units": [],
+      "version": 1
+    },
+    "wards": {
+      "pylon": {
+        "x": 1094,
+        "y": 128,
+        "z": 1040,
+        "dimension": "cobbleraids:world_boss_realm"
+      },
+      "stopped": 0,
+      "route": {
+        "checkpoint": {
+          "x": 1094,
+          "y": 128,
+          "z": 1024,
+          "dimension": "cobbleraids:world_boss_realm"
+        },
+        "cache": {
+          "x": 1094,
+          "y": 128,
+          "z": 1008,
+          "dimension": "cobbleraids:world_boss_realm"
+        }
+      },
+      "relay_enabled": 1,
+      "completed": [],
+      "crossed": 0,
+      "version": 2
+    },
+    "roster": [
+      {
+        "player": [
+          -373364728,
+          -1845022016,
+          -1746239100,
+          -448421563
+        ]
+      }
+    ]
+  },
+  "recording": "phase-real-004102800",
+  "config_restored_sha256": "f91e086006aab6164585c75e503801727f74d5dec21009f0f5f85675d652f800"
+}

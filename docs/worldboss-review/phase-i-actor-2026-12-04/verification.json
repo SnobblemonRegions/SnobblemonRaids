@@ -1,0 +1,44 @@
+{
+  "gate": "WINDOWS CI-EQUIVALENT CHECKS: PASS for 0.8.211-worldboss-playtest",
+  "junit": [
+    {
+      "tests": 1452,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "tests": 102,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    }
+  ],
+  "installed": [
+    {
+      "name": "CobbleRaids-Radar-Client-0.4.2+1.21.1.jar",
+      "sha256": "ff1a9f510e3b52fad56a50b7177667672a489ce94572608dfb367823752ee22b"
+    },
+    {
+      "name": "CobbleRaids-Radar-Probe.jar",
+      "sha256": "e73ae799c11271a17e1e175a385b180adf10c4f1c02e93114d1135c98c0ed7f3"
+    }
+  ],
+  "native_cases": 19,
+  "preview_frames": 40,
+  "real_damage": "PASS",
+  "test_config_restored_sha256": "f91e086006aab6164585c75e503801727f74d5dec21009f0f5f85675d652f800",
+  "battle_coexistence": "PASS",
+  "final_automatic_opening": "PASS",
+  "prior_result_run_companion": [
+    {
+      "name": "CobbleRaids-Radar-Client-0.4.2+1.21.1.jar",
+      "sha256": "491df7d214e22060d0c30cdd93a1d00fb826e9c4692684fb1a14144eb4b05021"
+    },
+    {
+      "name": "CobbleRaids-Radar-Probe.jar",
+      "sha256": "e73ae799c11271a17e1e175a385b180adf10c4f1c02e93114d1135c98c0ed7f3"
+    }
+  ],
+  "prior_result_run_scope": "Actor score unchanged; complete scored outcomes verified before phase title spacing correction. Final build separately repeats automatic first opening and battle coexistence."
+}

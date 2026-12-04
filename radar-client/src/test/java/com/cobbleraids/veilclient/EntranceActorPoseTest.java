@@ -24,4 +24,15 @@ class EntranceActorPoseTest {
   bones=skeleton();var actor=EntranceActorPose.bind(bones);bones.get("head").xRot=Float.NaN;
   assertFalse(actor.apply(EntranceActorTrack.at(5000)));assertFalse(actor.applied());assertEquals(-.456f,bones.get("bone30").yRot);
  }
+ @Test void phaseReactionRestoresNativeBonesBetweenEveryDraw() {
+  var bones=skeleton();var actor=EntranceActorPose.bind(bones);
+  for(int serial:new int[]{1,2})for(int kind=0;kind<=2;kind++)for(int time:new int[]{450,1500,2500,2999}) {
+   assertTrue(actor.apply(WardActorTrack.at(time,serial,kind)));
+   actor.restore();assertFalse(actor.applied());
+   for(var part:bones.values()) {
+    assertEquals(.123f,part.xRot);assertEquals(-.456f,part.yRot);
+    assertEquals(Float.floatToRawIntBits(-0.0f),Float.floatToRawIntBits(part.zRot));assertEquals(42,part.x);
+   }
+  }
+ }
 }

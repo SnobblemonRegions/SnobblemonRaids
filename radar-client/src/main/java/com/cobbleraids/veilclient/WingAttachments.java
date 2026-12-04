@@ -31,7 +31,7 @@ public final class WingAttachments {
     private static final class Capture {
         UUID owner; Object model; Entity entity; boolean lookedUp, sampled; Matrix4f inverse; V offset;
         V[] points = new V[NAMES.length], ups = new V[NAMES.length], normals = new V[NAMES.length];
-        Node root; EntranceActorPose actor; EntranceActorTrack.Pose movement; long actorTime=-1;Object choreography;ModelPart leftWing,rightWing;
+        Node root; EntranceActorPose actor; EntranceActorTrack.Pose movement; long actorTime=-1;Object choreography;String track="native";ModelPart leftWing,rightWing;
     }
     private static final List<Capture> STACK = new ArrayList<>();
     private static final WingMotion MOTION = new WingMotion(ANCHORS_PER_WING);
@@ -42,12 +42,13 @@ public final class WingAttachments {
     private static Method delegateMethod, modelMethod;
     private static long actorDraws,actorRestores,actorElapsed=-1;
     private static double actorHead,actorWing;
+    private static String actorTrack="native";
     private static long lightChanges,lightAge=-1;
     private static int lightBefore,lightAfter;
     private WingAttachments() {}
 
     public static void beginFrame() {
-        restoreActors();actorElapsed=-1;
+        restoreActors();actorElapsed=-1;actorTrack="native";
         active = null; STACK.clear(); pose = null; worldPass = false;
         if (DistortionVeilClient.frame() == null) clear();
     }
@@ -137,10 +138,18 @@ public final class WingAttachments {
         if (capture.root == null || capture.root.part() != part) return;
         if(!capture.sampled) {
             capture.actorTime=EntrancePreviewClient.choreographyAge();
-            if(capture.actorTime>0 && capture.actorTime<14000)capture.movement=EntranceActorTrack.at(capture.actorTime);
+            if(capture.actorTime>0 && capture.actorTime<14000) {
+                capture.movement=EntranceActorTrack.at(capture.actorTime);capture.choreography=EntrancePreviewClient.choreographyCue();capture.track="entrance";
+            } else {
+                var ward=WardPresentationClient.frame();
+                if(ward!=null) {
+                    capture.actorTime=WardPresentationClient.age();
+                    if(capture.actorTime>=0) {capture.movement=WardActorTrack.at(capture.actorTime,ward.serial(),ward.kind());capture.choreography=ward.cue();capture.track=switch(ward.kind()) {case 0->"ward-opening";case 1->"ward-secured";default->"ward-broken";};}
+                }
+            }
         }
         if(capture.actor!=null && capture.movement!=null) {
-            if(capture.actor.apply(capture.movement)) {actorDraws++;actorElapsed=capture.actorTime;actorHead=capture.movement.headPitch();actorWing=capture.movement.wingYaw();if(!capture.sampled)capture.choreography=EntrancePreviewClient.choreographyCue();}
+            if(capture.actor.apply(capture.movement)) {actorDraws++;actorElapsed=capture.actorTime;actorHead=capture.movement.headPitch();actorWing=capture.movement.wingYaw();actorTrack=capture.track;}
         }
         if(capture.sampled)return;
         capture.sampled = true;
@@ -190,11 +199,11 @@ public final class WingAttachments {
     public static void afterPart(ModelPart part) {if(active!=null && active.root!=null && active.root.part()==part)restoreActor(active);}
     private static void restoreActor(Capture capture) {if(capture!=null && capture.actor!=null && capture.actor.applied()) {capture.actor.restore();actorRestores++;}}
     private static void restoreActors() {restoreActor(active);for(var capture:STACK)restoreActor(capture);}
-    public static Map<String,Object> actorDiagnostics() {return Map.of("supported",binding!=null && binding.actor()!=null,"applied",binding!=null && binding.actor()!=null && binding.actor().applied(),"draws",actorDraws,"restores",actorRestores,"elapsed",actorElapsed,"headPitch",actorHead,"wingYaw",actorWing);}
+    public static Map<String,Object> actorDiagnostics() {return Map.of("supported",binding!=null && binding.actor()!=null,"applied",binding!=null && binding.actor()!=null && binding.actor().applied(),"draws",actorDraws,"restores",actorRestores,"elapsed",actorElapsed,"headPitch",actorHead,"wingYaw",actorWing,"track",actorTrack);}
     public static Map<String,Object> motionDiagnostics() {return MOTION.diagnostics();}
     public static int light(ModelPart part,int nativeLight) {
         Capture capture=active;
-        if(!worldPass || capture==null || capture.actor==null || part!=capture.leftWing && part!=capture.rightWing)return nativeLight;
+        if(!worldPass || capture==null || capture.actor==null || !capture.track.equals("entrance") || part!=capture.leftWing && part!=capture.rightWing)return nativeLight;
         int result=WingReadability.apply(nativeLight,capture.actorTime);
         if(result!=nativeLight) {lightChanges++;lightBefore=nativeLight;lightAfter=result;lightAge=capture.actorTime;}
         return result;

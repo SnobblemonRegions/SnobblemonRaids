@@ -1,0 +1,120 @@
+CHECK ['C:\\Program Files\\Python312\\python.exe', 'validation/validate_core_sources.py']
+Core source/resource validation: PASS
+CHECK ['C:\\Program Files\\Python312\\python.exe', 'validation/validate_raid_integrity.py']
+Raid integrity validation: PASS
+CHECK ['C:\\Program Files\\Python312\\python.exe', 'validation/validate_reward_visibility.py']
+Reward visibility / SkiesGUIs removal validation: PASS
+CHECK ['C:\\Program Files\\Python312\\python.exe', 'validation/validate_reveal_screen.py']
+Reveal path and server-only validation: PASS
+CHECK ['C:\\Program Files\\Python312\\python.exe', 'validation/validate_changelog.py']
+Changelog validation: PASS -- 13 releases, newest 0.8.211-worldboss-playtest
+CHECK ['C:\\Program Files\\Python312\\python.exe', 'validation/validate_logging.py']
+Logging discipline validation: PASS -- 473 source files, one logging facade
+CHECK ['C:\\Program Files\\Python312\\python.exe', 'validation/validate_showdown_js_syntax.py']
+Showdown JS syntax validation: PASS -- 5 file(s) parsed
+CHECK ['C:\\Program Files\\Python312\\python.exe', 'validation/validate_raid_banned_moves.py']
+Raid banned-move validation: PASS -- 951 move(s) checked, 9 banned move(s) confirmed exact, 2 pool-bypassing move(s) confirmed
+CHECK ['C:\\Program Files\\Python312\\python.exe', 'validation/validate_callback_guards.py']
+Callback fault-barrier validation: PASS -- 58 registrations guarded
+CHECK ['C:\\Program Files\\Python312\\python.exe', 'validation/sprites/build_icon_manifest.py', '--check']
+shop icon validation: PASS -- 1025 species (1019 with shinies), all 132 raid species covered
+CHECK ['C:\\Program Files\\Python312\\python.exe', 'validation/economy/validate_economy_manifest.py']
+Economy manifest validation: PASS -- 132 bosses, 23 mega stones over 21 bosses, 19 tera shards, 204 reward item ids, all resolved against pack 963fd57d-e3bc-47b5-8702-2a3a63e1915c.zip
+CHECK ['C:\\Program Files\\Python312\\python.exe', 'validation/economy/build_tables.py', '--check']
+Economy table validation: PASS -- 79 generated tables match the matrix, and nothing else is in the tree
+CHECK ['C:\\Program Files\\Python312\\python.exe', 'validation/economy/validate_economy_probabilities.py']
+Economy probability validation: PASS -- 21 tables walked exactly; mega 10.00% aggregate over 9 bosses, tera 11.90%, TM/TR 80/20, no premium item reachable from a general roll
+CHECK ['C:\\Program Files\\Python312\\python.exe', 'validation/shop/build_test_catalog.py', '--check']
+test catalogue: PASS -- matches the generator
+CHECK ['C:/Users/Facel/.gradle/wrapper/dists/gradle-8.14.3-bin/cv11ve7ro1n3o1j4so8xd9n66/gradle-8.14.3/bin/gradle.bat', '--offline', '--no-daemon', 'clean', 'build', '--stacktrace', '--warning-mode', 'all', '-PradarSmoke', ':radar-client:remapSmokeJar']
+To honour the JVM settings for this build a single-use Daemon process will be forked. For more on this, please refer to https://docs.gradle.org/8.14.3/userguide/gradle_daemon.html#sec:disabling_the_daemon in the Gradle documentation.
+Daemon will be stopped at the end of the build
+
+> Configure project :
+Fabric Loom: 1.13.6
+
+> Configure project :radar-client
+Fabric Loom: 1.13.6
+
+> Task :radar-client:clean
+> Task :radar-client:exportClasspath
+> Task :clean
+> Task :exportClasspath
+> Task :compileJava FROM-CACHE
+> Task :processResources
+> Task :classes
+
+> Task :radar-client:compileJava
+Note: C:\Users\Facel\SnobblemonRaids\build\latest-mods-2026-11-26\SnobblemonRaids\radar-client\src\main\java\com\cobbleraids\veilclient\EntrancePreviewClient.java uses or overrides a deprecated API.
+Note: Recompile with -Xlint:deprecation for details.
+
+> Task :jar
+> Task :processIncludeJars
+> Task :radar-client:processResources
+> Task :radar-client:classes
+> Task :radar-client:jar
+> Task :radar-client:processIncludeJars
+> Task :radar-client:sourcesJar
+> Task :sourcesJar
+> Task :compileTestJava FROM-CACHE
+> Task :processTestResources
+> Task :testClasses
+> Task :test FROM-CACHE
+> Task :validateAccessWidener NO-SOURCE
+> Task :check UP-TO-DATE
+> Task :radar-client:remapJar
+> Task :radar-client:compileSmokeJava
+> Task :radar-client:processSmokeResources
+> Task :radar-client:smokeClasses
+> Task :radar-client:smokeJar
+> Task :remapJar
+> Task :radar-client:compileTestJava
+> Task :radar-client:processTestResources NO-SOURCE
+> Task :radar-client:testClasses
+> Task :radar-client:remapSourcesJar
+> Task :radar-client:test
+> Task :radar-client:assemble
+> Task :radar-client:validateAccessWidener NO-SOURCE
+> Task :radar-client:check
+> Task :radar-client:build
+> Task :radar-client:remapSmokeJar
+> Task :remapSourcesJar
+> Task :assemble
+> Task :build
+
+[Incubating] Problems report is available at: file:///C:/Users/Facel/SnobblemonRaids/build/latest-mods-2026-11-26/SnobblemonRaids/build/reports/problems/problems-report.html
+
+BUILD SUCCESSFUL in 36s
+27 actionable tasks: 24 executed, 3 from cache
+CHECK ['C:\\Program Files\\Python312\\python.exe', 'validation/radar/validate_hologram.py']
+Hologram artifact boundary: PASS -- separate optional client, common protocol, no core shader overrides or test probe
+CHECK ['C:\\Program Files\\Python312\\python.exe', 'validation/validate_mixin_guards.py']
+Mixin fault-barrier validation: PASS -- 87 injection points guarded
+CHECK ['C:\\Program Files\\Python312\\python.exe', 'validation/validate_mixin_target_shadowing.py']
+Mixin target shadowing validation: PASS -- 44 target(s) checked against 14247 classes, no unguarded override found
+CHECK ['C:\\Program Files\\Python312\\python.exe', 'validation/validate_showdown_raid_patch_behavior.py']
+[CobbleRaids] No Showdown extension manifest was loaded: Cannot find module './extensions.js'
+Require stack:
+- C:\Users\Facel\AppData\Local\Temp\cobbleraids-showdown-4z6p1hop\raid-patch.js
+- C:\Users\Facel\SnobblemonRaids\build\latest-mods-2026-11-26\SnobblemonRaids\validation\showdown_raid_patch_test.js
+raid-patch.js topology predicates, late boss choices and boss health lines: PASS
+CHECK ['C:\\Program Files\\Python312\\python.exe', 'validation/validate_showdown_fuzz.py']
+[CobbleRaids] No Showdown extension manifest was loaded: Cannot find module './extensions.js'
+Showdown fuzz validation: PASS
+CHECK ['C:\\Program Files\\Python312\\python.exe', 'validation/validate_api_boundary.py']
+API boundary validation: PASS -- 16 public type(s) under com/cobbleraids/api/, every signature within java/, net/minecraft/ and the API itself
+CHECK ['C:\\Program Files\\Python312\\python.exe', 'validation/validate_core_sources.py', 'build/libs/CobbleRaids-0.8.211-worldboss-playtest.jar']
+Core source/resource validation: PASS
+CHECK ['C:\\Program Files\\Python312\\python.exe', 'validation/validate_raid_integrity.py', 'build/libs/CobbleRaids-0.8.211-worldboss-playtest.jar']
+Raid integrity validation: PASS
+CHECK ['C:\\Program Files\\Python312\\python.exe', 'validation/validate_reward_visibility.py', 'build/libs/CobbleRaids-0.8.211-worldboss-playtest.jar']
+Reward visibility / SkiesGUIs removal validation: PASS
+CHECK ['C:\\Program Files\\Python312\\python.exe', 'validation/validate_reveal_screen.py', 'build/libs/CobbleRaids-0.8.211-worldboss-playtest.jar']
+Reveal path and server-only validation: PASS
+CHECK ['C:\\Program Files\\Python312\\python.exe', 'validation/validate_changelog.py', 'build/libs/CobbleRaids-0.8.211-worldboss-playtest.jar']
+Changelog validation (CobbleRaids-0.8.211-worldboss-playtest.jar): PASS -- 13 releases, newest 0.8.211-worldboss-playtest
+CHECK ['C:\\Program Files\\Python312\\python.exe', 'validation/validate_mixin_guards.py', 'build/libs/CobbleRaids-0.8.211-worldboss-playtest.jar']
+Mixin fault-barrier validation (CobbleRaids-0.8.211-worldboss-playtest.jar): PASS -- 87 injection points guarded
+CHECK ['C:\\Program Files\\Python312\\python.exe', 'validation/validate_api_boundary.py', 'build/libs/CobbleRaids-0.8.211-worldboss-playtest.jar']
+API boundary validation (CobbleRaids-0.8.211-worldboss-playtest.jar): PASS -- 16 public type(s) under com/cobbleraids/api/, every signature within java/, net/minecraft/ and the API itself
+WINDOWS CI-EQUIVALENT CHECKS: PASS for 0.8.211-worldboss-playtest

@@ -1,0 +1,62 @@
+{
+  "tests": {
+    "core": {
+      "tests": 1458,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "companion": {
+      "tests": 111,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    }
+  },
+  "ci": "WINDOWS CI-EQUIVALENT CHECKS: PASS for 0.8.211-worldboss-playtest",
+  "native_checks": {
+    "two_ward_support": "PASS",
+    "independent_graphical_fighter": "PASS",
+    "earlier_combined_fixture": "Support passed; second event timed out after stale bot prompt tracking sent a move early. Fighter check rerun with prompt tracking scoped to the current battle."
+  },
+  "core_install": {
+    "mods": [
+      {
+        "side": "server",
+        "name": "CobbleRaids-0.8.211-worldboss-playtest.jar",
+        "previous_sha256": "ace4252189e9c0a4cc0c2bf2ab2d739c06b02b1b27364e3ec6ecea9028e6afe7",
+        "sha256": "a21d28f1ae25924fb24a21fe9943862eab7d2090c431eed8df9750ebdd3f0804"
+      },
+      {
+        "side": "client",
+        "name": "CobbleRaids-0.8.211-worldboss-playtest.jar",
+        "previous_sha256": "ace4252189e9c0a4cc0c2bf2ab2d739c06b02b1b27364e3ec6ecea9028e6afe7",
+        "sha256": "a21d28f1ae25924fb24a21fe9943862eab7d2090c431eed8df9750ebdd3f0804"
+      }
+    ],
+    "private_cold_backup": "private-cold-state.zip",
+    "backup_sha256": "435420cfcea4fe1c83a07552ec2b411cc530cd4ffb96c20e7dc4c0e78d5c7b72",
+    "actual_level_name": "rehearsal-world"
+  },
+  "client_install": {
+    "mods": [
+      {
+        "name": "CobbleRaids-Radar-Client-0.4.2+1.21.1.jar",
+        "sha256": "6ca38f99cc9dab6e20ee37786723b4b4c0835d8252a04e216fb50e3281c327f1"
+      },
+      {
+        "name": "CobbleRaids-Radar-Probe.jar",
+        "sha256": "7bcce9497fe8353a4f7df6ffb477ae68f086474ba775cd0912fab6f1c71fc7ac"
+      }
+    ],
+    "client_pid": 22700,
+    "log": "C:\\Users\\Facel\\SnobblemonRaids\\build\\latest-mods-2026-11-26\\client\\console-polish-1796416135955380100.log",
+    "server_unchanged": true
+  },
+  "core_equivalence": {
+    "rebuilt_sha256": "a21d28f1ae25924fb24a21fe9943862eab7d2090c431eed8df9750ebdd3f0804",
+    "installed_sha256": "a21d28f1ae25924fb24a21fe9943862eab7d2090c431eed8df9750ebdd3f0804",
+    "all_uncompressed_entries_identical": true
+  },
+  "scope": "Real graphical support participant and native Use/walking, plus protocol fighter; TEST pool only, not balance/capacity approval."
+}

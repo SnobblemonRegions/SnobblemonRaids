@@ -44,6 +44,8 @@ public abstract class WorldBossHudMixin {
         catch(RuntimeException failure) {com.cobbleraids.veilclient.EntrancePreviewClient.fault(failure);}
         try {com.cobbleraids.veilclient.WardPresentationClient.draw(gui);}
         catch(RuntimeException failure) {com.cobbleraids.veilclient.DistortionVeilClient.reportFault("ward-hud",failure);}
+        try {com.cobbleraids.veilclient.WardGuidanceClient.draw(gui);}
+        catch(RuntimeException failure) {com.cobbleraids.veilclient.DistortionVeilClient.reportFault("ward-guidance-hud",failure);}
         try {com.cobbleraids.veilclient.FinaleClient.draw(gui);}
         catch(RuntimeException failure) {com.cobbleraids.veilclient.DistortionVeilClient.reportFault("finale-hud",failure);}
     }

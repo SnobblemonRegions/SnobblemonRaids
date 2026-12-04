@@ -384,6 +384,7 @@ public final class WorldBossService {
         RaidFaultBarrier.safeTick("worldboss-entrance-preview", current, WorldBossEntrancePreview::tick);
         RaidFaultBarrier.safeTick("worldboss-finale-presentation", current, WorldBossFinalePresentation::tick);
         RaidFaultBarrier.safeTick("worldboss-ward-presentation", current, server -> WorldBossWardPresentationBridge.tick(server,state));
+        RaidFaultBarrier.safeTick("worldboss-ward-guidance", current, WorldBossWardGuidanceBridge::tick);
         try { state.pollCheckpoint(); }
         catch (java.io.IOException | RuntimeException failure) {
             RaidLog.error("World Boss periodic checkpoint failed; stopping combat", failure);

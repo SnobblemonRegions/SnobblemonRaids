@@ -87,6 +87,13 @@ def validate_physical_side_boundary() -> None:
                 assert "DistortionVeilPrototype.enabled(s)" in text
                 assert "registerGlobalReceiver" not in text and "playC2S" not in text
                 assert "teleport" not in text and "setGameMode" not in text
+            elif path == JAVA / "worldboss/WorldBossWardGuidanceBridge.java":
+                assert "ServerPlayNetworking.canSend(player,WardGuidancePayload.TYPE)" in text
+                assert "PayloadTypeRegistry.playS2C()" in text
+                assert "WorldBossWardService.guidance(player," in text
+                assert "s.clock().combatOpen()" in text and "s.wards().active()==null" in text
+                assert "registerGlobalReceiver" not in text and "playC2S" not in text
+                assert "teleport" not in text and "setGameMode" not in text
             else:
                 assert path == JAVA / "worldboss/DistortionVeilPrototype.java", f"{path} registers an unexpected packet"
                 assert "ServerPlayNetworking.canSend(player, VeilPayload.TYPE)" in text

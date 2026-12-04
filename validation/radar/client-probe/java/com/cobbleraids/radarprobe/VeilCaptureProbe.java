@@ -9,12 +9,13 @@ import net.minecraft.network.protocol.game.ClientboundBossEventPacket;
 import com.cobbleraids.veilclient.WorldBossHud;
 import com.cobbleraids.visual.protocol.BossHudPayload;
 import net.fabricmc.fabric.api.client.rendering.v1.WorldRenderEvents;
-/** Disposable native render capture. No input injection; excluded from the player companion. */
+/** Disposable native render/input rehearsal on the owned rig; excluded from the player companion. */
 public final class VeilCaptureProbe implements ClientModInitializer {
  private String previous = "", previousHud = "", previousCamera = ""; private int ticks; private boolean releaseCameraMove;
  private int restoreWidth, restoreHeight, restoreGuiScale;
  private net.minecraft.client.multiplayer.ServerData reconnectTarget;private int reconnectTicks;
  private String sequence;private int sequenceFrames,sequenceTail;private long sequenceDeadline;private boolean sequenceSeen,sequenceUi;
+ private boolean wardWalking;private double wardGoalX,wardGoalZ;private long wardWalkUntil;
  private static final java.util.UUID EXTRA = new java.util.UUID(487,99);
  private static final net.minecraft.client.gui.components.toasts.SystemToast.SystemToastId BEFORE=new net.minecraft.client.gui.components.toasts.SystemToast.SystemToastId(8000);
  private static final net.minecraft.client.gui.components.toasts.SystemToast.SystemToastId DURING=new net.minecraft.client.gui.components.toasts.SystemToast.SystemToastId(8000);
@@ -79,6 +80,14 @@ public final class VeilCaptureProbe implements ClientModInitializer {
     net.minecraft.client.gui.screens.ConnectScreen.startConnecting(new net.minecraft.client.gui.screens.TitleScreen(),client,net.minecraft.client.multiplayer.resolver.ServerAddress.parseString(target.ip),target,false,null);
    }
    if (releaseCameraMove) {client.options.keyUp.setDown(false);releaseCameraMove=false;}
+   if(wardWalking) {
+    if(client.player==null || client.level==null || System.nanoTime()/1000000>=wardWalkUntil || Math.hypot(client.player.getX()-wardGoalX,client.player.getZ()-wardGoalZ)<.3) {
+     wardWalking=false;client.options.keyUp.setDown(false);
+    } else {
+     client.player.setYRot((float)Math.toDegrees(Math.atan2(client.player.getX()-wardGoalX,wardGoalZ-client.player.getZ())));
+     client.player.setXRot(8);client.options.keyUp.setDown(true);
+    }
+   }
    if (client.player != null && client.level != null) {
     try {
      Path control=output.resolve("camera-control.txt");
@@ -89,6 +98,22 @@ public final class VeilCaptureProbe implements ClientModInitializer {
        if(command.startsWith("move:")) {client.options.keyUp.setDown(true);releaseCameraMove=true;}
        if(command.startsWith("menu:"))client.setScreen(new net.minecraft.client.gui.screens.PauseScreen(true));
        if(command.startsWith("close:"))client.setScreen(null);
+       if(command.startsWith("ward-use:")) {
+        var target=client.getCurrentServer();
+        if(target==null || !"127.0.0.1:25741".equals(target.ip) || client.gameMode==null || !(client.hitResult instanceof net.minecraft.world.phys.BlockHitResult hit))throw new IllegalStateException("Ward use probe requires a real block raycast on the owned loopback rig");
+        var result=client.gameMode.useItemOn(client.player,net.minecraft.world.InteractionHand.MAIN_HAND,hit);
+        Files.writeString(output.resolve("ward-use-result.json"),new com.google.gson.Gson().toJson(java.util.Map.of("x",hit.getBlockPos().getX(),"y",hit.getBlockPos().getY(),"z",hit.getBlockPos().getZ(),"clientResult",result.toString())));
+       }
+       if(command.startsWith("ward-walk:") || command.startsWith("ward-look:") || command.startsWith("ward-stop:")) {
+        var target=client.getCurrentServer();if(target==null || !"127.0.0.1:25741".equals(target.ip))throw new IllegalStateException("Ward movement probe requires the owned loopback rig");
+        if(command.startsWith("ward-walk:")) {
+         var args=command.split(":");wardGoalX=Double.parseDouble(args[1]);wardGoalZ=Double.parseDouble(args[2]);
+         if(!Double.isFinite(wardGoalX) || !Double.isFinite(wardGoalZ) || Math.hypot(client.player.getX()-wardGoalX,client.player.getZ()-wardGoalZ)>64)throw new IllegalArgumentException("Invalid ward walk target");
+         wardWalkUntil=System.nanoTime()/1000000+15000;wardWalking=true;
+        } else {
+         wardWalking=false;client.options.keyUp.setDown(false);if(command.startsWith("ward-look:"))client.player.setXRot(90);
+        }
+       }
        if(command.startsWith("perspective-first:"))client.options.setCameraType(net.minecraft.client.CameraType.FIRST_PERSON);
        if(command.startsWith("perspective-back:"))client.options.setCameraType(net.minecraft.client.CameraType.THIRD_PERSON_BACK);
        if(command.startsWith("perspective-front:"))client.options.setCameraType(net.minecraft.client.CameraType.THIRD_PERSON_FRONT);
@@ -184,6 +209,7 @@ public final class VeilCaptureProbe implements ClientModInitializer {
     capture.add("finaleLayout",new com.google.gson.Gson().toJsonTree(com.cobbleraids.veilclient.FinaleClient.layoutDiagnostics()));
     capture.add("entranceCamera",new com.google.gson.Gson().toJsonTree(com.cobbleraids.veilclient.EntrancePreviewClient.diagnostics()));
      capture.add("wardPresentation",new com.google.gson.Gson().toJsonTree(com.cobbleraids.veilclient.WardPresentationClient.diagnostics()));
+     capture.add("wardGuidance",new com.google.gson.Gson().toJsonTree(com.cobbleraids.veilclient.WardGuidanceClient.diagnostics()));
      capture.add("wardAftermath",new com.google.gson.Gson().toJsonTree(com.cobbleraids.veilclient.WardAftermathClient.diagnostics()));
      capture.add("finale",new com.google.gson.Gson().toJsonTree(com.cobbleraids.veilclient.FinaleClient.diagnostics()));
     long entranceAge=capture.getAsJsonObject("entranceCamera").get("presentationElapsed").getAsLong();

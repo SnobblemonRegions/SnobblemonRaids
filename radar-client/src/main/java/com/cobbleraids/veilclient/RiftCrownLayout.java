@@ -22,8 +22,17 @@ final class RiftCrownLayout {
                 y+(int)Math.round(82*scale));
     }
     static float battleHintY(int guiWidth,float original,boolean owned,String key) {
+        return battleHintY(guiWidth,original,owned,key,false);
+    }
+    static int wardTitleY(int guiWidth,boolean owned) {
+        return !owned || guiWidth<240 ? 108 : Math.max(108,at(guiWidth).reserve(2)+12);
+    }
+    static int wardTitleCenter(int guiWidth,int half) {
+        return guiWidth>=640 && 64+half*2<=guiWidth/2-32 ? 64+half : guiWidth/2;
+    }
+    static float battleHintY(int guiWidth,float original,boolean owned,String key,boolean ward) {
         if(!owned || guiWidth<240 || !"cobblemon.battle.ui.hide_label".equals(key)) return original;
-        return Math.max(original,at(guiWidth).reserve(2)+6);
+        return Math.max(original,ward?wardTitleY(guiWidth,true)+18:at(guiWidth).reserve(2)+6);
     }
     private RiftCrownLayout() {}
 }
