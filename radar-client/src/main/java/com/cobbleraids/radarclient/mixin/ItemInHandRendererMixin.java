@@ -24,4 +24,13 @@ public abstract class ItemInHandRendererMixin {
         // The world renderer draws the level floating projector once; suppress held-item poses.
         callback.cancel();
     }
+
+    @Inject(method = "renderArmWithItem", at = @At("HEAD"), cancellable = true)
+    private void cobbleraids$entranceHands(CallbackInfo callback) {
+        try {
+            if (com.cobbleraids.veilclient.EntrancePreviewClient.hidesHands()) callback.cancel();
+        } catch (RuntimeException failure) {
+            com.cobbleraids.veilclient.EntrancePreviewClient.fault(failure);
+        }
+    }
 }

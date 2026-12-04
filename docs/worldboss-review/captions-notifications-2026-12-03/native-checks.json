@@ -1,0 +1,897 @@
+[
+  {
+    "command": "execute in cobbleraids:world_boss_realm run tp WorldBossTester 1024.5 128 1092.5 180 -8",
+    "result": "Teleported WorldBossTester to 1024.500000, 128.000000, 1092.500000"
+  },
+  {
+    "command": "cr worldboss test start",
+    "result": "World Boss TEST preparation queued. Status confirms durable start. No live rewards or outcome callbacks will be issued."
+  },
+  {
+    "capture": "toast-green-before-9260000.png",
+    "metadata": {
+      "dimension": "cobbleraids:world_boss_realm",
+      "x": 1024.5,
+      "y": 129.61999988555908,
+      "z": 1092.5,
+      "perspective": "FIRST_PERSON",
+      "cameraDetached": false,
+      "eyeDistance": 1.1920928955078125e-07,
+      "yaw": -180.0,
+      "pitch": -8.0,
+      "capturedEpochMillis": 1796357852198,
+      "notifications": {
+        "keepToasts": true,
+        "clock": 29605,
+        "visible": 2,
+        "queued": 0,
+        "beforePresent": true,
+        "duringPresent": false,
+        "fixtures": [
+          {
+            "fixture": "before",
+            "animationTime": 28613,
+            "visibleTime": 29210
+          }
+        ]
+      },
+      "reloadOverlay": false,
+      "screen": "",
+      "nativeBattle": false,
+      "viewerSpectator": false,
+      "playerX": 1024.5,
+      "playerY": 128.0,
+      "playerZ": 1092.5,
+      "entranceActor": {
+        "elapsed": -1,
+        "applied": false,
+        "draws": 0,
+        "wingYaw": 0.0,
+        "supported": true,
+        "restores": 0,
+        "headPitch": 0.0
+      },
+      "entranceCamera": {
+        "subtitles": false,
+        "reason": "idle",
+        "subtitlesDrawn": false,
+        "overrides": 0,
+        "overriding": false,
+        "line": "",
+        "presentationElapsed": -1,
+        "name": "",
+        "elapsed": -1
+      },
+      "wardPresentation": {
+        "serial": 0,
+        "quads": 0,
+        "rehearsal": false,
+        "elapsed": -1,
+        "kind": -1
+      },
+      "wardAftermath": {
+        "quads": 0,
+        "opacity": 1.0,
+        "second": 0,
+        "first": 0,
+        "held": false
+      },
+      "finale": {
+        "cue": "",
+        "rehearsal": false,
+        "elapsed": -1,
+        "kind": -1,
+        "caption": false,
+        "quads": 0,
+        "title": "",
+        "detail": 0,
+        "line": "",
+        "event": ""
+      },
+      "entranceScore": {
+        "strength": 0.0,
+        "veilOpacity": 1.0,
+        "mantleOpacity": 1.0,
+        "sealEnergy": 0.0,
+        "roseEnergy": 0.0,
+        "processionHead": 0.0,
+        "riftEnergy": 0.0
+      },
+      "entranceRitualQuads": 0
+    }
+  },
+  {
+    "command": "execute as WorldBossTester run cr worldboss scene camera story Vaelrath 1",
+    "result": "Story visual rehearsal started; campaign identity, victories and history are unchanged."
+  },
+  {
+    "capture": "toast-green-during-a-6840500.png",
+    "metadata": {
+      "dimension": "cobbleraids:world_boss_realm",
+      "x": 1024.8780630864503,
+      "y": 131.32721244168067,
+      "z": 1089.9398193699044,
+      "perspective": "FIRST_PERSON",
+      "cameraDetached": true,
+      "eyeDistance": 3.1003275408900075,
+      "yaw": -180.331,
+      "pitch": -7.824392,
+      "capturedEpochMillis": 1796357854704,
+      "notifications": {
+        "keepToasts": true,
+        "clock": 32111,
+        "visible": 2,
+        "queued": 1,
+        "beforePresent": true,
+        "duringPresent": true,
+        "fixtures": [
+          {
+            "fixture": "before",
+            "animationTime": 28613,
+            "visibleTime": 29210
+          }
+        ]
+      },
+      "reloadOverlay": false,
+      "screen": "",
+      "nativeBattle": false,
+      "viewerSpectator": false,
+      "playerX": 1024.5,
+      "playerY": 128.0,
+      "playerZ": 1092.5,
+      "entranceActor": {
+        "elapsed": 2326,
+        "applied": false,
+        "draws": 300,
+        "wingYaw": -0.3141592653589793,
+        "supported": true,
+        "restores": 300,
+        "headPitch": 0.12491911451972716
+      },
+      "entranceCamera": {
+        "subtitles": true,
+        "reason": "playing",
+        "subtitlesDrawn": true,
+        "overrides": 300,
+        "overriding": true,
+        "line": "You built your sanctuary upon my prison.",
+        "presentationElapsed": 2337,
+        "name": "Vaelrath I",
+        "elapsed": 2337
+      },
+      "wardPresentation": {
+        "serial": 0,
+        "quads": 0,
+        "rehearsal": false,
+        "elapsed": -1,
+        "kind": -1
+      },
+      "wardAftermath": {
+        "quads": 0,
+        "opacity": 1.0,
+        "second": 0,
+        "first": 0,
+        "held": false
+      },
+      "finale": {
+        "cue": "",
+        "rehearsal": false,
+        "elapsed": -1,
+        "kind": -1,
+        "caption": false,
+        "quads": 0,
+        "title": "",
+        "detail": 0,
+        "line": "",
+        "event": ""
+      },
+      "entranceScore": {
+        "strength": 1.0,
+        "veilOpacity": 0.21999999999999997,
+        "mantleOpacity": 0.18000000000000005,
+        "sealEnergy": 1.0,
+        "roseEnergy": 0.0,
+        "processionHead": 19.42607035405285,
+        "riftEnergy": 0.0
+      },
+      "entranceRitualQuads": 296
+    }
+  },
+  {
+    "capture": "toast-green-during-b-7898700.png",
+    "metadata": {
+      "dimension": "cobbleraids:world_boss_realm",
+      "x": 1028.8266384124777,
+      "y": 133.43948189349683,
+      "z": 1085.814547326892,
+      "perspective": "FIRST_PERSON",
+      "cameraDetached": true,
+      "eyeDistance": 8.8319601049269,
+      "yaw": -184.03638,
+      "pitch": -8.068562,
+      "capturedEpochMillis": 1796357857204,
+      "notifications": {
+        "keepToasts": true,
+        "clock": 34612,
+        "visible": 2,
+        "queued": 1,
+        "beforePresent": true,
+        "duringPresent": true,
+        "fixtures": [
+          {
+            "fixture": "before",
+            "animationTime": 28613,
+            "visibleTime": 29210
+          }
+        ]
+      },
+      "reloadOverlay": false,
+      "screen": "",
+      "nativeBattle": false,
+      "viewerSpectator": false,
+      "playerX": 1024.5,
+      "playerY": 128.0,
+      "playerZ": 1092.5,
+      "entranceActor": {
+        "elapsed": 4829,
+        "applied": false,
+        "draws": 622,
+        "wingYaw": -0.04931415391042313,
+        "supported": true,
+        "restores": 622,
+        "headPitch": -0.17396717745724935
+      },
+      "entranceCamera": {
+        "subtitles": true,
+        "reason": "playing",
+        "subtitlesDrawn": true,
+        "overrides": 622,
+        "overriding": true,
+        "line": "You built your sanctuary upon my prison.",
+        "presentationElapsed": 4840,
+        "name": "Vaelrath I",
+        "elapsed": 4840
+      },
+      "wardPresentation": {
+        "serial": 0,
+        "quads": 0,
+        "rehearsal": false,
+        "elapsed": -1,
+        "kind": -1
+      },
+      "wardAftermath": {
+        "quads": 0,
+        "opacity": 1.0,
+        "second": 0,
+        "first": 0,
+        "held": false
+      },
+      "finale": {
+        "cue": "",
+        "rehearsal": false,
+        "elapsed": -1,
+        "kind": -1,
+        "caption": false,
+        "quads": 0,
+        "title": "",
+        "detail": 0,
+        "line": "",
+        "event": ""
+      },
+      "entranceScore": {
+        "strength": 1.0,
+        "veilOpacity": 0.21999999999999997,
+        "mantleOpacity": 0.18000000000000005,
+        "sealEnergy": 1.0,
+        "roseEnergy": 0.7053336677135801,
+        "processionHead": 0.0,
+        "riftEnergy": 0.21235183638125002
+      },
+      "entranceRitualQuads": 562
+    }
+  },
+  {
+    "capture": "toast-green-resumed-0001900.png",
+    "metadata": {
+      "dimension": "cobbleraids:world_boss_realm",
+      "x": 1024.5,
+      "y": 129.61999988555908,
+      "z": 1092.5,
+      "perspective": "FIRST_PERSON",
+      "cameraDetached": false,
+      "eyeDistance": 1.1920928955078125e-07,
+      "yaw": -180.0,
+      "pitch": -8.0,
+      "capturedEpochMillis": 1796357867202,
+      "notifications": {
+        "keepToasts": true,
+        "clock": 44609,
+        "visible": 3,
+        "queued": 0,
+        "beforePresent": true,
+        "duringPresent": true,
+        "fixtures": [
+          {
+            "fixture": "before",
+            "animationTime": 42603,
+            "visibleTime": 43200
+          },
+          {
+            "fixture": "during",
+            "animationTime": 43786,
+            "visibleTime": 44383
+          }
+        ]
+      },
+      "reloadOverlay": false,
+      "screen": "",
+      "nativeBattle": false,
+      "viewerSpectator": false,
+      "playerX": 1024.5,
+      "playerY": 128.0,
+      "playerZ": 1092.5,
+      "entranceActor": {
+        "elapsed": -1,
+        "applied": false,
+        "draws": 1801,
+        "wingYaw": 2.7841559250766626e-08,
+        "supported": true,
+        "restores": 1801,
+        "headPitch": -8.352467775229988e-09
+      },
+      "entranceCamera": {
+        "subtitles": true,
+        "reason": "server-stop",
+        "subtitlesDrawn": false,
+        "overrides": 1801,
+        "overriding": false,
+        "line": "Step forward. Let your bonds face the dark.",
+        "presentationElapsed": -1,
+        "name": "Vaelrath I",
+        "elapsed": -1
+      },
+      "wardPresentation": {
+        "serial": 0,
+        "quads": 0,
+        "rehearsal": false,
+        "elapsed": -1,
+        "kind": -1
+      },
+      "wardAftermath": {
+        "quads": 0,
+        "opacity": 1.0,
+        "second": 0,
+        "first": 0,
+        "held": false
+      },
+      "finale": {
+        "cue": "",
+        "rehearsal": false,
+        "elapsed": -1,
+        "kind": -1,
+        "caption": false,
+        "quads": 0,
+        "title": "",
+        "detail": 0,
+        "line": "",
+        "event": ""
+      },
+      "entranceScore": {
+        "strength": 0.0,
+        "veilOpacity": 1.0,
+        "mantleOpacity": 1.0,
+        "sealEnergy": 0.0,
+        "roseEnergy": 0.0,
+        "processionHead": 0.0,
+        "riftEnergy": 0.0
+      },
+      "entranceRitualQuads": 0
+    }
+  },
+  {
+    "command": "execute as WorldBossTester run cr worldboss scene skip",
+    "result": ""
+  },
+  {
+    "command": "cr worldboss stop",
+    "result": "World Boss stopped."
+  },
+  {
+    "command": "execute as WorldBossTester run cr worldboss scene finale story Vaelrath 38 victory",
+    "result": "Story visual rehearsal started; campaign identity, victories and history are unchanged."
+  },
+  {
+    "capture": "toast-green-caption-safe-7431800.png",
+    "metadata": {
+      "dimension": "cobbleraids:world_boss_realm",
+      "x": 1024.5,
+      "y": 129.61999988555908,
+      "z": 1092.5,
+      "perspective": "FIRST_PERSON",
+      "cameraDetached": false,
+      "eyeDistance": 1.1920928955078125e-07,
+      "yaw": -180.0,
+      "pitch": -8.0,
+      "capturedEpochMillis": 1796357869702,
+      "notifications": {
+        "keepToasts": true,
+        "clock": 47109,
+        "visible": 3,
+        "queued": 0,
+        "beforePresent": true,
+        "duringPresent": true,
+        "fixtures": [
+          {
+            "fixture": "before",
+            "animationTime": 42603,
+            "visibleTime": 43200
+          },
+          {
+            "fixture": "during",
+            "animationTime": 43786,
+            "visibleTime": 44383
+          }
+        ]
+      },
+      "reloadOverlay": false,
+      "screen": "",
+      "nativeBattle": false,
+      "viewerSpectator": false,
+      "playerX": 1024.5,
+      "playerY": 128.0,
+      "playerZ": 1092.5,
+      "entranceActor": {
+        "elapsed": -1,
+        "applied": false,
+        "draws": 1801,
+        "wingYaw": 2.7841559250766626e-08,
+        "supported": false,
+        "restores": 1801,
+        "headPitch": -8.352467775229988e-09
+      },
+      "entranceCamera": {
+        "subtitles": true,
+        "reason": "server-stop",
+        "subtitlesDrawn": false,
+        "overrides": 1801,
+        "overriding": false,
+        "line": "Step forward. Let your bonds face the dark.",
+        "presentationElapsed": -1,
+        "name": "Vaelrath I",
+        "elapsed": -1
+      },
+      "wardPresentation": {
+        "serial": 0,
+        "quads": 0,
+        "rehearsal": false,
+        "elapsed": -1,
+        "kind": -1
+      },
+      "wardAftermath": {
+        "quads": 0,
+        "opacity": 0.0,
+        "second": 0,
+        "first": 0,
+        "held": false
+      },
+      "finale": {
+        "cue": "29dcda42-011c-4c47-9396-6d110a0968cb",
+        "rehearsal": true,
+        "elapsed": 1353,
+        "kind": 0,
+        "caption": true,
+        "quads": 288,
+        "title": "REHEARSAL  /  Vaelrath XXXVIII  /  CONTAINMENT RESTORED",
+        "detail": 2,
+        "line": "That bond... I had forgotten its strength.",
+        "event": "b0b3bd13-a7ce-4cf4-ab36-e3628cebd9e7"
+      },
+      "entranceScore": {
+        "strength": 0.0,
+        "veilOpacity": 1.0,
+        "mantleOpacity": 1.0,
+        "sealEnergy": 0.0,
+        "roseEnergy": 0.0,
+        "processionHead": 0.0,
+        "riftEnergy": 0.0
+      },
+      "entranceRitualQuads": 0
+    }
+  },
+  {
+    "capture": "toast-green-caption-long-a-8525700.png",
+    "metadata": {
+      "dimension": "cobbleraids:world_boss_realm",
+      "x": 1024.5,
+      "y": 129.61999988555908,
+      "z": 1092.5,
+      "perspective": "FIRST_PERSON",
+      "cameraDetached": false,
+      "eyeDistance": 1.1920928955078125e-07,
+      "yaw": -180.0,
+      "pitch": -8.0,
+      "capturedEpochMillis": 1796357870704,
+      "notifications": {
+        "keepToasts": true,
+        "clock": 48112,
+        "visible": 3,
+        "queued": 0,
+        "beforePresent": true,
+        "duringPresent": true,
+        "fixtures": [
+          {
+            "fixture": "before",
+            "animationTime": 42603,
+            "visibleTime": 43200
+          },
+          {
+            "fixture": "during",
+            "animationTime": 43786,
+            "visibleTime": 44383
+          }
+        ]
+      },
+      "reloadOverlay": false,
+      "screen": "",
+      "nativeBattle": false,
+      "viewerSpectator": false,
+      "playerX": 1024.5,
+      "playerY": 128.0,
+      "playerZ": 1092.5,
+      "entranceActor": {
+        "elapsed": -1,
+        "applied": false,
+        "draws": 1801,
+        "wingYaw": 2.7841559250766626e-08,
+        "supported": false,
+        "restores": 1801,
+        "headPitch": -8.352467775229988e-09
+      },
+      "entranceCamera": {
+        "subtitles": true,
+        "reason": "server-stop",
+        "subtitlesDrawn": false,
+        "overrides": 1801,
+        "overriding": false,
+        "line": "Step forward. Let your bonds face the dark.",
+        "presentationElapsed": -1,
+        "name": "Vaelrath I",
+        "elapsed": -1
+      },
+      "wardPresentation": {
+        "serial": 0,
+        "quads": 0,
+        "rehearsal": false,
+        "elapsed": -1,
+        "kind": -1
+      },
+      "wardAftermath": {
+        "quads": 0,
+        "opacity": 0.0,
+        "second": 0,
+        "first": 0,
+        "held": false
+      },
+      "finale": {
+        "cue": "29dcda42-011c-4c47-9396-6d110a0968cb",
+        "rehearsal": true,
+        "elapsed": 2357,
+        "kind": 0,
+        "caption": true,
+        "quads": 471,
+        "title": "REHEARSAL  /  Vaelrath XXXVIII  /  CONTAINMENT RESTORED",
+        "detail": 2,
+        "line": "The sanctuary remembers every bond. The sanctuary remembers every bond. The sanctuary remembers every bond. The sanctuary remembers every bond. The sanctuary remembers every bond. The sanctuary remembers every bond. The sanctuary remembers every bond. The ",
+        "event": "b0b3bd13-a7ce-4cf4-ab36-e3628cebd9e7"
+      },
+      "entranceScore": {
+        "strength": 0.0,
+        "veilOpacity": 1.0,
+        "mantleOpacity": 1.0,
+        "sealEnergy": 0.0,
+        "roseEnergy": 0.0,
+        "processionHead": 0.0,
+        "riftEnergy": 0.0
+      },
+      "entranceRitualQuads": 0
+    }
+  },
+  {
+    "capture": "toast-green-caption-long-b-8593900.png",
+    "metadata": {
+      "dimension": "cobbleraids:world_boss_realm",
+      "x": 1024.5,
+      "y": 129.61999988555908,
+      "z": 1092.5,
+      "perspective": "FIRST_PERSON",
+      "cameraDetached": false,
+      "eyeDistance": 1.1920928955078125e-07,
+      "yaw": -180.0,
+      "pitch": -8.0,
+      "capturedEpochMillis": 1796357873204,
+      "notifications": {
+        "keepToasts": true,
+        "clock": 50611,
+        "visible": 3,
+        "queued": 0,
+        "beforePresent": true,
+        "duringPresent": true,
+        "fixtures": [
+          {
+            "fixture": "before",
+            "animationTime": 42603,
+            "visibleTime": 43200
+          },
+          {
+            "fixture": "during",
+            "animationTime": 43786,
+            "visibleTime": 44383
+          }
+        ]
+      },
+      "reloadOverlay": false,
+      "screen": "",
+      "nativeBattle": false,
+      "viewerSpectator": false,
+      "playerX": 1024.5,
+      "playerY": 128.0,
+      "playerZ": 1092.5,
+      "entranceActor": {
+        "elapsed": -1,
+        "applied": false,
+        "draws": 1801,
+        "wingYaw": 2.7841559250766626e-08,
+        "supported": false,
+        "restores": 1801,
+        "headPitch": -8.352467775229988e-09
+      },
+      "entranceCamera": {
+        "subtitles": true,
+        "reason": "server-stop",
+        "subtitlesDrawn": false,
+        "overrides": 1801,
+        "overriding": false,
+        "line": "Step forward. Let your bonds face the dark.",
+        "presentationElapsed": -1,
+        "name": "Vaelrath I",
+        "elapsed": -1
+      },
+      "wardPresentation": {
+        "serial": 0,
+        "quads": 0,
+        "rehearsal": false,
+        "elapsed": -1,
+        "kind": -1
+      },
+      "wardAftermath": {
+        "quads": 0,
+        "opacity": 0.0,
+        "second": 0,
+        "first": 0,
+        "held": false
+      },
+      "finale": {
+        "cue": "29dcda42-011c-4c47-9396-6d110a0968cb",
+        "rehearsal": true,
+        "elapsed": 4857,
+        "kind": 0,
+        "caption": true,
+        "quads": 471,
+        "title": "REHEARSAL  /  Vaelrath XXXVIII  /  CONTAINMENT RESTORED",
+        "detail": 2,
+        "line": "The sanctuary remembers every bond. The sanctuary remembers every bond. The sanctuary remembers every bond. The sanctuary remembers every bond. The sanctuary remembers every bond. The sanctuary remembers every bond. The sanctuary remembers every bond. The ",
+        "event": "b0b3bd13-a7ce-4cf4-ab36-e3628cebd9e7"
+      },
+      "entranceScore": {
+        "strength": 0.0,
+        "veilOpacity": 1.0,
+        "mantleOpacity": 1.0,
+        "sealEnergy": 0.0,
+        "roseEnergy": 0.0,
+        "processionHead": 0.0,
+        "riftEnergy": 0.0
+      },
+      "entranceRitualQuads": 0
+    }
+  },
+  {
+    "capture": "toast-green-caption-word-4615100.png",
+    "metadata": {
+      "dimension": "cobbleraids:world_boss_realm",
+      "x": 1024.5,
+      "y": 129.61999988555908,
+      "z": 1092.5,
+      "perspective": "FIRST_PERSON",
+      "cameraDetached": false,
+      "eyeDistance": 1.1920928955078125e-07,
+      "yaw": -180.0,
+      "pitch": -8.0,
+      "capturedEpochMillis": 1796357874198,
+      "notifications": {
+        "keepToasts": true,
+        "clock": 51605,
+        "visible": 3,
+        "queued": 0,
+        "beforePresent": true,
+        "duringPresent": true,
+        "fixtures": [
+          {
+            "fixture": "before",
+            "animationTime": 42603,
+            "visibleTime": 43200
+          },
+          {
+            "fixture": "during",
+            "animationTime": 43786,
+            "visibleTime": 44383
+          }
+        ]
+      },
+      "reloadOverlay": false,
+      "screen": "",
+      "nativeBattle": false,
+      "viewerSpectator": false,
+      "playerX": 1024.5,
+      "playerY": 128.0,
+      "playerZ": 1092.5,
+      "entranceActor": {
+        "elapsed": -1,
+        "applied": false,
+        "draws": 1801,
+        "wingYaw": 2.7841559250766626e-08,
+        "supported": false,
+        "restores": 1801,
+        "headPitch": -8.352467775229988e-09
+      },
+      "entranceCamera": {
+        "subtitles": true,
+        "reason": "server-stop",
+        "subtitlesDrawn": false,
+        "overrides": 1801,
+        "overriding": false,
+        "line": "Step forward. Let your bonds face the dark.",
+        "presentationElapsed": -1,
+        "name": "Vaelrath I",
+        "elapsed": -1
+      },
+      "wardPresentation": {
+        "serial": 0,
+        "quads": 0,
+        "rehearsal": false,
+        "elapsed": -1,
+        "kind": -1
+      },
+      "wardAftermath": {
+        "quads": 0,
+        "opacity": 0.0,
+        "second": 0,
+        "first": 0,
+        "held": false
+      },
+      "finale": {
+        "cue": "29dcda42-011c-4c47-9396-6d110a0968cb",
+        "rehearsal": true,
+        "elapsed": 5851,
+        "kind": 0,
+        "caption": true,
+        "quads": 471,
+        "title": "REHEARSAL  /  Vaelrath XXXVIII  /  CONTAINMENT RESTORED",
+        "detail": 2,
+        "line": "WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW",
+        "event": "b0b3bd13-a7ce-4cf4-ab36-e3628cebd9e7"
+      },
+      "entranceScore": {
+        "strength": 0.0,
+        "veilOpacity": 1.0,
+        "mantleOpacity": 1.0,
+        "sealEnergy": 0.0,
+        "roseEnergy": 0.0,
+        "processionHead": 0.0,
+        "riftEnergy": 0.0
+      },
+      "entranceRitualQuads": 0
+    }
+  },
+  {
+    "command": "execute as WorldBossTester run cr worldboss scene skip",
+    "result": ""
+  },
+  {
+    "capture": "toast-green-finale-resumed-7180600.png",
+    "metadata": {
+      "dimension": "cobbleraids:world_boss_realm",
+      "x": 1024.5,
+      "y": 129.61999988555908,
+      "z": 1092.5,
+      "perspective": "FIRST_PERSON",
+      "cameraDetached": false,
+      "eyeDistance": 1.1920928955078125e-07,
+      "yaw": -180.0,
+      "pitch": -8.0,
+      "capturedEpochMillis": 1796357875198,
+      "notifications": {
+        "keepToasts": true,
+        "clock": 52605,
+        "visible": 3,
+        "queued": 0,
+        "beforePresent": true,
+        "duringPresent": true,
+        "fixtures": [
+          {
+            "fixture": "before",
+            "animationTime": 48538,
+            "visibleTime": 49135
+          },
+          {
+            "fixture": "during",
+            "animationTime": 49721,
+            "visibleTime": 50318
+          }
+        ]
+      },
+      "reloadOverlay": false,
+      "screen": "",
+      "nativeBattle": false,
+      "viewerSpectator": false,
+      "playerX": 1024.5,
+      "playerY": 128.0,
+      "playerZ": 1092.5,
+      "entranceActor": {
+        "elapsed": -1,
+        "applied": false,
+        "draws": 1801,
+        "wingYaw": 2.7841559250766626e-08,
+        "supported": false,
+        "restores": 1801,
+        "headPitch": -8.352467775229988e-09
+      },
+      "entranceCamera": {
+        "subtitles": true,
+        "reason": "server-stop",
+        "subtitlesDrawn": false,
+        "overrides": 1801,
+        "overriding": false,
+        "line": "Step forward. Let your bonds face the dark.",
+        "presentationElapsed": -1,
+        "name": "Vaelrath I",
+        "elapsed": -1
+      },
+      "wardPresentation": {
+        "serial": 0,
+        "quads": 0,
+        "rehearsal": false,
+        "elapsed": -1,
+        "kind": -1
+      },
+      "wardAftermath": {
+        "quads": 0,
+        "opacity": 0.0,
+        "second": 0,
+        "first": 0,
+        "held": false
+      },
+      "finale": {
+        "cue": "29dcda42-011c-4c47-9396-6d110a0968cb",
+        "rehearsal": true,
+        "elapsed": -1,
+        "kind": 0,
+        "caption": false,
+        "quads": 0,
+        "title": "REHEARSAL  /  Vaelrath XXXVIII  /  CONTAINMENT RESTORED",
+        "detail": 2,
+        "line": "WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW",
+        "event": "b0b3bd13-a7ce-4cf4-ab36-e3628cebd9e7"
+      },
+      "entranceScore": {
+        "strength": 0.0,
+        "veilOpacity": 1.0,
+        "mantleOpacity": 1.0,
+        "sealEnergy": 0.0,
+        "roseEnergy": 0.0,
+        "processionHead": 0.0,
+        "riftEnergy": 0.0
+      },
+      "entranceRitualQuads": 0
+    }
+  }
+]

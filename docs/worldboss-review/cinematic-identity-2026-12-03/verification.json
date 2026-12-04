@@ -1,0 +1,37 @@
+{
+  "result": "PASS",
+  "scope": "one graphical client; labelled named awakening rehearsals, not a live season or real seasonal victory",
+  "artifacts": {
+    "core": {
+      "name": "CobbleRaids-0.8.211-worldboss-playtest.jar",
+      "sha256": "4e16da9285bfdc41d33bce6122aa7e609de6fbdfe8594b4c4b352dd008f0bd39"
+    },
+    "companion": {
+      "name": "CobbleRaids-Radar-Client-0.4.2+1.21.1.jar",
+      "sha256": "a7f5abdd538e14edfd27a88ce1ef4bb4489598f6206d73f1fb801d03ff4d4cca"
+    },
+    "development_probe": {
+      "name": "CobbleRaids-Radar-Probe.jar",
+      "sha256": "9979ac9ea1ea1c6159986c014555b67aea11ff339ba3dee8e595465f48673d07"
+    }
+  },
+  "junit": {
+    "core": {
+      "tests": 1450,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "companion": {
+      "tests": 67,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    }
+  },
+  "native_source": "C:\\Users\\Facel\\SnobblemonRaids\\build\\sanctuary-native\\cinematic-identity-1796333986804360700",
+  "config_sha256": "f91e086006aab6164585c75e503801727f74d5dec21009f0f5f85675d652f800",
+  "active_worldboss": false,
+  "daily_launches": false,
+  "live_dispatch": false
+}

@@ -1,0 +1,25 @@
+{
+  "scope": "two owned graphical clients on loopback; shared clock, independent skip and ordinary native battle handoff only",
+  "timing_samples": 4,
+  "max_sampled_clock_origin_skew_ms": 1,
+  "native_battle_handoff": true,
+  "artifacts": {
+    "CobbleRaids-0.8.211-worldboss-playtest.jar": "b3b355c118732ce80bb7638bd2af48c00a1870432583e7b14006d462dbf62deb",
+    "CobbleRaids-Radar-Client-0.4.2+1.21.1.jar": "09557211164af79dd7c39d4d074925a84c7f9a8cd2719163b75973271e0ebcc3"
+  },
+  "tests": {
+    "build/test-results/test": {
+      "tests": 1433,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "radar-client/build/test-results/test": {
+      "tests": 39,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    }
+  },
+  "production_deployed": false
+}

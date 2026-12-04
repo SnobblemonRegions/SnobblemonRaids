@@ -1,0 +1,3468 @@
+{
+  "scope": "synthetic mixed five-player six-Pokemon TEST fixture (2 level40, 2 level70, 1 level100); no population, performance or production balance approval",
+  "production_calibration": false,
+  "gameplay_sha256": "a31c7f7bd9c00996712d471f0691eac3dfb8b91daf1dc73efe7973e6958f750a",
+  "cohorts": {
+    "mixed70": {
+      "team": [
+        {
+          "player": "CB92d78d0",
+          "species": "raichu",
+          "level": 40,
+          "move": "thunderbolt",
+          "party": [
+            {
+              "species": "raichu",
+              "moves": "thunderbolt,discharge,thunder,nuzzle"
+            },
+            {
+              "species": "lapras",
+              "moves": "icebeam,aurorabeam,waterpulse,dragonpulse"
+            },
+            {
+              "species": "arcanine",
+              "moves": "flamethrower,crunch,firefang,flareblitz"
+            },
+            {
+              "species": "vaporeon",
+              "moves": "waterpulse,icebeam,surf,hydropump"
+            },
+            {
+              "species": "umbreon",
+              "moves": "snarl,darkpulse,shadowball,psychic"
+            },
+            {
+              "species": "altaria",
+              "moves": "dragonpulse,dragonbreath,moonblast,flamethrower"
+            }
+          ],
+          "verified_party": {
+            "player_uuid": "7c20e736-34a4-3172-ae33-d73932b958b9",
+            "file_sha256": "5449f0a6e9b126f44bc9df1c4a06c52c853144f2e02af0f743e97d4912662c76",
+            "pokemon": [
+              {
+                "Species": "cobblemon:raichu",
+                "Level": 40,
+                "UUID": [
+                  1904782804,
+                  -1031124985,
+                  -1118544660,
+                  -601044605
+                ],
+                "Nature": "cobblemon:hardy",
+                "Ability": {
+                  "AbilityName": "static",
+                  "AbilityIndex": 0
+                },
+                "IVs": {
+                  "HyperTrained": {},
+                  "Base": {
+                    "cobblemon:defence": 5,
+                    "cobblemon:hp": 14,
+                    "cobblemon:special_defence": 13,
+                    "cobblemon:special_attack": 29,
+                    "cobblemon:attack": 21,
+                    "cobblemon:speed": 21
+                  }
+                },
+                "EVs": {
+                  "cobblemon:defence": 0,
+                  "cobblemon:hp": 0,
+                  "cobblemon:special_defence": 0,
+                  "cobblemon:special_attack": 0,
+                  "cobblemon:attack": 0,
+                  "cobblemon:speed": 0
+                },
+                "MoveSet": [
+                  {
+                    "MoveName": "thunderbolt",
+                    "MovePP": 15,
+                    "RaisedPPStages": 0
+                  },
+                  {
+                    "MoveName": "thunder",
+                    "MovePP": 10,
+                    "RaisedPPStages": 0
+                  },
+                  {
+                    "MoveName": "discharge",
+                    "MovePP": 15,
+                    "RaisedPPStages": 0
+                  },
+                  {
+                    "MoveName": "nuzzle",
+                    "MovePP": 20,
+                    "RaisedPPStages": 0
+                  }
+                ],
+                "ascension_profile": {
+                  "rarity": "common",
+                  "attunement": 0,
+                  "spentUpgradeCredits": 0,
+                  "ordinarySlots": [
+                    {
+                      "slotId": "prefix:0",
+                      "category": "prefix",
+                      "rank": 1,
+                      "affixId": "type_focus",
+                      "parameters": {
+                        "type": "electric"
+                      },
+                      "rolledValue": 5,
+                      "definitionVersion": 1
+                    }
+                  ]
+                }
+              },
+              {
+                "Species": "cobblemon:lapras",
+                "Level": 40,
+                "UUID": [
+                  307695671,
+                  -1504885752,
+                  -1452242704,
+                  302926289
+                ],
+                "Nature": "cobblemon:hasty",
+                "Ability": {
+                  "AbilityName": "waterabsorb",
+                  "AbilityIndex": 0
+                },
+                "IVs": {
+                  "HyperTrained": {},
+                  "Base": {
+                    "cobblemon:defence": 11,
+                    "cobblemon:hp": 11,
+                    "cobblemon:special_defence": 4,
+                    "cobblemon:special_attack": 13,
+                    "cobblemon:attack": 12,
+                    "cobblemon:speed": 12
+                  }
+                },
+                "EVs": {
+                  "cobblemon:defence": 0,
+                  "cobblemon:hp": 0,
+                  "cobblemon:special_defence": 0,
+                  "cobblemon:special_attack": 0,
+                  "cobblemon:attack": 0,
+                  "cobblemon:speed": 0
+                },
+                "MoveSet": [
+                  {
+                    "MoveName": "icebeam",
+                    "MovePP": 10,
+                    "RaisedPPStages": 0
+                  },
+                  {
+                    "MoveName": "aurorabeam",
+                    "MovePP": 20,
+                    "RaisedPPStages": 0
+                  },
+                  {
+                    "MoveName": "waterpulse",
+                    "MovePP": 20,
+                    "RaisedPPStages": 0
+                  },
+                  {
+                    "MoveName": "dragonpulse",
+                    "MovePP": 10,
+                    "RaisedPPStages": 0
+                  }
+                ],
+                "ascension_profile": {
+                  "rarity": "common",
+                  "attunement": 0,
+                  "spentUpgradeCredits": 0,
+                  "ordinarySlots": [
+                    {
+                      "slotId": "prefix:0",
+                      "category": "prefix",
+                      "rank": 1,
+                      "affixId": "type_focus",
+                      "parameters": {
+                        "type": "water"
+                      },
+                      "rolledValue": 8,
+                      "definitionVersion": 1
+                    }
+                  ]
+                }
+              },
+              {
+                "Species": "cobblemon:arcanine",
+                "Level": 40,
+                "UUID": [
+                  674947597,
+                  1898922457,
+                  -1098544726,
+                  -1513795532
+                ],
+                "Nature": "cobblemon:quiet",
+                "Ability": {
+                  "AbilityName": "intimidate",
+                  "AbilityIndex": 0
+                },
+                "IVs": {
+                  "HyperTrained": {},
+                  "Base": {
+                    "cobblemon:defence": 5,
+                    "cobblemon:hp": 22,
+                    "cobblemon:special_defence": 29,
+                    "cobblemon:special_attack": 2,
+                    "cobblemon:attack": 3,
+                    "cobblemon:speed": 30
+                  }
+                },
+                "EVs": {
+                  "cobblemon:defence": 0,
+                  "cobblemon:hp": 0,
+                  "cobblemon:special_defence": 0,
+                  "cobblemon:special_attack": 0,
+                  "cobblemon:attack": 0,
+                  "cobblemon:speed": 0
+                },
+                "MoveSet": [
+                  {
+                    "MoveName": "flamethrower",
+                    "MovePP": 15,
+                    "RaisedPPStages": 0
+                  },
+                  {
+                    "MoveName": "crunch",
+                    "MovePP": 15,
+                    "RaisedPPStages": 0
+                  },
+                  {
+                    "MoveName": "firefang",
+                    "MovePP": 15,
+                    "RaisedPPStages": 0
+                  },
+                  {
+                    "MoveName": "flareblitz",
+                    "MovePP": 15,
+                    "RaisedPPStages": 0
+                  }
+                ],
+                "ascension_profile": {
+                  "rarity": "common",
+                  "attunement": 0,
+                  "spentUpgradeCredits": 0,
+                  "ordinarySlots": [
+                    {
+                      "slotId": "prefix:0",
+                      "category": "prefix",
+                      "rank": 1,
+                      "affixId": "special_force",
+                      "parameters": {},
+                      "rolledValue": 6,
+                      "definitionVersion": 1
+                    }
+                  ]
+                }
+              },
+              {
+                "Species": "cobblemon:vaporeon",
+                "Level": 40,
+                "UUID": [
+                  2923269,
+                  1925139714,
+                  -1121739915,
+                  -164629936
+                ],
+                "Nature": "cobblemon:hardy",
+                "Ability": {
+                  "AbilityName": "waterabsorb",
+                  "AbilityIndex": 0
+                },
+                "IVs": {
+                  "HyperTrained": {},
+                  "Base": {
+                    "cobblemon:defence": 11,
+                    "cobblemon:hp": 14,
+                    "cobblemon:special_defence": 29,
+                    "cobblemon:special_attack": 27,
+                    "cobblemon:attack": 20,
+                    "cobblemon:speed": 10
+                  }
+                },
+                "EVs": {
+                  "cobblemon:defence": 0,
+                  "cobblemon:hp": 0,
+                  "cobblemon:special_defence": 0,
+                  "cobblemon:special_attack": 0,
+                  "cobblemon:attack": 0,
+                  "cobblemon:speed": 0
+                },
+                "MoveSet": [
+                  {
+                    "MoveName": "icebeam",
+                    "MovePP": 10,
+                    "RaisedPPStages": 0
+                  },
+                  {
+                    "MoveName": "hydropump",
+                    "MovePP": 5,
+                    "RaisedPPStages": 0
+                  },
+                  {
+                    "MoveName": "surf",
+                    "MovePP": 15,
+                    "RaisedPPStages": 0
+                  },
+                  {
+                    "MoveName": "waterpulse",
+                    "MovePP": 20,
+                    "RaisedPPStages": 0
+                  }
+                ],
+                "ascension_profile": {
+                  "rarity": "common",
+                  "attunement": 0,
+                  "spentUpgradeCredits": 0,
+                  "ordinarySlots": [
+                    {
+                      "slotId": "prefix:0",
+                      "category": "prefix",
+                      "rank": 1,
+                      "affixId": "last_stand",
+                      "parameters": {},
+                      "rolledValue": 5,
+                      "definitionVersion": 1
+                    }
+                  ]
+                }
+              },
+              {
+                "Species": "cobblemon:umbreon",
+                "Level": 40,
+                "UUID": [
+                  860844144,
+                  494487501,
+                  -2001494242,
+                  1239058015
+                ],
+                "Nature": "cobblemon:gentle",
+                "Ability": {
+                  "AbilityName": "synchronize",
+                  "AbilityIndex": 0
+                },
+                "IVs": {
+                  "HyperTrained": {},
+                  "Base": {
+                    "cobblemon:defence": 1,
+                    "cobblemon:hp": 28,
+                    "cobblemon:special_defence": 19,
+                    "cobblemon:special_attack": 31,
+                    "cobblemon:attack": 2,
+                    "cobblemon:speed": 17
+                  }
+                },
+                "EVs": {
+                  "cobblemon:defence": 0,
+                  "cobblemon:hp": 0,
+                  "cobblemon:special_defence": 0,
+                  "cobblemon:special_attack": 0,
+                  "cobblemon:attack": 0,
+                  "cobblemon:speed": 0
+                },
+                "MoveSet": [
+                  {
+                    "MoveName": "darkpulse",
+                    "MovePP": 15,
+                    "RaisedPPStages": 0
+                  },
+                  {
+                    "MoveName": "psychic",
+                    "MovePP": 10,
+                    "RaisedPPStages": 0
+                  },
+                  {
+                    "MoveName": "shadowball",
+                    "MovePP": 15,
+                    "RaisedPPStages": 0
+                  },
+                  {
+                    "MoveName": "snarl",
+                    "MovePP": 15,
+                    "RaisedPPStages": 0
+                  }
+                ],
+                "ascension_profile": {
+                  "rarity": "common",
+                  "attunement": 0,
+                  "spentUpgradeCredits": 0,
+                  "ordinarySlots": [
+                    {
+                      "slotId": "prefix:0",
+                      "category": "prefix",
+                      "rank": 1,
+                      "affixId": "physical_force",
+                      "parameters": {},
+                      "rolledValue": 5,
+                      "definitionVersion": 1
+                    }
+                  ]
+                }
+              },
+              {
+                "Species": "cobblemon:altaria",
+                "Level": 40,
+                "UUID": [
+                  -1661239935,
+                  -1223735880,
+                  -1676136040,
+                  673863922
+                ],
+                "Nature": "cobblemon:bold",
+                "Ability": {
+                  "AbilityName": "naturalcure",
+                  "AbilityIndex": 0
+                },
+                "IVs": {
+                  "HyperTrained": {},
+                  "Base": {
+                    "cobblemon:defence": 17,
+                    "cobblemon:hp": 6,
+                    "cobblemon:special_defence": 22,
+                    "cobblemon:special_attack": 0,
+                    "cobblemon:attack": 0,
+                    "cobblemon:speed": 20
+                  }
+                },
+                "EVs": {
+                  "cobblemon:defence": 0,
+                  "cobblemon:hp": 0,
+                  "cobblemon:special_defence": 0,
+                  "cobblemon:special_attack": 0,
+                  "cobblemon:attack": 0,
+                  "cobblemon:speed": 0
+                },
+                "MoveSet": [
+                  {
+                    "MoveName": "dragonbreath",
+                    "MovePP": 20,
+                    "RaisedPPStages": 0
+                  },
+                  {
+                    "MoveName": "flamethrower",
+                    "MovePP": 15,
+                    "RaisedPPStages": 0
+                  },
+                  {
+                    "MoveName": "dragonpulse",
+                    "MovePP": 10,
+                    "RaisedPPStages": 0
+                  },
+                  {
+                    "MoveName": "moonblast",
+                    "MovePP": 15,
+                    "RaisedPPStages": 0
+                  }
+                ],
+                "ascension_profile": {
+                  "rarity": "common",
+                  "attunement": 0,
+                  "spentUpgradeCredits": 0,
+                  "ordinarySlots": [
+                    {
+                      "slotId": "prefix:0",
+                      "category": "prefix",
+                      "rank": 1,
+                      "affixId": "defiant_force",
+                      "parameters": {},
+                      "rolledValue": 7,
+                      "definitionVersion": 1
+                    }
+                  ]
+                }
+              }
+            ]
+          },
+          "native_audit": {
+            "packets": 26,
+            "moves": 17,
+            "switches": 7,
+            "confirmed_switches": 7,
+            "exhausted_pp_avoided": 0
+          },
+          "combat_merit": 80,
+          "qualified": false
+        },
+        {
+          "player": "CB92d78d1",
+          "species": "lapras",
+          "level": 40,
+          "move": "icebeam",
+          "party": [
+            {
+              "species": "lapras",
+              "moves": "icebeam,aurorabeam,waterpulse,dragonpulse"
+            },
+            {
+              "species": "arcanine",
+              "moves": "flamethrower,crunch,firefang,flareblitz"
+            },
+            {
+              "species": "vaporeon",
+              "moves": "waterpulse,icebeam,surf,hydropump"
+            },
+            {
+              "species": "umbreon",
+              "moves": "snarl,darkpulse,shadowball,psychic"
+            },
+            {
+              "species": "altaria",
+              "moves": "dragonpulse,dragonbreath,moonblast,flamethrower"
+            },
+            {
+              "species": "raichu",
+              "moves": "thunderbolt,discharge,thunder,nuzzle"
+            }
+          ],
+          "verified_party": {
+            "player_uuid": "856d00cc-4c68-36cf-b3b4-c96a87d0ce55",
+            "file_sha256": "cc44372bc11e9849e2ec72b9bd502bdbb6ba9954e3316416faffc93c5f62e3b6",
+            "pokemon": [
+              {
+                "Species": "cobblemon:lapras",
+                "Level": 40,
+                "UUID": [
+                  1014877473,
+                  1577927911,
+                  -1420519846,
+                  181525457
+                ],
+                "Nature": "cobblemon:rash",
+                "Ability": {
+                  "AbilityName": "waterabsorb",
+                  "AbilityIndex": 0
+                },
+                "IVs": {
+                  "HyperTrained": {},
+                  "Base": {
+                    "cobblemon:defence": 11,
+                    "cobblemon:hp": 18,
+                    "cobblemon:special_defence": 24,
+                    "cobblemon:special_attack": 26,
+                    "cobblemon:attack": 12,
+                    "cobblemon:speed": 4
+                  }
+                },
+                "EVs": {
+                  "cobblemon:defence": 0,
+                  "cobblemon:hp": 0,
+                  "cobblemon:special_defence": 0,
+                  "cobblemon:special_attack": 0,
+                  "cobblemon:attack": 0,
+                  "cobblemon:speed": 0
+                },
+                "MoveSet": [
+                  {
+                    "MoveName": "icebeam",
+                    "MovePP": 10,
+                    "RaisedPPStages": 0
+                  },
+                  {
+                    "MoveName": "dragonpulse",
+                    "MovePP": 10,
+                    "RaisedPPStages": 0
+                  },
+                  {
+                    "MoveName": "waterpulse",
+                    "MovePP": 20,
+                    "RaisedPPStages": 0
+                  },
+                  {
+                    "MoveName": "aurorabeam",
+                    "MovePP": 20,
+                    "RaisedPPStages": 0
+                  }
+                ],
+                "ascension_profile": {
+                  "rarity": "rare",
+                  "attunement": 0,
+                  "spentUpgradeCredits": 0,
+                  "ordinarySlots": [
+                    {
+                      "slotId": "prefix:0",
+                      "category": "prefix",
+                      "rank": 1,
+                      "affixId": "kindred_force",
+                      "parameters": {},
+                      "rolledValue": 10,
+                      "definitionVersion": 1
+                    },
+                    {
+                      "slotId": "prefix:1",
+                      "category": "prefix",
+                      "rank": 1,
+                      "affixId": "special_force",
+                      "parameters": {},
+                      "rolledValue": 4,
+                      "definitionVersion": 1
+                    },
+                    {
+                      "slotId": "suffix:0",
+                      "category": "suffix",
+                      "rank": 1,
+                      "affixId": "type_ward",
+                      "parameters": {
+                        "type": "ghost"
+                      },
+                      "rolledValue": 5,
+                      "definitionVersion": 1
+                    }
+                  ]
+                }
+              },
+              {
+                "Species": "cobblemon:arcanine",
+                "Level": 40,
+                "UUID": [
+                  64740692,
+                  857492083,
+                  -1407842762,
+                  -381875337
+                ],
+                "Nature": "cobblemon:calm",
+                "Ability": {
+                  "AbilityName": "intimidate",
+                  "AbilityIndex": 0
+                },
+                "IVs": {
+                  "HyperTrained": {},
+                  "Base": {
+                    "cobblemon:defence": 31,
+                    "cobblemon:hp": 1,
+                    "cobblemon:special_defence": 0,
+                    "cobblemon:special_attack": 24,
+                    "cobblemon:attack": 12,
+                    "cobblemon:speed": 18
+                  }
+                },
+                "EVs": {
+                  "cobblemon:defence": 0,
+                  "cobblemon:hp": 0,
+                  "cobblemon:special_defence": 0,
+                  "cobblemon:special_attack": 0,
+                  "cobblemon:attack": 0,
+                  "cobblemon:speed": 0
+                },
+                "MoveSet": [
+                  {
+                    "MoveName": "flamethrower",
+                    "MovePP": 15,
+                    "RaisedPPStages": 0
+                  },
+                  {
+                    "MoveName": "flareblitz",
+                    "MovePP": 15,
+                    "RaisedPPStages": 0
+                  },
+                  {
+                    "MoveName": "firefang",
+                    "MovePP": 15,
+                    "RaisedPPStages": 0
+                  },
+                  {
+                    "MoveName": "crunch",
+                    "MovePP": 15,
+                    "RaisedPPStages": 0
+                  }
+                ],
+                "ascension_profile": {
+                  "rarity": "uncommon",
+                  "attunement": 0,
+                  "spentUpgradeCredits": 0,
+                  "ordinarySlots": [
+                    {
+                      "slotId": "prefix:0",
+                      "category": "prefix",
+                      "rank": 1,
+                      "affixId": "type_focus",
+                      "parameters": {
+                        "type": "fire"
+                      },
+                      "rolledValue": 5,
+                      "definitionVersion": 1
+                    },
+                    {
+                      "slotId": "suffix:0",
+                      "category": "suffix",
+                      "rank": 1,
+                      "affixId": "restorative",
+                      "parameters": {},
+                      "rolledValue": 8,
+                      "definitionVersion": 1
+                    }
+                  ]
+                }
+              },
+              {
+                "Species": "cobblemon:vaporeon",
+                "Level": 40,
+                "UUID": [
+                  -693467376,
+                  322784047,
+                  -2128224935,
+                  -1130387219
+                ],
+                "Nature": "cobblemon:quirky",
+                "Ability": {
+                  "AbilityName": "waterabsorb",
+                  "AbilityIndex": 0
+                },
+                "IVs": {
+                  "HyperTrained": {},
+                  "Base": {
+                    "cobblemon:defence": 20,
+                    "cobblemon:hp": 18,
+                    "cobblemon:special_defence": 19,
+                    "cobblemon:special_attack": 13,
+                    "cobblemon:attack": 8,
+                    "cobblemon:speed": 9
+                  }
+                },
+                "EVs": {
+                  "cobblemon:defence": 0,
+                  "cobblemon:hp": 0,
+                  "cobblemon:special_defence": 0,
+                  "cobblemon:special_attack": 0,
+                  "cobblemon:attack": 0,
+                  "cobblemon:speed": 0
+                },
+                "MoveSet": [
+                  {
+                    "MoveName": "surf",
+                    "MovePP": 15,
+                    "RaisedPPStages": 0
+                  },
+                  {
+                    "MoveName": "icebeam",
+                    "MovePP": 10,
+                    "RaisedPPStages": 0
+                  },
+                  {
+                    "MoveName": "hydropump",
+                    "MovePP": 5,
+                    "RaisedPPStages": 0
+                  },
+                  {
+                    "MoveName": "waterpulse",
+                    "MovePP": 20,
+                    "RaisedPPStages": 0
+                  }
+                ],
+                "ascension_profile": {
+                  "rarity": "rare",
+                  "attunement": 0,
+                  "spentUpgradeCredits": 0,
+                  "ordinarySlots": [
+                    {
+                      "slotId": "prefix:0",
+                      "category": "prefix",
+                      "rank": 1,
+                      "affixId": "healthy_force",
+                      "parameters": {},
+                      "rolledValue": 5,
+                      "definitionVersion": 1
+                    },
+                    {
+                      "slotId": "prefix:1",
+                      "category": "prefix",
+                      "rank": 1,
+                      "affixId": "kindred_force",
+                      "parameters": {},
+                      "rolledValue": 9,
+                      "definitionVersion": 1
+                    },
+                    {
+                      "slotId": "suffix:0",
+                      "category": "suffix",
+                      "rank": 1,
+                      "affixId": "steadfast_guard",
+                      "parameters": {},
+                      "rolledValue": 6,
+                      "definitionVersion": 1
+                    }
+                  ]
+                }
+              },
+              {
+                "Species": "cobblemon:umbreon",
+                "Level": 40,
+                "UUID": [
+                  -793972974,
+                  -1619178895,
+                  -2030016550,
+                  82503660
+                ],
+                "Nature": "cobblemon:timid",
+                "Ability": {
+                  "AbilityName": "synchronize",
+                  "AbilityIndex": 0
+                },
+                "IVs": {
+                  "HyperTrained": {},
+                  "Base": {
+                    "cobblemon:defence": 0,
+                    "cobblemon:hp": 31,
+                    "cobblemon:special_defence": 27,
+                    "cobblemon:special_attack": 10,
+                    "cobblemon:attack": 5,
+                    "cobblemon:speed": 0
+                  }
+                },
+                "EVs": {
+                  "cobblemon:defence": 0,
+                  "cobblemon:hp": 0,
+                  "cobblemon:special_defence": 0,
+                  "cobblemon:special_attack": 0,
+                  "cobblemon:attack": 0,
+                  "cobblemon:speed": 0
+                },
+                "MoveSet": [
+                  {
+                    "MoveName": "darkpulse",
+                    "MovePP": 15,
+                    "RaisedPPStages": 0
+                  },
+                  {
+                    "MoveName": "psychic",
+                    "MovePP": 10,
+                    "RaisedPPStages": 0
+                  },
+                  {
+                    "MoveName": "shadowball",
+                    "MovePP": 15,
+                    "RaisedPPStages": 0
+                  },
+                  {
+                    "MoveName": "snarl",
+                    "MovePP": 15,
+                    "RaisedPPStages": 0
+                  }
+                ],
+                "ascension_profile": {
+                  "rarity": "common",
+                  "attunement": 0,
+                  "spentUpgradeCredits": 0,
+                  "ordinarySlots": [
+                    {
+                      "slotId": "prefix:0",
+                      "category": "prefix",
+                      "rank": 1,
+                      "affixId": "last_stand",
+                      "parameters": {},
+                      "rolledValue": 9,
+                      "definitionVersion": 1
+                    }
+                  ]
+                }
+              },
+              {
+                "Species": "cobblemon:altaria",
+                "Level": 40,
+                "UUID": [
+                  71838355,
+                  -877376029,
+                  -1664070794,
+                  1206868504
+                ],
+                "Nature": "cobblemon:bold",
+                "Ability": {
+                  "AbilityName": "naturalcure",
+                  "AbilityIndex": 0
+                },
+                "IVs": {
+                  "HyperTrained": {},
+                  "Base": {
+                    "cobblemon:defence": 12,
+                    "cobblemon:hp": 24,
+                    "cobblemon:special_defence": 11,
+                    "cobblemon:special_attack": 31,
+                    "cobblemon:attack": 26,
+                    "cobblemon:speed": 5
+                  }
+                },
+                "EVs": {
+                  "cobblemon:defence": 0,
+                  "cobblemon:hp": 0,
+                  "cobblemon:special_defence": 0,
+                  "cobblemon:special_attack": 0,
+                  "cobblemon:attack": 0,
+                  "cobblemon:speed": 0
+                },
+                "MoveSet": [
+                  {
+                    "MoveName": "moonblast",
+                    "MovePP": 15,
+                    "RaisedPPStages": 0
+                  },
+                  {
+                    "MoveName": "flamethrower",
+                    "MovePP": 15,
+                    "RaisedPPStages": 0
+                  },
+                  {
+                    "MoveName": "dragonpulse",
+                    "MovePP": 10,
+                    "RaisedPPStages": 0
+                  },
+                  {
+                    "MoveName": "dragonbreath",
+                    "MovePP": 20,
+                    "RaisedPPStages": 0
+                  }
+                ],
+                "ascension_profile": {
+                  "rarity": "uncommon",
+                  "attunement": 0,
+                  "spentUpgradeCredits": 0,
+                  "ordinarySlots": [
+                    {
+                      "slotId": "prefix:0",
+                      "category": "prefix",
+                      "rank": 1,
+                      "affixId": "last_stand",
+                      "parameters": {},
+                      "rolledValue": 9,
+                      "definitionVersion": 1
+                    },
+                    {
+                      "slotId": "suffix:0",
+                      "category": "suffix",
+                      "rank": 1,
+                      "affixId": "triumphant",
+                      "parameters": {},
+                      "rolledValue": 9,
+                      "definitionVersion": 1
+                    }
+                  ]
+                }
+              },
+              {
+                "Species": "cobblemon:raichu",
+                "Level": 40,
+                "UUID": [
+                  -1691623974,
+                  -764067338,
+                  -1809396448,
+                  1187367792
+                ],
+                "Nature": "cobblemon:rash",
+                "Ability": {
+                  "AbilityName": "static",
+                  "AbilityIndex": 0
+                },
+                "IVs": {
+                  "HyperTrained": {},
+                  "Base": {
+                    "cobblemon:defence": 20,
+                    "cobblemon:hp": 29,
+                    "cobblemon:special_defence": 15,
+                    "cobblemon:special_attack": 20,
+                    "cobblemon:attack": 0,
+                    "cobblemon:speed": 8
+                  }
+                },
+                "EVs": {
+                  "cobblemon:defence": 0,
+                  "cobblemon:hp": 0,
+                  "cobblemon:special_defence": 0,
+                  "cobblemon:special_attack": 0,
+                  "cobblemon:attack": 0,
+                  "cobblemon:speed": 0
+                },
+                "MoveSet": [
+                  {
+                    "MoveName": "thunderbolt",
+                    "MovePP": 15,
+                    "RaisedPPStages": 0
+                  },
+                  {
+                    "MoveName": "nuzzle",
+                    "MovePP": 20,
+                    "RaisedPPStages": 0
+                  },
+                  {
+                    "MoveName": "discharge",
+                    "MovePP": 15,
+                    "RaisedPPStages": 0
+                  },
+                  {
+                    "MoveName": "thunder",
+                    "MovePP": 10,
+                    "RaisedPPStages": 0
+                  }
+                ],
+                "ascension_profile": {
+                  "rarity": "uncommon",
+                  "attunement": 0,
+                  "spentUpgradeCredits": 0,
+                  "ordinarySlots": [
+                    {
+                      "slotId": "prefix:0",
+                      "category": "prefix",
+                      "rank": 1,
+                      "affixId": "swift_strike",
+                      "parameters": {},
+                      "rolledValue": 8,
+                      "definitionVersion": 1
+                    },
+                    {
+                      "slotId": "suffix:0",
+                      "category": "suffix",
+                      "rank": 1,
+                      "affixId": "status_guard",
+                      "parameters": {},
+                      "rolledValue": 3,
+                      "definitionVersion": 1
+                    }
+                  ]
+                }
+              }
+            ]
+          },
+          "native_audit": {
+            "packets": 24,
+            "moves": 16,
+            "switches": 7,
+            "confirmed_switches": 7,
+            "exhausted_pp_avoided": 0
+          },
+          "combat_merit": 80,
+          "qualified": false
+        },
+        {
+          "player": "CB92d78d2",
+          "species": "gardevoir",
+          "level": 70,
+          "move": "moonblast",
+          "party": [
+            {
+              "species": "gardevoir",
+              "moves": "moonblast,psychic,shadowball,drainingkiss"
+            },
+            {
+              "species": "flygon",
+              "moves": "dragonclaw,dragonbreath,crunch,earthquake"
+            },
+            {
+              "species": "corviknight",
+              "moves": "bravebird,drillpeck,steelwing,powertrip"
+            },
+            {
+              "species": "lapras",
+              "moves": "icebeam,surf,dragonpulse,waterpulse"
+            },
+            {
+              "species": "absol",
+              "moves": "nightslash,crunch,playrough,psychocut"
+            },
+            {
+              "species": "vaporeon",
+              "moves": "icebeam,surf,shadowball,waterpulse"
+            }
+          ],
+          "verified_party": {
+            "player_uuid": "b3457973-b96e-356b-b65b-41f06b58a803",
+            "file_sha256": "c3fb5036449c2bc7ee2fb1a827a6e8910a137322627dca5f3bc68fcd47380c7e",
+            "pokemon": [
+              {
+                "Species": "cobblemon:gardevoir",
+                "Level": 70,
+                "UUID": [
+                  1681856953,
+                  -739555126,
+                  -1998561058,
+                  402091879
+                ],
+                "Nature": "cobblemon:sassy",
+                "Ability": {
+                  "AbilityName": "synchronize",
+                  "AbilityIndex": 0
+                },
+                "IVs": {
+                  "HyperTrained": {},
+                  "Base": {
+                    "cobblemon:defence": 7,
+                    "cobblemon:hp": 7,
+                    "cobblemon:special_defence": 5,
+                    "cobblemon:special_attack": 13,
+                    "cobblemon:attack": 15,
+                    "cobblemon:speed": 25
+                  }
+                },
+                "EVs": {
+                  "cobblemon:defence": 0,
+                  "cobblemon:hp": 0,
+                  "cobblemon:special_defence": 0,
+                  "cobblemon:special_attack": 0,
+                  "cobblemon:attack": 0,
+                  "cobblemon:speed": 0
+                },
+                "MoveSet": [
+                  {
+                    "MoveName": "shadowball",
+                    "MovePP": 15,
+                    "RaisedPPStages": 0
+                  },
+                  {
+                    "MoveName": "drainingkiss",
+                    "MovePP": 10,
+                    "RaisedPPStages": 0
+                  },
+                  {
+                    "MoveName": "moonblast",
+                    "MovePP": 15,
+                    "RaisedPPStages": 0
+                  },
+                  {
+                    "MoveName": "psychic",
+                    "MovePP": 10,
+                    "RaisedPPStages": 0
+                  }
+                ],
+                "ascension_profile": {
+                  "rarity": "common",
+                  "attunement": 0,
+                  "spentUpgradeCredits": 0,
+                  "ordinarySlots": [
+                    {
+                      "slotId": "prefix:0",
+                      "category": "prefix",
+                      "rank": 1,
+                      "affixId": "healthy_force",
+                      "parameters": {},
+                      "rolledValue": 4,
+                      "definitionVersion": 1
+                    }
+                  ]
+                }
+              },
+              {
+                "Species": "cobblemon:flygon",
+                "Level": 70,
+                "UUID": [
+                  -1187843584,
+                  -997372979,
+                  -1563224783,
+                  -625264252
+                ],
+                "Nature": "cobblemon:careful",
+                "Ability": {
+                  "AbilityName": "levitate",
+                  "AbilityIndex": 0
+                },
+                "IVs": {
+                  "HyperTrained": {},
+                  "Base": {
+                    "cobblemon:defence": 2,
+                    "cobblemon:hp": 18,
+                    "cobblemon:special_defence": 12,
+                    "cobblemon:special_attack": 24,
+                    "cobblemon:attack": 20,
+                    "cobblemon:speed": 13
+                  }
+                },
+                "EVs": {
+                  "cobblemon:defence": 0,
+                  "cobblemon:hp": 0,
+                  "cobblemon:special_defence": 0,
+                  "cobblemon:special_attack": 0,
+                  "cobblemon:attack": 0,
+                  "cobblemon:speed": 0
+                },
+                "MoveSet": [
+                  {
+                    "MoveName": "dragonclaw",
+                    "MovePP": 15,
+                    "RaisedPPStages": 0
+                  },
+                  {
+                    "MoveName": "dragonbreath",
+                    "MovePP": 20,
+                    "RaisedPPStages": 0
+                  },
+                  {
+                    "MoveName": "crunch",
+                    "MovePP": 15,
+                    "RaisedPPStages": 0
+                  },
+                  {
+                    "MoveName": "earthquake",
+                    "MovePP": 10,
+                    "RaisedPPStages": 0
+                  }
+                ],
+                "ascension_profile": {
+                  "rarity": "uncommon",
+                  "attunement": 0,
+                  "spentUpgradeCredits": 0,
+                  "ordinarySlots": [
+                    {
+                      "slotId": "prefix:0",
+                      "category": "prefix",
+                      "rank": 1,
+                      "affixId": "physical_force",
+                      "parameters": {},
+                      "rolledValue": 3,
+                      "definitionVersion": 1
+                    },
+                    {
+                      "slotId": "suffix:0",
+                      "category": "suffix",
+                      "rank": 1,
+                      "affixId": "special_bulwark",
+                      "parameters": {},
+                      "rolledValue": 5,
+                      "definitionVersion": 1
+                    }
+                  ]
+                }
+              },
+              {
+                "Species": "cobblemon:corviknight",
+                "Level": 70,
+                "UUID": [
+                  33294000,
+                  -668186429,
+                  -1188770085,
+                  1771440852
+                ],
+                "Nature": "cobblemon:hasty",
+                "Ability": {
+                  "AbilityName": "unnerve",
+                  "AbilityIndex": 1
+                },
+                "IVs": {
+                  "HyperTrained": {},
+                  "Base": {
+                    "cobblemon:defence": 23,
+                    "cobblemon:hp": 13,
+                    "cobblemon:special_defence": 13,
+                    "cobblemon:special_attack": 9,
+                    "cobblemon:attack": 6,
+                    "cobblemon:speed": 12
+                  }
+                },
+                "EVs": {
+                  "cobblemon:defence": 0,
+                  "cobblemon:hp": 0,
+                  "cobblemon:special_defence": 0,
+                  "cobblemon:special_attack": 0,
+                  "cobblemon:attack": 0,
+                  "cobblemon:speed": 0
+                },
+                "MoveSet": [
+                  {
+                    "MoveName": "bravebird",
+                    "MovePP": 15,
+                    "RaisedPPStages": 0
+                  },
+                  {
+                    "MoveName": "powertrip",
+                    "MovePP": 10,
+                    "RaisedPPStages": 0
+                  },
+                  {
+                    "MoveName": "drillpeck",
+                    "MovePP": 20,
+                    "RaisedPPStages": 0
+                  },
+                  {
+                    "MoveName": "steelwing",
+                    "MovePP": 25,
+                    "RaisedPPStages": 0
+                  }
+                ],
+                "ascension_profile": {
+                  "rarity": "common",
+                  "attunement": 0,
+                  "spentUpgradeCredits": 0,
+                  "ordinarySlots": [
+                    {
+                      "slotId": "prefix:0",
+                      "category": "prefix",
+                      "rank": 1,
+                      "affixId": "healthy_force",
+                      "parameters": {},
+                      "rolledValue": 6,
+                      "definitionVersion": 1
+                    }
+                  ]
+                }
+              },
+              {
+                "Species": "cobblemon:lapras",
+                "Level": 70,
+                "UUID": [
+                  -1692100223,
+                  -1092074729,
+                  -1326559250,
+                  -462624826
+                ],
+                "Nature": "cobblemon:gentle",
+                "Ability": {
+                  "AbilityName": "shellarmor",
+                  "AbilityIndex": 1
+                },
+                "IVs": {
+                  "HyperTrained": {},
+                  "Base": {
+                    "cobblemon:defence": 29,
+                    "cobblemon:hp": 29,
+                    "cobblemon:special_defence": 2,
+                    "cobblemon:special_attack": 15,
+                    "cobblemon:attack": 25,
+                    "cobblemon:speed": 1
+                  }
+                },
+                "EVs": {
+                  "cobblemon:defence": 0,
+                  "cobblemon:hp": 0,
+                  "cobblemon:special_defence": 0,
+                  "cobblemon:special_attack": 0,
+                  "cobblemon:attack": 0,
+                  "cobblemon:speed": 0
+                },
+                "MoveSet": [
+                  {
+                    "MoveName": "surf",
+                    "MovePP": 15,
+                    "RaisedPPStages": 0
+                  },
+                  {
+                    "MoveName": "dragonpulse",
+                    "MovePP": 10,
+                    "RaisedPPStages": 0
+                  },
+                  {
+                    "MoveName": "icebeam",
+                    "MovePP": 10,
+                    "RaisedPPStages": 0
+                  },
+                  {
+                    "MoveName": "waterpulse",
+                    "MovePP": 20,
+                    "RaisedPPStages": 0
+                  }
+                ],
+                "ascension_profile": {
+                  "rarity": "common",
+                  "attunement": 0,
+                  "spentUpgradeCredits": 0,
+                  "ordinarySlots": [
+                    {
+                      "slotId": "prefix:0",
+                      "category": "prefix",
+                      "rank": 1,
+                      "affixId": "physical_force",
+                      "parameters": {},
+                      "rolledValue": 4,
+                      "definitionVersion": 1
+                    }
+                  ]
+                }
+              },
+              {
+                "Species": "cobblemon:absol",
+                "Level": 70,
+                "UUID": [
+                  94133233,
+                  -868660456,
+                  -1637961632,
+                  2106137357
+                ],
+                "Nature": "cobblemon:rash",
+                "Ability": {
+                  "AbilityName": "superluck",
+                  "AbilityIndex": 1
+                },
+                "IVs": {
+                  "HyperTrained": {},
+                  "Base": {
+                    "cobblemon:defence": 16,
+                    "cobblemon:hp": 28,
+                    "cobblemon:special_defence": 8,
+                    "cobblemon:special_attack": 25,
+                    "cobblemon:attack": 17,
+                    "cobblemon:speed": 0
+                  }
+                },
+                "EVs": {
+                  "cobblemon:defence": 0,
+                  "cobblemon:hp": 0,
+                  "cobblemon:special_defence": 0,
+                  "cobblemon:special_attack": 0,
+                  "cobblemon:attack": 0,
+                  "cobblemon:speed": 0
+                },
+                "MoveSet": [
+                  {
+                    "MoveName": "nightslash",
+                    "MovePP": 15,
+                    "RaisedPPStages": 0
+                  },
+                  {
+                    "MoveName": "playrough",
+                    "MovePP": 10,
+                    "RaisedPPStages": 0
+                  },
+                  {
+                    "MoveName": "psychocut",
+                    "MovePP": 20,
+                    "RaisedPPStages": 0
+                  },
+                  {
+                    "MoveName": "crunch",
+                    "MovePP": 15,
+                    "RaisedPPStages": 0
+                  }
+                ],
+                "ascension_profile": {
+                  "rarity": "common",
+                  "attunement": 0,
+                  "spentUpgradeCredits": 0,
+                  "ordinarySlots": [
+                    {
+                      "slotId": "prefix:0",
+                      "category": "prefix",
+                      "rank": 1,
+                      "affixId": "type_focus",
+                      "parameters": {
+                        "type": "dark"
+                      },
+                      "rolledValue": 4,
+                      "definitionVersion": 1
+                    }
+                  ]
+                }
+              },
+              {
+                "Species": "cobblemon:vaporeon",
+                "Level": 70,
+                "UUID": [
+                  391297943,
+                  -172078279,
+                  -1547123177,
+                  1954626689
+                ],
+                "Nature": "cobblemon:rash",
+                "Ability": {
+                  "AbilityName": "waterabsorb",
+                  "AbilityIndex": 0
+                },
+                "IVs": {
+                  "HyperTrained": {},
+                  "Base": {
+                    "cobblemon:defence": 2,
+                    "cobblemon:hp": 0,
+                    "cobblemon:special_defence": 7,
+                    "cobblemon:special_attack": 24,
+                    "cobblemon:attack": 10,
+                    "cobblemon:speed": 5
+                  }
+                },
+                "EVs": {
+                  "cobblemon:defence": 0,
+                  "cobblemon:hp": 0,
+                  "cobblemon:special_defence": 0,
+                  "cobblemon:special_attack": 0,
+                  "cobblemon:attack": 0,
+                  "cobblemon:speed": 0
+                },
+                "MoveSet": [
+                  {
+                    "MoveName": "waterpulse",
+                    "MovePP": 20,
+                    "RaisedPPStages": 0
+                  },
+                  {
+                    "MoveName": "surf",
+                    "MovePP": 15,
+                    "RaisedPPStages": 0
+                  },
+                  {
+                    "MoveName": "shadowball",
+                    "MovePP": 15,
+                    "RaisedPPStages": 0
+                  },
+                  {
+                    "MoveName": "icebeam",
+                    "MovePP": 10,
+                    "RaisedPPStages": 0
+                  }
+                ],
+                "ascension_profile": {
+                  "rarity": "epic",
+                  "attunement": 0,
+                  "spentUpgradeCredits": 0,
+                  "ordinarySlots": [
+                    {
+                      "slotId": "prefix:0",
+                      "category": "prefix",
+                      "rank": 1,
+                      "affixId": "opening_strike",
+                      "parameters": {},
+                      "rolledValue": 9,
+                      "definitionVersion": 1
+                    },
+                    {
+                      "slotId": "prefix:1",
+                      "category": "prefix",
+                      "rank": 1,
+                      "affixId": "special_force",
+                      "parameters": {},
+                      "rolledValue": 3,
+                      "definitionVersion": 1
+                    },
+                    {
+                      "slotId": "suffix:0",
+                      "category": "suffix",
+                      "rank": 1,
+                      "affixId": "wardstone",
+                      "parameters": {},
+                      "rolledValue": 7,
+                      "definitionVersion": 1
+                    },
+                    {
+                      "slotId": "suffix:1",
+                      "category": "suffix",
+                      "rank": 1,
+                      "affixId": "physical_bulwark",
+                      "parameters": {},
+                      "rolledValue": 6,
+                      "definitionVersion": 1
+                    }
+                  ]
+                }
+              }
+            ]
+          },
+          "native_audit": {
+            "packets": 24,
+            "moves": 18,
+            "switches": 4,
+            "confirmed_switches": 4,
+            "exhausted_pp_avoided": 0
+          },
+          "combat_merit": 100,
+          "qualified": true
+        },
+        {
+          "player": "CB92d78d3",
+          "species": "corviknight",
+          "level": 70,
+          "move": "bravebird",
+          "party": [
+            {
+              "species": "corviknight",
+              "moves": "bravebird,drillpeck,steelwing,powertrip"
+            },
+            {
+              "species": "lapras",
+              "moves": "icebeam,surf,dragonpulse,waterpulse"
+            },
+            {
+              "species": "absol",
+              "moves": "nightslash,crunch,playrough,psychocut"
+            },
+            {
+              "species": "vaporeon",
+              "moves": "icebeam,surf,shadowball,waterpulse"
+            },
+            {
+              "species": "gardevoir",
+              "moves": "moonblast,psychic,shadowball,drainingkiss"
+            },
+            {
+              "species": "flygon",
+              "moves": "dragonclaw,dragonbreath,crunch,earthquake"
+            }
+          ],
+          "verified_party": {
+            "player_uuid": "2b343602-dce7-3a69-9db1-6eacae04bd04",
+            "file_sha256": "9669c293b274b7b1c2aba79631671cbb716def9426f75875a70bc261d74352c8",
+            "pokemon": [
+              {
+                "Species": "cobblemon:corviknight",
+                "Level": 70,
+                "UUID": [
+                  -1323006172,
+                  1884835730,
+                  -1755822406,
+                  2096907218
+                ],
+                "Nature": "cobblemon:brave",
+                "Ability": {
+                  "AbilityName": "unnerve",
+                  "AbilityIndex": 1
+                },
+                "IVs": {
+                  "HyperTrained": {},
+                  "Base": {
+                    "cobblemon:defence": 2,
+                    "cobblemon:hp": 11,
+                    "cobblemon:special_defence": 26,
+                    "cobblemon:special_attack": 25,
+                    "cobblemon:attack": 19,
+                    "cobblemon:speed": 4
+                  }
+                },
+                "EVs": {
+                  "cobblemon:defence": 0,
+                  "cobblemon:hp": 0,
+                  "cobblemon:special_defence": 0,
+                  "cobblemon:special_attack": 0,
+                  "cobblemon:attack": 0,
+                  "cobblemon:speed": 0
+                },
+                "MoveSet": [
+                  {
+                    "MoveName": "bravebird",
+                    "MovePP": 15,
+                    "RaisedPPStages": 0
+                  },
+                  {
+                    "MoveName": "powertrip",
+                    "MovePP": 10,
+                    "RaisedPPStages": 0
+                  },
+                  {
+                    "MoveName": "drillpeck",
+                    "MovePP": 20,
+                    "RaisedPPStages": 0
+                  },
+                  {
+                    "MoveName": "steelwing",
+                    "MovePP": 25,
+                    "RaisedPPStages": 0
+                  }
+                ],
+                "ascension_profile": {
+                  "rarity": "rare",
+                  "attunement": 0,
+                  "spentUpgradeCredits": 0,
+                  "ordinarySlots": [
+                    {
+                      "slotId": "prefix:0",
+                      "category": "prefix",
+                      "rank": 1,
+                      "affixId": "smoldering",
+                      "parameters": {},
+                      "rolledValue": 14,
+                      "definitionVersion": 1
+                    },
+                    {
+                      "slotId": "prefix:1",
+                      "category": "prefix",
+                      "rank": 1,
+                      "affixId": "venomous",
+                      "parameters": {},
+                      "rolledValue": 16,
+                      "definitionVersion": 1
+                    },
+                    {
+                      "slotId": "suffix:0",
+                      "category": "suffix",
+                      "rank": 1,
+                      "affixId": "status_guard",
+                      "parameters": {},
+                      "rolledValue": 5,
+                      "definitionVersion": 1
+                    }
+                  ]
+                }
+              },
+              {
+                "Species": "cobblemon:lapras",
+                "Level": 70,
+                "UUID": [
+                  1807137897,
+                  1111378954,
+                  -1314670786,
+                  -137757984
+                ],
+                "Nature": "cobblemon:docile",
+                "Ability": {
+                  "AbilityName": "waterabsorb",
+                  "AbilityIndex": 0
+                },
+                "IVs": {
+                  "HyperTrained": {},
+                  "Base": {
+                    "cobblemon:defence": 16,
+                    "cobblemon:hp": 10,
+                    "cobblemon:special_defence": 19,
+                    "cobblemon:special_attack": 18,
+                    "cobblemon:attack": 26,
+                    "cobblemon:speed": 3
+                  }
+                },
+                "EVs": {
+                  "cobblemon:defence": 0,
+                  "cobblemon:hp": 0,
+                  "cobblemon:special_defence": 0,
+                  "cobblemon:special_attack": 0,
+                  "cobblemon:attack": 0,
+                  "cobblemon:speed": 0
+                },
+                "MoveSet": [
+                  {
+                    "MoveName": "surf",
+                    "MovePP": 15,
+                    "RaisedPPStages": 0
+                  },
+                  {
+                    "MoveName": "icebeam",
+                    "MovePP": 10,
+                    "RaisedPPStages": 0
+                  },
+                  {
+                    "MoveName": "waterpulse",
+                    "MovePP": 20,
+                    "RaisedPPStages": 0
+                  },
+                  {
+                    "MoveName": "dragonpulse",
+                    "MovePP": 10,
+                    "RaisedPPStages": 0
+                  }
+                ],
+                "ascension_profile": {
+                  "rarity": "uncommon",
+                  "attunement": 0,
+                  "spentUpgradeCredits": 0,
+                  "ordinarySlots": [
+                    {
+                      "slotId": "prefix:0",
+                      "category": "prefix",
+                      "rank": 1,
+                      "affixId": "keen_edge",
+                      "parameters": {},
+                      "rolledValue": 7,
+                      "definitionVersion": 1
+                    },
+                    {
+                      "slotId": "suffix:0",
+                      "category": "suffix",
+                      "rank": 1,
+                      "affixId": "type_ward",
+                      "parameters": {
+                        "type": "poison"
+                      },
+                      "rolledValue": 4,
+                      "definitionVersion": 1
+                    }
+                  ]
+                }
+              },
+              {
+                "Species": "cobblemon:absol",
+                "Level": 70,
+                "UUID": [
+                  1105438763,
+                  574049379,
+                  -1583679535,
+                  -1469342895
+                ],
+                "Nature": "cobblemon:docile",
+                "Ability": {
+                  "AbilityName": "superluck",
+                  "AbilityIndex": 1
+                },
+                "IVs": {
+                  "HyperTrained": {},
+                  "Base": {
+                    "cobblemon:defence": 8,
+                    "cobblemon:hp": 1,
+                    "cobblemon:special_defence": 19,
+                    "cobblemon:special_attack": 25,
+                    "cobblemon:attack": 19,
+                    "cobblemon:speed": 22
+                  }
+                },
+                "EVs": {
+                  "cobblemon:defence": 0,
+                  "cobblemon:hp": 0,
+                  "cobblemon:special_defence": 0,
+                  "cobblemon:special_attack": 0,
+                  "cobblemon:attack": 0,
+                  "cobblemon:speed": 0
+                },
+                "MoveSet": [
+                  {
+                    "MoveName": "nightslash",
+                    "MovePP": 15,
+                    "RaisedPPStages": 0
+                  },
+                  {
+                    "MoveName": "crunch",
+                    "MovePP": 15,
+                    "RaisedPPStages": 0
+                  },
+                  {
+                    "MoveName": "playrough",
+                    "MovePP": 10,
+                    "RaisedPPStages": 0
+                  },
+                  {
+                    "MoveName": "psychocut",
+                    "MovePP": 20,
+                    "RaisedPPStages": 0
+                  }
+                ],
+                "ascension_profile": {
+                  "rarity": "common",
+                  "attunement": 0,
+                  "spentUpgradeCredits": 0,
+                  "ordinarySlots": [
+                    {
+                      "slotId": "prefix:0",
+                      "category": "prefix",
+                      "rank": 1,
+                      "affixId": "healthy_force",
+                      "parameters": {},
+                      "rolledValue": 4,
+                      "definitionVersion": 1
+                    }
+                  ]
+                }
+              },
+              {
+                "Species": "cobblemon:vaporeon",
+                "Level": 70,
+                "UUID": [
+                  1077498066,
+                  2075281027,
+                  -1668461939,
+                  215641904
+                ],
+                "Nature": "cobblemon:naive",
+                "Ability": {
+                  "AbilityName": "waterabsorb",
+                  "AbilityIndex": 0
+                },
+                "IVs": {
+                  "HyperTrained": {},
+                  "Base": {
+                    "cobblemon:defence": 29,
+                    "cobblemon:hp": 3,
+                    "cobblemon:special_defence": 1,
+                    "cobblemon:special_attack": 4,
+                    "cobblemon:attack": 3,
+                    "cobblemon:speed": 28
+                  }
+                },
+                "EVs": {
+                  "cobblemon:defence": 0,
+                  "cobblemon:hp": 0,
+                  "cobblemon:special_defence": 0,
+                  "cobblemon:special_attack": 0,
+                  "cobblemon:attack": 0,
+                  "cobblemon:speed": 0
+                },
+                "MoveSet": [
+                  {
+                    "MoveName": "icebeam",
+                    "MovePP": 10,
+                    "RaisedPPStages": 0
+                  },
+                  {
+                    "MoveName": "waterpulse",
+                    "MovePP": 20,
+                    "RaisedPPStages": 0
+                  },
+                  {
+                    "MoveName": "surf",
+                    "MovePP": 15,
+                    "RaisedPPStages": 0
+                  },
+                  {
+                    "MoveName": "shadowball",
+                    "MovePP": 15,
+                    "RaisedPPStages": 0
+                  }
+                ],
+                "ascension_profile": {
+                  "rarity": "common",
+                  "attunement": 0,
+                  "spentUpgradeCredits": 0,
+                  "ordinarySlots": [
+                    {
+                      "slotId": "prefix:0",
+                      "category": "prefix",
+                      "rank": 1,
+                      "affixId": "swift_strike",
+                      "parameters": {},
+                      "rolledValue": 8,
+                      "definitionVersion": 1
+                    }
+                  ]
+                }
+              },
+              {
+                "Species": "cobblemon:gardevoir",
+                "Level": 70,
+                "UUID": [
+                  577838560,
+                  -1926673936,
+                  -1693423395,
+                  -996935506
+                ],
+                "Nature": "cobblemon:calm",
+                "Ability": {
+                  "AbilityName": "synchronize",
+                  "AbilityIndex": 0
+                },
+                "IVs": {
+                  "HyperTrained": {},
+                  "Base": {
+                    "cobblemon:defence": 2,
+                    "cobblemon:hp": 18,
+                    "cobblemon:special_defence": 2,
+                    "cobblemon:special_attack": 20,
+                    "cobblemon:attack": 10,
+                    "cobblemon:speed": 5
+                  }
+                },
+                "EVs": {
+                  "cobblemon:defence": 0,
+                  "cobblemon:hp": 0,
+                  "cobblemon:special_defence": 0,
+                  "cobblemon:special_attack": 0,
+                  "cobblemon:attack": 0,
+                  "cobblemon:speed": 0
+                },
+                "MoveSet": [
+                  {
+                    "MoveName": "drainingkiss",
+                    "MovePP": 10,
+                    "RaisedPPStages": 0
+                  },
+                  {
+                    "MoveName": "shadowball",
+                    "MovePP": 15,
+                    "RaisedPPStages": 0
+                  },
+                  {
+                    "MoveName": "moonblast",
+                    "MovePP": 15,
+                    "RaisedPPStages": 0
+                  },
+                  {
+                    "MoveName": "psychic",
+                    "MovePP": 10,
+                    "RaisedPPStages": 0
+                  }
+                ],
+                "ascension_profile": {
+                  "rarity": "epic",
+                  "attunement": 0,
+                  "spentUpgradeCredits": 0,
+                  "ordinarySlots": [
+                    {
+                      "slotId": "prefix:0",
+                      "category": "prefix",
+                      "rank": 1,
+                      "affixId": "healthy_force",
+                      "parameters": {},
+                      "rolledValue": 5,
+                      "definitionVersion": 1
+                    },
+                    {
+                      "slotId": "prefix:1",
+                      "category": "prefix",
+                      "rank": 1,
+                      "affixId": "executioner",
+                      "parameters": {},
+                      "rolledValue": 12,
+                      "definitionVersion": 1
+                    },
+                    {
+                      "slotId": "suffix:0",
+                      "category": "suffix",
+                      "rank": 1,
+                      "affixId": "special_bulwark",
+                      "parameters": {},
+                      "rolledValue": 3,
+                      "definitionVersion": 1
+                    },
+                    {
+                      "slotId": "suffix:1",
+                      "category": "suffix",
+                      "rank": 1,
+                      "affixId": "restorative",
+                      "parameters": {},
+                      "rolledValue": 11,
+                      "definitionVersion": 1
+                    }
+                  ]
+                }
+              },
+              {
+                "Species": "cobblemon:flygon",
+                "Level": 70,
+                "UUID": [
+                  -1685827281,
+                  -1903278527,
+                  -1115068467,
+                  221263995
+                ],
+                "Nature": "cobblemon:rash",
+                "Ability": {
+                  "AbilityName": "levitate",
+                  "AbilityIndex": 0
+                },
+                "IVs": {
+                  "HyperTrained": {},
+                  "Base": {
+                    "cobblemon:defence": 17,
+                    "cobblemon:hp": 26,
+                    "cobblemon:special_defence": 13,
+                    "cobblemon:special_attack": 31,
+                    "cobblemon:attack": 14,
+                    "cobblemon:speed": 29
+                  }
+                },
+                "EVs": {
+                  "cobblemon:defence": 0,
+                  "cobblemon:hp": 0,
+                  "cobblemon:special_defence": 0,
+                  "cobblemon:special_attack": 0,
+                  "cobblemon:attack": 0,
+                  "cobblemon:speed": 0
+                },
+                "MoveSet": [
+                  {
+                    "MoveName": "dragonclaw",
+                    "MovePP": 15,
+                    "RaisedPPStages": 0
+                  },
+                  {
+                    "MoveName": "dragonbreath",
+                    "MovePP": 20,
+                    "RaisedPPStages": 0
+                  },
+                  {
+                    "MoveName": "crunch",
+                    "MovePP": 15,
+                    "RaisedPPStages": 0
+                  },
+                  {
+                    "MoveName": "earthquake",
+                    "MovePP": 10,
+                    "RaisedPPStages": 0
+                  }
+                ],
+                "ascension_profile": {
+                  "rarity": "epic",
+                  "attunement": 0,
+                  "spentUpgradeCredits": 0,
+                  "ordinarySlots": [
+                    {
+                      "slotId": "prefix:0",
+                      "category": "prefix",
+                      "rank": 1,
+                      "affixId": "ensnaring",
+                      "parameters": {},
+                      "rolledValue": 10,
+                      "definitionVersion": 1
+                    },
+                    {
+                      "slotId": "prefix:1",
+                      "category": "prefix",
+                      "rank": 1,
+                      "affixId": "last_stand",
+                      "parameters": {},
+                      "rolledValue": 7,
+                      "definitionVersion": 1
+                    },
+                    {
+                      "slotId": "suffix:0",
+                      "category": "suffix",
+                      "rank": 1,
+                      "affixId": "triumphant",
+                      "parameters": {},
+                      "rolledValue": 8,
+                      "definitionVersion": 1
+                    },
+                    {
+                      "slotId": "suffix:1",
+                      "category": "suffix",
+                      "rank": 1,
+                      "affixId": "special_bulwark",
+                      "parameters": {},
+                      "rolledValue": 5,
+                      "definitionVersion": 1
+                    }
+                  ]
+                }
+              }
+            ]
+          },
+          "native_audit": {
+            "packets": 22,
+            "moves": 16,
+            "switches": 4,
+            "confirmed_switches": 4,
+            "exhausted_pp_avoided": 0
+          },
+          "combat_merit": 90,
+          "qualified": false
+        },
+        {
+          "player": "CB92d78d4",
+          "species": "blissey",
+          "level": 100,
+          "move": "icebeam",
+          "party": [
+            {
+              "species": "blissey",
+              "moves": "icebeam,shadowball,dazzlinggleam,flamethrower"
+            },
+            {
+              "species": "glaceon",
+              "moves": "icebeam,blizzard,shadowball,icywind"
+            },
+            {
+              "species": "garchomp",
+              "moves": "dragonclaw,dragonrush,crunch,earthquake"
+            },
+            {
+              "species": "weavile",
+              "moves": "iciclecrash,iceshard,nightslash,throatchop"
+            },
+            {
+              "species": "tyranitar",
+              "moves": "crunch,stoneedge,icefang,earthquake"
+            },
+            {
+              "species": "sylveon",
+              "moves": "moonblast,drainingkiss,shadowball,psychic"
+            }
+          ],
+          "verified_party": {
+            "player_uuid": "d786f3f1-0dcc-30ae-9b55-eb773f0cdb64",
+            "file_sha256": "aa5aa4900a8b561411ff0b702a2adc3ed1cedc07dfb338de2dba425676c96374",
+            "pokemon": [
+              {
+                "Species": "cobblemon:blissey",
+                "Level": 100,
+                "UUID": [
+                  -1349190115,
+                  -1899872075,
+                  -1117923891,
+                  -1843479152
+                ],
+                "Nature": "cobblemon:docile",
+                "Ability": {
+                  "AbilityName": "serenegrace",
+                  "AbilityIndex": 1
+                },
+                "IVs": {
+                  "HyperTrained": {},
+                  "Base": {
+                    "cobblemon:defence": 24,
+                    "cobblemon:hp": 25,
+                    "cobblemon:special_defence": 1,
+                    "cobblemon:special_attack": 22,
+                    "cobblemon:attack": 1,
+                    "cobblemon:speed": 1
+                  }
+                },
+                "EVs": {
+                  "cobblemon:defence": 0,
+                  "cobblemon:hp": 0,
+                  "cobblemon:special_defence": 0,
+                  "cobblemon:special_attack": 0,
+                  "cobblemon:attack": 0,
+                  "cobblemon:speed": 0
+                },
+                "MoveSet": [
+                  {
+                    "MoveName": "shadowball",
+                    "MovePP": 15,
+                    "RaisedPPStages": 0
+                  },
+                  {
+                    "MoveName": "icebeam",
+                    "MovePP": 10,
+                    "RaisedPPStages": 0
+                  },
+                  {
+                    "MoveName": "flamethrower",
+                    "MovePP": 15,
+                    "RaisedPPStages": 0
+                  },
+                  {
+                    "MoveName": "dazzlinggleam",
+                    "MovePP": 10,
+                    "RaisedPPStages": 0
+                  }
+                ],
+                "ascension_profile": {
+                  "rarity": "uncommon",
+                  "attunement": 0,
+                  "spentUpgradeCredits": 0,
+                  "ordinarySlots": [
+                    {
+                      "slotId": "prefix:0",
+                      "category": "prefix",
+                      "rank": 1,
+                      "affixId": "special_force",
+                      "parameters": {},
+                      "rolledValue": 4,
+                      "definitionVersion": 1
+                    },
+                    {
+                      "slotId": "suffix:0",
+                      "category": "suffix",
+                      "rank": 1,
+                      "affixId": "steadfast_guard",
+                      "parameters": {},
+                      "rolledValue": 4,
+                      "definitionVersion": 1
+                    }
+                  ]
+                }
+              },
+              {
+                "Species": "cobblemon:glaceon",
+                "Level": 100,
+                "UUID": [
+                  -1224011792,
+                  -625717499,
+                  -1797966523,
+                  1413464633
+                ],
+                "Nature": "cobblemon:brave",
+                "Ability": {
+                  "AbilityName": "snowcloak",
+                  "AbilityIndex": 0
+                },
+                "IVs": {
+                  "HyperTrained": {},
+                  "Base": {
+                    "cobblemon:defence": 8,
+                    "cobblemon:hp": 15,
+                    "cobblemon:special_defence": 19,
+                    "cobblemon:special_attack": 30,
+                    "cobblemon:attack": 0,
+                    "cobblemon:speed": 23
+                  }
+                },
+                "EVs": {
+                  "cobblemon:defence": 0,
+                  "cobblemon:hp": 0,
+                  "cobblemon:special_defence": 0,
+                  "cobblemon:special_attack": 0,
+                  "cobblemon:attack": 0,
+                  "cobblemon:speed": 0
+                },
+                "MoveSet": [
+                  {
+                    "MoveName": "shadowball",
+                    "MovePP": 15,
+                    "RaisedPPStages": 0
+                  },
+                  {
+                    "MoveName": "blizzard",
+                    "MovePP": 5,
+                    "RaisedPPStages": 0
+                  },
+                  {
+                    "MoveName": "icywind",
+                    "MovePP": 15,
+                    "RaisedPPStages": 0
+                  },
+                  {
+                    "MoveName": "icebeam",
+                    "MovePP": 10,
+                    "RaisedPPStages": 0
+                  }
+                ],
+                "ascension_profile": {
+                  "rarity": "legendary",
+                  "attunement": 0,
+                  "spentUpgradeCredits": 0,
+                  "ordinarySlots": [
+                    {
+                      "slotId": "prefix:0",
+                      "category": "prefix",
+                      "rank": 1,
+                      "affixId": "smoldering",
+                      "parameters": {},
+                      "rolledValue": 11,
+                      "definitionVersion": 1
+                    },
+                    {
+                      "slotId": "prefix:1",
+                      "category": "prefix",
+                      "rank": 1,
+                      "affixId": "type_focus",
+                      "parameters": {
+                        "type": "ice"
+                      },
+                      "rolledValue": 4,
+                      "definitionVersion": 1
+                    },
+                    {
+                      "slotId": "prefix:2",
+                      "category": "prefix",
+                      "rank": 1,
+                      "affixId": "super_effective_force",
+                      "parameters": {},
+                      "rolledValue": 10,
+                      "definitionVersion": 1
+                    },
+                    {
+                      "slotId": "suffix:0",
+                      "category": "suffix",
+                      "rank": 1,
+                      "affixId": "restorative",
+                      "parameters": {},
+                      "rolledValue": 10,
+                      "definitionVersion": 1
+                    },
+                    {
+                      "slotId": "suffix:1",
+                      "category": "suffix",
+                      "rank": 1,
+                      "affixId": "opening_guard",
+                      "parameters": {},
+                      "rolledValue": 8,
+                      "definitionVersion": 1
+                    }
+                  ]
+                }
+              },
+              {
+                "Species": "cobblemon:garchomp",
+                "Level": 100,
+                "UUID": [
+                  -16071576,
+                  108544362,
+                  -1643050411,
+                  2022739814
+                ],
+                "Nature": "cobblemon:lax",
+                "Ability": {
+                  "AbilityName": "sandveil",
+                  "AbilityIndex": 0
+                },
+                "IVs": {
+                  "HyperTrained": {},
+                  "Base": {
+                    "cobblemon:defence": 17,
+                    "cobblemon:hp": 16,
+                    "cobblemon:special_defence": 21,
+                    "cobblemon:special_attack": 11,
+                    "cobblemon:attack": 19,
+                    "cobblemon:speed": 20
+                  }
+                },
+                "EVs": {
+                  "cobblemon:defence": 0,
+                  "cobblemon:hp": 0,
+                  "cobblemon:special_defence": 0,
+                  "cobblemon:special_attack": 0,
+                  "cobblemon:attack": 0,
+                  "cobblemon:speed": 0
+                },
+                "MoveSet": [
+                  {
+                    "MoveName": "dragonrush",
+                    "MovePP": 10,
+                    "RaisedPPStages": 0
+                  },
+                  {
+                    "MoveName": "crunch",
+                    "MovePP": 15,
+                    "RaisedPPStages": 0
+                  },
+                  {
+                    "MoveName": "dragonclaw",
+                    "MovePP": 15,
+                    "RaisedPPStages": 0
+                  },
+                  {
+                    "MoveName": "earthquake",
+                    "MovePP": 10,
+                    "RaisedPPStages": 0
+                  }
+                ],
+                "ascension_profile": {
+                  "rarity": "common",
+                  "attunement": 0,
+                  "spentUpgradeCredits": 0,
+                  "ordinarySlots": [
+                    {
+                      "slotId": "prefix:0",
+                      "category": "prefix",
+                      "rank": 1,
+                      "affixId": "defiant_force",
+                      "parameters": {},
+                      "rolledValue": 8,
+                      "definitionVersion": 1
+                    }
+                  ]
+                }
+              },
+              {
+                "Species": "cobblemon:weavile",
+                "Level": 100,
+                "UUID": [
+                  -2068194473,
+                  1649886251,
+                  -1394917486,
+                  1928576764
+                ],
+                "Nature": "cobblemon:careful",
+                "Ability": {
+                  "AbilityName": "pressure",
+                  "AbilityIndex": 0
+                },
+                "IVs": {
+                  "HyperTrained": {},
+                  "Base": {
+                    "cobblemon:defence": 13,
+                    "cobblemon:hp": 11,
+                    "cobblemon:special_defence": 17,
+                    "cobblemon:special_attack": 0,
+                    "cobblemon:attack": 17,
+                    "cobblemon:speed": 8
+                  }
+                },
+                "EVs": {
+                  "cobblemon:defence": 0,
+                  "cobblemon:hp": 0,
+                  "cobblemon:special_defence": 0,
+                  "cobblemon:special_attack": 0,
+                  "cobblemon:attack": 0,
+                  "cobblemon:speed": 0
+                },
+                "MoveSet": [
+                  {
+                    "MoveName": "iceshard",
+                    "MovePP": 30,
+                    "RaisedPPStages": 0
+                  },
+                  {
+                    "MoveName": "nightslash",
+                    "MovePP": 15,
+                    "RaisedPPStages": 0
+                  },
+                  {
+                    "MoveName": "throatchop",
+                    "MovePP": 15,
+                    "RaisedPPStages": 0
+                  },
+                  {
+                    "MoveName": "iciclecrash",
+                    "MovePP": 10,
+                    "RaisedPPStages": 0
+                  }
+                ],
+                "ascension_profile": {
+                  "rarity": "common",
+                  "attunement": 0,
+                  "spentUpgradeCredits": 0,
+                  "ordinarySlots": [
+                    {
+                      "slotId": "prefix:0",
+                      "category": "prefix",
+                      "rank": 1,
+                      "affixId": "healthy_force",
+                      "parameters": {},
+                      "rolledValue": 5,
+                      "definitionVersion": 1
+                    }
+                  ]
+                }
+              },
+              {
+                "Species": "cobblemon:tyranitar",
+                "Level": 100,
+                "UUID": [
+                  1924492705,
+                  1951416468,
+                  -1799752931,
+                  -1202229315
+                ],
+                "Nature": "cobblemon:bold",
+                "Ability": {
+                  "AbilityName": "sandstream",
+                  "AbilityIndex": 0
+                },
+                "IVs": {
+                  "HyperTrained": {},
+                  "Base": {
+                    "cobblemon:defence": 7,
+                    "cobblemon:hp": 29,
+                    "cobblemon:special_defence": 14,
+                    "cobblemon:special_attack": 28,
+                    "cobblemon:attack": 26,
+                    "cobblemon:speed": 11
+                  }
+                },
+                "EVs": {
+                  "cobblemon:defence": 0,
+                  "cobblemon:hp": 0,
+                  "cobblemon:special_defence": 0,
+                  "cobblemon:special_attack": 0,
+                  "cobblemon:attack": 0,
+                  "cobblemon:speed": 0
+                },
+                "MoveSet": [
+                  {
+                    "MoveName": "stoneedge",
+                    "MovePP": 5,
+                    "RaisedPPStages": 0
+                  },
+                  {
+                    "MoveName": "crunch",
+                    "MovePP": 15,
+                    "RaisedPPStages": 0
+                  },
+                  {
+                    "MoveName": "earthquake",
+                    "MovePP": 10,
+                    "RaisedPPStages": 0
+                  },
+                  {
+                    "MoveName": "icefang",
+                    "MovePP": 15,
+                    "RaisedPPStages": 0
+                  }
+                ],
+                "ascension_profile": {
+                  "rarity": "common",
+                  "attunement": 0,
+                  "spentUpgradeCredits": 0,
+                  "ordinarySlots": [
+                    {
+                      "slotId": "prefix:0",
+                      "category": "prefix",
+                      "rank": 1,
+                      "affixId": "healthy_force",
+                      "parameters": {},
+                      "rolledValue": 4,
+                      "definitionVersion": 1
+                    }
+                  ]
+                }
+              },
+              {
+                "Species": "cobblemon:sylveon",
+                "Level": 100,
+                "UUID": [
+                  896936490,
+                  -316585479,
+                  -2104985008,
+                  -1813817841
+                ],
+                "Nature": "cobblemon:bold",
+                "Ability": {
+                  "AbilityName": "cutecharm",
+                  "AbilityIndex": 0
+                },
+                "IVs": {
+                  "HyperTrained": {},
+                  "Base": {
+                    "cobblemon:defence": 18,
+                    "cobblemon:hp": 25,
+                    "cobblemon:special_defence": 15,
+                    "cobblemon:special_attack": 0,
+                    "cobblemon:attack": 0,
+                    "cobblemon:speed": 23
+                  }
+                },
+                "EVs": {
+                  "cobblemon:defence": 0,
+                  "cobblemon:hp": 0,
+                  "cobblemon:special_defence": 0,
+                  "cobblemon:special_attack": 0,
+                  "cobblemon:attack": 0,
+                  "cobblemon:speed": 0
+                },
+                "MoveSet": [
+                  {
+                    "MoveName": "drainingkiss",
+                    "MovePP": 10,
+                    "RaisedPPStages": 0
+                  },
+                  {
+                    "MoveName": "moonblast",
+                    "MovePP": 15,
+                    "RaisedPPStages": 0
+                  },
+                  {
+                    "MoveName": "psychic",
+                    "MovePP": 10,
+                    "RaisedPPStages": 0
+                  },
+                  {
+                    "MoveName": "shadowball",
+                    "MovePP": 15,
+                    "RaisedPPStages": 0
+                  }
+                ],
+                "ascension_profile": {
+                  "rarity": "common",
+                  "attunement": 0,
+                  "spentUpgradeCredits": 0,
+                  "ordinarySlots": [
+                    {
+                      "slotId": "prefix:0",
+                      "category": "prefix",
+                      "rank": 1,
+                      "affixId": "healthy_force",
+                      "parameters": {},
+                      "rolledValue": 4,
+                      "definitionVersion": 1
+                    }
+                  ]
+                }
+              }
+            ]
+          },
+          "native_audit": {
+            "packets": 19,
+            "moves": 17,
+            "switches": 0,
+            "confirmed_switches": 0,
+            "exhausted_pp_avoided": 7
+          },
+          "combat_merit": 100,
+          "qualified": true
+        }
+      ],
+      "samples": [
+        {
+          "event": "6a0f0f9d-00cb-4f5f-a02c-d86e541c9bd5",
+          "fingerprint": "bd931d5f1365c46b5957eed8bbbd8d8f1ba9f632252c1a66cc20a8f9de97eb15",
+          "phase": "ACTIVE",
+          "recoveries": 0,
+          "roster": [
+            "2b343602-dce7-3a69-9db1-6eacae04bd04",
+            "7c20e736-34a4-3172-ae33-d73932b958b9",
+            "856d00cc-4c68-36cf-b3b4-c96a87d0ce55",
+            "b3457973-b96e-356b-b65b-41f06b58a803",
+            "d786f3f1-0dcc-30ae-9b55-eb773f0cdb64"
+          ],
+          "remaining_ms": 900000,
+          "max_units": 40000000,
+          "current_units": 40000000,
+          "damage_units": {},
+          "test_mode": true,
+          "journal_sequence": 21622
+        },
+        {
+          "event": "6a0f0f9d-00cb-4f5f-a02c-d86e541c9bd5",
+          "fingerprint": "bd931d5f1365c46b5957eed8bbbd8d8f1ba9f632252c1a66cc20a8f9de97eb15",
+          "phase": "ACTIVE",
+          "recoveries": 0,
+          "roster": [
+            "2b343602-dce7-3a69-9db1-6eacae04bd04",
+            "7c20e736-34a4-3172-ae33-d73932b958b9",
+            "856d00cc-4c68-36cf-b3b4-c96a87d0ce55",
+            "b3457973-b96e-356b-b65b-41f06b58a803",
+            "d786f3f1-0dcc-30ae-9b55-eb773f0cdb64"
+          ],
+          "remaining_ms": 893901,
+          "max_units": 40000000,
+          "current_units": 39617000,
+          "damage_units": {
+            "d786f3f1-0dcc-30ae-9b55-eb773f0cdb64": 127000,
+            "b3457973-b96e-356b-b65b-41f06b58a803": 163000,
+            "2b343602-dce7-3a69-9db1-6eacae04bd04": 93000
+          },
+          "test_mode": true,
+          "journal_sequence": 21625
+        },
+        {
+          "event": "6a0f0f9d-00cb-4f5f-a02c-d86e541c9bd5",
+          "fingerprint": "bd931d5f1365c46b5957eed8bbbd8d8f1ba9f632252c1a66cc20a8f9de97eb15",
+          "phase": "ACTIVE",
+          "recoveries": 0,
+          "roster": [
+            "2b343602-dce7-3a69-9db1-6eacae04bd04",
+            "7c20e736-34a4-3172-ae33-d73932b958b9",
+            "856d00cc-4c68-36cf-b3b4-c96a87d0ce55",
+            "b3457973-b96e-356b-b65b-41f06b58a803",
+            "d786f3f1-0dcc-30ae-9b55-eb773f0cdb64"
+          ],
+          "remaining_ms": 889900,
+          "max_units": 40000000,
+          "current_units": 39584000,
+          "damage_units": {
+            "b3457973-b96e-356b-b65b-41f06b58a803": 163000,
+            "d786f3f1-0dcc-30ae-9b55-eb773f0cdb64": 127000,
+            "2b343602-dce7-3a69-9db1-6eacae04bd04": 93000,
+            "7c20e736-34a4-3172-ae33-d73932b958b9": 33000
+          },
+          "test_mode": true,
+          "journal_sequence": 21627
+        },
+        {
+          "event": "6a0f0f9d-00cb-4f5f-a02c-d86e541c9bd5",
+          "fingerprint": "bd931d5f1365c46b5957eed8bbbd8d8f1ba9f632252c1a66cc20a8f9de97eb15",
+          "phase": "ACTIVE",
+          "recoveries": 0,
+          "roster": [
+            "2b343602-dce7-3a69-9db1-6eacae04bd04",
+            "7c20e736-34a4-3172-ae33-d73932b958b9",
+            "856d00cc-4c68-36cf-b3b4-c96a87d0ce55",
+            "b3457973-b96e-356b-b65b-41f06b58a803",
+            "d786f3f1-0dcc-30ae-9b55-eb773f0cdb64"
+          ],
+          "remaining_ms": 883850,
+          "max_units": 40000000,
+          "current_units": 39393000,
+          "damage_units": {
+            "b3457973-b96e-356b-b65b-41f06b58a803": 163000,
+            "d786f3f1-0dcc-30ae-9b55-eb773f0cdb64": 225000,
+            "2b343602-dce7-3a69-9db1-6eacae04bd04": 186000,
+            "7c20e736-34a4-3172-ae33-d73932b958b9": 33000
+          },
+          "test_mode": true,
+          "journal_sequence": 21630
+        },
+        {
+          "event": "6a0f0f9d-00cb-4f5f-a02c-d86e541c9bd5",
+          "fingerprint": "bd931d5f1365c46b5957eed8bbbd8d8f1ba9f632252c1a66cc20a8f9de97eb15",
+          "phase": "ACTIVE",
+          "recoveries": 0,
+          "roster": [
+            "2b343602-dce7-3a69-9db1-6eacae04bd04",
+            "7c20e736-34a4-3172-ae33-d73932b958b9",
+            "856d00cc-4c68-36cf-b3b4-c96a87d0ce55",
+            "b3457973-b96e-356b-b65b-41f06b58a803",
+            "d786f3f1-0dcc-30ae-9b55-eb773f0cdb64"
+          ],
+          "remaining_ms": 879801,
+          "max_units": 40000000,
+          "current_units": 39249000,
+          "damage_units": {
+            "d786f3f1-0dcc-30ae-9b55-eb773f0cdb64": 225000,
+            "2b343602-dce7-3a69-9db1-6eacae04bd04": 186000,
+            "856d00cc-4c68-36cf-b3b4-c96a87d0ce55": 33000,
+            "b3457973-b96e-356b-b65b-41f06b58a803": 274000,
+            "7c20e736-34a4-3172-ae33-d73932b958b9": 33000
+          },
+          "test_mode": true,
+          "journal_sequence": 21632
+        },
+        {
+          "event": "6a0f0f9d-00cb-4f5f-a02c-d86e541c9bd5",
+          "fingerprint": "bd931d5f1365c46b5957eed8bbbd8d8f1ba9f632252c1a66cc20a8f9de97eb15",
+          "phase": "ACTIVE",
+          "recoveries": 0,
+          "roster": [
+            "2b343602-dce7-3a69-9db1-6eacae04bd04",
+            "7c20e736-34a4-3172-ae33-d73932b958b9",
+            "856d00cc-4c68-36cf-b3b4-c96a87d0ce55",
+            "b3457973-b96e-356b-b65b-41f06b58a803",
+            "d786f3f1-0dcc-30ae-9b55-eb773f0cdb64"
+          ],
+          "remaining_ms": 873750,
+          "max_units": 40000000,
+          "current_units": 39185000,
+          "damage_units": {
+            "d786f3f1-0dcc-30ae-9b55-eb773f0cdb64": 289000,
+            "2b343602-dce7-3a69-9db1-6eacae04bd04": 186000,
+            "856d00cc-4c68-36cf-b3b4-c96a87d0ce55": 33000,
+            "b3457973-b96e-356b-b65b-41f06b58a803": 274000,
+            "7c20e736-34a4-3172-ae33-d73932b958b9": 33000
+          },
+          "test_mode": true,
+          "journal_sequence": 21635
+        },
+        {
+          "event": "6a0f0f9d-00cb-4f5f-a02c-d86e541c9bd5",
+          "fingerprint": "bd931d5f1365c46b5957eed8bbbd8d8f1ba9f632252c1a66cc20a8f9de97eb15",
+          "phase": "ACTIVE",
+          "recoveries": 0,
+          "roster": [
+            "2b343602-dce7-3a69-9db1-6eacae04bd04",
+            "7c20e736-34a4-3172-ae33-d73932b958b9",
+            "856d00cc-4c68-36cf-b3b4-c96a87d0ce55",
+            "b3457973-b96e-356b-b65b-41f06b58a803",
+            "d786f3f1-0dcc-30ae-9b55-eb773f0cdb64"
+          ],
+          "remaining_ms": 869701,
+          "max_units": 40000000,
+          "current_units": 38864000,
+          "damage_units": {
+            "d786f3f1-0dcc-30ae-9b55-eb773f0cdb64": 364000,
+            "2b343602-dce7-3a69-9db1-6eacae04bd04": 276000,
+            "856d00cc-4c68-36cf-b3b4-c96a87d0ce55": 59000,
+            "b3457973-b96e-356b-b65b-41f06b58a803": 393000,
+            "7c20e736-34a4-3172-ae33-d73932b958b9": 44000
+          },
+          "test_mode": true,
+          "journal_sequence": 21637
+        },
+        {
+          "event": "6a0f0f9d-00cb-4f5f-a02c-d86e541c9bd5",
+          "fingerprint": "bd931d5f1365c46b5957eed8bbbd8d8f1ba9f632252c1a66cc20a8f9de97eb15",
+          "phase": "ACTIVE",
+          "recoveries": 0,
+          "roster": [
+            "2b343602-dce7-3a69-9db1-6eacae04bd04",
+            "7c20e736-34a4-3172-ae33-d73932b958b9",
+            "856d00cc-4c68-36cf-b3b4-c96a87d0ce55",
+            "b3457973-b96e-356b-b65b-41f06b58a803",
+            "d786f3f1-0dcc-30ae-9b55-eb773f0cdb64"
+          ],
+          "remaining_ms": 863650,
+          "max_units": 40000000,
+          "current_units": 38864000,
+          "damage_units": {
+            "d786f3f1-0dcc-30ae-9b55-eb773f0cdb64": 364000,
+            "2b343602-dce7-3a69-9db1-6eacae04bd04": 276000,
+            "856d00cc-4c68-36cf-b3b4-c96a87d0ce55": 59000,
+            "b3457973-b96e-356b-b65b-41f06b58a803": 393000,
+            "7c20e736-34a4-3172-ae33-d73932b958b9": 44000
+          },
+          "test_mode": true,
+          "journal_sequence": 21640
+        },
+        {
+          "event": "6a0f0f9d-00cb-4f5f-a02c-d86e541c9bd5",
+          "fingerprint": "bd931d5f1365c46b5957eed8bbbd8d8f1ba9f632252c1a66cc20a8f9de97eb15",
+          "phase": "ACTIVE",
+          "recoveries": 0,
+          "roster": [
+            "2b343602-dce7-3a69-9db1-6eacae04bd04",
+            "7c20e736-34a4-3172-ae33-d73932b958b9",
+            "856d00cc-4c68-36cf-b3b4-c96a87d0ce55",
+            "b3457973-b96e-356b-b65b-41f06b58a803",
+            "d786f3f1-0dcc-30ae-9b55-eb773f0cdb64"
+          ],
+          "remaining_ms": 859601,
+          "max_units": 40000000,
+          "current_units": 38627000,
+          "damage_units": {
+            "d786f3f1-0dcc-30ae-9b55-eb773f0cdb64": 428000,
+            "2b343602-dce7-3a69-9db1-6eacae04bd04": 371000,
+            "856d00cc-4c68-36cf-b3b4-c96a87d0ce55": 59000,
+            "b3457973-b96e-356b-b65b-41f06b58a803": 471000,
+            "7c20e736-34a4-3172-ae33-d73932b958b9": 44000
+          },
+          "test_mode": true,
+          "journal_sequence": 21642
+        },
+        {
+          "event": "6a0f0f9d-00cb-4f5f-a02c-d86e541c9bd5",
+          "fingerprint": "bd931d5f1365c46b5957eed8bbbd8d8f1ba9f632252c1a66cc20a8f9de97eb15",
+          "phase": "ACTIVE",
+          "recoveries": 0,
+          "roster": [
+            "2b343602-dce7-3a69-9db1-6eacae04bd04",
+            "7c20e736-34a4-3172-ae33-d73932b958b9",
+            "856d00cc-4c68-36cf-b3b4-c96a87d0ce55",
+            "b3457973-b96e-356b-b65b-41f06b58a803",
+            "d786f3f1-0dcc-30ae-9b55-eb773f0cdb64"
+          ],
+          "remaining_ms": 853551,
+          "max_units": 40000000,
+          "current_units": 38533000,
+          "damage_units": {
+            "d786f3f1-0dcc-30ae-9b55-eb773f0cdb64": 478000,
+            "2b343602-dce7-3a69-9db1-6eacae04bd04": 371000,
+            "856d00cc-4c68-36cf-b3b4-c96a87d0ce55": 73000,
+            "b3457973-b96e-356b-b65b-41f06b58a803": 471000,
+            "7c20e736-34a4-3172-ae33-d73932b958b9": 74000
+          },
+          "test_mode": true,
+          "journal_sequence": 21645
+        },
+        {
+          "event": "6a0f0f9d-00cb-4f5f-a02c-d86e541c9bd5",
+          "fingerprint": "bd931d5f1365c46b5957eed8bbbd8d8f1ba9f632252c1a66cc20a8f9de97eb15",
+          "phase": "ACTIVE",
+          "recoveries": 0,
+          "roster": [
+            "2b343602-dce7-3a69-9db1-6eacae04bd04",
+            "7c20e736-34a4-3172-ae33-d73932b958b9",
+            "856d00cc-4c68-36cf-b3b4-c96a87d0ce55",
+            "b3457973-b96e-356b-b65b-41f06b58a803",
+            "d786f3f1-0dcc-30ae-9b55-eb773f0cdb64"
+          ],
+          "remaining_ms": 847551,
+          "max_units": 40000000,
+          "current_units": 38455000,
+          "damage_units": {
+            "d786f3f1-0dcc-30ae-9b55-eb773f0cdb64": 478000,
+            "2b343602-dce7-3a69-9db1-6eacae04bd04": 371000,
+            "856d00cc-4c68-36cf-b3b4-c96a87d0ce55": 73000,
+            "b3457973-b96e-356b-b65b-41f06b58a803": 549000,
+            "7c20e736-34a4-3172-ae33-d73932b958b9": 74000
+          },
+          "test_mode": true,
+          "journal_sequence": 21648
+        },
+        {
+          "event": "6a0f0f9d-00cb-4f5f-a02c-d86e541c9bd5",
+          "fingerprint": "bd931d5f1365c46b5957eed8bbbd8d8f1ba9f632252c1a66cc20a8f9de97eb15",
+          "phase": "ACTIVE",
+          "recoveries": 0,
+          "roster": [
+            "2b343602-dce7-3a69-9db1-6eacae04bd04",
+            "7c20e736-34a4-3172-ae33-d73932b958b9",
+            "856d00cc-4c68-36cf-b3b4-c96a87d0ce55",
+            "b3457973-b96e-356b-b65b-41f06b58a803",
+            "d786f3f1-0dcc-30ae-9b55-eb773f0cdb64"
+          ],
+          "remaining_ms": 843500,
+          "max_units": 40000000,
+          "current_units": 38177000,
+          "damage_units": {
+            "d786f3f1-0dcc-30ae-9b55-eb773f0cdb64": 538000,
+            "2b343602-dce7-3a69-9db1-6eacae04bd04": 517000,
+            "856d00cc-4c68-36cf-b3b4-c96a87d0ce55": 73000,
+            "b3457973-b96e-356b-b65b-41f06b58a803": 621000,
+            "7c20e736-34a4-3172-ae33-d73932b958b9": 74000
+          },
+          "test_mode": true,
+          "journal_sequence": 21650
+        },
+        {
+          "event": "6a0f0f9d-00cb-4f5f-a02c-d86e541c9bd5",
+          "fingerprint": "bd931d5f1365c46b5957eed8bbbd8d8f1ba9f632252c1a66cc20a8f9de97eb15",
+          "phase": "ACTIVE",
+          "recoveries": 0,
+          "roster": [
+            "2b343602-dce7-3a69-9db1-6eacae04bd04",
+            "7c20e736-34a4-3172-ae33-d73932b958b9",
+            "856d00cc-4c68-36cf-b3b4-c96a87d0ce55",
+            "b3457973-b96e-356b-b65b-41f06b58a803",
+            "d786f3f1-0dcc-30ae-9b55-eb773f0cdb64"
+          ],
+          "remaining_ms": 837451,
+          "max_units": 40000000,
+          "current_units": 38086000,
+          "damage_units": {
+            "d786f3f1-0dcc-30ae-9b55-eb773f0cdb64": 538000,
+            "2b343602-dce7-3a69-9db1-6eacae04bd04": 517000,
+            "856d00cc-4c68-36cf-b3b4-c96a87d0ce55": 73000,
+            "b3457973-b96e-356b-b65b-41f06b58a803": 691000,
+            "7c20e736-34a4-3172-ae33-d73932b958b9": 95000
+          },
+          "test_mode": true,
+          "journal_sequence": 21653
+        },
+        {
+          "event": "6a0f0f9d-00cb-4f5f-a02c-d86e541c9bd5",
+          "fingerprint": "bd931d5f1365c46b5957eed8bbbd8d8f1ba9f632252c1a66cc20a8f9de97eb15",
+          "phase": "ACTIVE",
+          "recoveries": 0,
+          "roster": [
+            "2b343602-dce7-3a69-9db1-6eacae04bd04",
+            "7c20e736-34a4-3172-ae33-d73932b958b9",
+            "856d00cc-4c68-36cf-b3b4-c96a87d0ce55",
+            "b3457973-b96e-356b-b65b-41f06b58a803",
+            "d786f3f1-0dcc-30ae-9b55-eb773f0cdb64"
+          ],
+          "remaining_ms": 833451,
+          "max_units": 40000000,
+          "current_units": 37810000,
+          "damage_units": {
+            "d786f3f1-0dcc-30ae-9b55-eb773f0cdb64": 590000,
+            "2b343602-dce7-3a69-9db1-6eacae04bd04": 741000,
+            "856d00cc-4c68-36cf-b3b4-c96a87d0ce55": 73000,
+            "b3457973-b96e-356b-b65b-41f06b58a803": 691000,
+            "7c20e736-34a4-3172-ae33-d73932b958b9": 95000
+          },
+          "test_mode": true,
+          "journal_sequence": 21655
+        },
+        {
+          "event": "6a0f0f9d-00cb-4f5f-a02c-d86e541c9bd5",
+          "fingerprint": "bd931d5f1365c46b5957eed8bbbd8d8f1ba9f632252c1a66cc20a8f9de97eb15",
+          "phase": "ACTIVE",
+          "recoveries": 0,
+          "roster": [
+            "2b343602-dce7-3a69-9db1-6eacae04bd04",
+            "7c20e736-34a4-3172-ae33-d73932b958b9",
+            "856d00cc-4c68-36cf-b3b4-c96a87d0ce55",
+            "b3457973-b96e-356b-b65b-41f06b58a803",
+            "d786f3f1-0dcc-30ae-9b55-eb773f0cdb64"
+          ],
+          "remaining_ms": 827350,
+          "max_units": 40000000,
+          "current_units": 37456000,
+          "damage_units": {
+            "d786f3f1-0dcc-30ae-9b55-eb773f0cdb64": 644000,
+            "2b343602-dce7-3a69-9db1-6eacae04bd04": 957000,
+            "856d00cc-4c68-36cf-b3b4-c96a87d0ce55": 73000,
+            "b3457973-b96e-356b-b65b-41f06b58a803": 763000,
+            "7c20e736-34a4-3172-ae33-d73932b958b9": 107000
+          },
+          "test_mode": true,
+          "journal_sequence": 21658
+        },
+        {
+          "event": "6a0f0f9d-00cb-4f5f-a02c-d86e541c9bd5",
+          "fingerprint": "bd931d5f1365c46b5957eed8bbbd8d8f1ba9f632252c1a66cc20a8f9de97eb15",
+          "phase": "ACTIVE",
+          "recoveries": 0,
+          "roster": [
+            "2b343602-dce7-3a69-9db1-6eacae04bd04",
+            "7c20e736-34a4-3172-ae33-d73932b958b9",
+            "856d00cc-4c68-36cf-b3b4-c96a87d0ce55",
+            "b3457973-b96e-356b-b65b-41f06b58a803",
+            "d786f3f1-0dcc-30ae-9b55-eb773f0cdb64"
+          ],
+          "remaining_ms": 823299,
+          "max_units": 40000000,
+          "current_units": 37383000,
+          "damage_units": {
+            "d786f3f1-0dcc-30ae-9b55-eb773f0cdb64": 644000,
+            "2b343602-dce7-3a69-9db1-6eacae04bd04": 957000,
+            "856d00cc-4c68-36cf-b3b4-c96a87d0ce55": 73000,
+            "b3457973-b96e-356b-b65b-41f06b58a803": 836000,
+            "7c20e736-34a4-3172-ae33-d73932b958b9": 107000
+          },
+          "test_mode": true,
+          "journal_sequence": 21660
+        },
+        {
+          "event": "6a0f0f9d-00cb-4f5f-a02c-d86e541c9bd5",
+          "fingerprint": "bd931d5f1365c46b5957eed8bbbd8d8f1ba9f632252c1a66cc20a8f9de97eb15",
+          "phase": "ACTIVE",
+          "recoveries": 0,
+          "roster": [
+            "2b343602-dce7-3a69-9db1-6eacae04bd04",
+            "7c20e736-34a4-3172-ae33-d73932b958b9",
+            "856d00cc-4c68-36cf-b3b4-c96a87d0ce55",
+            "b3457973-b96e-356b-b65b-41f06b58a803",
+            "d786f3f1-0dcc-30ae-9b55-eb773f0cdb64"
+          ],
+          "remaining_ms": 817251,
+          "max_units": 40000000,
+          "current_units": 37321000,
+          "damage_units": {
+            "d786f3f1-0dcc-30ae-9b55-eb773f0cdb64": 694000,
+            "2b343602-dce7-3a69-9db1-6eacae04bd04": 957000,
+            "856d00cc-4c68-36cf-b3b4-c96a87d0ce55": 73000,
+            "b3457973-b96e-356b-b65b-41f06b58a803": 836000,
+            "7c20e736-34a4-3172-ae33-d73932b958b9": 119000
+          },
+          "test_mode": true,
+          "journal_sequence": 21663
+        },
+        {
+          "event": "6a0f0f9d-00cb-4f5f-a02c-d86e541c9bd5",
+          "fingerprint": "bd931d5f1365c46b5957eed8bbbd8d8f1ba9f632252c1a66cc20a8f9de97eb15",
+          "phase": "ACTIVE",
+          "recoveries": 0,
+          "roster": [
+            "2b343602-dce7-3a69-9db1-6eacae04bd04",
+            "7c20e736-34a4-3172-ae33-d73932b958b9",
+            "856d00cc-4c68-36cf-b3b4-c96a87d0ce55",
+            "b3457973-b96e-356b-b65b-41f06b58a803",
+            "d786f3f1-0dcc-30ae-9b55-eb773f0cdb64"
+          ],
+          "remaining_ms": 813201,
+          "max_units": 40000000,
+          "current_units": 37213000,
+          "damage_units": {
+            "d786f3f1-0dcc-30ae-9b55-eb773f0cdb64": 694000,
+            "2b343602-dce7-3a69-9db1-6eacae04bd04": 995000,
+            "856d00cc-4c68-36cf-b3b4-c96a87d0ce55": 73000,
+            "b3457973-b96e-356b-b65b-41f06b58a803": 906000,
+            "7c20e736-34a4-3172-ae33-d73932b958b9": 119000
+          },
+          "test_mode": true,
+          "journal_sequence": 21665
+        },
+        {
+          "event": "6a0f0f9d-00cb-4f5f-a02c-d86e541c9bd5",
+          "fingerprint": "bd931d5f1365c46b5957eed8bbbd8d8f1ba9f632252c1a66cc20a8f9de97eb15",
+          "phase": "ACTIVE",
+          "recoveries": 0,
+          "roster": [
+            "2b343602-dce7-3a69-9db1-6eacae04bd04",
+            "7c20e736-34a4-3172-ae33-d73932b958b9",
+            "856d00cc-4c68-36cf-b3b4-c96a87d0ce55",
+            "b3457973-b96e-356b-b65b-41f06b58a803",
+            "d786f3f1-0dcc-30ae-9b55-eb773f0cdb64"
+          ],
+          "remaining_ms": 807101,
+          "max_units": 40000000,
+          "current_units": 37107000,
+          "damage_units": {
+            "d786f3f1-0dcc-30ae-9b55-eb773f0cdb64": 750000,
+            "2b343602-dce7-3a69-9db1-6eacae04bd04": 995000,
+            "856d00cc-4c68-36cf-b3b4-c96a87d0ce55": 123000,
+            "b3457973-b96e-356b-b65b-41f06b58a803": 906000,
+            "7c20e736-34a4-3172-ae33-d73932b958b9": 119000
+          },
+          "test_mode": true,
+          "journal_sequence": 21668
+        },
+        {
+          "event": "6a0f0f9d-00cb-4f5f-a02c-d86e541c9bd5",
+          "fingerprint": "bd931d5f1365c46b5957eed8bbbd8d8f1ba9f632252c1a66cc20a8f9de97eb15",
+          "phase": "ACTIVE",
+          "recoveries": 0,
+          "roster": [
+            "2b343602-dce7-3a69-9db1-6eacae04bd04",
+            "7c20e736-34a4-3172-ae33-d73932b958b9",
+            "856d00cc-4c68-36cf-b3b4-c96a87d0ce55",
+            "b3457973-b96e-356b-b65b-41f06b58a803",
+            "d786f3f1-0dcc-30ae-9b55-eb773f0cdb64"
+          ],
+          "remaining_ms": 803100,
+          "max_units": 40000000,
+          "current_units": 37107000,
+          "damage_units": {
+            "d786f3f1-0dcc-30ae-9b55-eb773f0cdb64": 750000,
+            "2b343602-dce7-3a69-9db1-6eacae04bd04": 995000,
+            "856d00cc-4c68-36cf-b3b4-c96a87d0ce55": 123000,
+            "b3457973-b96e-356b-b65b-41f06b58a803": 906000,
+            "7c20e736-34a4-3172-ae33-d73932b958b9": 119000
+          },
+          "test_mode": true,
+          "journal_sequence": 21670
+        },
+        {
+          "event": "6a0f0f9d-00cb-4f5f-a02c-d86e541c9bd5",
+          "fingerprint": "bd931d5f1365c46b5957eed8bbbd8d8f1ba9f632252c1a66cc20a8f9de97eb15",
+          "phase": "ACTIVE",
+          "recoveries": 0,
+          "roster": [
+            "2b343602-dce7-3a69-9db1-6eacae04bd04",
+            "7c20e736-34a4-3172-ae33-d73932b958b9",
+            "856d00cc-4c68-36cf-b3b4-c96a87d0ce55",
+            "b3457973-b96e-356b-b65b-41f06b58a803",
+            "d786f3f1-0dcc-30ae-9b55-eb773f0cdb64"
+          ],
+          "remaining_ms": 796950,
+          "max_units": 40000000,
+          "current_units": 37107000,
+          "damage_units": {
+            "d786f3f1-0dcc-30ae-9b55-eb773f0cdb64": 750000,
+            "2b343602-dce7-3a69-9db1-6eacae04bd04": 995000,
+            "856d00cc-4c68-36cf-b3b4-c96a87d0ce55": 123000,
+            "b3457973-b96e-356b-b65b-41f06b58a803": 906000,
+            "7c20e736-34a4-3172-ae33-d73932b958b9": 119000
+          },
+          "test_mode": true,
+          "journal_sequence": 21673
+        },
+        {
+          "event": "6a0f0f9d-00cb-4f5f-a02c-d86e541c9bd5",
+          "fingerprint": "bd931d5f1365c46b5957eed8bbbd8d8f1ba9f632252c1a66cc20a8f9de97eb15",
+          "phase": "ACTIVE",
+          "recoveries": 0,
+          "roster": [
+            "2b343602-dce7-3a69-9db1-6eacae04bd04",
+            "7c20e736-34a4-3172-ae33-d73932b958b9",
+            "856d00cc-4c68-36cf-b3b4-c96a87d0ce55",
+            "b3457973-b96e-356b-b65b-41f06b58a803",
+            "d786f3f1-0dcc-30ae-9b55-eb773f0cdb64"
+          ],
+          "remaining_ms": 790901,
+          "max_units": 40000000,
+          "current_units": 36988000,
+          "damage_units": {
+            "d786f3f1-0dcc-30ae-9b55-eb773f0cdb64": 869000,
+            "2b343602-dce7-3a69-9db1-6eacae04bd04": 995000,
+            "856d00cc-4c68-36cf-b3b4-c96a87d0ce55": 123000,
+            "b3457973-b96e-356b-b65b-41f06b58a803": 906000,
+            "7c20e736-34a4-3172-ae33-d73932b958b9": 119000
+          },
+          "test_mode": true,
+          "journal_sequence": 21676
+        },
+        {
+          "event": "6a0f0f9d-00cb-4f5f-a02c-d86e541c9bd5",
+          "fingerprint": "bd931d5f1365c46b5957eed8bbbd8d8f1ba9f632252c1a66cc20a8f9de97eb15",
+          "phase": "ACTIVE",
+          "recoveries": 0,
+          "roster": [
+            "2b343602-dce7-3a69-9db1-6eacae04bd04",
+            "7c20e736-34a4-3172-ae33-d73932b958b9",
+            "856d00cc-4c68-36cf-b3b4-c96a87d0ce55",
+            "b3457973-b96e-356b-b65b-41f06b58a803",
+            "d786f3f1-0dcc-30ae-9b55-eb773f0cdb64"
+          ],
+          "remaining_ms": 786901,
+          "max_units": 40000000,
+          "current_units": 36904000,
+          "damage_units": {
+            "d786f3f1-0dcc-30ae-9b55-eb773f0cdb64": 869000,
+            "2b343602-dce7-3a69-9db1-6eacae04bd04": 1079000,
+            "856d00cc-4c68-36cf-b3b4-c96a87d0ce55": 123000,
+            "b3457973-b96e-356b-b65b-41f06b58a803": 906000,
+            "7c20e736-34a4-3172-ae33-d73932b958b9": 119000
+          },
+          "test_mode": true,
+          "journal_sequence": 21678
+        },
+        {
+          "event": "6a0f0f9d-00cb-4f5f-a02c-d86e541c9bd5",
+          "fingerprint": "bd931d5f1365c46b5957eed8bbbd8d8f1ba9f632252c1a66cc20a8f9de97eb15",
+          "phase": "ACTIVE",
+          "recoveries": 0,
+          "roster": [
+            "2b343602-dce7-3a69-9db1-6eacae04bd04",
+            "7c20e736-34a4-3172-ae33-d73932b958b9",
+            "856d00cc-4c68-36cf-b3b4-c96a87d0ce55",
+            "b3457973-b96e-356b-b65b-41f06b58a803",
+            "d786f3f1-0dcc-30ae-9b55-eb773f0cdb64"
+          ],
+          "remaining_ms": 780900,
+          "max_units": 40000000,
+          "current_units": 36562000,
+          "damage_units": {
+            "d786f3f1-0dcc-30ae-9b55-eb773f0cdb64": 988000,
+            "2b343602-dce7-3a69-9db1-6eacae04bd04": 1163000,
+            "856d00cc-4c68-36cf-b3b4-c96a87d0ce55": 157000,
+            "b3457973-b96e-356b-b65b-41f06b58a803": 1011000,
+            "7c20e736-34a4-3172-ae33-d73932b958b9": 119000
+          },
+          "test_mode": true,
+          "journal_sequence": 21681
+        },
+        {
+          "event": "6a0f0f9d-00cb-4f5f-a02c-d86e541c9bd5",
+          "fingerprint": "bd931d5f1365c46b5957eed8bbbd8d8f1ba9f632252c1a66cc20a8f9de97eb15",
+          "phase": "ACTIVE",
+          "recoveries": 0,
+          "roster": [
+            "2b343602-dce7-3a69-9db1-6eacae04bd04",
+            "7c20e736-34a4-3172-ae33-d73932b958b9",
+            "856d00cc-4c68-36cf-b3b4-c96a87d0ce55",
+            "b3457973-b96e-356b-b65b-41f06b58a803",
+            "d786f3f1-0dcc-30ae-9b55-eb773f0cdb64"
+          ],
+          "remaining_ms": 776801,
+          "max_units": 40000000,
+          "current_units": 36562000,
+          "damage_units": {
+            "d786f3f1-0dcc-30ae-9b55-eb773f0cdb64": 988000,
+            "2b343602-dce7-3a69-9db1-6eacae04bd04": 1163000,
+            "856d00cc-4c68-36cf-b3b4-c96a87d0ce55": 157000,
+            "b3457973-b96e-356b-b65b-41f06b58a803": 1011000,
+            "7c20e736-34a4-3172-ae33-d73932b958b9": 119000
+          },
+          "test_mode": true,
+          "journal_sequence": 21683
+        },
+        {
+          "event": "6a0f0f9d-00cb-4f5f-a02c-d86e541c9bd5",
+          "fingerprint": "bd931d5f1365c46b5957eed8bbbd8d8f1ba9f632252c1a66cc20a8f9de97eb15",
+          "phase": "ACTIVE",
+          "recoveries": 0,
+          "roster": [
+            "2b343602-dce7-3a69-9db1-6eacae04bd04",
+            "7c20e736-34a4-3172-ae33-d73932b958b9",
+            "856d00cc-4c68-36cf-b3b4-c96a87d0ce55",
+            "b3457973-b96e-356b-b65b-41f06b58a803",
+            "d786f3f1-0dcc-30ae-9b55-eb773f0cdb64"
+          ],
+          "remaining_ms": 770701,
+          "max_units": 40000000,
+          "current_units": 36081000,
+          "damage_units": {
+            "d786f3f1-0dcc-30ae-9b55-eb773f0cdb64": 1240000,
+            "2b343602-dce7-3a69-9db1-6eacae04bd04": 1262000,
+            "856d00cc-4c68-36cf-b3b4-c96a87d0ce55": 179000,
+            "b3457973-b96e-356b-b65b-41f06b58a803": 1119000,
+            "7c20e736-34a4-3172-ae33-d73932b958b9": 119000
+          },
+          "test_mode": true,
+          "journal_sequence": 21686
+        },
+        {
+          "event": "6a0f0f9d-00cb-4f5f-a02c-d86e541c9bd5",
+          "fingerprint": "bd931d5f1365c46b5957eed8bbbd8d8f1ba9f632252c1a66cc20a8f9de97eb15",
+          "phase": "ACTIVE",
+          "recoveries": 0,
+          "roster": [
+            "2b343602-dce7-3a69-9db1-6eacae04bd04",
+            "7c20e736-34a4-3172-ae33-d73932b958b9",
+            "856d00cc-4c68-36cf-b3b4-c96a87d0ce55",
+            "b3457973-b96e-356b-b65b-41f06b58a803",
+            "d786f3f1-0dcc-30ae-9b55-eb773f0cdb64"
+          ],
+          "remaining_ms": 766651,
+          "max_units": 40000000,
+          "current_units": 35860000,
+          "damage_units": {
+            "d786f3f1-0dcc-30ae-9b55-eb773f0cdb64": 1314000,
+            "2b343602-dce7-3a69-9db1-6eacae04bd04": 1262000,
+            "856d00cc-4c68-36cf-b3b4-c96a87d0ce55": 179000,
+            "b3457973-b96e-356b-b65b-41f06b58a803": 1224000,
+            "7c20e736-34a4-3172-ae33-d73932b958b9": 161000
+          },
+          "test_mode": true,
+          "journal_sequence": 21688
+        },
+        {
+          "event": "6a0f0f9d-00cb-4f5f-a02c-d86e541c9bd5",
+          "fingerprint": "bd931d5f1365c46b5957eed8bbbd8d8f1ba9f632252c1a66cc20a8f9de97eb15",
+          "phase": "ACTIVE",
+          "recoveries": 0,
+          "roster": [
+            "2b343602-dce7-3a69-9db1-6eacae04bd04",
+            "7c20e736-34a4-3172-ae33-d73932b958b9",
+            "856d00cc-4c68-36cf-b3b4-c96a87d0ce55",
+            "b3457973-b96e-356b-b65b-41f06b58a803",
+            "d786f3f1-0dcc-30ae-9b55-eb773f0cdb64"
+          ],
+          "remaining_ms": 760552,
+          "max_units": 40000000,
+          "current_units": 35687000,
+          "damage_units": {
+            "d786f3f1-0dcc-30ae-9b55-eb773f0cdb64": 1314000,
+            "2b343602-dce7-3a69-9db1-6eacae04bd04": 1262000,
+            "856d00cc-4c68-36cf-b3b4-c96a87d0ce55": 197000,
+            "b3457973-b96e-356b-b65b-41f06b58a803": 1379000,
+            "7c20e736-34a4-3172-ae33-d73932b958b9": 161000
+          },
+          "test_mode": true,
+          "journal_sequence": 21691
+        },
+        {
+          "event": "6a0f0f9d-00cb-4f5f-a02c-d86e541c9bd5",
+          "fingerprint": "bd931d5f1365c46b5957eed8bbbd8d8f1ba9f632252c1a66cc20a8f9de97eb15",
+          "phase": "ACTIVE",
+          "recoveries": 0,
+          "roster": [
+            "2b343602-dce7-3a69-9db1-6eacae04bd04",
+            "7c20e736-34a4-3172-ae33-d73932b958b9",
+            "856d00cc-4c68-36cf-b3b4-c96a87d0ce55",
+            "b3457973-b96e-356b-b65b-41f06b58a803",
+            "d786f3f1-0dcc-30ae-9b55-eb773f0cdb64"
+          ],
+          "remaining_ms": 756552,
+          "max_units": 40000000,
+          "current_units": 35529000,
+          "damage_units": {
+            "d786f3f1-0dcc-30ae-9b55-eb773f0cdb64": 1314000,
+            "2b343602-dce7-3a69-9db1-6eacae04bd04": 1382000,
+            "856d00cc-4c68-36cf-b3b4-c96a87d0ce55": 197000,
+            "b3457973-b96e-356b-b65b-41f06b58a803": 1379000,
+            "7c20e736-34a4-3172-ae33-d73932b958b9": 199000
+          },
+          "test_mode": true,
+          "journal_sequence": 21693
+        },
+        {
+          "event": "6a0f0f9d-00cb-4f5f-a02c-d86e541c9bd5",
+          "fingerprint": "bd931d5f1365c46b5957eed8bbbd8d8f1ba9f632252c1a66cc20a8f9de97eb15",
+          "phase": "ACTIVE",
+          "recoveries": 0,
+          "roster": [
+            "2b343602-dce7-3a69-9db1-6eacae04bd04",
+            "7c20e736-34a4-3172-ae33-d73932b958b9",
+            "856d00cc-4c68-36cf-b3b4-c96a87d0ce55",
+            "b3457973-b96e-356b-b65b-41f06b58a803",
+            "d786f3f1-0dcc-30ae-9b55-eb773f0cdb64"
+          ],
+          "remaining_ms": 749900,
+          "max_units": 40000000,
+          "current_units": 35342000,
+          "damage_units": {
+            "d786f3f1-0dcc-30ae-9b55-eb773f0cdb64": 1388000,
+            "2b343602-dce7-3a69-9db1-6eacae04bd04": 1382000,
+            "856d00cc-4c68-36cf-b3b4-c96a87d0ce55": 213000,
+            "b3457973-b96e-356b-b65b-41f06b58a803": 1436000,
+            "7c20e736-34a4-3172-ae33-d73932b958b9": 239000
+          },
+          "test_mode": true,
+          "journal_sequence": 21697
+        }
+      ],
+      "result": "PASS",
+      "measurement": {
+        "scope": "synthetic six-Pokemon mixed cohort; not production balance approval",
+        "production_calibration": false,
+        "active_clock_ms": 150100,
+        "shared_damage_hp": 4658.0,
+        "opening_players": 5,
+        "damage_contributors": 5,
+        "per_opening_player_dpm": 372.392
+      },
+      "wall_elapsed_seconds": 148.953,
+      "native_battles": 10,
+      "native_battle_ends": 5,
+      "moves_sent": 84,
+      "rejected_choice_messages": 0,
+      "native_switches": 22,
+      "audit_totals": {
+        "packets": 115,
+        "moves": 84,
+        "switches": 22,
+        "confirmed_switches": 22,
+        "exhausted_pp_avoided": 7
+      },
+      "merit_receipts": [
+        {
+          "player": "7c20e736-34a4-3172-ae33-d73932b958b9",
+          "encounter": "e94f95dc-b5f1-4920-a782-32c89dc83f72",
+          "scored_turns": 5
+        },
+        {
+          "player": "7c20e736-34a4-3172-ae33-d73932b958b9",
+          "encounter": "9ee632eb-adf8-43e4-b120-e71d7edc3365",
+          "scored_turns": 3
+        },
+        {
+          "player": "856d00cc-4c68-36cf-b3b4-c96a87d0ce55",
+          "encounter": "caca8206-d9c8-41a0-afbc-07b35428ac2e",
+          "scored_turns": 3
+        },
+        {
+          "player": "856d00cc-4c68-36cf-b3b4-c96a87d0ce55",
+          "encounter": "87933fbe-8477-4ff0-a1ee-619c7650f613",
+          "scored_turns": 5
+        },
+        {
+          "player": "b3457973-b96e-356b-b65b-41f06b58a803",
+          "encounter": "3ea3b88f-4fe8-4cf1-bf29-aff64ffe1cf9",
+          "scored_turns": 5
+        },
+        {
+          "player": "b3457973-b96e-356b-b65b-41f06b58a803",
+          "encounter": "d54c7c47-9c46-4728-85ff-ebb08a78ff9f",
+          "scored_turns": 5
+        },
+        {
+          "player": "2b343602-dce7-3a69-9db1-6eacae04bd04",
+          "encounter": "63572dda-2f69-466b-87c0-565ba67abb46",
+          "scored_turns": 5
+        },
+        {
+          "player": "2b343602-dce7-3a69-9db1-6eacae04bd04",
+          "encounter": "e7854321-b278-4ac1-b7e7-45b92e003a59",
+          "scored_turns": 4
+        },
+        {
+          "player": "d786f3f1-0dcc-30ae-9b55-eb773f0cdb64",
+          "encounter": "f24e7a41-79fb-4d35-9cac-4e4c808035e6",
+          "scored_turns": 5
+        },
+        {
+          "player": "d786f3f1-0dcc-30ae-9b55-eb773f0cdb64",
+          "encounter": "5af7f713-8431-442f-856a-ceeb01f5e2b5",
+          "scored_turns": 5
+        }
+      ]
+    }
+  },
+  "result": "PASS",
+  "rules_fingerprint": "bd931d5f1365c46b5957eed8bbbd8d8f1ba9f632252c1a66cc20a8f9de97eb15",
+  "driver_source_hashes": {
+    "worldboss_partybot.js": "70f8540bb18c2b733429eb52a1d22c90e85a09cf45aa95ed66af468ecec988ce",
+    "worldboss_party_protocol.js": "e8ce901e685d1f793e27e2c2817176a12dc544324e506177d7e8b0f5bf7be0ad"
+  }
+}

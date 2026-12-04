@@ -1,0 +1,1028 @@
+{
+  "result": "PASS",
+  "scope": "one graphical client; cosmetic actor entrance on isolated TEST arena; no combat, reward, capacity or live approval",
+  "cases": {
+    "performance": {
+      "baseline": {
+        "dimension": "cobbleraids:world_boss_realm",
+        "x": 1024.5,
+        "y": 129.61999988555908,
+        "z": 1092.5,
+        "yaw": -180.0,
+        "pitch": -8.0,
+        "capturedEpochMillis": 1796340289977,
+        "reloadOverlay": false,
+        "screen": "",
+        "nativeBattle": false,
+        "viewerSpectator": false,
+        "playerX": 1024.5,
+        "playerY": 128.0,
+        "playerZ": 1092.5,
+        "entranceActor": {
+          "draws": 0,
+          "applied": false,
+          "elapsed": -1,
+          "headPitch": 0.0,
+          "restores": 0,
+          "supported": true,
+          "wingYaw": 0.0
+        },
+        "entranceCamera": {
+          "subtitlesDrawn": false,
+          "reason": "idle",
+          "subtitles": false,
+          "elapsed": -1,
+          "name": "",
+          "presentationElapsed": -1,
+          "line": "",
+          "overriding": false,
+          "overrides": 0
+        },
+        "wardPresentation": {
+          "quads": 0,
+          "serial": 0,
+          "kind": -1,
+          "elapsed": -1,
+          "rehearsal": false
+        },
+        "wardAftermath": {
+          "quads": 0,
+          "held": false,
+          "first": 0,
+          "second": 0,
+          "opacity": 0.7684243923182442
+        },
+        "finale": {
+          "rehearsal": false,
+          "cue": "",
+          "event": "",
+          "line": "",
+          "detail": 0,
+          "title": "",
+          "quads": 0,
+          "caption": false,
+          "kind": -1,
+          "elapsed": -1
+        },
+        "entranceScore": {
+          "strength": 0.0,
+          "veilOpacity": 1.0,
+          "mantleOpacity": 1.0,
+          "sealEnergy": 0.0,
+          "roseEnergy": 0.0,
+          "processionHead": 0.0,
+          "riftEnergy": 0.0
+        },
+        "entranceRitualQuads": 0
+      },
+      "samples": [
+        {
+          "dimension": "cobbleraids:world_boss_realm",
+          "x": 1024.6469606683452,
+          "y": 131.1359662500464,
+          "z": 1090.2703305578957,
+          "yaw": -180.12804,
+          "pitch": -7.7912974,
+          "capturedEpochMillis": 1796340291966,
+          "reloadOverlay": false,
+          "screen": "",
+          "nativeBattle": false,
+          "viewerSpectator": false,
+          "playerX": 1024.5,
+          "playerY": 128.0,
+          "playerZ": 1092.5,
+          "entranceActor": {
+            "draws": 218,
+            "applied": false,
+            "elapsed": 1711,
+            "headPitch": 0.23357522290442706,
+            "restores": 218,
+            "supported": true,
+            "wingYaw": -0.3141592653589793
+          },
+          "entranceCamera": {
+            "subtitlesDrawn": true,
+            "reason": "playing",
+            "subtitles": true,
+            "elapsed": 1725,
+            "name": "Vaelrath I",
+            "presentationElapsed": 1725,
+            "line": "You built your sanctuary upon my prison.",
+            "overriding": true,
+            "overrides": 218
+          },
+          "wardPresentation": {
+            "quads": 0,
+            "serial": 0,
+            "kind": -1,
+            "elapsed": -1,
+            "rehearsal": false
+          },
+          "wardAftermath": {
+            "quads": 0,
+            "held": false,
+            "first": 0,
+            "second": 0,
+            "opacity": 1.0
+          },
+          "finale": {
+            "rehearsal": false,
+            "cue": "",
+            "event": "",
+            "line": "",
+            "detail": 0,
+            "title": "",
+            "quads": 0,
+            "caption": false,
+            "kind": -1,
+            "elapsed": -1
+          },
+          "entranceScore": {
+            "strength": 1.0,
+            "veilOpacity": 0.21999999999999997,
+            "mantleOpacity": 0.18000000000000005,
+            "sealEnergy": 1.0,
+            "roseEnergy": 0.0,
+            "processionHead": 44.26508892737858,
+            "riftEnergy": 0.0
+          },
+          "entranceRitualQuads": 291
+        },
+        {
+          "dimension": "cobbleraids:world_boss_realm",
+          "x": 1028.4862129665864,
+          "y": 133.2877466174756,
+          "z": 1086.1339518221962,
+          "yaw": -183.7005,
+          "pitch": -8.05734,
+          "capturedEpochMillis": 1796340294966,
+          "reloadOverlay": false,
+          "screen": "",
+          "nativeBattle": false,
+          "viewerSpectator": false,
+          "playerX": 1024.5,
+          "playerY": 128.0,
+          "playerZ": 1092.5,
+          "entranceActor": {
+            "draws": 605,
+            "applied": false,
+            "elapsed": 4713,
+            "headPitch": -0.17205806142148694,
+            "restores": 605,
+            "supported": true,
+            "wingYaw": -0.08442744614759116
+          },
+          "entranceCamera": {
+            "subtitlesDrawn": true,
+            "reason": "playing",
+            "subtitles": true,
+            "elapsed": 4725,
+            "name": "Vaelrath I",
+            "presentationElapsed": 4725,
+            "line": "You built your sanctuary upon my prison.",
+            "overriding": true,
+            "overrides": 605
+          },
+          "wardPresentation": {
+            "quads": 0,
+            "serial": 0,
+            "kind": -1,
+            "elapsed": -1,
+            "rehearsal": false
+          },
+          "wardAftermath": {
+            "quads": 0,
+            "held": false,
+            "first": 0,
+            "second": 0,
+            "opacity": 1.0
+          },
+          "finale": {
+            "rehearsal": false,
+            "cue": "",
+            "event": "",
+            "line": "",
+            "detail": 0,
+            "title": "",
+            "quads": 0,
+            "caption": false,
+            "kind": -1,
+            "elapsed": -1
+          },
+          "entranceScore": {
+            "strength": 1.0,
+            "veilOpacity": 0.21999999999999997,
+            "mantleOpacity": 0.18000000000000005,
+            "sealEnergy": 1.0,
+            "roseEnergy": 0.6385298632812497,
+            "processionHead": 0.0,
+            "riftEnergy": 0.17144654363632206
+          },
+          "entranceRitualQuads": 557
+        },
+        {
+          "dimension": "cobbleraids:world_boss_realm",
+          "x": 1043.997550467196,
+          "y": 139.12377128449836,
+          "z": 1071.7473245254962,
+          "yaw": -202.42447,
+          "pitch": -7.7610683,
+          "capturedEpochMillis": 1796340298466,
+          "reloadOverlay": false,
+          "screen": "",
+          "nativeBattle": false,
+          "viewerSpectator": false,
+          "playerX": 1024.5,
+          "playerY": 128.0,
+          "playerZ": 1092.5,
+          "entranceActor": {
+            "draws": 1057,
+            "applied": false,
+            "elapsed": 8213,
+            "headPitch": -0.17453292519943295,
+            "restores": 1057,
+            "supported": true,
+            "wingYaw": 0.4537856055185257
+          },
+          "entranceCamera": {
+            "subtitlesDrawn": true,
+            "reason": "playing",
+            "subtitles": true,
+            "elapsed": 8226,
+            "name": "Vaelrath I",
+            "presentationElapsed": 8226,
+            "line": "Did you believe I would never wake?",
+            "overriding": true,
+            "overrides": 1057
+          },
+          "wardPresentation": {
+            "quads": 0,
+            "serial": 0,
+            "kind": -1,
+            "elapsed": -1,
+            "rehearsal": false
+          },
+          "wardAftermath": {
+            "quads": 0,
+            "held": false,
+            "first": 0,
+            "second": 0,
+            "opacity": 1.0
+          },
+          "finale": {
+            "rehearsal": false,
+            "cue": "",
+            "event": "",
+            "line": "",
+            "detail": 0,
+            "title": "",
+            "quads": 0,
+            "caption": false,
+            "kind": -1,
+            "elapsed": -1
+          },
+          "entranceScore": {
+            "strength": 1.0,
+            "veilOpacity": 0.5999726859605354,
+            "mantleOpacity": 0.3035032274921379,
+            "sealEnergy": 0.9983457810849763,
+            "roseEnergy": 1.0,
+            "processionHead": 0.0,
+            "riftEnergy": 1.0
+          },
+          "entranceRitualQuads": 540
+        },
+        {
+          "dimension": "cobbleraids:world_boss_realm",
+          "x": 1053.171086051816,
+          "y": 142.45460782849895,
+          "z": 1060.7476713922194,
+          "yaw": -218.3432,
+          "pitch": -6.596091,
+          "capturedEpochMillis": 1796340301463,
+          "reloadOverlay": false,
+          "screen": "",
+          "nativeBattle": false,
+          "viewerSpectator": false,
+          "playerX": 1024.5,
+          "playerY": 128.0,
+          "playerZ": 1092.5,
+          "entranceActor": {
+            "draws": 1444,
+            "applied": false,
+            "elapsed": 11210,
+            "headPitch": -0.10562865427908096,
+            "restores": 1444,
+            "supported": true,
+            "wingYaw": 0.3504291991379977
+          },
+          "entranceCamera": {
+            "subtitlesDrawn": true,
+            "reason": "playing",
+            "subtitles": true,
+            "elapsed": 11222,
+            "name": "Vaelrath I",
+            "presentationElapsed": 11222,
+            "line": "Step forward. Let your bonds face the dark.",
+            "overriding": true,
+            "overrides": 1444
+          },
+          "wardPresentation": {
+            "quads": 0,
+            "serial": 0,
+            "kind": -1,
+            "elapsed": -1,
+            "rehearsal": false
+          },
+          "wardAftermath": {
+            "quads": 0,
+            "held": false,
+            "first": 0,
+            "second": 0,
+            "opacity": 1.0
+          },
+          "finale": {
+            "rehearsal": false,
+            "cue": "",
+            "event": "",
+            "line": "",
+            "detail": 0,
+            "title": "",
+            "quads": 0,
+            "caption": false,
+            "kind": -1,
+            "elapsed": -1
+          },
+          "entranceScore": {
+            "strength": 1.0,
+            "veilOpacity": 1.0,
+            "mantleOpacity": 1.0,
+            "sealEnergy": 0.053783045184240486,
+            "roseEnergy": 1.0,
+            "processionHead": 0.0,
+            "riftEnergy": 0.8514179338557666
+          },
+          "entranceRitualQuads": 523
+        },
+        {
+          "dimension": "cobbleraids:world_boss_realm",
+          "x": 1024.5,
+          "y": 129.61999988555908,
+          "z": 1092.5,
+          "yaw": -180.0,
+          "pitch": -8.0,
+          "capturedEpochMillis": 1796340305462,
+          "reloadOverlay": false,
+          "screen": "",
+          "nativeBattle": false,
+          "viewerSpectator": false,
+          "playerX": 1024.5,
+          "playerY": 128.0,
+          "playerZ": 1092.5,
+          "entranceActor": {
+            "draws": 1802,
+            "applied": false,
+            "elapsed": -1,
+            "headPitch": -5.355218299782468e-10,
+            "restores": 1802,
+            "supported": true,
+            "wingYaw": 1.785072766594156e-09
+          },
+          "entranceCamera": {
+            "subtitlesDrawn": false,
+            "reason": "server-stop",
+            "subtitles": true,
+            "elapsed": -1,
+            "name": "Vaelrath I",
+            "presentationElapsed": -1,
+            "line": "Step forward. Let your bonds face the dark.",
+            "overriding": false,
+            "overrides": 1802
+          },
+          "wardPresentation": {
+            "quads": 0,
+            "serial": 0,
+            "kind": -1,
+            "elapsed": -1,
+            "rehearsal": false
+          },
+          "wardAftermath": {
+            "quads": 0,
+            "held": false,
+            "first": 0,
+            "second": 0,
+            "opacity": 1.0
+          },
+          "finale": {
+            "rehearsal": false,
+            "cue": "",
+            "event": "",
+            "line": "",
+            "detail": 0,
+            "title": "",
+            "quads": 0,
+            "caption": false,
+            "kind": -1,
+            "elapsed": -1
+          },
+          "entranceScore": {
+            "strength": 0.0,
+            "veilOpacity": 1.0,
+            "mantleOpacity": 1.0,
+            "sealEnergy": 0.0,
+            "roseEnergy": 0.0,
+            "processionHead": 0.0,
+            "riftEnergy": 0.0
+          },
+          "entranceRitualQuads": 0
+        }
+      ],
+      "idle": {
+        "dimension": "cobbleraids:world_boss_realm",
+        "x": 1024.5,
+        "y": 129.61999988555908,
+        "z": 1092.5,
+        "yaw": -180.0,
+        "pitch": -8.0,
+        "capturedEpochMillis": 1796340306464,
+        "reloadOverlay": false,
+        "screen": "",
+        "nativeBattle": false,
+        "viewerSpectator": false,
+        "playerX": 1024.5,
+        "playerY": 128.0,
+        "playerZ": 1092.5,
+        "entranceActor": {
+          "draws": 1802,
+          "applied": false,
+          "elapsed": -1,
+          "headPitch": -5.355218299782468e-10,
+          "restores": 1802,
+          "supported": true,
+          "wingYaw": 1.785072766594156e-09
+        },
+        "entranceCamera": {
+          "subtitlesDrawn": false,
+          "reason": "server-stop",
+          "subtitles": true,
+          "elapsed": -1,
+          "name": "Vaelrath I",
+          "presentationElapsed": -1,
+          "line": "Step forward. Let your bonds face the dark.",
+          "overriding": false,
+          "overrides": 1802
+        },
+        "wardPresentation": {
+          "quads": 0,
+          "serial": 0,
+          "kind": -1,
+          "elapsed": -1,
+          "rehearsal": false
+        },
+        "wardAftermath": {
+          "quads": 0,
+          "held": false,
+          "first": 0,
+          "second": 0,
+          "opacity": 1.0
+        },
+        "finale": {
+          "rehearsal": false,
+          "cue": "",
+          "event": "",
+          "line": "",
+          "detail": 0,
+          "title": "",
+          "quads": 0,
+          "caption": false,
+          "kind": -1,
+          "elapsed": -1
+        },
+        "entranceScore": {
+          "strength": 0.0,
+          "veilOpacity": 1.0,
+          "mantleOpacity": 1.0,
+          "sealEnergy": 0.0,
+          "roseEnergy": 0.0,
+          "processionHead": 0.0,
+          "riftEnergy": 0.0
+        },
+        "entranceRitualQuads": 0
+      }
+    },
+    "skip": {
+      "before": {
+        "dimension": "cobbleraids:world_boss_realm",
+        "x": 1025.7634820274784,
+        "y": 131.9156608436464,
+        "z": 1088.8689095012573,
+        "yaw": -181.12451,
+        "pitch": -7.913531,
+        "capturedEpochMillis": 1796340312464,
+        "reloadOverlay": false,
+        "screen": "",
+        "nativeBattle": false,
+        "viewerSpectator": false,
+        "playerX": 1024.5,
+        "playerY": 128.0,
+        "playerZ": 1092.5,
+        "entranceActor": {
+          "draws": 2238,
+          "applied": false,
+          "elapsed": 3365,
+          "headPitch": -0.031334621801467455,
+          "restores": 2238,
+          "supported": true,
+          "wingYaw": -0.3103028505098626
+        },
+        "entranceCamera": {
+          "subtitlesDrawn": true,
+          "reason": "playing",
+          "subtitles": true,
+          "elapsed": 3375,
+          "name": "Vaelrath I",
+          "presentationElapsed": 3375,
+          "line": "You built your sanctuary upon my prison.",
+          "overriding": true,
+          "overrides": 2238
+        },
+        "wardPresentation": {
+          "quads": 0,
+          "serial": 0,
+          "kind": -1,
+          "elapsed": -1,
+          "rehearsal": false
+        },
+        "wardAftermath": {
+          "quads": 0,
+          "held": false,
+          "first": 0,
+          "second": 0,
+          "opacity": 1.0
+        },
+        "finale": {
+          "rehearsal": false,
+          "cue": "",
+          "event": "",
+          "line": "",
+          "detail": 0,
+          "title": "",
+          "quads": 0,
+          "caption": false,
+          "kind": -1,
+          "elapsed": -1
+        },
+        "entranceScore": {
+          "strength": 1.0,
+          "veilOpacity": 0.21999999999999997,
+          "mantleOpacity": 0.18000000000000005,
+          "sealEnergy": 1.0,
+          "roseEnergy": 0.01605224609375,
+          "processionHead": 0.04397959114435457,
+          "riftEnergy": 0.0
+        },
+        "entranceRitualQuads": 351
+      },
+      "after": {
+        "dimension": "cobbleraids:world_boss_realm",
+        "x": 1024.5,
+        "y": 129.61999988555908,
+        "z": 1092.5,
+        "yaw": -180.0,
+        "pitch": -8.0,
+        "capturedEpochMillis": 1796340313462,
+        "reloadOverlay": false,
+        "screen": "",
+        "nativeBattle": false,
+        "viewerSpectator": false,
+        "playerX": 1024.5,
+        "playerY": 128.0,
+        "playerZ": 1092.5,
+        "entranceActor": {
+          "draws": 2257,
+          "applied": false,
+          "elapsed": -1,
+          "headPitch": -0.049386442541131864,
+          "restores": 2257,
+          "supported": true,
+          "wingYaw": -0.30407304201226976
+        },
+        "entranceCamera": {
+          "subtitlesDrawn": false,
+          "reason": "server-stop",
+          "subtitles": true,
+          "elapsed": -1,
+          "name": "Vaelrath I",
+          "presentationElapsed": -1,
+          "line": "You built your sanctuary upon my prison.",
+          "overriding": false,
+          "overrides": 2257
+        },
+        "wardPresentation": {
+          "quads": 0,
+          "serial": 0,
+          "kind": -1,
+          "elapsed": -1,
+          "rehearsal": false
+        },
+        "wardAftermath": {
+          "quads": 0,
+          "held": false,
+          "first": 0,
+          "second": 0,
+          "opacity": 1.0
+        },
+        "finale": {
+          "rehearsal": false,
+          "cue": "",
+          "event": "",
+          "line": "",
+          "detail": 0,
+          "title": "",
+          "quads": 0,
+          "caption": false,
+          "kind": -1,
+          "elapsed": -1
+        },
+        "entranceScore": {
+          "strength": 0.0,
+          "veilOpacity": 1.0,
+          "mantleOpacity": 1.0,
+          "sealEnergy": 0.0,
+          "roseEnergy": 0.0,
+          "processionHead": 0.0,
+          "riftEnergy": 0.0
+        },
+        "entranceRitualQuads": 0
+      },
+      "late": {
+        "dimension": "cobbleraids:world_boss_realm",
+        "x": 1024.5,
+        "y": 129.61999988555908,
+        "z": 1092.5,
+        "yaw": -180.0,
+        "pitch": -8.0,
+        "capturedEpochMillis": 1796340314464,
+        "reloadOverlay": false,
+        "screen": "",
+        "nativeBattle": false,
+        "viewerSpectator": false,
+        "playerX": 1024.5,
+        "playerY": 128.0,
+        "playerZ": 1092.5,
+        "entranceActor": {
+          "draws": 2257,
+          "applied": false,
+          "elapsed": -1,
+          "headPitch": -0.049386442541131864,
+          "restores": 2257,
+          "supported": true,
+          "wingYaw": -0.30407304201226976
+        },
+        "entranceCamera": {
+          "subtitlesDrawn": false,
+          "reason": "server-stop",
+          "subtitles": true,
+          "elapsed": -1,
+          "name": "Vaelrath I",
+          "presentationElapsed": -1,
+          "line": "You built your sanctuary upon my prison.",
+          "overriding": false,
+          "overrides": 2257
+        },
+        "wardPresentation": {
+          "quads": 0,
+          "serial": 0,
+          "kind": -1,
+          "elapsed": -1,
+          "rehearsal": false
+        },
+        "wardAftermath": {
+          "quads": 0,
+          "held": false,
+          "first": 0,
+          "second": 0,
+          "opacity": 1.0
+        },
+        "finale": {
+          "rehearsal": false,
+          "cue": "",
+          "event": "",
+          "line": "",
+          "detail": 0,
+          "title": "",
+          "quads": 0,
+          "caption": false,
+          "kind": -1,
+          "elapsed": -1
+        },
+        "entranceScore": {
+          "strength": 0.0,
+          "veilOpacity": 1.0,
+          "mantleOpacity": 1.0,
+          "sealEnergy": 0.0,
+          "roseEnergy": 0.0,
+          "processionHead": 0.0,
+          "riftEnergy": 0.0
+        },
+        "entranceRitualQuads": 0
+      }
+    },
+    "free_view": {
+      "dimension": "cobbleraids:world_boss_realm",
+      "x": 1024.5,
+      "y": 129.61999988555908,
+      "z": 1092.2898600153544,
+      "yaw": -180.0,
+      "pitch": -8.0,
+      "capturedEpochMillis": 1796340320062,
+      "reloadOverlay": false,
+      "screen": "",
+      "nativeBattle": false,
+      "viewerSpectator": false,
+      "playerX": 1024.5,
+      "playerY": 128.0,
+      "playerZ": 1092.2898600153544,
+      "entranceActor": {
+        "draws": 2568,
+        "applied": false,
+        "elapsed": 2999,
+        "headPitch": 0.015277969942571365,
+        "restores": 2568,
+        "supported": true,
+        "wingYaw": -0.3141592653589793
+      },
+      "entranceCamera": {
+        "subtitlesDrawn": true,
+        "reason": "movement",
+        "subtitles": true,
+        "elapsed": -1,
+        "name": "Vaelrath I",
+        "presentationElapsed": 3010,
+        "line": "You built your sanctuary upon my prison.",
+        "overriding": false,
+        "overrides": 2517
+      },
+      "wardPresentation": {
+        "quads": 0,
+        "serial": 0,
+        "kind": -1,
+        "elapsed": -1,
+        "rehearsal": false
+      },
+      "wardAftermath": {
+        "quads": 0,
+        "held": false,
+        "first": 0,
+        "second": 0,
+        "opacity": 1.0
+      },
+      "finale": {
+        "rehearsal": false,
+        "cue": "",
+        "event": "",
+        "line": "",
+        "detail": 0,
+        "title": "",
+        "quads": 0,
+        "caption": false,
+        "kind": -1,
+        "elapsed": -1
+      },
+      "entranceScore": {
+        "strength": 1.0,
+        "veilOpacity": 0.21999999999999997,
+        "mantleOpacity": 0.18000000000000005,
+        "sealEnergy": 1.0,
+        "roseEnergy": 3.685209876543211e-07,
+        "processionHead": 2.1838383508589643,
+        "riftEnergy": 0.0
+      },
+      "entranceRitualQuads": 309
+    },
+    "minimal": {
+      "dimension": "cobbleraids:world_boss_realm",
+      "x": 1034.7997744572647,
+      "y": 135.82836969747393,
+      "z": 1080.4066911234984,
+      "yaw": -190.43866,
+      "pitch": -8.126859,
+      "capturedEpochMillis": 1796340329064,
+      "reloadOverlay": false,
+      "screen": "",
+      "nativeBattle": false,
+      "viewerSpectator": false,
+      "playerX": 1024.5,
+      "playerY": 128.0,
+      "playerZ": 1092.5,
+      "entranceActor": {
+        "draws": 3402,
+        "applied": false,
+        "elapsed": 6346,
+        "headPitch": -0.17453292519943295,
+        "restores": 3402,
+        "supported": true,
+        "wingYaw": 0.3825217930035
+      },
+      "entranceCamera": {
+        "subtitlesDrawn": true,
+        "reason": "playing",
+        "subtitles": true,
+        "elapsed": 6357,
+        "name": "Vaelrath I",
+        "presentationElapsed": 6357,
+        "line": "Did you believe I would never wake?",
+        "overriding": true,
+        "overrides": 3336
+      },
+      "wardPresentation": {
+        "quads": 0,
+        "serial": 0,
+        "kind": -1,
+        "elapsed": -1,
+        "rehearsal": false
+      },
+      "wardAftermath": {
+        "quads": 0,
+        "held": false,
+        "first": 0,
+        "second": 0,
+        "opacity": 1.0
+      },
+      "finale": {
+        "rehearsal": false,
+        "cue": "",
+        "event": "",
+        "line": "",
+        "detail": 0,
+        "title": "",
+        "quads": 0,
+        "caption": false,
+        "kind": -1,
+        "elapsed": -1
+      },
+      "entranceScore": {
+        "strength": 1.0,
+        "veilOpacity": 0.21999999999999997,
+        "mantleOpacity": 0.18000000000000005,
+        "sealEnergy": 1.0,
+        "roseEnergy": 1.0,
+        "processionHead": 0.0,
+        "riftEnergy": 0.8552537599661879
+      },
+      "entranceRitualQuads": 149
+    },
+    "off": {
+      "dimension": "cobbleraids:world_boss_realm",
+      "x": 1027.6559844034648,
+      "y": 132.90446490246208,
+      "z": 1086.926711847032,
+      "yaw": -182.8941,
+      "pitch": -8.025022,
+      "capturedEpochMillis": 1796340336069,
+      "reloadOverlay": false,
+      "screen": "",
+      "nativeBattle": false,
+      "viewerSpectator": false,
+      "playerX": 1024.5,
+      "playerY": 128.0,
+      "playerZ": 1092.5,
+      "entranceActor": {
+        "draws": 3424,
+        "applied": false,
+        "elapsed": -1,
+        "headPitch": -0.17453292519943295,
+        "restores": 3424,
+        "supported": false,
+        "wingYaw": 0.4087682453892925
+      },
+      "entranceCamera": {
+        "subtitlesDrawn": true,
+        "reason": "playing",
+        "subtitles": true,
+        "elapsed": 4411,
+        "name": "Vaelrath I",
+        "presentationElapsed": 4411,
+        "line": "You built your sanctuary upon my prison.",
+        "overriding": true,
+        "overrides": 3928
+      },
+      "wardPresentation": {
+        "quads": 0,
+        "serial": 0,
+        "kind": -1,
+        "elapsed": -1,
+        "rehearsal": false
+      },
+      "wardAftermath": {
+        "quads": 0,
+        "held": false,
+        "first": 0,
+        "second": 0,
+        "opacity": 1.0
+      },
+      "finale": {
+        "rehearsal": false,
+        "cue": "",
+        "event": "",
+        "line": "",
+        "detail": 0,
+        "title": "",
+        "quads": 0,
+        "caption": false,
+        "kind": -1,
+        "elapsed": -1
+      },
+      "entranceScore": {
+        "strength": 1.0,
+        "veilOpacity": 0.21999999999999997,
+        "mantleOpacity": 0.18000000000000005,
+        "sealEnergy": 1.0,
+        "roseEnergy": 0.44450541193680365,
+        "processionHead": 0.0,
+        "riftEnergy": 0.08145308946134112
+      },
+      "entranceRitualQuads": 0
+    },
+    "staff_stop": {
+      "dimension": "cobbleraids:world_boss_realm",
+      "x": 1024.5,
+      "y": 129.61999988555908,
+      "z": 1092.5,
+      "yaw": -180.0,
+      "pitch": -8.0,
+      "capturedEpochMillis": 1796340343565,
+      "reloadOverlay": false,
+      "screen": "",
+      "nativeBattle": false,
+      "viewerSpectator": false,
+      "playerX": 1024.5,
+      "playerY": 128.0,
+      "playerZ": 1092.5,
+      "entranceActor": {
+        "draws": 3942,
+        "applied": false,
+        "elapsed": -1,
+        "headPitch": -0.11442274492218452,
+        "restores": 3942,
+        "supported": false,
+        "wingYaw": -0.2514619189104225
+      },
+      "entranceCamera": {
+        "subtitlesDrawn": false,
+        "reason": "server-stop",
+        "subtitles": true,
+        "elapsed": -1,
+        "name": "Vaelrath I",
+        "presentationElapsed": -1,
+        "line": "You built your sanctuary upon my prison.",
+        "overriding": false,
+        "overrides": 4464
+      },
+      "wardPresentation": {
+        "quads": 0,
+        "serial": 0,
+        "kind": -1,
+        "elapsed": -1,
+        "rehearsal": false
+      },
+      "wardAftermath": {
+        "quads": 0,
+        "held": false,
+        "first": 0,
+        "second": 0,
+        "opacity": 0.0
+      },
+      "finale": {
+        "rehearsal": false,
+        "cue": "",
+        "event": "",
+        "line": "",
+        "detail": 0,
+        "title": "",
+        "quads": 0,
+        "caption": false,
+        "kind": -1,
+        "elapsed": -1
+      },
+      "entranceScore": {
+        "strength": 0.0,
+        "veilOpacity": 1.0,
+        "mantleOpacity": 1.0,
+        "sealEnergy": 0.0,
+        "roseEnergy": 0.0,
+        "processionHead": 0.0,
+        "riftEnergy": 0.0
+      },
+      "entranceRitualQuads": 0
+    }
+  },
+  "recording": {
+    "prefix": "actor-0087194500",
+    "root": "C:\\Users\\Facel\\SnobblemonRaids\\build\\sanctuary-native\\capture",
+    "summary": {
+      "frames": 290,
+      "nominal_fps": 20
+    }
+  }
+}

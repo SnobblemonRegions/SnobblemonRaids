@@ -1,0 +1,263 @@
+{
+  "result": "PASS",
+  "checks": [
+    {
+      "label": "court-east",
+      "pass_": true,
+      "start": [
+        1097.5,
+        128,
+        1024.5
+      ],
+      "server_position": [
+        1100.7,
+        129.25220334025371,
+        1024.5
+      ],
+      "minimum_physics_y": 128,
+      "controls": "forward + sprint + repeated jump for 2 seconds"
+    },
+    {
+      "label": "court-west",
+      "pass_": true,
+      "start": [
+        951.5,
+        128,
+        1024.5
+      ],
+      "server_position": [
+        948.3,
+        129.17675927506423,
+        1024.500000000001
+      ],
+      "minimum_physics_y": 128,
+      "controls": "forward + sprint + repeated jump for 2 seconds"
+    },
+    {
+      "label": "court-north",
+      "pass_": true,
+      "start": [
+        1024.5,
+        128,
+        951.5
+      ],
+      "server_position": [
+        1024.5,
+        128.4952008770059,
+        948.3
+      ],
+      "minimum_physics_y": 128,
+      "controls": "forward + sprint + repeated jump for 2 seconds"
+    },
+    {
+      "label": "court-south-flank",
+      "pass_": true,
+      "start": [
+        1039.5,
+        128,
+        1097.5
+      ],
+      "server_position": [
+        1039.5,
+        129.17675927506423,
+        1099.7
+      ],
+      "minimum_physics_y": 128,
+      "controls": "forward + sprint + repeated jump for 2 seconds"
+    },
+    {
+      "label": "court-ne",
+      "pass_": true,
+      "start": [
+        1076.5,
+        128,
+        971.5
+      ],
+      "server_position": [
+        1078.7,
+        129.17675927506423,
+        970.3
+      ],
+      "minimum_physics_y": 128,
+      "controls": "forward + sprint + repeated jump for 2 seconds"
+    },
+    {
+      "label": "court-nw",
+      "pass_": true,
+      "start": [
+        971.5,
+        128,
+        971.5
+      ],
+      "server_position": [
+        970.3,
+        128.4952008770059,
+        970.3
+      ],
+      "minimum_physics_y": 128,
+      "controls": "forward + sprint + repeated jump for 2 seconds"
+    },
+    {
+      "label": "court-se",
+      "pass_": true,
+      "start": [
+        1076.5,
+        128,
+        1076.5
+      ],
+      "server_position": [
+        1078.7,
+        129.17675927506423,
+        1078.7
+      ],
+      "minimum_physics_y": 128,
+      "controls": "forward + sprint + repeated jump for 2 seconds"
+    },
+    {
+      "label": "court-sw",
+      "pass_": true,
+      "start": [
+        971.5,
+        128,
+        1076.5
+      ],
+      "server_position": [
+        969.3,
+        129.02442408821366,
+        1077.7
+      ],
+      "minimum_physics_y": 128,
+      "controls": "forward + sprint + repeated jump for 2 seconds"
+    },
+    {
+      "label": "bridge-east",
+      "pass_": true,
+      "start": [
+        1029.5,
+        128,
+        1124.5
+      ],
+      "server_position": [
+        1030.7,
+        129.02442408821366,
+        1124.5
+      ],
+      "minimum_physics_y": 128,
+      "controls": "forward + sprint + repeated jump for 2 seconds"
+    },
+    {
+      "label": "bridge-west",
+      "pass_": true,
+      "start": [
+        1019.5,
+        128,
+        1124.5
+      ],
+      "server_position": [
+        1018.3,
+        129.02442408821366,
+        1124.5
+      ],
+      "minimum_physics_y": 128,
+      "controls": "forward + sprint + repeated jump for 2 seconds"
+    },
+    {
+      "label": "landing-end",
+      "pass_": true,
+      "start": [
+        1024.5,
+        128,
+        1144.5
+      ],
+      "server_position": [
+        1024.5,
+        129.02442408821366,
+        1146.7
+      ],
+      "minimum_physics_y": 128,
+      "controls": "forward + sprint + repeated jump for 2 seconds"
+    },
+    {
+      "label": "landing-corner",
+      "pass_": true,
+      "start": [
+        1034.5,
+        128,
+        1144.5
+      ],
+      "server_position": [
+        1036.7,
+        128.79673560066868,
+        1146.7
+      ],
+      "minimum_physics_y": 128,
+      "controls": "forward + sprint + repeated jump for 2 seconds"
+    },
+    {
+      "label": "observer-front",
+      "pass_": true,
+      "start": [
+        944.5,
+        133,
+        1024.5
+      ],
+      "server_position": [
+        946.7,
+        134.02442408821366,
+        1024.5000002399388
+      ],
+      "minimum_physics_y": 133,
+      "controls": "forward + sprint + repeated jump for 2 seconds"
+    },
+    {
+      "label": "observer-rear",
+      "pass_": true,
+      "start": [
+        937.5,
+        133,
+        1024.5
+      ],
+      "server_position": [
+        936.3,
+        133.79673560066868,
+        1024.4999997627756
+      ],
+      "minimum_physics_y": 133,
+      "controls": "forward + sprint + repeated jump for 2 seconds"
+    },
+    {
+      "label": "observer-north",
+      "pass_": true,
+      "start": [
+        941.5,
+        133,
+        1009.5
+      ],
+      "server_position": [
+        941.50000029992,
+        134.17675927506423,
+        1008.3
+      ],
+      "minimum_physics_y": 133,
+      "controls": "forward + sprint + repeated jump for 2 seconds"
+    },
+    {
+      "label": "observer-south",
+      "pass_": true,
+      "start": [
+        941.5,
+        133,
+        1038.5
+      ],
+      "server_position": [
+        941.5000000000005,
+        134.17675927506423,
+        1040.7
+      ],
+      "minimum_physics_y": 133,
+      "controls": "forward + sprint + repeated jump for 2 seconds"
+    }
+  ],
+  "production_deployed": false,
+  "scope": "normal native player movement; no flying, riding, teleport or terrain modification tests"
+}

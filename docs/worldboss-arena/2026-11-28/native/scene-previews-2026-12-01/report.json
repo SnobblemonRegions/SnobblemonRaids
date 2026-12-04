@@ -1,0 +1,13 @@
+{
+  "result": "PASS",
+  "scope": "staff local previews; native subtitle delivery and framebuffer; no live dispatch/rewards or recorded voice proof",
+  "expected_subtitles": [
+    "You built your sanctuary upon my prison.",
+    "Step forward. Let your bonds face the dark.",
+    "Remember this victory, little trainers.",
+    "I will return stronger.",
+    "Your wards are failing.",
+    "Next time, bring more than courage."
+  ],
+  "production_deployed": false
+}

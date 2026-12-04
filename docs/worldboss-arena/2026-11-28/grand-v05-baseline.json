@@ -1,0 +1,386 @@
+[
+  {
+    "x": 995,
+    "y": 115,
+    "z": 907,
+    "state": "minecraft:air"
+  },
+  {
+    "x": 1036,
+    "y": 116,
+    "z": 909,
+    "state": "minecraft:air"
+  },
+  {
+    "x": 1018,
+    "y": 117,
+    "z": 912,
+    "state": "minecraft:air"
+  },
+  {
+    "x": 1012,
+    "y": 118,
+    "z": 908,
+    "state": "minecraft:air"
+  },
+  {
+    "x": 1042,
+    "y": 118,
+    "z": 1112,
+    "state": "minecraft:air"
+  },
+  {
+    "x": 1016,
+    "y": 119,
+    "z": 918,
+    "state": "minecraft:air"
+  },
+  {
+    "x": 1033,
+    "y": 120,
+    "z": 907,
+    "state": "minecraft:air"
+  },
+  {
+    "x": 1102,
+    "y": 120,
+    "z": 949,
+    "state": "minecraft:air"
+  },
+  {
+    "x": 997,
+    "y": 121,
+    "z": 911,
+    "state": "minecraft:air"
+  },
+  {
+    "x": 1011,
+    "y": 121,
+    "z": 1108,
+    "state": "minecraft:air"
+  },
+  {
+    "x": 1053,
+    "y": 122,
+    "z": 915,
+    "state": "minecraft:air"
+  },
+  {
+    "x": 1003,
+    "y": 123,
+    "z": 905,
+    "state": "minecraft:air"
+  },
+  {
+    "x": 1106,
+    "y": 123,
+    "z": 946,
+    "state": "minecraft:air"
+  },
+  {
+    "x": 1052,
+    "y": 124,
+    "z": 910,
+    "state": "minecraft:air"
+  },
+  {
+    "x": 1047,
+    "y": 124,
+    "z": 1112,
+    "state": "minecraft:air"
+  },
+  {
+    "x": 1035,
+    "y": 125,
+    "z": 917,
+    "state": "minecraft:cobbled_deepslate"
+  },
+  {
+    "x": 1006,
+    "y": 126,
+    "z": 905,
+    "state": "minecraft:air"
+  },
+  {
+    "x": 947,
+    "y": 126,
+    "z": 952,
+    "state": "minecraft:air"
+  },
+  {
+    "x": 1050,
+    "y": 127,
+    "z": 912,
+    "state": "minecraft:air"
+  },
+  {
+    "x": 1012,
+    "y": 127,
+    "z": 1118,
+    "state": "minecraft:air"
+  },
+  {
+    "x": 1045,
+    "y": 128,
+    "z": 1110,
+    "state": "minecraft:air"
+  },
+  {
+    "x": 1036,
+    "y": 129,
+    "z": 1111,
+    "state": "minecraft:deepslate_tiles"
+  },
+  {
+    "x": 1047,
+    "y": 130,
+    "z": 1114,
+    "state": "minecraft:air"
+  },
+  {
+    "x": 1008,
+    "y": 131,
+    "z": 1115,
+    "state": "minecraft:air"
+  },
+  {
+    "x": 1012,
+    "y": 133,
+    "z": 911,
+    "state": "minecraft:air"
+  },
+  {
+    "x": 1039,
+    "y": 134,
+    "z": 913,
+    "state": "minecraft:air"
+  },
+  {
+    "x": 1044,
+    "y": 135,
+    "z": 917,
+    "state": "minecraft:air"
+  },
+  {
+    "x": 1040,
+    "y": 136,
+    "z": 1107,
+    "state": "minecraft:air"
+  },
+  {
+    "x": 993,
+    "y": 138,
+    "z": 909,
+    "state": "minecraft:air"
+  },
+  {
+    "x": 1006,
+    "y": 139,
+    "z": 912,
+    "state": "minecraft:air"
+  },
+  {
+    "x": 1023,
+    "y": 140,
+    "z": 914,
+    "state": "minecraft:chiseled_deepslate"
+  },
+  {
+    "x": 1014,
+    "y": 141,
+    "z": 918,
+    "state": "minecraft:cobbled_deepslate"
+  },
+  {
+    "x": 943,
+    "y": 142,
+    "z": 952,
+    "state": "minecraft:air"
+  },
+  {
+    "x": 1038,
+    "y": 143,
+    "z": 1112,
+    "state": "minecraft:gilded_blackstone"
+  },
+  {
+    "x": 1043,
+    "y": 145,
+    "z": 910,
+    "state": "minecraft:air"
+  },
+  {
+    "x": 1012,
+    "y": 146,
+    "z": 913,
+    "state": "minecraft:air"
+  },
+  {
+    "x": 1013,
+    "y": 147,
+    "z": 915,
+    "state": "minecraft:air"
+  },
+  {
+    "x": 1003,
+    "y": 148,
+    "z": 917,
+    "state": "minecraft:air"
+  },
+  {
+    "x": 914,
+    "y": 149,
+    "z": 1004,
+    "state": "minecraft:air"
+  },
+  {
+    "x": 1009,
+    "y": 150,
+    "z": 1111,
+    "state": "minecraft:air"
+  },
+  {
+    "x": 1041,
+    "y": 151,
+    "z": 1116,
+    "state": "minecraft:air"
+  },
+  {
+    "x": 1037,
+    "y": 153,
+    "z": 910,
+    "state": "minecraft:air"
+  },
+  {
+    "x": 1049,
+    "y": 154,
+    "z": 911,
+    "state": "minecraft:air"
+  },
+  {
+    "x": 995,
+    "y": 155,
+    "z": 912,
+    "state": "minecraft:air"
+  },
+  {
+    "x": 1022,
+    "y": 156,
+    "z": 914,
+    "state": "minecraft:air"
+  },
+  {
+    "x": 943,
+    "y": 157,
+    "z": 947,
+    "state": "minecraft:air"
+  },
+  {
+    "x": 1134,
+    "y": 158,
+    "z": 1042,
+    "state": "minecraft:air"
+  },
+  {
+    "x": 1043,
+    "y": 159,
+    "z": 1115,
+    "state": "minecraft:air"
+  },
+  {
+    "x": 1022,
+    "y": 161,
+    "z": 911,
+    "state": "minecraft:air"
+  },
+  {
+    "x": 1042,
+    "y": 162,
+    "z": 913,
+    "state": "minecraft:air"
+  },
+  {
+    "x": 995,
+    "y": 163,
+    "z": 916,
+    "state": "minecraft:air"
+  },
+  {
+    "x": 947,
+    "y": 164,
+    "z": 947,
+    "state": "minecraft:air"
+  },
+  {
+    "x": 1131,
+    "y": 165,
+    "z": 1041,
+    "state": "minecraft:air"
+  },
+  {
+    "x": 1045,
+    "y": 166,
+    "z": 1112,
+    "state": "minecraft:air"
+  },
+  {
+    "x": 1020,
+    "y": 167,
+    "z": 1118,
+    "state": "minecraft:air"
+  },
+  {
+    "x": 1010,
+    "y": 169,
+    "z": 911,
+    "state": "minecraft:air"
+  },
+  {
+    "x": 1035,
+    "y": 170,
+    "z": 913,
+    "state": "minecraft:air"
+  },
+  {
+    "x": 1105,
+    "y": 171,
+    "z": 949,
+    "state": "minecraft:air"
+  },
+  {
+    "x": 1009,
+    "y": 172,
+    "z": 1118,
+    "state": "minecraft:air"
+  },
+  {
+    "x": 1041,
+    "y": 174,
+    "z": 1111,
+    "state": "minecraft:air"
+  },
+  {
+    "x": 1008,
+    "y": 176,
+    "z": 1113,
+    "state": "minecraft:air"
+  },
+  {
+    "x": 993,
+    "y": 179,
+    "z": 913,
+    "state": "minecraft:air"
+  },
+  {
+    "x": 1052,
+    "y": 183,
+    "z": 909,
+    "state": "minecraft:air"
+  },
+  {
+    "x": 1051,
+    "y": 194,
+    "z": 913,
+    "state": "minecraft:air"
+  }
+]

@@ -7,9 +7,14 @@
     "WorldBossDistanceMixin",
     "WorldBossBoundsMixin",
     "WorldBossWingRenderMixin",
+    "WorldBossHiddenDuelMixin",
     "WorldBossWingPartMixin",
     "WorldBossHudMixin",
-    "WorldBossBattleHintMixin"
+    "WorldBossBattleHintMixin",
+    "WorldBossEntranceCameraMixin",
+    "WorldBossEntranceGuiMixin",
+    "WorldBossToastMixin",
+    "WorldBossToastTimingMixin"
   ],
   "injectors": {
     "defaultRequire": 1

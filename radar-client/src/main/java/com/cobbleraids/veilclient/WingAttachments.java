@@ -26,12 +26,12 @@ public final class WingAttachments {
     private static final double[] Z = {3, 7, 8, .5, 7.5, 15.5, 22.5, 27.5};
     private record Site(int index, double x, double y, double z) {}
     private record Node(ModelPart part, List<Site> sites, List<Node> children) {}
-    private record Binding(Object model, Node root) {}
+    private record Binding(Object model, Node root, EntranceActorPose actor,ModelPart leftWing,ModelPart rightWing) {}
     record Pose(UUID owner, Object model, List<V> points, V leftUp, V rightUp, V leftNormal, V rightNormal, long millis) {}
     private static final class Capture {
         UUID owner; Object model; Entity entity; boolean lookedUp, sampled; Matrix4f inverse; V offset;
         V[] points = new V[NAMES.length], ups = new V[NAMES.length], normals = new V[NAMES.length];
-        Node root;
+        Node root; EntranceActorPose actor; EntranceActorTrack.Pose movement; long actorTime=-1;Object choreography;ModelPart leftWing,rightWing;
     }
     private static final List<Capture> STACK = new ArrayList<>();
     private static final WingMotion MOTION = new WingMotion(ANCHORS_PER_WING);
@@ -40,14 +40,19 @@ public final class WingAttachments {
     private static Binding binding;
     private static Pose pose;
     private static Method delegateMethod, modelMethod;
+    private static long actorDraws,actorRestores,actorElapsed=-1;
+    private static double actorHead,actorWing;
+    private static long lightChanges,lightAge=-1;
+    private static int lightBefore,lightAfter;
     private WingAttachments() {}
 
     public static void beginFrame() {
+        restoreActors();actorElapsed=-1;
         active = null; STACK.clear(); pose = null; worldPass = false;
         if (DistortionVeilClient.frame() == null) clear();
     }
     public static void openWorldPass() { worldPass = true; }
-    public static void closeWorldPass() { worldPass = false; active = null; STACK.clear(); }
+    public static void closeWorldPass() { restoreActors();worldPass = false; active = null; STACK.clear(); }
     public static void begin(Entity entity, double x, double y, double z, float partial, PoseStack stack) {
         if (!worldPass) return;
         STACK.add(active); active = null;
@@ -76,7 +81,8 @@ public final class WingAttachments {
             if (binding == null || binding.model() != model) {
                 binding = bind(model); MOTION.clear();
             }
-            capture.model = model; capture.root = binding.root();
+            capture.model = model; capture.root = binding.root();capture.actor=binding.actor();
+            capture.leftWing=binding.leftWing();capture.rightWing=binding.rightWing();
         } catch (ReflectiveOperationException failure) {
             DistortionVeilClient.reportFault("wing pose binding", new IllegalStateException(failure));
         }
@@ -87,19 +93,19 @@ public final class WingAttachments {
         if (value instanceof Map<?, ?> parts) for (var entry : parts.entrySet()) {
             if (entry.getKey() instanceof String name && entry.getValue() instanceof ModelPart part) names.put(name, part);
         }
-        if (!Arrays.stream(NAMES).allMatch(names::containsKey)) {
+        if (!Arrays.stream(NAMES).allMatch(names::containsKey) || EntranceActorPose.bind(names)==null) {
             Object root = model.getClass().getMethod("getRootPart").invoke(model);
             collect(root, names, new IdentityHashMap<>(), 0);
         }
         Map<ModelPart, List<Site>> result = new IdentityHashMap<>();
-        if (!Arrays.stream(NAMES).allMatch(names::containsKey)) return new Binding(model, null);
+        if (!Arrays.stream(NAMES).allMatch(names::containsKey)) return new Binding(model, null, null,null,null);
         for (int i = 0; i < NAMES.length; i++) {
             int at = i % ANCHORS_PER_WING; double side = i < ANCHORS_PER_WING ? 1 : -1;
             result.computeIfAbsent(names.get(NAMES[i]), unused -> new ArrayList<>())
                     .add(new Site(i, at >= 2 ? side * .25 / 16 : 0, -TOP[at] / 16, Z[at] / 16));
         }
         Object root = model.getClass().getMethod("getRootPart").invoke(model);
-        return new Binding(model, root instanceof ModelPart part ? tree(part, result, new IdentityHashMap<>(), 0) : null);
+        return new Binding(model, root instanceof ModelPart part ? tree(part, result, new IdentityHashMap<>(), 0) : null, EntranceActorPose.bind(names),names.get("bone30"),names.get("bone40"));
     }
     private static Node tree(ModelPart part, Map<ModelPart, List<Site>> sites, Map<Object, Boolean> seen, int depth)
             throws ReflectiveOperationException {
@@ -126,9 +132,17 @@ public final class WingAttachments {
     }
     public static void sample(ModelPart part, PoseStack stack) {
         Capture capture = active;
-        if (capture == null || capture.sampled || !part.visible) return;
+        if (capture == null || !part.visible) return;
         if (!capture.lookedUp) resolve(capture);
         if (capture.root == null || capture.root.part() != part) return;
+        if(!capture.sampled) {
+            capture.actorTime=EntrancePreviewClient.choreographyAge();
+            if(capture.actorTime>0 && capture.actorTime<14000)capture.movement=EntranceActorTrack.at(capture.actorTime);
+        }
+        if(capture.actor!=null && capture.movement!=null) {
+            if(capture.actor.apply(capture.movement)) {actorDraws++;actorElapsed=capture.actorTime;actorHead=capture.movement.headPitch();actorWing=capture.movement.wingYaw();if(!capture.sampled)capture.choreography=EntrancePreviewClient.choreographyCue();}
+        }
+        if(capture.sampled)return;
         capture.sampled = true;
         // Evaluate the posed subtree once at root draw, so render batching cannot skip child samples.
         sampleTree(capture.root, stack, capture);
@@ -160,9 +174,10 @@ public final class WingAttachments {
     public static void end() {
         if (!worldPass) return;
         Capture capture = active;
+        restoreActor(capture);
         if (capture != null && Arrays.stream(capture.points).allMatch(p -> p != null)) {
             long now = DistortionVeilClient.millis();
-            var smoothed = MOTION.update(capture.owner, capture.model, Arrays.asList(capture.points), now);
+            var smoothed = MOTION.update(capture.owner, capture.model, Arrays.asList(capture.points), now,capture.choreography);
             pose = new Pose(capture.owner, capture.model, smoothed, capture.ups[0], capture.ups[ANCHORS_PER_WING],
                     capture.normals[0], capture.normals[ANCHORS_PER_WING], now);
         }
@@ -172,5 +187,18 @@ public final class WingAttachments {
     public static String diagnostics() {
         return pose == null ? "captured=0 binding=" + (binding == null ? "none" : binding.root() == null ? "unsupported" : "ready") : "captured=" + NAMES.length + " owner=" + pose.owner() + " points=" + pose.points();
     }
-    static void clear() { worldPass = false; active = null; STACK.clear(); pose = null; binding = null; MOTION.clear(); }
+    public static void afterPart(ModelPart part) {if(active!=null && active.root!=null && active.root.part()==part)restoreActor(active);}
+    private static void restoreActor(Capture capture) {if(capture!=null && capture.actor!=null && capture.actor.applied()) {capture.actor.restore();actorRestores++;}}
+    private static void restoreActors() {restoreActor(active);for(var capture:STACK)restoreActor(capture);}
+    public static Map<String,Object> actorDiagnostics() {return Map.of("supported",binding!=null && binding.actor()!=null,"applied",binding!=null && binding.actor()!=null && binding.actor().applied(),"draws",actorDraws,"restores",actorRestores,"elapsed",actorElapsed,"headPitch",actorHead,"wingYaw",actorWing);}
+    public static Map<String,Object> motionDiagnostics() {return MOTION.diagnostics();}
+    public static int light(ModelPart part,int nativeLight) {
+        Capture capture=active;
+        if(!worldPass || capture==null || capture.actor==null || part!=capture.leftWing && part!=capture.rightWing)return nativeLight;
+        int result=WingReadability.apply(nativeLight,capture.actorTime);
+        if(result!=nativeLight) {lightChanges++;lightBefore=nativeLight;lightAfter=result;lightAge=capture.actorTime;}
+        return result;
+    }
+    public static Map<String,Object> lightDiagnostics() {return Map.of("changes",lightChanges,"before",lightBefore,"after",lightAfter,"elapsed",lightAge);}
+    static void clear() {restoreActors();worldPass = false; active = null; STACK.clear(); pose = null; binding = null; MOTION.clear(); }
 }

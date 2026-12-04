@@ -93,8 +93,7 @@ public final class WorldBossHud {
             if(font.width(community)<=width) numbers=community;
             int numbersWidth=font.width(numbers),statusWidth=font.width(status);
             rows=layout.rows(numbersWidth,statusWidth,frame.preparing());
-            gui.fill(left-1,layout.infoY()-1,left+width+1,layout.infoY()+rows*10-1,0xE8181024);
-            if (rows>1) gui.fill(left-1,layout.infoY()+rows*10-1,left+width+1,layout.infoY()+rows*10,0xFF594169);
+            captionFrame(gui,left,layout.infoY(),width,rows);
             if (!frame.preparing()) {
                 if(rows==1) {
                     text(gui,numbers,left,layout.infoY(),width,0xEEEEF0,false,false);
@@ -110,6 +109,25 @@ public final class WorldBossHud {
             }
         } finally { RenderSystem.disableBlend(); pose.popPose(); }
         return layout.reserve(rows);
+    }
+    private static void captionFrame(GuiGraphics gui,int left,int y,int width,int rows) {
+        int x=left-5,right=left+width+5,top=y-3,bottom=y+rows*10+2;
+        // Cut corners echo the crown's pixel silhouette; the dark keyline survives bright skies.
+        gui.fill(x+2,top,right-2,bottom,0xFF100B19);
+        gui.fill(x,top+2,right,bottom-2,0xFF100B19);
+        gui.fill(x+3,top+1,right-3,top+2,0xFFBD914D);
+        gui.fill(x+1,top+3,x+2,bottom-3,0xFF8B633C);
+        gui.fill(right-2,top+3,right-1,bottom-3,0xFF8B633C);
+        gui.fillGradient(x+3,top+2,right-3,bottom-2,0xFF281B38,0xFF171020);
+        gui.fill(x+3,bottom-2,right-3,bottom-1,0xFF78528F);
+        gui.fill(x+5,bottom-1,right-5,bottom,0xFF493250);
+        for(int edge:new int[]{x,right-5}) {
+            gui.fill(edge,top+3,edge+5,top+5,0xFF5D3F29);
+            gui.fill(edge+1,top+2,edge+4,top+4,0xFFE0B865);
+            gui.fill(edge+2,top+2,edge+3,top+3,0xFFFFE5A2);
+            gui.fill(edge+1,bottom-4,edge+4,bottom-2,0xFFAB793D);
+        }
+        gui.fill(left+width/2-2,bottom-2,left+width/2+2,bottom-1,0xFFC38FE2);
     }
     private static void centered(GuiGraphics gui,String value,int center,int y,int width,int color,boolean bold,float scale) {
         var font=Minecraft.getInstance().font;

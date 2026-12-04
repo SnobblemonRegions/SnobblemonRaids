@@ -1,0 +1,38 @@
+{
+  "result": "PASS",
+  "scope": "one graphical client; labelled TEST finales with real resource reload, death/respawn and ordinary Cobblemon battle; not live settlement or load acceptance",
+  "artifacts": {
+    "core": {
+      "name": "CobbleRaids-0.8.211-worldboss-playtest.jar",
+      "sha256": "6b83d9c0a5fdb60059436fd0c69a71c27df5cf3f553994eb95dc7b2388eda0d3"
+    },
+    "companion": {
+      "name": "CobbleRaids-Radar-Client-0.4.2+1.21.1.jar",
+      "sha256": "eb9b5d4b7395c5d76d6fa6f8d121ca1315135636b9db3971cfa9b1ed9fbd9f84"
+    },
+    "development_probe": {
+      "name": "CobbleRaids-Radar-Probe.jar",
+      "sha256": "9979ac9ea1ea1c6159986c014555b67aea11ff339ba3dee8e595465f48673d07"
+    }
+  },
+  "junit": {
+    "core": {
+      "tests": 1445,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "companion": {
+      "tests": 66,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    }
+  },
+  "native_source": "C:\\Users\\Facel\\SnobblemonRaids\\build\\sanctuary-native\\finale-interruptions-1796332222220774500",
+  "config_sha256": "f91e086006aab6164585c75e503801727f74d5dec21009f0f5f85675d652f800",
+  "active_worldboss": false,
+  "daily_launches": false,
+  "live_dispatch": false,
+  "failed_native_reload_source": "C:\\Users\\Facel\\SnobblemonRaids\\build\\sanctuary-native\\finale-interruptions-1796331040779921500"
+}

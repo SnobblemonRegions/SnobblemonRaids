@@ -1,0 +1,7 @@
+{
+  "result": "PASS",
+  "owned_noai": "Giratina has the following entity data: 1b",
+  "ordinary_identity": "Giratina has the following entity data: [I; -2055106881, 2036089028, -2103112559, -2044389871]",
+  "ordinary_noai": "Found no elements matching NoAI",
+  "interpretation": "Pinned Mob save writes NoAI only when true; absent field is false. Positive and negative controls used on the same runtime build."
+}

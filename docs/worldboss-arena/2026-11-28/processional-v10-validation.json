@@ -1,0 +1,9 @@
+{
+  "version": "v10",
+  "baseline": "vaulted-v09",
+  "commands": 451,
+  "changed_blocks": 2036,
+  "schematic_sha256": "06c533e5caf663b3ce0681d6a321d8358c71621bc5e71b9fd82a0fcbe23d162d",
+  "exact_delta_reconstruction": true,
+  "production_deployed": false
+}

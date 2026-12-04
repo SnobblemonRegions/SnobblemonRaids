@@ -1,0 +1,86 @@
+{
+  "date": "2026-12-03",
+  "scope": "Camera collision envelope, aura pose epochs and scoped wing readability",
+  "tests": {
+    "build/test-results/test": {
+      "tests": 1452,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "radar-client/build/test-results/test": {
+      "tests": 94,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    }
+  },
+  "ci_log": "C:\\Users\\Facel\\SnobblemonRaids\\build\\clearance-aura-ci.log",
+  "ci_result": "WINDOWS CI-EQUIVALENT CHECKS: PASS for 0.8.211-worldboss-playtest",
+  "install": {
+    "mods": [
+      {
+        "name": "CobbleRaids-Radar-Client-0.4.2+1.21.1.jar",
+        "sha256": "cde2d5b89fedd8ec132d6b9932fcc765451f784731119a2ba1869d822643e45e"
+      },
+      {
+        "name": "CobbleRaids-Radar-Probe.jar",
+        "sha256": "e54b56ee833636927412b3699256392b5600df216ac1e1921722744827375483"
+      }
+    ],
+    "client_pid": 37348,
+    "log": "C:\\Users\\Facel\\SnobblemonRaids\\build\\latest-mods-2026-11-26\\client\\console-polish-1796360134245350100.log",
+    "server_unchanged": true
+  },
+  "proof": "C:\\Users\\Facel\\SnobblemonRaids\\build\\sanctuary-native\\clearance-aura-final-1796360134058645000",
+  "obstruction": {
+    "travel": 0.03860804722456372,
+    "to": {
+      "x": 1029.7756723644875,
+      "y": 133.84944218915902,
+      "z": 1084.9364735368292
+    },
+    "collision": {
+      "minX": 1030.0,
+      "minY": 133.0,
+      "minZ": 1084.0,
+      "maxX": 1031.0,
+      "maxY": 134.0,
+      "maxZ": 1085.0
+    },
+    "from": {
+      "x": 1029.7485164488323,
+      "y": 133.83794519169658,
+      "z": 1084.9613925377075
+    },
+    "reason": "collision",
+    "checks": 660,
+    "radius": 0.25
+  },
+  "candidate_center_air_verified": true,
+  "fixture_restored": true,
+  "hard_skip_resets_before": 6,
+  "hard_skip_resets_after": 7,
+  "hard_skip_resets_settled": 7,
+  "wing_light_during": {
+    "before": 0,
+    "elapsed": 8594,
+    "after": 112,
+    "changes": 7130
+  },
+  "wing_light_changes_stopped_after_skip": true,
+  "recording": {
+    "frames": 184,
+    "nominal_fps": 20,
+    "preview_every_other_frame": true,
+    "prefix": "safety-69735500"
+  },
+  "remaining": [
+    "Final artistic approval of wing lighting and head-beat framing",
+    "Native partial-block, unloaded-chunk and unusual-FOV edge cases",
+    "Additional model/resource packs, GPU/shader and 30-50-player acceptance",
+    "World Boss BattleGUI transition overlap",
+    "Phase/defeat acting and recorded voice"
+  ],
+  "no_deployment_or_commit": true
+}

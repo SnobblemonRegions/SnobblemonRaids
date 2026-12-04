@@ -1,0 +1,44 @@
+{
+  "result": "PASS",
+  "scope": "one legitimate protocol fighter plus one graphical observer; real ward receipts and native recovery; synthetic TEST health, no balance/capacity/WAN/FPS approval",
+  "artifacts": {
+    "core": {
+      "name": "CobbleRaids-0.8.211-worldboss-playtest.jar",
+      "sha256": "36564fe02433b2c9ebf99d852a05fafe844a2f272a118d553471cecd83aba7da"
+    },
+    "companion": {
+      "name": "CobbleRaids-Radar-Client-0.4.2+1.21.1.jar",
+      "sha256": "2a4fda8b7418b48c7dbfb4d51b7766c6f4de79f70c1f0d0bc70b9e68fe58c770"
+    }
+  },
+  "junit": {
+    "core": {
+      "tests": 1437,
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0
+    },
+    "companion": {
+      "tests": 59,
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0
+    }
+  },
+  "private_probe_sha256": "069bb352649472c0c849a0ca820e26761e7b13169b33a205b42003351fb161c8",
+  "native_source": "C:\\Users\\Facel\\SnobblemonRaids\\build\\sanctuary-native\\real-wards-1796318035181434500",
+  "reload_source": "C:\\Users\\Facel\\SnobblemonRaids\\build\\sanctuary-native\\aftermath-reload-1796318213285247300",
+  "restored_config_sha256": "f91e086006aab6164585c75e503801727f74d5dec21009f0f5f85675d652f800",
+  "resumed": {
+    "phase": "ACTIVE",
+    "current_units": 264000,
+    "max_units": 1000000,
+    "ward_results": [
+      "SUCCESS",
+      "FAILED"
+    ],
+    "snapshot_sha256": "225e2ca4fa20a18602d55bd4fa85a7a30c7313b3e140ac6126be156a8e3a1591"
+  },
+  "active_worldboss": false,
+  "daily_launches": false
+}

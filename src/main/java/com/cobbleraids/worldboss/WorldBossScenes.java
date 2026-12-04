@@ -44,9 +44,9 @@ final class WorldBossScenes {
     private static final Map<UUID, Long> replayAt = new HashMap<>();
     private static long ticks;
     private WorldBossScenes() {}
-    static void reset() { playing.clear(); replayAt.clear(); consumed.clear(); ticks = 0; }
+    static void reset() { WorldBossFinalePresentation.reset(); WorldBossEntrancePreview.clear(); playing.clear(); replayAt.clear(); consumed.clear(); ticks = 0; }
     static void started(WorldBossState state) { playing.clear(); replayAt.clear(); consumed.clear(); consumed.addAll(state.scenes().receipts().keySet()); ticks = 0; }
-    static void stopped(MinecraftServer server) { for (var player : server.getPlayerList().getPlayers()) skip(player); playing.clear(); replayAt.clear(); consumed.clear(); }
+    static void stopped(MinecraftServer server) { WorldBossFinalePresentation.clear(); WorldBossEntrancePreview.clear(); for (var player : server.getPlayerList().getPlayers()) skip(player); playing.clear(); replayAt.clear(); consumed.clear(); }
     static boolean ducksMusic(ServerPlayer player) { var current = playing.get(player.getUUID()); return current != null && current.viewer == player && current.voice != null; }
     static void dispatch(MinecraftServer server, WorldBossSceneLedger.Key key) {
         var state = WorldBossService.collectionState(); if (state == null) return;
@@ -82,7 +82,7 @@ final class WorldBossScenes {
             } else player.playNotifySound(SoundEvents.AMETHYST_BLOCK_CHIME, SoundSource.VOICE, options.voiceVolume() / 500f, receipt.key().kind() == WorldBossSceneScript.Kind.VICTORY ? 1.2f : 0.7f);
         }
     }
-    static void skip(ServerPlayer player) { var playback = playing.remove(player.getUUID()); if (playback != null) stopVoice(playback); }
+    static void skip(ServerPlayer player) { WorldBossFinalePresentation.stop(player); WorldBossEntrancePreview.stop(player); WorldBossWardPresentationBridge.stop(player); var playback = playing.remove(player.getUUID()); if (playback != null) stopVoice(playback); }
     private static void stopVoice(Playback playback) {
         if (playback.voice != null) { playback.viewer.connection.send(new ClientboundStopSoundPacket(playback.voice, SoundSource.VOICE)); playback.voice = null; }
     }

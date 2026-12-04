@@ -1,0 +1,12 @@
+{
+  "production_deployed": false,
+  "shots": [
+    "void-arrival",
+    "void-cathedral",
+    "void-aerial"
+  ],
+  "checks": {
+    "inactive_event_fall_return": "WorldBossTester has the following entity data: [1024.5d, 128.0d, 1116.5d]",
+    "overworld_not_captured": "WorldBossTester has the following entity data: \"minecraft:overworld\""
+  }
+}

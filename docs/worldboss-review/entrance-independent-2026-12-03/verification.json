@@ -1,0 +1,37 @@
+{
+  "result": "PASS",
+  "scope": "TEST-only cinematic safety; two local graphical clients; no capacity/WAN/audio approval",
+  "artifacts": {
+    "core": {
+      "name": "CobbleRaids-0.8.211-worldboss-playtest.jar",
+      "sha256": "2dba253e82784931bf31b3acca8d36fd29a4f795bde7637c645ccb8bc874ce23"
+    },
+    "companion": {
+      "name": "CobbleRaids-Radar-Client-0.4.2+1.21.1.jar",
+      "sha256": "3963d9eb80821a32499679b4cf1859e7ee504e83c8242d0bcb4531fb44ccf2da"
+    }
+  },
+  "junit": {
+    "core": {
+      "tests": 1433,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "companion": {
+      "tests": 51,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    }
+  },
+  "private_probe_sha256": "179007120c66a5d4dc184ee412d9a4c6cd4dc02e5b6d9c08b27a52e310955cf0",
+  "native_sources": {
+    "independent": "C:\\Users\\Facel\\SnobblemonRaids\\build\\sanctuary-native\\entrance-independent-1796308898904562200",
+    "handoff": "C:\\Users\\Facel\\SnobblemonRaids\\build\\sanctuary-native\\entrance-handoff-1796309019614977400",
+    "reload": "C:\\Users\\Facel\\SnobblemonRaids\\build\\sanctuary-native\\entrance-reload-complete-1796309054316141500"
+  },
+  "secondary_client_closed": true,
+  "live_daily_launches": false,
+  "active_worldboss": false
+}

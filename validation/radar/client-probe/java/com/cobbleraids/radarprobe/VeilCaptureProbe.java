@@ -11,9 +11,35 @@ import com.cobbleraids.visual.protocol.BossHudPayload;
 import net.fabricmc.fabric.api.client.rendering.v1.WorldRenderEvents;
 /** Disposable native render capture. No input injection; excluded from the player companion. */
 public final class VeilCaptureProbe implements ClientModInitializer {
- private String previous = "", previousHud = ""; private int ticks;
+ private String previous = "", previousHud = "", previousCamera = ""; private int ticks; private boolean releaseCameraMove;
  private int restoreWidth, restoreHeight, restoreGuiScale;
+ private net.minecraft.client.multiplayer.ServerData reconnectTarget;private int reconnectTicks;
+ private String sequence;private int sequenceFrames,sequenceTail;private long sequenceDeadline;private boolean sequenceSeen,sequenceUi;
  private static final java.util.UUID EXTRA = new java.util.UUID(487,99);
+ private static final net.minecraft.client.gui.components.toasts.SystemToast.SystemToastId BEFORE=new net.minecraft.client.gui.components.toasts.SystemToast.SystemToastId(8000);
+ private static final net.minecraft.client.gui.components.toasts.SystemToast.SystemToastId DURING=new net.minecraft.client.gui.components.toasts.SystemToast.SystemToastId(8000);
+ private static com.google.gson.JsonObject notificationState(net.minecraft.client.Minecraft client) throws ReflectiveOperationException {
+  var result=new com.google.gson.JsonObject();var component=client.getToasts();
+  var resolver=net.fabricmc.loader.api.FabricLoader.getInstance().getMappingResolver();
+  var visible=component.getClass().getDeclaredField(resolver.mapFieldName("intermediary","net.minecraft.class_374","field_2239","Ljava/util/List;"));visible.setAccessible(true);
+  var queued=component.getClass().getDeclaredField(resolver.mapFieldName("intermediary","net.minecraft.class_374","field_2240","Ljava/util/Deque;"));queued.setAccessible(true);
+  var showing=(java.util.List<?>)visible.get(component);var pending=(java.util.Deque<?>)queued.get(component);
+  result.addProperty("keepToasts",Boolean.getBoolean("cobbleraids.veil.capture.keepToasts"));
+  result.addProperty("clock",net.minecraft.Util.getMillis());result.addProperty("visible",showing.size());result.addProperty("queued",pending.size());
+  result.addProperty("beforePresent",component.getToast(net.minecraft.client.gui.components.toasts.SystemToast.class,BEFORE)!=null);
+  result.addProperty("duringPresent",component.getToast(net.minecraft.client.gui.components.toasts.SystemToast.class,DURING)!=null);
+  var instances=new com.google.gson.JsonArray();
+  for(Object instance:showing) {
+   var type=instance.getClass();var toast=type.getDeclaredField(resolver.mapFieldName("intermediary","net.minecraft.class_374$class_375","field_2241","Lnet/minecraft/class_368;"));toast.setAccessible(true);
+   Object value=toast.get(instance);
+   if(value instanceof net.minecraft.client.gui.components.toasts.SystemToast system && (system.getToken()==BEFORE || system.getToken()==DURING)) {
+    var row=new com.google.gson.JsonObject();row.addProperty("fixture",system.getToken()==BEFORE?"before":"during");
+    for(String name:new String[]{"animationTime","visibleTime"}) {var field=type.getDeclaredField(resolver.mapFieldName("intermediary","net.minecraft.class_374$class_375",name.equals("animationTime")?"field_2243":"field_2242","J"));field.setAccessible(true);row.addProperty(name,field.getLong(instance));}
+    instances.add(row);
+   }
+  }
+  result.add("fixtures",instances);return result;
+ }
  public void onInitializeClient() {
   if (!Boolean.getBoolean("cobbleraids.veil.capture")) return;
   Path output = Path.of(System.getProperty("cobbleraids.veil.capture.output"));
@@ -21,6 +47,16 @@ public final class VeilCaptureProbe implements ClientModInitializer {
    // Explicit client-only presentation fixtures, excluded from every player/server artifact.
    // The live server pool and its opening rules are never changed by these captures.
    try {
+    Path captionMode=output.resolve("caption-mode.txt");
+    if(Files.exists(captionMode)) {
+     String modeValue=Files.readString(captionMode).strip();
+     if(modeValue.equals("long") || modeValue.equals("word")) {
+      String line=modeValue.equals("word")?"W".repeat(256):"The sanctuary remembers every bond. ".repeat(8).substring(0,256);
+      var field=com.cobbleraids.veilclient.FinaleClient.class.getDeclaredField("frame");field.setAccessible(true);
+      var p=(com.cobbleraids.visual.protocol.FinalePayload)field.get(null);
+      if(p!=null)field.set(null,new com.cobbleraids.visual.protocol.FinalePayload(p.sequence(),p.cue(),p.event(),p.dimension(),p.x(),p.y(),p.z(),p.kind(),p.elapsed(),p.active(),p.rehearsal(),p.detail(),p.subtitles(),p.title(),line));
+     }
+    }
     Path mode = output.resolve("hud-mode.txt");
     if (!Files.exists(mode)) return;
     String value = Files.readString(mode).strip();
@@ -38,6 +74,52 @@ public final class VeilCaptureProbe implements ClientModInitializer {
    }
   });
   ClientTickEvents.END_CLIENT_TICK.register(client -> {
+   if(reconnectTarget!=null && --reconnectTicks<=0) {
+    var target=reconnectTarget;reconnectTarget=null;
+    net.minecraft.client.gui.screens.ConnectScreen.startConnecting(new net.minecraft.client.gui.screens.TitleScreen(),client,net.minecraft.client.multiplayer.resolver.ServerAddress.parseString(target.ip),target,false,null);
+   }
+   if (releaseCameraMove) {client.options.keyUp.setDown(false);releaseCameraMove=false;}
+   if (client.player != null && client.level != null) {
+    try {
+     Path control=output.resolve("camera-control.txt");
+     if(Files.exists(control)) {
+      String command=Files.readString(control).strip();
+      if(!command.equals(previousCamera)) {
+       if(command.startsWith("skip:"))com.cobbleraids.veilclient.EntrancePreviewClient.skip("native-skip-probe");
+       if(command.startsWith("move:")) {client.options.keyUp.setDown(true);releaseCameraMove=true;}
+       if(command.startsWith("menu:"))client.setScreen(new net.minecraft.client.gui.screens.PauseScreen(true));
+       if(command.startsWith("close:"))client.setScreen(null);
+       if(command.startsWith("perspective-first:"))client.options.setCameraType(net.minecraft.client.CameraType.FIRST_PERSON);
+       if(command.startsWith("perspective-back:"))client.options.setCameraType(net.minecraft.client.CameraType.THIRD_PERSON_BACK);
+       if(command.startsWith("perspective-front:"))client.options.setCameraType(net.minecraft.client.CameraType.THIRD_PERSON_FRONT);
+       if(command.startsWith("camera-off:"))System.setProperty("cobbleraids.worldboss.entranceCameraPrototype","false");
+       if(command.startsWith("camera-on:"))System.setProperty("cobbleraids.worldboss.entranceCameraPrototype","true");
+       if(command.startsWith("reload:"))client.reloadResourcePacks();
+       if(command.startsWith("reconnect:")) {
+        var target=client.getCurrentServer();
+        if(target==null || !"127.0.0.1:25741".equals(target.ip))throw new IllegalStateException("Reconnect probe requires the owned loopback cinematic rig");
+        reconnectTarget=target;reconnectTicks=2;client.disconnect(new net.minecraft.client.gui.screens.TitleScreen(),true);
+       }
+        if(command.startsWith("respawn:") && !client.player.isAlive())client.player.respawn();
+       if(command.matches("record(?:-ui)?:[a-z0-9-]{1,36}")) {sequenceUi=command.startsWith("record-ui:");sequence=command.substring(sequenceUi?10:7);sequenceFrames=0;sequenceTail=0;sequenceSeen=sequenceUi;sequenceDeadline=System.nanoTime()+20000000000L;}
+       previousCamera=command;
+      }
+     }
+    } catch(Exception failure) {try {Files.writeString(output.resolve("camera-probe-failure.txt"),failure.toString());} catch(Exception ignored) {}}
+   }
+   if(sequence!=null && client.player!=null && client.level!=null) {
+    try {
+     boolean active=sequenceUi || Boolean.TRUE.equals(com.cobbleraids.veilclient.EntrancePreviewClient.diagnostics().get("overriding"));
+     sequenceSeen|=active;if(!Boolean.getBoolean("cobbleraids.veil.capture.keepToasts"))client.getToasts().clear();
+     if(sequenceSeen && sequenceFrames<320) {
+      Screenshot.grab(output.toFile(),sequence+"-"+String.format(java.util.Locale.ROOT,"%04d",sequenceFrames++)+".png",client.getMainRenderTarget(),message->{});
+      if(!active)sequenceTail++;
+     }
+     if(sequenceTail>=10 || sequenceFrames>=320 || System.nanoTime()>=sequenceDeadline) {
+      Files.writeString(output.resolve(sequence+"-done.json"),"{\"frames\":"+sequenceFrames+",\"nominal_fps\":20}");sequence=null;
+     }
+    } catch(Exception failure) {sequence=null;try {Files.writeString(output.resolve("sequence-failure.txt"),failure.toString());}catch(Exception ignored){}}
+   }
    if (++ticks % 10 != 0 || client.player == null || client.level == null) return;
    try {
     // Local presentation fixture only: never changes the server pool, contribution or rewards.
@@ -46,13 +128,16 @@ public final class VeilCaptureProbe implements ClientModInitializer {
      String command = Files.readString(hudRequest).strip();
      if (!command.equals(previousHud)) {
       var id = WorldBossHud.owned();
-      if (command.startsWith("progress:") && id != null) {
+      if(command.startsWith("toast:before") || command.startsWith("toast:during")) {
+       var token=command.startsWith("toast:before")?BEFORE:DURING;
+       client.getToasts().addToast(new net.minecraft.client.gui.components.toasts.SystemToast(token,Component.literal("World Boss notification check"),Component.literal(token==BEFORE?"Visible before the entrance":"Queued during the entrance")));
+      } else if (command.startsWith("progress:") && id != null) {
        float progress = Float.parseFloat(command.split(":")[1]);
        if (!Float.isFinite(progress) || progress < 0 || progress > 1) throw new IllegalArgumentException("Fixture progress");
        var event = new BossEvent(id,Component.literal("fixture"),BossEvent.BossBarColor.BLUE,BossEvent.BossBarOverlay.PROGRESS) {};
        event.setProgress(progress);client.gui.getBossOverlay().update(ClientboundBossEventPacket.createUpdateProgressPacket(event));
       } else if (command.equals("extra:on")) {
-       var event = new BossEvent(EXTRA,Component.literal("Independent boss bar — compatibility fixture"),BossEvent.BossBarColor.PINK,BossEvent.BossBarOverlay.PROGRESS) {};
+       var event = new BossEvent(EXTRA,Component.literal("Independent boss bar â€” compatibility fixture"),BossEvent.BossBarColor.PINK,BossEvent.BossBarOverlay.PROGRESS) {};
        event.setProgress(.7f);client.gui.getBossOverlay().update(ClientboundBossEventPacket.createAddPacket(event));
       } else if (command.equals("extra:off")) client.gui.getBossOverlay().update(ClientboundBossEventPacket.createRemovePacket(EXTRA));
       else if(command.equals("viewport:small")) {
@@ -73,8 +158,55 @@ public final class VeilCaptureProbe implements ClientModInitializer {
     String name = Files.readString(request).strip();
     if (name.equals(previous) || !name.matches("[a-z0-9-]{1,64}\\.png")) return;
     if (!Boolean.getBoolean("cobbleraids.veil.capture.keepScreen")) client.setScreen(null);
-    client.getToasts().clear();
+    if(!Boolean.getBoolean("cobbleraids.veil.capture.keepToasts"))client.getToasts().clear();
     Screenshot.grab(output.toFile(), name, client.getMainRenderTarget(), message -> {});
+    var camera=client.gameRenderer.getMainCamera();
+    var cameraPosition=camera.getPosition();
+    var capture=new com.google.gson.JsonObject();
+    capture.addProperty("dimension",client.level.dimension().location().toString());
+    capture.addProperty("x",cameraPosition.x);capture.addProperty("y",cameraPosition.y);capture.addProperty("z",cameraPosition.z);
+    capture.addProperty("perspective",client.options.getCameraType().name());capture.addProperty("cameraDetached",camera.isDetached());
+    double eyeDx=cameraPosition.x-client.player.getX(),eyeDy=cameraPosition.y-client.player.getEyeY(),eyeDz=cameraPosition.z-client.player.getZ();
+    capture.addProperty("eyeDistance",Math.sqrt(eyeDx*eyeDx+eyeDy*eyeDy+eyeDz*eyeDz));
+    capture.addProperty("yaw",camera.getYRot());capture.addProperty("pitch",camera.getXRot());
+    capture.addProperty("capturedEpochMillis",System.currentTimeMillis());
+    capture.add("notifications",notificationState(client));
+    capture.addProperty("reloadOverlay",client.getOverlay()!=null);
+    capture.addProperty("screen",client.screen==null?"":client.screen.getClass().getName());
+    var cobblemonClient=Class.forName("com.cobblemon.mod.common.client.CobblemonClient");
+    capture.addProperty("nativeBattle",cobblemonClient.getMethod("getBattle").invoke(cobblemonClient.getField("INSTANCE").get(null))!=null);
+    capture.addProperty("viewerSpectator",client.player.isSpectator());
+    capture.addProperty("playerX",client.player.getX());capture.addProperty("playerY",client.player.getY());capture.addProperty("playerZ",client.player.getZ());
+    capture.add("entranceActor",new com.google.gson.Gson().toJsonTree(com.cobbleraids.veilclient.WingAttachments.actorDiagnostics()));
+    capture.add("wingMotion",new com.google.gson.Gson().toJsonTree(com.cobbleraids.veilclient.WingAttachments.motionDiagnostics()));
+    capture.add("wingLight",new com.google.gson.Gson().toJsonTree(com.cobbleraids.veilclient.WingAttachments.lightDiagnostics()));
+    capture.add("cameraClearance",new com.google.gson.Gson().toJsonTree(com.cobbleraids.veilclient.EntrancePreviewClient.clearanceDiagnostics()));
+    capture.add("finaleLayout",new com.google.gson.Gson().toJsonTree(com.cobbleraids.veilclient.FinaleClient.layoutDiagnostics()));
+    capture.add("entranceCamera",new com.google.gson.Gson().toJsonTree(com.cobbleraids.veilclient.EntrancePreviewClient.diagnostics()));
+     capture.add("wardPresentation",new com.google.gson.Gson().toJsonTree(com.cobbleraids.veilclient.WardPresentationClient.diagnostics()));
+     capture.add("wardAftermath",new com.google.gson.Gson().toJsonTree(com.cobbleraids.veilclient.WardAftermathClient.diagnostics()));
+     capture.add("finale",new com.google.gson.Gson().toJsonTree(com.cobbleraids.veilclient.FinaleClient.diagnostics()));
+    long entranceAge=capture.getAsJsonObject("entranceCamera").get("presentationElapsed").getAsLong();
+    capture.add("entranceScore",new com.google.gson.Gson().toJsonTree(com.cobbleraids.veilclient.EntranceChoreography.at(entranceAge)));
+    var ritual=Class.forName("com.cobbleraids.veilclient.EntranceRitualRenderer").getDeclaredMethod("lastQuads");ritual.setAccessible(true);
+    capture.addProperty("entranceRitualQuads",(Integer)ritual.invoke(null));
+    Files.writeString(output.resolve(name+".camera.json"),capture.toString());
+    var entities=new com.google.gson.JsonArray();
+    for(var entity:client.level.entitiesForRendering()) {
+     if(!entity.getClass().getName().equals("com.cobblemon.mod.common.entity.pokemon.PokemonEntity")) continue;
+     var entry=new com.google.gson.JsonObject();
+     entry.addProperty("id",entity.getId());entry.addProperty("uuid",entity.getUUID().toString());
+     entry.addProperty("x",entity.getX());entry.addProperty("y",entity.getY());entry.addProperty("z",entity.getZ());
+     entry.addProperty("yaw",entity.getYRot());
+     if(entity instanceof net.minecraft.world.entity.LivingEntity facing) {entry.addProperty("bodyYaw",facing.yBodyRot);entry.addProperty("headYaw",facing.yHeadRot);}
+     entry.addProperty("showpiece",entity.getTags().contains("cobbleraids_world_boss_showpiece"));
+     entry.addProperty("invisible",entity.isInvisible());entry.addProperty("invisibleToViewer",entity.isInvisibleTo(client.player));
+     entry.addProperty("hiddenDuelDraw",com.cobbleraids.veilclient.HiddenDuelClient.hidden(entity));
+     if(entity instanceof net.minecraft.world.entity.LivingEntity living)
+      entry.addProperty("invisibilityEffect",living.hasEffect(net.minecraft.world.effect.MobEffects.INVISIBILITY));
+     entities.add(entry);
+    }
+    Files.writeString(output.resolve(name+".entities.json"),entities.toString());
     var accessor = Class.forName("com.cobbleraids.veilclient.DistortionVeilClient").getDeclaredMethod("frame");
     accessor.setAccessible(true);
     var frame = (com.cobbleraids.visual.protocol.VeilPayload) accessor.invoke(null);

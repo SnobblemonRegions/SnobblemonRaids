@@ -1,0 +1,1282 @@
+{
+  "scope": "post-login six-Pokemon attendance fixture; no population, production balance or client-FPS approval",
+  "requested_fighters": 10,
+  "production_calibration": false,
+  "gameplay_sha256": "a31c7f7bd9c00996712d471f0691eac3dfb8b91daf1dc73efe7973e6958f750a",
+  "cohorts": {
+    "mixed70": {
+      "team": [
+        {
+          "player": "CBa49edc0",
+          "species": "raichu",
+          "level": 40,
+          "move": "thunderbolt",
+          "party": [
+            {
+              "species": "raichu",
+              "moves": "thunderbolt,discharge,thunder,nuzzle"
+            },
+            {
+              "species": "lapras",
+              "moves": "icebeam,aurorabeam,waterpulse,dragonpulse"
+            },
+            {
+              "species": "arcanine",
+              "moves": "flamethrower,crunch,firefang,flareblitz"
+            },
+            {
+              "species": "vaporeon",
+              "moves": "waterpulse,icebeam,surf,hydropump"
+            },
+            {
+              "species": "umbreon",
+              "moves": "snarl,darkpulse,shadowball,psychic"
+            },
+            {
+              "species": "altaria",
+              "moves": "dragonpulse,dragonbreath,moonblast,flamethrower"
+            }
+          ]
+        },
+        {
+          "player": "CBa49edc1",
+          "species": "lapras",
+          "level": 40,
+          "move": "icebeam",
+          "party": [
+            {
+              "species": "lapras",
+              "moves": "icebeam,aurorabeam,waterpulse,dragonpulse"
+            },
+            {
+              "species": "arcanine",
+              "moves": "flamethrower,crunch,firefang,flareblitz"
+            },
+            {
+              "species": "vaporeon",
+              "moves": "waterpulse,icebeam,surf,hydropump"
+            },
+            {
+              "species": "umbreon",
+              "moves": "snarl,darkpulse,shadowball,psychic"
+            },
+            {
+              "species": "altaria",
+              "moves": "dragonpulse,dragonbreath,moonblast,flamethrower"
+            },
+            {
+              "species": "raichu",
+              "moves": "thunderbolt,discharge,thunder,nuzzle"
+            }
+          ]
+        },
+        {
+          "player": "CBa49edc2",
+          "species": "gardevoir",
+          "level": 70,
+          "move": "moonblast",
+          "party": [
+            {
+              "species": "gardevoir",
+              "moves": "moonblast,psychic,shadowball,drainingkiss"
+            },
+            {
+              "species": "flygon",
+              "moves": "dragonclaw,dragonbreath,crunch,earthquake"
+            },
+            {
+              "species": "corviknight",
+              "moves": "bravebird,drillpeck,steelwing,powertrip"
+            },
+            {
+              "species": "lapras",
+              "moves": "icebeam,surf,dragonpulse,waterpulse"
+            },
+            {
+              "species": "absol",
+              "moves": "nightslash,crunch,playrough,psychocut"
+            },
+            {
+              "species": "vaporeon",
+              "moves": "icebeam,surf,shadowball,waterpulse"
+            }
+          ]
+        },
+        {
+          "player": "CBa49edc3",
+          "species": "corviknight",
+          "level": 70,
+          "move": "bravebird",
+          "party": [
+            {
+              "species": "corviknight",
+              "moves": "bravebird,drillpeck,steelwing,powertrip"
+            },
+            {
+              "species": "lapras",
+              "moves": "icebeam,surf,dragonpulse,waterpulse"
+            },
+            {
+              "species": "absol",
+              "moves": "nightslash,crunch,playrough,psychocut"
+            },
+            {
+              "species": "vaporeon",
+              "moves": "icebeam,surf,shadowball,waterpulse"
+            },
+            {
+              "species": "gardevoir",
+              "moves": "moonblast,psychic,shadowball,drainingkiss"
+            },
+            {
+              "species": "flygon",
+              "moves": "dragonclaw,dragonbreath,crunch,earthquake"
+            }
+          ]
+        },
+        {
+          "player": "CBa49edc4",
+          "species": "blissey",
+          "level": 100,
+          "move": "icebeam",
+          "party": [
+            {
+              "species": "blissey",
+              "moves": "icebeam,shadowball,dazzlinggleam,flamethrower"
+            },
+            {
+              "species": "glaceon",
+              "moves": "icebeam,blizzard,shadowball,icywind"
+            },
+            {
+              "species": "garchomp",
+              "moves": "dragonclaw,dragonrush,crunch,earthquake"
+            },
+            {
+              "species": "weavile",
+              "moves": "iciclecrash,iceshard,nightslash,throatchop"
+            },
+            {
+              "species": "tyranitar",
+              "moves": "crunch,stoneedge,icefang,earthquake"
+            },
+            {
+              "species": "sylveon",
+              "moves": "moonblast,drainingkiss,shadowball,psychic"
+            }
+          ]
+        },
+        {
+          "player": "CBa49edc5",
+          "species": "raichu",
+          "level": 40,
+          "move": "thunderbolt",
+          "party": [
+            {
+              "species": "raichu",
+              "moves": "thunderbolt,discharge,thunder,nuzzle"
+            },
+            {
+              "species": "lapras",
+              "moves": "icebeam,aurorabeam,waterpulse,dragonpulse"
+            },
+            {
+              "species": "arcanine",
+              "moves": "flamethrower,crunch,firefang,flareblitz"
+            },
+            {
+              "species": "vaporeon",
+              "moves": "waterpulse,icebeam,surf,hydropump"
+            },
+            {
+              "species": "umbreon",
+              "moves": "snarl,darkpulse,shadowball,psychic"
+            },
+            {
+              "species": "altaria",
+              "moves": "dragonpulse,dragonbreath,moonblast,flamethrower"
+            }
+          ]
+        },
+        {
+          "player": "CBa49edc6",
+          "species": "lapras",
+          "level": 40,
+          "move": "icebeam",
+          "party": [
+            {
+              "species": "lapras",
+              "moves": "icebeam,aurorabeam,waterpulse,dragonpulse"
+            },
+            {
+              "species": "arcanine",
+              "moves": "flamethrower,crunch,firefang,flareblitz"
+            },
+            {
+              "species": "vaporeon",
+              "moves": "waterpulse,icebeam,surf,hydropump"
+            },
+            {
+              "species": "umbreon",
+              "moves": "snarl,darkpulse,shadowball,psychic"
+            },
+            {
+              "species": "altaria",
+              "moves": "dragonpulse,dragonbreath,moonblast,flamethrower"
+            },
+            {
+              "species": "raichu",
+              "moves": "thunderbolt,discharge,thunder,nuzzle"
+            }
+          ]
+        },
+        {
+          "player": "CBa49edc7",
+          "species": "gardevoir",
+          "level": 70,
+          "move": "moonblast",
+          "party": [
+            {
+              "species": "gardevoir",
+              "moves": "moonblast,psychic,shadowball,drainingkiss"
+            },
+            {
+              "species": "flygon",
+              "moves": "dragonclaw,dragonbreath,crunch,earthquake"
+            },
+            {
+              "species": "corviknight",
+              "moves": "bravebird,drillpeck,steelwing,powertrip"
+            },
+            {
+              "species": "lapras",
+              "moves": "icebeam,surf,dragonpulse,waterpulse"
+            },
+            {
+              "species": "absol",
+              "moves": "nightslash,crunch,playrough,psychocut"
+            },
+            {
+              "species": "vaporeon",
+              "moves": "icebeam,surf,shadowball,waterpulse"
+            }
+          ]
+        },
+        {
+          "player": "CBa49edc8",
+          "species": "corviknight",
+          "level": 70,
+          "move": "bravebird",
+          "party": [
+            {
+              "species": "corviknight",
+              "moves": "bravebird,drillpeck,steelwing,powertrip"
+            },
+            {
+              "species": "lapras",
+              "moves": "icebeam,surf,dragonpulse,waterpulse"
+            },
+            {
+              "species": "absol",
+              "moves": "nightslash,crunch,playrough,psychocut"
+            },
+            {
+              "species": "vaporeon",
+              "moves": "icebeam,surf,shadowball,waterpulse"
+            },
+            {
+              "species": "gardevoir",
+              "moves": "moonblast,psychic,shadowball,drainingkiss"
+            },
+            {
+              "species": "flygon",
+              "moves": "dragonclaw,dragonbreath,crunch,earthquake"
+            }
+          ]
+        },
+        {
+          "player": "CBa49edc9",
+          "species": "blissey",
+          "level": 100,
+          "move": "icebeam",
+          "party": [
+            {
+              "species": "blissey",
+              "moves": "icebeam,shadowball,dazzlinggleam,flamethrower"
+            },
+            {
+              "species": "glaceon",
+              "moves": "icebeam,blizzard,shadowball,icywind"
+            },
+            {
+              "species": "garchomp",
+              "moves": "dragonclaw,dragonrush,crunch,earthquake"
+            },
+            {
+              "species": "weavile",
+              "moves": "iciclecrash,iceshard,nightslash,throatchop"
+            },
+            {
+              "species": "tyranitar",
+              "moves": "crunch,stoneedge,icefang,earthquake"
+            },
+            {
+              "species": "sylveon",
+              "moves": "moonblast,drainingkiss,shadowball,psychic"
+            }
+          ]
+        }
+      ],
+      "samples": [
+        {
+          "event": "8cb0d66b-5d70-4d6c-b697-d77cfc7c06d8",
+          "fingerprint": "f210d521b5973af4a8d2a3c3449227ac27a5b7999bf024834b57223a39a2d91a",
+          "phase": "ACTIVE",
+          "recoveries": 0,
+          "roster": [
+            "0d5d9442-ba84-3704-aec0-87e38a302874",
+            "26e6c521-37f4-3822-92ae-ce8a673bdbf1",
+            "5727884f-d6c1-3665-af40-901e7b0cf5b5",
+            "61930d9b-baa7-324d-a8e8-09c5bffe5033",
+            "66fb0f6e-fab7-3cdb-930e-b42e8afa6841",
+            "6f2725b0-2dac-394e-93ce-25fa08317bce",
+            "8359112c-9af1-348f-a679-e19afc24801f",
+            "94fe1309-1d13-3ff6-a796-600f1a0ed31a",
+            "a2120151-a9c8-3500-a10a-397be8448363",
+            "bf9a0dc9-e57f-3c36-b2db-45f6a4b62f5b"
+          ],
+          "remaining_ms": 897998,
+          "max_units": 80000000,
+          "current_units": 80000000,
+          "damage_units": {},
+          "test_mode": true,
+          "journal_sequence": 18
+        },
+        {
+          "event": "8cb0d66b-5d70-4d6c-b697-d77cfc7c06d8",
+          "fingerprint": "f210d521b5973af4a8d2a3c3449227ac27a5b7999bf024834b57223a39a2d91a",
+          "phase": "ACTIVE",
+          "recoveries": 0,
+          "roster": [
+            "0d5d9442-ba84-3704-aec0-87e38a302874",
+            "26e6c521-37f4-3822-92ae-ce8a673bdbf1",
+            "5727884f-d6c1-3665-af40-901e7b0cf5b5",
+            "61930d9b-baa7-324d-a8e8-09c5bffe5033",
+            "66fb0f6e-fab7-3cdb-930e-b42e8afa6841",
+            "6f2725b0-2dac-394e-93ce-25fa08317bce",
+            "8359112c-9af1-348f-a679-e19afc24801f",
+            "94fe1309-1d13-3ff6-a796-600f1a0ed31a",
+            "a2120151-a9c8-3500-a10a-397be8448363",
+            "bf9a0dc9-e57f-3c36-b2db-45f6a4b62f5b"
+          ],
+          "remaining_ms": 893949,
+          "max_units": 80000000,
+          "current_units": 79304000,
+          "damage_units": {
+            "26e6c521-37f4-3822-92ae-ce8a673bdbf1": 130000,
+            "0d5d9442-ba84-3704-aec0-87e38a302874": 41000,
+            "94fe1309-1d13-3ff6-a796-600f1a0ed31a": 166000,
+            "bf9a0dc9-e57f-3c36-b2db-45f6a4b62f5b": 169000,
+            "a2120151-a9c8-3500-a10a-397be8448363": 84000,
+            "61930d9b-baa7-324d-a8e8-09c5bffe5033": 106000
+          },
+          "test_mode": true,
+          "journal_sequence": 20
+        },
+        {
+          "event": "8cb0d66b-5d70-4d6c-b697-d77cfc7c06d8",
+          "fingerprint": "f210d521b5973af4a8d2a3c3449227ac27a5b7999bf024834b57223a39a2d91a",
+          "phase": "ACTIVE",
+          "recoveries": 0,
+          "roster": [
+            "0d5d9442-ba84-3704-aec0-87e38a302874",
+            "26e6c521-37f4-3822-92ae-ce8a673bdbf1",
+            "5727884f-d6c1-3665-af40-901e7b0cf5b5",
+            "61930d9b-baa7-324d-a8e8-09c5bffe5033",
+            "66fb0f6e-fab7-3cdb-930e-b42e8afa6841",
+            "6f2725b0-2dac-394e-93ce-25fa08317bce",
+            "8359112c-9af1-348f-a679-e19afc24801f",
+            "94fe1309-1d13-3ff6-a796-600f1a0ed31a",
+            "a2120151-a9c8-3500-a10a-397be8448363",
+            "bf9a0dc9-e57f-3c36-b2db-45f6a4b62f5b"
+          ],
+          "remaining_ms": 887850,
+          "max_units": 80000000,
+          "current_units": 78876000,
+          "damage_units": {
+            "bf9a0dc9-e57f-3c36-b2db-45f6a4b62f5b": 351000,
+            "a2120151-a9c8-3500-a10a-397be8448363": 157000,
+            "26e6c521-37f4-3822-92ae-ce8a673bdbf1": 130000,
+            "94fe1309-1d13-3ff6-a796-600f1a0ed31a": 166000,
+            "8359112c-9af1-348f-a679-e19afc24801f": 42000,
+            "66fb0f6e-fab7-3cdb-930e-b42e8afa6841": 38000,
+            "61930d9b-baa7-324d-a8e8-09c5bffe5033": 106000,
+            "5727884f-d6c1-3665-af40-901e7b0cf5b5": 81000,
+            "0d5d9442-ba84-3704-aec0-87e38a302874": 41000,
+            "6f2725b0-2dac-394e-93ce-25fa08317bce": 12000
+          },
+          "test_mode": true,
+          "journal_sequence": 23
+        },
+        {
+          "event": "8cb0d66b-5d70-4d6c-b697-d77cfc7c06d8",
+          "fingerprint": "f210d521b5973af4a8d2a3c3449227ac27a5b7999bf024834b57223a39a2d91a",
+          "phase": "ACTIVE",
+          "recoveries": 0,
+          "roster": [
+            "0d5d9442-ba84-3704-aec0-87e38a302874",
+            "26e6c521-37f4-3822-92ae-ce8a673bdbf1",
+            "5727884f-d6c1-3665-af40-901e7b0cf5b5",
+            "61930d9b-baa7-324d-a8e8-09c5bffe5033",
+            "66fb0f6e-fab7-3cdb-930e-b42e8afa6841",
+            "6f2725b0-2dac-394e-93ce-25fa08317bce",
+            "8359112c-9af1-348f-a679-e19afc24801f",
+            "94fe1309-1d13-3ff6-a796-600f1a0ed31a",
+            "a2120151-a9c8-3500-a10a-397be8448363",
+            "bf9a0dc9-e57f-3c36-b2db-45f6a4b62f5b"
+          ],
+          "remaining_ms": 883850,
+          "max_units": 80000000,
+          "current_units": 78425000,
+          "damage_units": {
+            "bf9a0dc9-e57f-3c36-b2db-45f6a4b62f5b": 351000,
+            "a2120151-a9c8-3500-a10a-397be8448363": 157000,
+            "26e6c521-37f4-3822-92ae-ce8a673bdbf1": 282000,
+            "94fe1309-1d13-3ff6-a796-600f1a0ed31a": 293000,
+            "8359112c-9af1-348f-a679-e19afc24801f": 42000,
+            "66fb0f6e-fab7-3cdb-930e-b42e8afa6841": 38000,
+            "61930d9b-baa7-324d-a8e8-09c5bffe5033": 220000,
+            "5727884f-d6c1-3665-af40-901e7b0cf5b5": 139000,
+            "0d5d9442-ba84-3704-aec0-87e38a302874": 41000,
+            "6f2725b0-2dac-394e-93ce-25fa08317bce": 12000
+          },
+          "test_mode": true,
+          "journal_sequence": 25
+        },
+        {
+          "event": "8cb0d66b-5d70-4d6c-b697-d77cfc7c06d8",
+          "fingerprint": "f210d521b5973af4a8d2a3c3449227ac27a5b7999bf024834b57223a39a2d91a",
+          "phase": "ACTIVE",
+          "recoveries": 0,
+          "roster": [
+            "0d5d9442-ba84-3704-aec0-87e38a302874",
+            "26e6c521-37f4-3822-92ae-ce8a673bdbf1",
+            "5727884f-d6c1-3665-af40-901e7b0cf5b5",
+            "61930d9b-baa7-324d-a8e8-09c5bffe5033",
+            "66fb0f6e-fab7-3cdb-930e-b42e8afa6841",
+            "6f2725b0-2dac-394e-93ce-25fa08317bce",
+            "8359112c-9af1-348f-a679-e19afc24801f",
+            "94fe1309-1d13-3ff6-a796-600f1a0ed31a",
+            "a2120151-a9c8-3500-a10a-397be8448363",
+            "bf9a0dc9-e57f-3c36-b2db-45f6a4b62f5b"
+          ],
+          "remaining_ms": 877800,
+          "max_units": 80000000,
+          "current_units": 78007000,
+          "damage_units": {
+            "bf9a0dc9-e57f-3c36-b2db-45f6a4b62f5b": 489000,
+            "a2120151-a9c8-3500-a10a-397be8448363": 230000,
+            "26e6c521-37f4-3822-92ae-ce8a673bdbf1": 282000,
+            "94fe1309-1d13-3ff6-a796-600f1a0ed31a": 411000,
+            "8359112c-9af1-348f-a679-e19afc24801f": 68000,
+            "66fb0f6e-fab7-3cdb-930e-b42e8afa6841": 38000,
+            "61930d9b-baa7-324d-a8e8-09c5bffe5033": 220000,
+            "5727884f-d6c1-3665-af40-901e7b0cf5b5": 202000,
+            "0d5d9442-ba84-3704-aec0-87e38a302874": 41000,
+            "6f2725b0-2dac-394e-93ce-25fa08317bce": 12000
+          },
+          "test_mode": true,
+          "journal_sequence": 28
+        },
+        {
+          "event": "8cb0d66b-5d70-4d6c-b697-d77cfc7c06d8",
+          "fingerprint": "f210d521b5973af4a8d2a3c3449227ac27a5b7999bf024834b57223a39a2d91a",
+          "phase": "ACTIVE",
+          "recoveries": 0,
+          "roster": [
+            "0d5d9442-ba84-3704-aec0-87e38a302874",
+            "26e6c521-37f4-3822-92ae-ce8a673bdbf1",
+            "5727884f-d6c1-3665-af40-901e7b0cf5b5",
+            "61930d9b-baa7-324d-a8e8-09c5bffe5033",
+            "66fb0f6e-fab7-3cdb-930e-b42e8afa6841",
+            "6f2725b0-2dac-394e-93ce-25fa08317bce",
+            "8359112c-9af1-348f-a679-e19afc24801f",
+            "94fe1309-1d13-3ff6-a796-600f1a0ed31a",
+            "a2120151-a9c8-3500-a10a-397be8448363",
+            "bf9a0dc9-e57f-3c36-b2db-45f6a4b62f5b"
+          ],
+          "remaining_ms": 873751,
+          "max_units": 80000000,
+          "current_units": 77479000,
+          "damage_units": {
+            "bf9a0dc9-e57f-3c36-b2db-45f6a4b62f5b": 621000,
+            "a2120151-a9c8-3500-a10a-397be8448363": 230000,
+            "26e6c521-37f4-3822-92ae-ce8a673bdbf1": 450000,
+            "94fe1309-1d13-3ff6-a796-600f1a0ed31a": 531000,
+            "8359112c-9af1-348f-a679-e19afc24801f": 68000,
+            "66fb0f6e-fab7-3cdb-930e-b42e8afa6841": 38000,
+            "61930d9b-baa7-324d-a8e8-09c5bffe5033": 328000,
+            "5727884f-d6c1-3665-af40-901e7b0cf5b5": 202000,
+            "0d5d9442-ba84-3704-aec0-87e38a302874": 41000,
+            "6f2725b0-2dac-394e-93ce-25fa08317bce": 12000
+          },
+          "test_mode": true,
+          "journal_sequence": 30
+        },
+        {
+          "event": "8cb0d66b-5d70-4d6c-b697-d77cfc7c06d8",
+          "fingerprint": "f210d521b5973af4a8d2a3c3449227ac27a5b7999bf024834b57223a39a2d91a",
+          "phase": "ACTIVE",
+          "recoveries": 0,
+          "roster": [
+            "0d5d9442-ba84-3704-aec0-87e38a302874",
+            "26e6c521-37f4-3822-92ae-ce8a673bdbf1",
+            "5727884f-d6c1-3665-af40-901e7b0cf5b5",
+            "61930d9b-baa7-324d-a8e8-09c5bffe5033",
+            "66fb0f6e-fab7-3cdb-930e-b42e8afa6841",
+            "6f2725b0-2dac-394e-93ce-25fa08317bce",
+            "8359112c-9af1-348f-a679-e19afc24801f",
+            "94fe1309-1d13-3ff6-a796-600f1a0ed31a",
+            "a2120151-a9c8-3500-a10a-397be8448363",
+            "bf9a0dc9-e57f-3c36-b2db-45f6a4b62f5b"
+          ],
+          "remaining_ms": 867701,
+          "max_units": 80000000,
+          "current_units": 76867000,
+          "damage_units": {
+            "bf9a0dc9-e57f-3c36-b2db-45f6a4b62f5b": 621000,
+            "a2120151-a9c8-3500-a10a-397be8448363": 291000,
+            "26e6c521-37f4-3822-92ae-ce8a673bdbf1": 626000,
+            "94fe1309-1d13-3ff6-a796-600f1a0ed31a": 663000,
+            "8359112c-9af1-348f-a679-e19afc24801f": 68000,
+            "66fb0f6e-fab7-3cdb-930e-b42e8afa6841": 52000,
+            "61930d9b-baa7-324d-a8e8-09c5bffe5033": 438000,
+            "5727884f-d6c1-3665-af40-901e7b0cf5b5": 257000,
+            "0d5d9442-ba84-3704-aec0-87e38a302874": 65000,
+            "6f2725b0-2dac-394e-93ce-25fa08317bce": 52000
+          },
+          "test_mode": true,
+          "journal_sequence": 33
+        },
+        {
+          "event": "8cb0d66b-5d70-4d6c-b697-d77cfc7c06d8",
+          "fingerprint": "f210d521b5973af4a8d2a3c3449227ac27a5b7999bf024834b57223a39a2d91a",
+          "phase": "ACTIVE",
+          "recoveries": 0,
+          "roster": [
+            "0d5d9442-ba84-3704-aec0-87e38a302874",
+            "26e6c521-37f4-3822-92ae-ce8a673bdbf1",
+            "5727884f-d6c1-3665-af40-901e7b0cf5b5",
+            "61930d9b-baa7-324d-a8e8-09c5bffe5033",
+            "66fb0f6e-fab7-3cdb-930e-b42e8afa6841",
+            "6f2725b0-2dac-394e-93ce-25fa08317bce",
+            "8359112c-9af1-348f-a679-e19afc24801f",
+            "94fe1309-1d13-3ff6-a796-600f1a0ed31a",
+            "a2120151-a9c8-3500-a10a-397be8448363",
+            "bf9a0dc9-e57f-3c36-b2db-45f6a4b62f5b"
+          ],
+          "remaining_ms": 863651,
+          "max_units": 80000000,
+          "current_units": 76761000,
+          "damage_units": {
+            "bf9a0dc9-e57f-3c36-b2db-45f6a4b62f5b": 621000,
+            "a2120151-a9c8-3500-a10a-397be8448363": 291000,
+            "26e6c521-37f4-3822-92ae-ce8a673bdbf1": 626000,
+            "94fe1309-1d13-3ff6-a796-600f1a0ed31a": 663000,
+            "8359112c-9af1-348f-a679-e19afc24801f": 68000,
+            "66fb0f6e-fab7-3cdb-930e-b42e8afa6841": 52000,
+            "61930d9b-baa7-324d-a8e8-09c5bffe5033": 544000,
+            "5727884f-d6c1-3665-af40-901e7b0cf5b5": 257000,
+            "0d5d9442-ba84-3704-aec0-87e38a302874": 65000,
+            "6f2725b0-2dac-394e-93ce-25fa08317bce": 52000
+          },
+          "test_mode": true,
+          "journal_sequence": 35
+        },
+        {
+          "event": "8cb0d66b-5d70-4d6c-b697-d77cfc7c06d8",
+          "fingerprint": "f210d521b5973af4a8d2a3c3449227ac27a5b7999bf024834b57223a39a2d91a",
+          "phase": "ACTIVE",
+          "recoveries": 0,
+          "roster": [
+            "0d5d9442-ba84-3704-aec0-87e38a302874",
+            "26e6c521-37f4-3822-92ae-ce8a673bdbf1",
+            "5727884f-d6c1-3665-af40-901e7b0cf5b5",
+            "61930d9b-baa7-324d-a8e8-09c5bffe5033",
+            "66fb0f6e-fab7-3cdb-930e-b42e8afa6841",
+            "6f2725b0-2dac-394e-93ce-25fa08317bce",
+            "8359112c-9af1-348f-a679-e19afc24801f",
+            "94fe1309-1d13-3ff6-a796-600f1a0ed31a",
+            "a2120151-a9c8-3500-a10a-397be8448363",
+            "bf9a0dc9-e57f-3c36-b2db-45f6a4b62f5b"
+          ],
+          "remaining_ms": 857601,
+          "max_units": 80000000,
+          "current_units": 76324000,
+          "damage_units": {
+            "bf9a0dc9-e57f-3c36-b2db-45f6a4b62f5b": 737000,
+            "a2120151-a9c8-3500-a10a-397be8448363": 362000,
+            "26e6c521-37f4-3822-92ae-ce8a673bdbf1": 626000,
+            "94fe1309-1d13-3ff6-a796-600f1a0ed31a": 781000,
+            "8359112c-9af1-348f-a679-e19afc24801f": 68000,
+            "66fb0f6e-fab7-3cdb-930e-b42e8afa6841": 60000,
+            "61930d9b-baa7-324d-a8e8-09c5bffe5033": 644000,
+            "5727884f-d6c1-3665-af40-901e7b0cf5b5": 257000,
+            "0d5d9442-ba84-3704-aec0-87e38a302874": 65000,
+            "6f2725b0-2dac-394e-93ce-25fa08317bce": 76000
+          },
+          "test_mode": true,
+          "journal_sequence": 38
+        },
+        {
+          "event": "8cb0d66b-5d70-4d6c-b697-d77cfc7c06d8",
+          "fingerprint": "f210d521b5973af4a8d2a3c3449227ac27a5b7999bf024834b57223a39a2d91a",
+          "phase": "ACTIVE",
+          "recoveries": 0,
+          "roster": [
+            "0d5d9442-ba84-3704-aec0-87e38a302874",
+            "26e6c521-37f4-3822-92ae-ce8a673bdbf1",
+            "5727884f-d6c1-3665-af40-901e7b0cf5b5",
+            "61930d9b-baa7-324d-a8e8-09c5bffe5033",
+            "66fb0f6e-fab7-3cdb-930e-b42e8afa6841",
+            "6f2725b0-2dac-394e-93ce-25fa08317bce",
+            "8359112c-9af1-348f-a679-e19afc24801f",
+            "94fe1309-1d13-3ff6-a796-600f1a0ed31a",
+            "a2120151-a9c8-3500-a10a-397be8448363",
+            "bf9a0dc9-e57f-3c36-b2db-45f6a4b62f5b"
+          ],
+          "remaining_ms": 853600,
+          "max_units": 80000000,
+          "current_units": 76062000,
+          "damage_units": {
+            "bf9a0dc9-e57f-3c36-b2db-45f6a4b62f5b": 737000,
+            "a2120151-a9c8-3500-a10a-397be8448363": 362000,
+            "26e6c521-37f4-3822-92ae-ce8a673bdbf1": 752000,
+            "94fe1309-1d13-3ff6-a796-600f1a0ed31a": 781000,
+            "8359112c-9af1-348f-a679-e19afc24801f": 68000,
+            "66fb0f6e-fab7-3cdb-930e-b42e8afa6841": 66000,
+            "61930d9b-baa7-324d-a8e8-09c5bffe5033": 710000,
+            "5727884f-d6c1-3665-af40-901e7b0cf5b5": 303000,
+            "0d5d9442-ba84-3704-aec0-87e38a302874": 83000,
+            "6f2725b0-2dac-394e-93ce-25fa08317bce": 76000
+          },
+          "test_mode": true,
+          "journal_sequence": 40
+        },
+        {
+          "event": "8cb0d66b-5d70-4d6c-b697-d77cfc7c06d8",
+          "fingerprint": "f210d521b5973af4a8d2a3c3449227ac27a5b7999bf024834b57223a39a2d91a",
+          "phase": "ACTIVE",
+          "recoveries": 0,
+          "roster": [
+            "0d5d9442-ba84-3704-aec0-87e38a302874",
+            "26e6c521-37f4-3822-92ae-ce8a673bdbf1",
+            "5727884f-d6c1-3665-af40-901e7b0cf5b5",
+            "61930d9b-baa7-324d-a8e8-09c5bffe5033",
+            "66fb0f6e-fab7-3cdb-930e-b42e8afa6841",
+            "6f2725b0-2dac-394e-93ce-25fa08317bce",
+            "8359112c-9af1-348f-a679-e19afc24801f",
+            "94fe1309-1d13-3ff6-a796-600f1a0ed31a",
+            "a2120151-a9c8-3500-a10a-397be8448363",
+            "bf9a0dc9-e57f-3c36-b2db-45f6a4b62f5b"
+          ],
+          "remaining_ms": 847551,
+          "max_units": 80000000,
+          "current_units": 75832000,
+          "damage_units": {
+            "bf9a0dc9-e57f-3c36-b2db-45f6a4b62f5b": 737000,
+            "a2120151-a9c8-3500-a10a-397be8448363": 362000,
+            "26e6c521-37f4-3822-92ae-ce8a673bdbf1": 752000,
+            "94fe1309-1d13-3ff6-a796-600f1a0ed31a": 901000,
+            "8359112c-9af1-348f-a679-e19afc24801f": 86000,
+            "66fb0f6e-fab7-3cdb-930e-b42e8afa6841": 66000,
+            "61930d9b-baa7-324d-a8e8-09c5bffe5033": 782000,
+            "5727884f-d6c1-3665-af40-901e7b0cf5b5": 303000,
+            "0d5d9442-ba84-3704-aec0-87e38a302874": 83000,
+            "6f2725b0-2dac-394e-93ce-25fa08317bce": 96000
+          },
+          "test_mode": true,
+          "journal_sequence": 43
+        },
+        {
+          "event": "8cb0d66b-5d70-4d6c-b697-d77cfc7c06d8",
+          "fingerprint": "f210d521b5973af4a8d2a3c3449227ac27a5b7999bf024834b57223a39a2d91a",
+          "phase": "ACTIVE",
+          "recoveries": 0,
+          "roster": [
+            "0d5d9442-ba84-3704-aec0-87e38a302874",
+            "26e6c521-37f4-3822-92ae-ce8a673bdbf1",
+            "5727884f-d6c1-3665-af40-901e7b0cf5b5",
+            "61930d9b-baa7-324d-a8e8-09c5bffe5033",
+            "66fb0f6e-fab7-3cdb-930e-b42e8afa6841",
+            "6f2725b0-2dac-394e-93ce-25fa08317bce",
+            "8359112c-9af1-348f-a679-e19afc24801f",
+            "94fe1309-1d13-3ff6-a796-600f1a0ed31a",
+            "a2120151-a9c8-3500-a10a-397be8448363",
+            "bf9a0dc9-e57f-3c36-b2db-45f6a4b62f5b"
+          ],
+          "remaining_ms": 843550,
+          "max_units": 80000000,
+          "current_units": 75539000,
+          "damage_units": {
+            "bf9a0dc9-e57f-3c36-b2db-45f6a4b62f5b": 737000,
+            "a2120151-a9c8-3500-a10a-397be8448363": 362000,
+            "26e6c521-37f4-3822-92ae-ce8a673bdbf1": 868000,
+            "94fe1309-1d13-3ff6-a796-600f1a0ed31a": 1023000,
+            "8359112c-9af1-348f-a679-e19afc24801f": 86000,
+            "66fb0f6e-fab7-3cdb-930e-b42e8afa6841": 66000,
+            "61930d9b-baa7-324d-a8e8-09c5bffe5033": 782000,
+            "5727884f-d6c1-3665-af40-901e7b0cf5b5": 346000,
+            "0d5d9442-ba84-3704-aec0-87e38a302874": 95000,
+            "6f2725b0-2dac-394e-93ce-25fa08317bce": 96000
+          },
+          "test_mode": true,
+          "journal_sequence": 45
+        },
+        {
+          "event": "8cb0d66b-5d70-4d6c-b697-d77cfc7c06d8",
+          "fingerprint": "f210d521b5973af4a8d2a3c3449227ac27a5b7999bf024834b57223a39a2d91a",
+          "phase": "ACTIVE",
+          "recoveries": 0,
+          "roster": [
+            "0d5d9442-ba84-3704-aec0-87e38a302874",
+            "26e6c521-37f4-3822-92ae-ce8a673bdbf1",
+            "5727884f-d6c1-3665-af40-901e7b0cf5b5",
+            "61930d9b-baa7-324d-a8e8-09c5bffe5033",
+            "66fb0f6e-fab7-3cdb-930e-b42e8afa6841",
+            "6f2725b0-2dac-394e-93ce-25fa08317bce",
+            "8359112c-9af1-348f-a679-e19afc24801f",
+            "94fe1309-1d13-3ff6-a796-600f1a0ed31a",
+            "a2120151-a9c8-3500-a10a-397be8448363",
+            "bf9a0dc9-e57f-3c36-b2db-45f6a4b62f5b"
+          ],
+          "remaining_ms": 837451,
+          "max_units": 80000000,
+          "current_units": 74992000,
+          "damage_units": {
+            "bf9a0dc9-e57f-3c36-b2db-45f6a4b62f5b": 820000,
+            "a2120151-a9c8-3500-a10a-397be8448363": 541000,
+            "26e6c521-37f4-3822-92ae-ce8a673bdbf1": 990000,
+            "94fe1309-1d13-3ff6-a796-600f1a0ed31a": 1023000,
+            "8359112c-9af1-348f-a679-e19afc24801f": 86000,
+            "66fb0f6e-fab7-3cdb-930e-b42e8afa6841": 66000,
+            "61930d9b-baa7-324d-a8e8-09c5bffe5033": 888000,
+            "5727884f-d6c1-3665-af40-901e7b0cf5b5": 387000,
+            "0d5d9442-ba84-3704-aec0-87e38a302874": 103000,
+            "6f2725b0-2dac-394e-93ce-25fa08317bce": 104000
+          },
+          "test_mode": true,
+          "journal_sequence": 48
+        },
+        {
+          "event": "8cb0d66b-5d70-4d6c-b697-d77cfc7c06d8",
+          "fingerprint": "f210d521b5973af4a8d2a3c3449227ac27a5b7999bf024834b57223a39a2d91a",
+          "phase": "ACTIVE",
+          "recoveries": 0,
+          "roster": [
+            "0d5d9442-ba84-3704-aec0-87e38a302874",
+            "26e6c521-37f4-3822-92ae-ce8a673bdbf1",
+            "5727884f-d6c1-3665-af40-901e7b0cf5b5",
+            "61930d9b-baa7-324d-a8e8-09c5bffe5033",
+            "66fb0f6e-fab7-3cdb-930e-b42e8afa6841",
+            "6f2725b0-2dac-394e-93ce-25fa08317bce",
+            "8359112c-9af1-348f-a679-e19afc24801f",
+            "94fe1309-1d13-3ff6-a796-600f1a0ed31a",
+            "a2120151-a9c8-3500-a10a-397be8448363",
+            "bf9a0dc9-e57f-3c36-b2db-45f6a4b62f5b"
+          ],
+          "remaining_ms": 833400,
+          "max_units": 80000000,
+          "current_units": 74658000,
+          "damage_units": {
+            "bf9a0dc9-e57f-3c36-b2db-45f6a4b62f5b": 820000,
+            "a2120151-a9c8-3500-a10a-397be8448363": 714000,
+            "26e6c521-37f4-3822-92ae-ce8a673bdbf1": 990000,
+            "94fe1309-1d13-3ff6-a796-600f1a0ed31a": 1141000,
+            "8359112c-9af1-348f-a679-e19afc24801f": 86000,
+            "66fb0f6e-fab7-3cdb-930e-b42e8afa6841": 66000,
+            "61930d9b-baa7-324d-a8e8-09c5bffe5033": 888000,
+            "5727884f-d6c1-3665-af40-901e7b0cf5b5": 430000,
+            "0d5d9442-ba84-3704-aec0-87e38a302874": 103000,
+            "6f2725b0-2dac-394e-93ce-25fa08317bce": 104000
+          },
+          "test_mode": true,
+          "journal_sequence": 50
+        },
+        {
+          "event": "8cb0d66b-5d70-4d6c-b697-d77cfc7c06d8",
+          "fingerprint": "f210d521b5973af4a8d2a3c3449227ac27a5b7999bf024834b57223a39a2d91a",
+          "phase": "ACTIVE",
+          "recoveries": 0,
+          "roster": [
+            "0d5d9442-ba84-3704-aec0-87e38a302874",
+            "26e6c521-37f4-3822-92ae-ce8a673bdbf1",
+            "5727884f-d6c1-3665-af40-901e7b0cf5b5",
+            "61930d9b-baa7-324d-a8e8-09c5bffe5033",
+            "66fb0f6e-fab7-3cdb-930e-b42e8afa6841",
+            "6f2725b0-2dac-394e-93ce-25fa08317bce",
+            "8359112c-9af1-348f-a679-e19afc24801f",
+            "94fe1309-1d13-3ff6-a796-600f1a0ed31a",
+            "a2120151-a9c8-3500-a10a-397be8448363",
+            "bf9a0dc9-e57f-3c36-b2db-45f6a4b62f5b"
+          ],
+          "remaining_ms": 827351,
+          "max_units": 80000000,
+          "current_units": 74254000,
+          "damage_units": {
+            "bf9a0dc9-e57f-3c36-b2db-45f6a4b62f5b": 908000,
+            "a2120151-a9c8-3500-a10a-397be8448363": 714000,
+            "26e6c521-37f4-3822-92ae-ce8a673bdbf1": 1106000,
+            "94fe1309-1d13-3ff6-a796-600f1a0ed31a": 1141000,
+            "8359112c-9af1-348f-a679-e19afc24801f": 112000,
+            "66fb0f6e-fab7-3cdb-930e-b42e8afa6841": 78000,
+            "61930d9b-baa7-324d-a8e8-09c5bffe5033": 994000,
+            "5727884f-d6c1-3665-af40-901e7b0cf5b5": 470000,
+            "0d5d9442-ba84-3704-aec0-87e38a302874": 111000,
+            "6f2725b0-2dac-394e-93ce-25fa08317bce": 112000
+          },
+          "test_mode": true,
+          "journal_sequence": 53
+        },
+        {
+          "event": "8cb0d66b-5d70-4d6c-b697-d77cfc7c06d8",
+          "fingerprint": "f210d521b5973af4a8d2a3c3449227ac27a5b7999bf024834b57223a39a2d91a",
+          "phase": "ACTIVE",
+          "recoveries": 0,
+          "roster": [
+            "0d5d9442-ba84-3704-aec0-87e38a302874",
+            "26e6c521-37f4-3822-92ae-ce8a673bdbf1",
+            "5727884f-d6c1-3665-af40-901e7b0cf5b5",
+            "61930d9b-baa7-324d-a8e8-09c5bffe5033",
+            "66fb0f6e-fab7-3cdb-930e-b42e8afa6841",
+            "6f2725b0-2dac-394e-93ce-25fa08317bce",
+            "8359112c-9af1-348f-a679-e19afc24801f",
+            "94fe1309-1d13-3ff6-a796-600f1a0ed31a",
+            "a2120151-a9c8-3500-a10a-397be8448363",
+            "bf9a0dc9-e57f-3c36-b2db-45f6a4b62f5b"
+          ],
+          "remaining_ms": 823350,
+          "max_units": 80000000,
+          "current_units": 73997000,
+          "damage_units": {
+            "bf9a0dc9-e57f-3c36-b2db-45f6a4b62f5b": 908000,
+            "a2120151-a9c8-3500-a10a-397be8448363": 887000,
+            "26e6c521-37f4-3822-92ae-ce8a673bdbf1": 1106000,
+            "94fe1309-1d13-3ff6-a796-600f1a0ed31a": 1225000,
+            "8359112c-9af1-348f-a679-e19afc24801f": 112000,
+            "66fb0f6e-fab7-3cdb-930e-b42e8afa6841": 78000,
+            "61930d9b-baa7-324d-a8e8-09c5bffe5033": 994000,
+            "5727884f-d6c1-3665-af40-901e7b0cf5b5": 470000,
+            "0d5d9442-ba84-3704-aec0-87e38a302874": 111000,
+            "6f2725b0-2dac-394e-93ce-25fa08317bce": 112000
+          },
+          "test_mode": true,
+          "journal_sequence": 55
+        },
+        {
+          "event": "8cb0d66b-5d70-4d6c-b697-d77cfc7c06d8",
+          "fingerprint": "f210d521b5973af4a8d2a3c3449227ac27a5b7999bf024834b57223a39a2d91a",
+          "phase": "ACTIVE",
+          "recoveries": 0,
+          "roster": [
+            "0d5d9442-ba84-3704-aec0-87e38a302874",
+            "26e6c521-37f4-3822-92ae-ce8a673bdbf1",
+            "5727884f-d6c1-3665-af40-901e7b0cf5b5",
+            "61930d9b-baa7-324d-a8e8-09c5bffe5033",
+            "66fb0f6e-fab7-3cdb-930e-b42e8afa6841",
+            "6f2725b0-2dac-394e-93ce-25fa08317bce",
+            "8359112c-9af1-348f-a679-e19afc24801f",
+            "94fe1309-1d13-3ff6-a796-600f1a0ed31a",
+            "a2120151-a9c8-3500-a10a-397be8448363",
+            "bf9a0dc9-e57f-3c36-b2db-45f6a4b62f5b"
+          ],
+          "remaining_ms": 817250,
+          "max_units": 80000000,
+          "current_units": 73395000,
+          "damage_units": {
+            "bf9a0dc9-e57f-3c36-b2db-45f6a4b62f5b": 908000,
+            "a2120151-a9c8-3500-a10a-397be8448363": 1051000,
+            "26e6c521-37f4-3822-92ae-ce8a673bdbf1": 1222000,
+            "94fe1309-1d13-3ff6-a796-600f1a0ed31a": 1349000,
+            "8359112c-9af1-348f-a679-e19afc24801f": 132000,
+            "66fb0f6e-fab7-3cdb-930e-b42e8afa6841": 86000,
+            "61930d9b-baa7-324d-a8e8-09c5bffe5033": 1152000,
+            "5727884f-d6c1-3665-af40-901e7b0cf5b5": 470000,
+            "0d5d9442-ba84-3704-aec0-87e38a302874": 117000,
+            "6f2725b0-2dac-394e-93ce-25fa08317bce": 118000
+          },
+          "test_mode": true,
+          "journal_sequence": 58
+        },
+        {
+          "event": "8cb0d66b-5d70-4d6c-b697-d77cfc7c06d8",
+          "fingerprint": "f210d521b5973af4a8d2a3c3449227ac27a5b7999bf024834b57223a39a2d91a",
+          "phase": "ACTIVE",
+          "recoveries": 0,
+          "roster": [
+            "0d5d9442-ba84-3704-aec0-87e38a302874",
+            "26e6c521-37f4-3822-92ae-ce8a673bdbf1",
+            "5727884f-d6c1-3665-af40-901e7b0cf5b5",
+            "61930d9b-baa7-324d-a8e8-09c5bffe5033",
+            "66fb0f6e-fab7-3cdb-930e-b42e8afa6841",
+            "6f2725b0-2dac-394e-93ce-25fa08317bce",
+            "8359112c-9af1-348f-a679-e19afc24801f",
+            "94fe1309-1d13-3ff6-a796-600f1a0ed31a",
+            "a2120151-a9c8-3500-a10a-397be8448363",
+            "bf9a0dc9-e57f-3c36-b2db-45f6a4b62f5b"
+          ],
+          "remaining_ms": 813199,
+          "max_units": 80000000,
+          "current_units": 73120000,
+          "damage_units": {
+            "bf9a0dc9-e57f-3c36-b2db-45f6a4b62f5b": 1052000,
+            "a2120151-a9c8-3500-a10a-397be8448363": 1051000,
+            "26e6c521-37f4-3822-92ae-ce8a673bdbf1": 1222000,
+            "94fe1309-1d13-3ff6-a796-600f1a0ed31a": 1349000,
+            "8359112c-9af1-348f-a679-e19afc24801f": 132000,
+            "66fb0f6e-fab7-3cdb-930e-b42e8afa6841": 86000,
+            "61930d9b-baa7-324d-a8e8-09c5bffe5033": 1152000,
+            "5727884f-d6c1-3665-af40-901e7b0cf5b5": 595000,
+            "0d5d9442-ba84-3704-aec0-87e38a302874": 123000,
+            "6f2725b0-2dac-394e-93ce-25fa08317bce": 118000
+          },
+          "test_mode": true,
+          "journal_sequence": 60
+        },
+        {
+          "event": "8cb0d66b-5d70-4d6c-b697-d77cfc7c06d8",
+          "fingerprint": "f210d521b5973af4a8d2a3c3449227ac27a5b7999bf024834b57223a39a2d91a",
+          "phase": "ACTIVE",
+          "recoveries": 0,
+          "roster": [
+            "0d5d9442-ba84-3704-aec0-87e38a302874",
+            "26e6c521-37f4-3822-92ae-ce8a673bdbf1",
+            "5727884f-d6c1-3665-af40-901e7b0cf5b5",
+            "61930d9b-baa7-324d-a8e8-09c5bffe5033",
+            "66fb0f6e-fab7-3cdb-930e-b42e8afa6841",
+            "6f2725b0-2dac-394e-93ce-25fa08317bce",
+            "8359112c-9af1-348f-a679-e19afc24801f",
+            "94fe1309-1d13-3ff6-a796-600f1a0ed31a",
+            "a2120151-a9c8-3500-a10a-397be8448363",
+            "bf9a0dc9-e57f-3c36-b2db-45f6a4b62f5b"
+          ],
+          "remaining_ms": 809100,
+          "max_units": 80000000,
+          "current_units": 72940000,
+          "damage_units": {
+            "bf9a0dc9-e57f-3c36-b2db-45f6a4b62f5b": 1052000,
+            "a2120151-a9c8-3500-a10a-397be8448363": 1051000,
+            "26e6c521-37f4-3822-92ae-ce8a673bdbf1": 1222000,
+            "94fe1309-1d13-3ff6-a796-600f1a0ed31a": 1431000,
+            "8359112c-9af1-348f-a679-e19afc24801f": 132000,
+            "66fb0f6e-fab7-3cdb-930e-b42e8afa6841": 86000,
+            "61930d9b-baa7-324d-a8e8-09c5bffe5033": 1250000,
+            "5727884f-d6c1-3665-af40-901e7b0cf5b5": 595000,
+            "0d5d9442-ba84-3704-aec0-87e38a302874": 123000,
+            "6f2725b0-2dac-394e-93ce-25fa08317bce": 118000
+          },
+          "test_mode": true,
+          "journal_sequence": 62
+        },
+        {
+          "event": "8cb0d66b-5d70-4d6c-b697-d77cfc7c06d8",
+          "fingerprint": "f210d521b5973af4a8d2a3c3449227ac27a5b7999bf024834b57223a39a2d91a",
+          "phase": "ACTIVE",
+          "recoveries": 0,
+          "roster": [
+            "0d5d9442-ba84-3704-aec0-87e38a302874",
+            "26e6c521-37f4-3822-92ae-ce8a673bdbf1",
+            "5727884f-d6c1-3665-af40-901e7b0cf5b5",
+            "61930d9b-baa7-324d-a8e8-09c5bffe5033",
+            "66fb0f6e-fab7-3cdb-930e-b42e8afa6841",
+            "6f2725b0-2dac-394e-93ce-25fa08317bce",
+            "8359112c-9af1-348f-a679-e19afc24801f",
+            "94fe1309-1d13-3ff6-a796-600f1a0ed31a",
+            "a2120151-a9c8-3500-a10a-397be8448363",
+            "bf9a0dc9-e57f-3c36-b2db-45f6a4b62f5b"
+          ],
+          "remaining_ms": 803001,
+          "max_units": 80000000,
+          "current_units": 72828000,
+          "damage_units": {
+            "bf9a0dc9-e57f-3c36-b2db-45f6a4b62f5b": 1052000,
+            "a2120151-a9c8-3500-a10a-397be8448363": 1051000,
+            "26e6c521-37f4-3822-92ae-ce8a673bdbf1": 1222000,
+            "94fe1309-1d13-3ff6-a796-600f1a0ed31a": 1431000,
+            "8359112c-9af1-348f-a679-e19afc24801f": 132000,
+            "66fb0f6e-fab7-3cdb-930e-b42e8afa6841": 86000,
+            "61930d9b-baa7-324d-a8e8-09c5bffe5033": 1250000,
+            "5727884f-d6c1-3665-af40-901e7b0cf5b5": 707000,
+            "0d5d9442-ba84-3704-aec0-87e38a302874": 123000,
+            "6f2725b0-2dac-394e-93ce-25fa08317bce": 118000
+          },
+          "test_mode": true,
+          "journal_sequence": 65
+        },
+        {
+          "event": "8cb0d66b-5d70-4d6c-b697-d77cfc7c06d8",
+          "fingerprint": "f210d521b5973af4a8d2a3c3449227ac27a5b7999bf024834b57223a39a2d91a",
+          "phase": "ACTIVE",
+          "recoveries": 0,
+          "roster": [
+            "0d5d9442-ba84-3704-aec0-87e38a302874",
+            "26e6c521-37f4-3822-92ae-ce8a673bdbf1",
+            "5727884f-d6c1-3665-af40-901e7b0cf5b5",
+            "61930d9b-baa7-324d-a8e8-09c5bffe5033",
+            "66fb0f6e-fab7-3cdb-930e-b42e8afa6841",
+            "6f2725b0-2dac-394e-93ce-25fa08317bce",
+            "8359112c-9af1-348f-a679-e19afc24801f",
+            "94fe1309-1d13-3ff6-a796-600f1a0ed31a",
+            "a2120151-a9c8-3500-a10a-397be8448363",
+            "bf9a0dc9-e57f-3c36-b2db-45f6a4b62f5b"
+          ],
+          "remaining_ms": 798952,
+          "max_units": 80000000,
+          "current_units": 72828000,
+          "damage_units": {
+            "bf9a0dc9-e57f-3c36-b2db-45f6a4b62f5b": 1052000,
+            "a2120151-a9c8-3500-a10a-397be8448363": 1051000,
+            "26e6c521-37f4-3822-92ae-ce8a673bdbf1": 1222000,
+            "94fe1309-1d13-3ff6-a796-600f1a0ed31a": 1431000,
+            "8359112c-9af1-348f-a679-e19afc24801f": 132000,
+            "66fb0f6e-fab7-3cdb-930e-b42e8afa6841": 86000,
+            "61930d9b-baa7-324d-a8e8-09c5bffe5033": 1250000,
+            "5727884f-d6c1-3665-af40-901e7b0cf5b5": 707000,
+            "0d5d9442-ba84-3704-aec0-87e38a302874": 123000,
+            "6f2725b0-2dac-394e-93ce-25fa08317bce": 118000
+          },
+          "test_mode": true,
+          "journal_sequence": 67
+        },
+        {
+          "event": "8cb0d66b-5d70-4d6c-b697-d77cfc7c06d8",
+          "fingerprint": "f210d521b5973af4a8d2a3c3449227ac27a5b7999bf024834b57223a39a2d91a",
+          "phase": "ACTIVE",
+          "recoveries": 0,
+          "roster": [
+            "0d5d9442-ba84-3704-aec0-87e38a302874",
+            "26e6c521-37f4-3822-92ae-ce8a673bdbf1",
+            "5727884f-d6c1-3665-af40-901e7b0cf5b5",
+            "61930d9b-baa7-324d-a8e8-09c5bffe5033",
+            "66fb0f6e-fab7-3cdb-930e-b42e8afa6841",
+            "6f2725b0-2dac-394e-93ce-25fa08317bce",
+            "8359112c-9af1-348f-a679-e19afc24801f",
+            "94fe1309-1d13-3ff6-a796-600f1a0ed31a",
+            "a2120151-a9c8-3500-a10a-397be8448363",
+            "bf9a0dc9-e57f-3c36-b2db-45f6a4b62f5b"
+          ],
+          "remaining_ms": 792948,
+          "max_units": 80000000,
+          "current_units": 72828000,
+          "damage_units": {
+            "bf9a0dc9-e57f-3c36-b2db-45f6a4b62f5b": 1052000,
+            "a2120151-a9c8-3500-a10a-397be8448363": 1051000,
+            "26e6c521-37f4-3822-92ae-ce8a673bdbf1": 1222000,
+            "94fe1309-1d13-3ff6-a796-600f1a0ed31a": 1431000,
+            "8359112c-9af1-348f-a679-e19afc24801f": 132000,
+            "66fb0f6e-fab7-3cdb-930e-b42e8afa6841": 86000,
+            "61930d9b-baa7-324d-a8e8-09c5bffe5033": 1250000,
+            "5727884f-d6c1-3665-af40-901e7b0cf5b5": 707000,
+            "0d5d9442-ba84-3704-aec0-87e38a302874": 123000,
+            "6f2725b0-2dac-394e-93ce-25fa08317bce": 118000
+          },
+          "test_mode": true,
+          "journal_sequence": 70
+        },
+        {
+          "event": "8cb0d66b-5d70-4d6c-b697-d77cfc7c06d8",
+          "fingerprint": "f210d521b5973af4a8d2a3c3449227ac27a5b7999bf024834b57223a39a2d91a",
+          "phase": "ACTIVE",
+          "recoveries": 0,
+          "roster": [
+            "0d5d9442-ba84-3704-aec0-87e38a302874",
+            "26e6c521-37f4-3822-92ae-ce8a673bdbf1",
+            "5727884f-d6c1-3665-af40-901e7b0cf5b5",
+            "61930d9b-baa7-324d-a8e8-09c5bffe5033",
+            "66fb0f6e-fab7-3cdb-930e-b42e8afa6841",
+            "6f2725b0-2dac-394e-93ce-25fa08317bce",
+            "8359112c-9af1-348f-a679-e19afc24801f",
+            "94fe1309-1d13-3ff6-a796-600f1a0ed31a",
+            "a2120151-a9c8-3500-a10a-397be8448363",
+            "bf9a0dc9-e57f-3c36-b2db-45f6a4b62f5b"
+          ],
+          "remaining_ms": 788901,
+          "max_units": 80000000,
+          "current_units": 72462000,
+          "damage_units": {
+            "bf9a0dc9-e57f-3c36-b2db-45f6a4b62f5b": 1052000,
+            "a2120151-a9c8-3500-a10a-397be8448363": 1133000,
+            "26e6c521-37f4-3822-92ae-ce8a673bdbf1": 1222000,
+            "94fe1309-1d13-3ff6-a796-600f1a0ed31a": 1540000,
+            "8359112c-9af1-348f-a679-e19afc24801f": 132000,
+            "66fb0f6e-fab7-3cdb-930e-b42e8afa6841": 86000,
+            "61930d9b-baa7-324d-a8e8-09c5bffe5033": 1351000,
+            "5727884f-d6c1-3665-af40-901e7b0cf5b5": 707000,
+            "0d5d9442-ba84-3704-aec0-87e38a302874": 157000,
+            "6f2725b0-2dac-394e-93ce-25fa08317bce": 158000
+          },
+          "test_mode": true,
+          "journal_sequence": 72
+        },
+        {
+          "event": "8cb0d66b-5d70-4d6c-b697-d77cfc7c06d8",
+          "fingerprint": "f210d521b5973af4a8d2a3c3449227ac27a5b7999bf024834b57223a39a2d91a",
+          "phase": "ACTIVE",
+          "recoveries": 0,
+          "roster": [
+            "0d5d9442-ba84-3704-aec0-87e38a302874",
+            "26e6c521-37f4-3822-92ae-ce8a673bdbf1",
+            "5727884f-d6c1-3665-af40-901e7b0cf5b5",
+            "61930d9b-baa7-324d-a8e8-09c5bffe5033",
+            "66fb0f6e-fab7-3cdb-930e-b42e8afa6841",
+            "6f2725b0-2dac-394e-93ce-25fa08317bce",
+            "8359112c-9af1-348f-a679-e19afc24801f",
+            "94fe1309-1d13-3ff6-a796-600f1a0ed31a",
+            "a2120151-a9c8-3500-a10a-397be8448363",
+            "bf9a0dc9-e57f-3c36-b2db-45f6a4b62f5b"
+          ],
+          "remaining_ms": 782901,
+          "max_units": 80000000,
+          "current_units": 71973000,
+          "damage_units": {
+            "bf9a0dc9-e57f-3c36-b2db-45f6a4b62f5b": 1168000,
+            "a2120151-a9c8-3500-a10a-397be8448363": 1218000,
+            "26e6c521-37f4-3822-92ae-ce8a673bdbf1": 1347000,
+            "94fe1309-1d13-3ff6-a796-600f1a0ed31a": 1540000,
+            "8359112c-9af1-348f-a679-e19afc24801f": 173000,
+            "66fb0f6e-fab7-3cdb-930e-b42e8afa6841": 126000,
+            "61930d9b-baa7-324d-a8e8-09c5bffe5033": 1351000,
+            "5727884f-d6c1-3665-af40-901e7b0cf5b5": 789000,
+            "0d5d9442-ba84-3704-aec0-87e38a302874": 157000,
+            "6f2725b0-2dac-394e-93ce-25fa08317bce": 158000
+          },
+          "test_mode": true,
+          "journal_sequence": 75
+        },
+        {
+          "event": "8cb0d66b-5d70-4d6c-b697-d77cfc7c06d8",
+          "fingerprint": "f210d521b5973af4a8d2a3c3449227ac27a5b7999bf024834b57223a39a2d91a",
+          "phase": "ACTIVE",
+          "recoveries": 0,
+          "roster": [
+            "0d5d9442-ba84-3704-aec0-87e38a302874",
+            "26e6c521-37f4-3822-92ae-ce8a673bdbf1",
+            "5727884f-d6c1-3665-af40-901e7b0cf5b5",
+            "61930d9b-baa7-324d-a8e8-09c5bffe5033",
+            "66fb0f6e-fab7-3cdb-930e-b42e8afa6841",
+            "6f2725b0-2dac-394e-93ce-25fa08317bce",
+            "8359112c-9af1-348f-a679-e19afc24801f",
+            "94fe1309-1d13-3ff6-a796-600f1a0ed31a",
+            "a2120151-a9c8-3500-a10a-397be8448363",
+            "bf9a0dc9-e57f-3c36-b2db-45f6a4b62f5b"
+          ],
+          "remaining_ms": 778901,
+          "max_units": 80000000,
+          "current_units": 71728000,
+          "damage_units": {
+            "bf9a0dc9-e57f-3c36-b2db-45f6a4b62f5b": 1168000,
+            "a2120151-a9c8-3500-a10a-397be8448363": 1218000,
+            "26e6c521-37f4-3822-92ae-ce8a673bdbf1": 1347000,
+            "94fe1309-1d13-3ff6-a796-600f1a0ed31a": 1646000,
+            "8359112c-9af1-348f-a679-e19afc24801f": 173000,
+            "66fb0f6e-fab7-3cdb-930e-b42e8afa6841": 126000,
+            "61930d9b-baa7-324d-a8e8-09c5bffe5033": 1433000,
+            "5727884f-d6c1-3665-af40-901e7b0cf5b5": 846000,
+            "0d5d9442-ba84-3704-aec0-87e38a302874": 157000,
+            "6f2725b0-2dac-394e-93ce-25fa08317bce": 158000
+          },
+          "test_mode": true,
+          "journal_sequence": 77
+        },
+        {
+          "event": "8cb0d66b-5d70-4d6c-b697-d77cfc7c06d8",
+          "fingerprint": "f210d521b5973af4a8d2a3c3449227ac27a5b7999bf024834b57223a39a2d91a",
+          "phase": "ACTIVE",
+          "recoveries": 0,
+          "roster": [
+            "0d5d9442-ba84-3704-aec0-87e38a302874",
+            "26e6c521-37f4-3822-92ae-ce8a673bdbf1",
+            "5727884f-d6c1-3665-af40-901e7b0cf5b5",
+            "61930d9b-baa7-324d-a8e8-09c5bffe5033",
+            "66fb0f6e-fab7-3cdb-930e-b42e8afa6841",
+            "6f2725b0-2dac-394e-93ce-25fa08317bce",
+            "8359112c-9af1-348f-a679-e19afc24801f",
+            "94fe1309-1d13-3ff6-a796-600f1a0ed31a",
+            "a2120151-a9c8-3500-a10a-397be8448363",
+            "bf9a0dc9-e57f-3c36-b2db-45f6a4b62f5b"
+          ],
+          "remaining_ms": 772851,
+          "max_units": 80000000,
+          "current_units": 71621000,
+          "damage_units": {
+            "bf9a0dc9-e57f-3c36-b2db-45f6a4b62f5b": 1168000,
+            "a2120151-a9c8-3500-a10a-397be8448363": 1297000,
+            "26e6c521-37f4-3822-92ae-ce8a673bdbf1": 1347000,
+            "94fe1309-1d13-3ff6-a796-600f1a0ed31a": 1646000,
+            "8359112c-9af1-348f-a679-e19afc24801f": 173000,
+            "66fb0f6e-fab7-3cdb-930e-b42e8afa6841": 154000,
+            "61930d9b-baa7-324d-a8e8-09c5bffe5033": 1433000,
+            "5727884f-d6c1-3665-af40-901e7b0cf5b5": 846000,
+            "0d5d9442-ba84-3704-aec0-87e38a302874": 157000,
+            "6f2725b0-2dac-394e-93ce-25fa08317bce": 158000
+          },
+          "test_mode": true,
+          "journal_sequence": 80
+        }
+      ],
+      "result": "FAIL",
+      "measurement": {
+        "scope": "synthetic six-Pokemon mixed cohort; not production balance approval",
+        "production_calibration": false,
+        "active_clock_ms": 125147,
+        "shared_damage_hp": 8379.0,
+        "opening_players": 10,
+        "damage_contributors": 10,
+        "per_opening_player_dpm": 401.72
+      },
+      "wall_elapsed_seconds": 125.109,
+      "held": {
+        "event": "8cb0d66b-5d70-4d6c-b697-d77cfc7c06d8",
+        "fingerprint": "f210d521b5973af4a8d2a3c3449227ac27a5b7999bf024834b57223a39a2d91a",
+        "phase": "HELD",
+        "recoveries": 0,
+        "roster": [
+          "0d5d9442-ba84-3704-aec0-87e38a302874",
+          "26e6c521-37f4-3822-92ae-ce8a673bdbf1",
+          "5727884f-d6c1-3665-af40-901e7b0cf5b5",
+          "61930d9b-baa7-324d-a8e8-09c5bffe5033",
+          "66fb0f6e-fab7-3cdb-930e-b42e8afa6841",
+          "6f2725b0-2dac-394e-93ce-25fa08317bce",
+          "8359112c-9af1-348f-a679-e19afc24801f",
+          "94fe1309-1d13-3ff6-a796-600f1a0ed31a",
+          "a2120151-a9c8-3500-a10a-397be8448363",
+          "bf9a0dc9-e57f-3c36-b2db-45f6a4b62f5b"
+        ],
+        "remaining_ms": 772056,
+        "max_units": 80000000,
+        "current_units": 71475000,
+        "damage_units": {
+          "bf9a0dc9-e57f-3c36-b2db-45f6a4b62f5b": 1168000,
+          "a2120151-a9c8-3500-a10a-397be8448363": 1297000,
+          "26e6c521-37f4-3822-92ae-ce8a673bdbf1": 1347000,
+          "94fe1309-1d13-3ff6-a796-600f1a0ed31a": 1646000,
+          "8359112c-9af1-348f-a679-e19afc24801f": 173000,
+          "66fb0f6e-fab7-3cdb-930e-b42e8afa6841": 154000,
+          "61930d9b-baa7-324d-a8e8-09c5bffe5033": 1513000,
+          "5727884f-d6c1-3665-af40-901e7b0cf5b5": 901000,
+          "0d5d9442-ba84-3704-aec0-87e38a302874": 168000,
+          "6f2725b0-2dac-394e-93ce-25fa08317bce": 158000
+        },
+        "test_mode": true,
+        "journal_sequence": 81
+      },
+      "error": ""
+    }
+  },
+  "result": "FAIL",
+  "driver_source_hashes": {
+    "worldboss_partybot.js": "29ce28bd69f1ee352b9585728951cf6ba108774099ae6869a317a2ce068c2e6a",
+    "worldboss_party_protocol.js": "e8ce901e685d1f793e27e2c2817176a12dc544324e506177d7e8b0f5bf7be0ad"
+  },
+  "rules_fingerprint": "f210d521b5973af4a8d2a3c3449227ac27a5b7999bf024834b57223a39a2d91a"
+}

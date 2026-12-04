@@ -381,6 +381,9 @@ public final class WorldBossService {
             }
         }
         if (state == null) return;
+        RaidFaultBarrier.safeTick("worldboss-entrance-preview", current, WorldBossEntrancePreview::tick);
+        RaidFaultBarrier.safeTick("worldboss-finale-presentation", current, WorldBossFinalePresentation::tick);
+        RaidFaultBarrier.safeTick("worldboss-ward-presentation", current, server -> WorldBossWardPresentationBridge.tick(server,state));
         try { state.pollCheckpoint(); }
         catch (java.io.IOException | RuntimeException failure) {
             RaidLog.error("World Boss periodic checkpoint failed; stopping combat", failure);
@@ -1143,6 +1146,7 @@ public final class WorldBossService {
      */
     public static StopResult stop(MinecraftServer current) {
         if (state == null) return new StopResult(false, 0);
+        RaidFaultBarrier.guard("worldboss:finale-stop", WorldBossFinalePresentation::clear);
         cancelControlCommit();
         if (state.active() && state.pool() != null && (state.pool().isDefeated() || state.pool().current() <= 0)) {
             if (state.pool().isDefeated()) finishDefeat(current); else handleDefeat(current);
@@ -1189,6 +1193,7 @@ public final class WorldBossService {
         s.finish(System.currentTimeMillis());
         if (!flush(current) && s.merit() != null) { s.campaign(priorCampaign); s.scenes(priorScenes); s.keepSettlementOpen(priorEnded); stateDirty = true; return 0; }
         if (!s.testMode() && "TIMEOUT".equals(s.closeReason())) WorldBossScenes.dispatch(current, new WorldBossSceneLedger.Key(s.bossId(), WorldBossSceneScript.Kind.ESCAPE));
+        RaidFaultBarrier.guard("worldboss:finale-closed", () -> WorldBossFinalePresentation.closed(current,s));
         removeShowpiece(current);
         int swept = sweepLeftovers(current);
         WorldBossArenaChunks.release();
@@ -1269,6 +1274,18 @@ public final class WorldBossService {
     }
 
     public static boolean controlIsSaved() { return state != null && !state.isDirty(); }
+
+    /** Safety recovery pauses only this player's chain and aborts its owned duel, without journal IO here. */
+    static void suspendForVoidRecovery(ServerPlayer player) {
+        WorldBossArrivals.cancel(player.getUUID());
+        CHAIN.remove(player.getUUID());
+        if(state!=null && state.active()) {
+            if(admissions!=null) admissions.pause(player.getUUID());
+            if(state.pause(player.getUUID())) mechanicsChanged();
+        }
+        var duel=DUELS.get(player.getUUID());
+        if(duel!=null) abortDuel(player.getUUID(),duel);
+    }
 
     private static String cannotDuel(ServerPlayer player, WorldBossState s, WorldBossConfig config) {
         if (arrivalPending(player.getUUID())) return "Your arena arrival is queued; stand still or cancel it first.";
@@ -1376,6 +1393,7 @@ public final class WorldBossService {
         PokemonEntity duelBoss = EncounterService.bossOf(encounterId);
         if (duelBoss != null) duelBoss.getPokemon().setScaleModifier(config.duelBossScale());
         if (duelBoss != null && config.look().duelBossInvisible()) hideDuelBoss(duelBoss);
+        WorldBossHiddenDuels.publish(player.server);
         WorldBossBattleBridge.publish(player);
         // Written for the one case that matters: a duel that is followed by a frozen server leaves this line as the last thing it said.
         RaidLog.debug("World Boss duel {}: player {} at ({}, {}, {}), boss asked for ({}, {}, {}) and now at {}, size x{}, party of {}",
@@ -1711,6 +1729,7 @@ public final class WorldBossService {
         long priorEnded = s.lastEndedAtMillis();
         s.finish(System.currentTimeMillis());
         if (!flush(current)) { if (s.merit() != null) s.keepSettlementOpen(priorEnded); return; }
+        RaidFaultBarrier.guard("worldboss:finale-closed", () -> WorldBossFinalePresentation.closed(current,s));
         removeShowpiece(current);
         sweepLeftovers(current);
         WorldBossArenaChunks.release();
@@ -1860,6 +1879,15 @@ public final class WorldBossService {
         }
         boss.addTag(SHOWPIECE_TAG);
         showpieceId = boss.getUUID(); // Track ownership before visual hooks can throw.
+        if (DistortionVeilPrototype.enabled(s) && s.arena() && "cobbleraids:giratina".equals(s.definitionId())) {
+            // Direct only the isolated v10 display actor; private combat copies and ordinary raids retain their AI.
+            float yaw = WorldBossStageFacing.toward(s.x(), s.z(), s.x(), s.z() + 68);
+            boss.setNoAi(true);
+            boss.setYRot(yaw); boss.yRotO = yaw;
+            boss.setYBodyRot(yaw); boss.yBodyRotO = yaw;
+            boss.setYHeadRot(yaw); boss.yHeadRotO = yaw;
+            boss.setXRot(0); boss.xRotO = 0;
+        }
         if (s.campaignEvent() != null) {
             boss.setCustomName(Component.literal(s.campaignEvent().displayName()));
             boss.setCustomNameVisible(true);
@@ -1965,6 +1993,18 @@ public final class WorldBossService {
     public static void hideDuelBoss(PokemonEntity boss) {
         boss.addEffect(new net.minecraft.world.effect.MobEffectInstance(net.minecraft.world.effect.MobEffects.INVISIBILITY,
                 net.minecraft.world.effect.MobEffectInstance.INFINITE_DURATION, 0, false, false, false));
+    }
+
+    /** Live entity UUIDs only: the session bossId is the shared event identity, not the duel entity. */
+    static Map<String, Set<UUID>> hiddenDuelCopies() {
+        if (!WorldBossConfigManager.get().look().duelBossInvisible()) return Map.of();
+        Map<String, Set<UUID>> copies = new HashMap<>();
+        for (var duel : DUELS.values()) {
+            var entity = EncounterService.bossOf(duel.encounterId());
+            if (entity == null || entity.isRemoved() || !com.cobbleraids.spawn.RaidBossEntityMarker.isOwnedBy(entity, OWNER)) continue;
+            copies.computeIfAbsent(entity.level().dimension().location().toString(), ignored -> new HashSet<>()).add(entity.getUUID());
+        }
+        return copies;
     }
 
     private static void abortDuels() {

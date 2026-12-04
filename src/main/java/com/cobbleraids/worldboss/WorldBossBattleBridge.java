@@ -20,9 +20,11 @@ public final class WorldBossBattleBridge {
     private static boolean failed;
     private WorldBossBattleBridge() {}
     public static void register() {
+        WorldBossHiddenDuels.register();
         VisualProtocol.once("worldboss-battle",()->PayloadTypeRegistry.playS2C().register(WorldBossBattlePayload.TYPE,WorldBossBattlePayload.CODEC));
     }
     static void tick(MinecraftServer server) {
+        WorldBossHiddenDuels.publish(server);
         for(var player:server.getPlayerList().getPlayers()) publish(player);
         VIEWERS.entrySet().removeIf(e->e.getValue().player().hasDisconnected());
     }
@@ -47,6 +49,7 @@ public final class WorldBossBattleBridge {
         } catch(RuntimeException failure) {fail(failure);}
     }
     static void clear() {
+        WorldBossHiddenDuels.clear();
         for(var id:new ArrayList<>(VIEWERS.keySet())) revoke(id);
         VIEWERS.clear();failed=false;
     }

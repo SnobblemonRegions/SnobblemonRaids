@@ -1,0 +1,317 @@
+{
+  "scope": "two real graphical viewers on one host and loopback; no WAN/audio/30-50-viewer approval",
+  "result": "PASS",
+  "cases": {
+    "timing": [
+      {
+        "values": [
+          {
+            "dimension": "cobbleraids:world_boss_realm",
+            "x": 1024.792493824891,
+            "y": 131.25986479656189,
+            "z": 1090.0574172942984,
+            "yaw": -180.25562,
+            "pitch": -7.8128405,
+            "capturedEpochMillis": 1796279727874,
+            "nativeBattle": false,
+            "viewerSpectator": false,
+            "playerX": 1022.5,
+            "playerY": 128.0,
+            "playerZ": 1092.5,
+            "entranceCamera": {
+              "overrides": 276,
+              "overriding": true,
+              "reason": "playing",
+              "elapsed": 2162
+            }
+          },
+          {
+            "dimension": "cobbleraids:world_boss_realm",
+            "x": 1024.8233290540347,
+            "y": 131.28447430859396,
+            "z": 1090.0145766622338,
+            "yaw": -180.28278,
+            "pitch": -7.8170977,
+            "capturedEpochMillis": 1796279727944,
+            "nativeBattle": false,
+            "viewerSpectator": false,
+            "playerX": 1026.5,
+            "playerY": 128.0,
+            "playerZ": 1092.5,
+            "entranceCamera": {
+              "overriding": true,
+              "reason": "playing",
+              "elapsed": 2233,
+              "overrides": 286
+            }
+          }
+        ],
+        "normalized_skew_ms": 1
+      },
+      {
+        "values": [
+          {
+            "dimension": "cobbleraids:world_boss_realm",
+            "x": 1029.8370759645263,
+            "y": 133.87539274698327,
+            "z": 1084.8801658971836,
+            "yaw": -185.05133,
+            "pitch": -8.095911,
+            "capturedEpochMillis": 1796279730868,
+            "nativeBattle": false,
+            "viewerSpectator": false,
+            "playerX": 1022.5,
+            "playerY": 128.0,
+            "playerZ": 1092.5,
+            "entranceCamera": {
+              "overrides": 659,
+              "overriding": true,
+              "reason": "playing",
+              "elapsed": 5157
+            }
+          },
+          {
+            "dimension": "cobbleraids:world_boss_realm",
+            "x": 1030.0798355883448,
+            "y": 133.9773843681906,
+            "z": 1084.6580419159802,
+            "yaw": -185.2992,
+            "pitch": -8.101265,
+            "capturedEpochMillis": 1796279730939,
+            "nativeBattle": false,
+            "viewerSpectator": false,
+            "playerX": 1026.5,
+            "playerY": 128.0,
+            "playerZ": 1092.5,
+            "entranceCamera": {
+              "overriding": true,
+              "reason": "playing",
+              "elapsed": 5227,
+              "overrides": 671
+            }
+          }
+        ],
+        "normalized_skew_ms": 1
+      },
+      {
+        "values": [
+          {
+            "dimension": "cobbleraids:world_boss_realm",
+            "x": 1043.6871394054097,
+            "y": 139.01472338507395,
+            "z": 1072.060237621441,
+            "yaw": -201.97052,
+            "pitch": -7.7836657,
+            "capturedEpochMillis": 1796279733869,
+            "nativeBattle": false,
+            "viewerSpectator": false,
+            "playerX": 1022.5,
+            "playerY": 128.0,
+            "playerZ": 1092.5,
+            "entranceCamera": {
+              "overrides": 1046,
+              "overriding": true,
+              "reason": "playing",
+              "elapsed": 8157
+            }
+          },
+          {
+            "dimension": "cobbleraids:world_boss_realm",
+            "x": 1044.0022292998294,
+            "y": 139.12541498874796,
+            "z": 1071.74259149104,
+            "yaw": -202.43134,
+            "pitch": -7.760721,
+            "capturedEpochMillis": 1796279733936,
+            "nativeBattle": false,
+            "viewerSpectator": false,
+            "playerX": 1026.5,
+            "playerY": 128.0,
+            "playerZ": 1092.5,
+            "entranceCamera": {
+              "overriding": true,
+              "reason": "playing",
+              "elapsed": 8225,
+              "overrides": 1057
+            }
+          }
+        ],
+        "normalized_skew_ms": 1
+      },
+      {
+        "values": [
+          {
+            "dimension": "cobbleraids:world_boss_realm",
+            "x": 1053.0782845424312,
+            "y": 142.41792365908196,
+            "z": 1060.8916075306354,
+            "yaw": -218.14252,
+            "pitch": -6.615025,
+            "capturedEpochMillis": 1796279736866,
+            "nativeBattle": false,
+            "viewerSpectator": false,
+            "playerX": 1022.5,
+            "playerY": 128.0,
+            "playerZ": 1092.5,
+            "entranceCamera": {
+              "overrides": 1433,
+              "overriding": true,
+              "reason": "playing",
+              "elapsed": 11154
+            }
+          },
+          {
+            "dimension": "cobbleraids:world_boss_realm",
+            "x": 1053.1752061626628,
+            "y": 142.45623987332112,
+            "z": 1060.741249041891,
+            "yaw": -218.35214,
+            "pitch": -6.5952444,
+            "capturedEpochMillis": 1796279736937,
+            "nativeBattle": false,
+            "viewerSpectator": false,
+            "playerX": 1026.5,
+            "playerY": 128.0,
+            "playerZ": 1092.5,
+            "entranceCamera": {
+              "overriding": true,
+              "reason": "playing",
+              "elapsed": 11225,
+              "overrides": 1445
+            }
+          }
+        ],
+        "normalized_skew_ms": 0
+      }
+    ],
+    "independent_skip": {
+      "before": [
+        {
+          "dimension": "cobbleraids:world_boss_realm",
+          "x": 1025.4667756363992,
+          "y": 131.7342156024699,
+          "z": 1089.2068414547077,
+          "yaw": -180.85599,
+          "pitch": -7.888125,
+          "capturedEpochMillis": 1796279743369,
+          "nativeBattle": false,
+          "viewerSpectator": false,
+          "playerX": 1022.5,
+          "playerY": 128.0,
+          "playerZ": 1092.5,
+          "entranceCamera": {
+            "overrides": 1859,
+            "overriding": true,
+            "reason": "playing",
+            "elapsed": 3118
+          }
+        },
+        {
+          "dimension": "cobbleraids:world_boss_realm",
+          "x": 1025.5414520108259,
+          "y": 131.781002527824,
+          "z": 1089.1203209545288,
+          "yaw": -180.92334,
+          "pitch": -7.894841,
+          "capturedEpochMillis": 1796279743439,
+          "nativeBattle": false,
+          "viewerSpectator": false,
+          "playerX": 1026.5,
+          "playerY": 128.0,
+          "playerZ": 1092.5,
+          "entranceCamera": {
+            "overriding": true,
+            "reason": "playing",
+            "elapsed": 3188,
+            "overrides": 1872
+          }
+        }
+      ],
+      "after": [
+        {
+          "dimension": "cobbleraids:world_boss_realm",
+          "x": 1022.5,
+          "y": 129.61999988555908,
+          "z": 1092.5,
+          "yaw": -180.0,
+          "pitch": -8.0,
+          "capturedEpochMillis": 1796279744865,
+          "nativeBattle": false,
+          "viewerSpectator": false,
+          "playerX": 1022.5,
+          "playerY": 128.0,
+          "playerZ": 1092.5,
+          "entranceCamera": {
+            "overrides": 1885,
+            "overriding": false,
+            "reason": "server-stop",
+            "elapsed": -1
+          }
+        },
+        {
+          "dimension": "cobbleraids:world_boss_realm",
+          "x": 1028.3729474710096,
+          "y": 133.23662379974473,
+          "z": 1086.2408674840956,
+          "yaw": -183.58942,
+          "pitch": -8.053359,
+          "capturedEpochMillis": 1796279744935,
+          "nativeBattle": false,
+          "viewerSpectator": false,
+          "playerX": 1026.5,
+          "playerY": 128.0,
+          "playerZ": 1092.5,
+          "entranceCamera": {
+            "overriding": true,
+            "reason": "playing",
+            "elapsed": 4684,
+            "overrides": 2065
+          }
+        }
+      ],
+      "late": [
+        {
+          "dimension": "cobbleraids:world_boss_realm",
+          "x": 1022.5,
+          "y": 129.61999988555908,
+          "z": 1092.5,
+          "yaw": -180.0,
+          "pitch": -8.0,
+          "capturedEpochMillis": 1796279748370,
+          "nativeBattle": false,
+          "viewerSpectator": false,
+          "playerX": 1022.5,
+          "playerY": 128.0,
+          "playerZ": 1092.5,
+          "entranceCamera": {
+            "overrides": 1885,
+            "overriding": false,
+            "reason": "server-stop",
+            "elapsed": -1
+          }
+        },
+        {
+          "dimension": "cobbleraids:world_boss_realm",
+          "x": 1043.814504064737,
+          "y": 139.0594668169907,
+          "z": 1071.9321048105157,
+          "yaw": -202.15631,
+          "pitch": -7.7744937,
+          "capturedEpochMillis": 1796279748436,
+          "nativeBattle": false,
+          "viewerSpectator": false,
+          "playerX": 1026.5,
+          "playerY": 128.0,
+          "playerZ": 1092.5,
+          "entranceCamera": {
+            "overriding": true,
+            "reason": "playing",
+            "elapsed": 8185,
+            "overrides": 2517
+          }
+        }
+      ]
+    }
+  },
+  "max_normalized_skew_ms": 1
+}

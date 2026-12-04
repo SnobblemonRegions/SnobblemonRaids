@@ -1,0 +1,386 @@
+[
+  {
+    "x": 1024,
+    "y": 127,
+    "z": 945,
+    "state": "minecraft:air"
+  },
+  {
+    "x": 1099,
+    "y": 127,
+    "z": 1001,
+    "state": "minecraft:air"
+  },
+  {
+    "x": 1073,
+    "y": 127,
+    "z": 1085,
+    "state": "minecraft:air"
+  },
+  {
+    "x": 1016,
+    "y": 127,
+    "z": 1148,
+    "state": "minecraft:air"
+  },
+  {
+    "x": 1094,
+    "y": 128,
+    "z": 988,
+    "state": "minecraft:air"
+  },
+  {
+    "x": 963,
+    "y": 128,
+    "z": 1073,
+    "state": "minecraft:air"
+  },
+  {
+    "x": 1010,
+    "y": 128,
+    "z": 1132,
+    "state": "minecraft:air"
+  },
+  {
+    "x": 1036,
+    "y": 129,
+    "z": 948,
+    "state": "minecraft:glass"
+  },
+  {
+    "x": 990,
+    "y": 129,
+    "z": 954,
+    "state": "minecraft:glass"
+  },
+  {
+    "x": 1070,
+    "y": 129,
+    "z": 962,
+    "state": "minecraft:glass"
+  },
+  {
+    "x": 965,
+    "y": 129,
+    "z": 974,
+    "state": "minecraft:glass"
+  },
+  {
+    "x": 955,
+    "y": 129,
+    "z": 988,
+    "state": "minecraft:glass"
+  },
+  {
+    "x": 949,
+    "y": 129,
+    "z": 1004,
+    "state": "minecraft:chiseled_deepslate"
+  },
+  {
+    "x": 1101,
+    "y": 129,
+    "z": 1025,
+    "state": "minecraft:glass"
+  },
+  {
+    "x": 1099,
+    "y": 129,
+    "z": 1045,
+    "state": "minecraft:glass"
+  },
+  {
+    "x": 957,
+    "y": 129,
+    "z": 1062,
+    "state": "minecraft:glass"
+  },
+  {
+    "x": 1083,
+    "y": 129,
+    "z": 1075,
+    "state": "minecraft:glass"
+  },
+  {
+    "x": 1071,
+    "y": 129,
+    "z": 1086,
+    "state": "minecraft:glass"
+  },
+  {
+    "x": 1054,
+    "y": 129,
+    "z": 1095,
+    "state": "minecraft:glass"
+  },
+  {
+    "x": 1039,
+    "y": 129,
+    "z": 1100,
+    "state": "minecraft:glass"
+  },
+  {
+    "x": 1031,
+    "y": 129,
+    "z": 1118,
+    "state": "minecraft:glass"
+  },
+  {
+    "x": 1037,
+    "y": 129,
+    "z": 1138,
+    "state": "minecraft:glass"
+  },
+  {
+    "x": 1017,
+    "y": 130,
+    "z": 946,
+    "state": "minecraft:air"
+  },
+  {
+    "x": 1033,
+    "y": 130,
+    "z": 947,
+    "state": "minecraft:glass"
+  },
+  {
+    "x": 998,
+    "y": 130,
+    "z": 950,
+    "state": "minecraft:air"
+  },
+  {
+    "x": 1056,
+    "y": 130,
+    "z": 953,
+    "state": "minecraft:glass"
+  },
+  {
+    "x": 1066,
+    "y": 130,
+    "z": 958,
+    "state": "minecraft:air"
+  },
+  {
+    "x": 972,
+    "y": 130,
+    "z": 965,
+    "state": "minecraft:air"
+  },
+  {
+    "x": 1082,
+    "y": 130,
+    "z": 972,
+    "state": "minecraft:glass"
+  },
+  {
+    "x": 958,
+    "y": 130,
+    "z": 981,
+    "state": "minecraft:air"
+  },
+  {
+    "x": 953,
+    "y": 130,
+    "z": 990,
+    "state": "minecraft:air"
+  },
+  {
+    "x": 1097,
+    "y": 130,
+    "z": 999,
+    "state": "minecraft:glass"
+  },
+  {
+    "x": 1100,
+    "y": 130,
+    "z": 1009,
+    "state": "minecraft:glass"
+  },
+  {
+    "x": 1101,
+    "y": 130,
+    "z": 1020,
+    "state": "minecraft:glass"
+  },
+  {
+    "x": 1101,
+    "y": 130,
+    "z": 1031,
+    "state": "minecraft:glass"
+  },
+  {
+    "x": 948,
+    "y": 130,
+    "z": 1042,
+    "state": "minecraft:air"
+  },
+  {
+    "x": 951,
+    "y": 130,
+    "z": 1052,
+    "state": "minecraft:air"
+  },
+  {
+    "x": 1092,
+    "y": 130,
+    "z": 1061,
+    "state": "minecraft:glass"
+  },
+  {
+    "x": 962,
+    "y": 130,
+    "z": 1070,
+    "state": "minecraft:glass"
+  },
+  {
+    "x": 1079,
+    "y": 130,
+    "z": 1078,
+    "state": "minecraft:glass"
+  },
+  {
+    "x": 1073,
+    "y": 130,
+    "z": 1085,
+    "state": "minecraft:air"
+  },
+  {
+    "x": 1063,
+    "y": 130,
+    "z": 1091,
+    "state": "minecraft:chiseled_deepslate"
+  },
+  {
+    "x": 997,
+    "y": 130,
+    "z": 1096,
+    "state": "minecraft:glass"
+  },
+  {
+    "x": 1044,
+    "y": 130,
+    "z": 1099,
+    "state": "minecraft:chiseled_deepslate"
+  },
+  {
+    "x": 1041,
+    "y": 130,
+    "z": 1101,
+    "state": "minecraft:air"
+  },
+  {
+    "x": 1017,
+    "y": 130,
+    "z": 1111,
+    "state": "minecraft:glass"
+  },
+  {
+    "x": 1032,
+    "y": 130,
+    "z": 1122,
+    "state": "minecraft:air"
+  },
+  {
+    "x": 1036,
+    "y": 130,
+    "z": 1131,
+    "state": "minecraft:glass"
+  },
+  {
+    "x": 1038,
+    "y": 130,
+    "z": 1142,
+    "state": "minecraft:air"
+  },
+  {
+    "x": 1013,
+    "y": 130,
+    "z": 1148,
+    "state": "minecraft:air"
+  },
+  {
+    "x": 1060,
+    "y": 131,
+    "z": 955,
+    "state": "minecraft:air"
+  },
+  {
+    "x": 950,
+    "y": 131,
+    "z": 1001,
+    "state": "minecraft:air"
+  },
+  {
+    "x": 1088,
+    "y": 131,
+    "z": 1067,
+    "state": "minecraft:air"
+  },
+  {
+    "x": 1039,
+    "y": 131,
+    "z": 1100,
+    "state": "minecraft:air"
+  },
+  {
+    "x": 1016,
+    "y": 132,
+    "z": 947,
+    "state": "minecraft:air"
+  },
+  {
+    "x": 965,
+    "y": 132,
+    "z": 975,
+    "state": "minecraft:air"
+  },
+  {
+    "x": 1098,
+    "y": 132,
+    "z": 1047,
+    "state": "minecraft:air"
+  },
+  {
+    "x": 1061,
+    "y": 132,
+    "z": 1092,
+    "state": "minecraft:air"
+  },
+  {
+    "x": 1037,
+    "y": 132,
+    "z": 1139,
+    "state": "minecraft:air"
+  },
+  {
+    "x": 939,
+    "y": 136,
+    "z": 1007,
+    "state": "minecraft:air"
+  },
+  {
+    "x": 947,
+    "y": 136,
+    "z": 1026,
+    "state": "minecraft:air"
+  },
+  {
+    "x": 939,
+    "y": 137,
+    "z": 1007,
+    "state": "minecraft:air"
+  },
+  {
+    "x": 947,
+    "y": 137,
+    "z": 1026,
+    "state": "minecraft:air"
+  },
+  {
+    "x": 947,
+    "y": 138,
+    "z": 1041,
+    "state": "minecraft:air"
+  }
+]

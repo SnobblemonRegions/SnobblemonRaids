@@ -1,0 +1,386 @@
+[
+  {
+    "x": 1014,
+    "y": 125,
+    "z": 1103,
+    "state": "minecraft:air"
+  },
+  {
+    "x": 1016,
+    "y": 125,
+    "z": 1125,
+    "state": "minecraft:air"
+  },
+  {
+    "x": 1033,
+    "y": 126,
+    "z": 1104,
+    "state": "minecraft:air"
+  },
+  {
+    "x": 1008,
+    "y": 126,
+    "z": 1140,
+    "state": "minecraft:air"
+  },
+  {
+    "x": 1021,
+    "y": 127,
+    "z": 1100,
+    "state": "minecraft:smooth_stone"
+  },
+  {
+    "x": 1022,
+    "y": 127,
+    "z": 1103,
+    "state": "minecraft:smooth_stone"
+  },
+  {
+    "x": 1027,
+    "y": 127,
+    "z": 1105,
+    "state": "minecraft:smooth_stone"
+  },
+  {
+    "x": 1026,
+    "y": 127,
+    "z": 1108,
+    "state": "minecraft:smooth_stone"
+  },
+  {
+    "x": 1029,
+    "y": 127,
+    "z": 1111,
+    "state": "minecraft:polished_tuff"
+  },
+  {
+    "x": 1028,
+    "y": 127,
+    "z": 1115,
+    "state": "minecraft:smooth_stone"
+  },
+  {
+    "x": 1028,
+    "y": 127,
+    "z": 1119,
+    "state": "minecraft:smooth_stone"
+  },
+  {
+    "x": 1020,
+    "y": 127,
+    "z": 1123,
+    "state": "minecraft:smooth_stone"
+  },
+  {
+    "x": 1016,
+    "y": 127,
+    "z": 1125,
+    "state": "minecraft:air"
+  },
+  {
+    "x": 1028,
+    "y": 127,
+    "z": 1127,
+    "state": "minecraft:smooth_stone"
+  },
+  {
+    "x": 1024,
+    "y": 127,
+    "z": 1131,
+    "state": "minecraft:stone_bricks"
+  },
+  {
+    "x": 1019,
+    "y": 127,
+    "z": 1135,
+    "state": "minecraft:polished_tuff"
+  },
+  {
+    "x": 1023,
+    "y": 127,
+    "z": 1138,
+    "state": "minecraft:stone_bricks"
+  },
+  {
+    "x": 1026,
+    "y": 127,
+    "z": 1140,
+    "state": "minecraft:smooth_stone"
+  },
+  {
+    "x": 1029,
+    "y": 127,
+    "z": 1142,
+    "state": "minecraft:polished_tuff"
+  },
+  {
+    "x": 1020,
+    "y": 127,
+    "z": 1146,
+    "state": "minecraft:stone_bricks"
+  },
+  {
+    "x": 1034,
+    "y": 128,
+    "z": 1123,
+    "state": "minecraft:air"
+  },
+  {
+    "x": 1015,
+    "y": 129,
+    "z": 1103,
+    "state": "minecraft:air"
+  },
+  {
+    "x": 1032,
+    "y": 129,
+    "z": 1125,
+    "state": "minecraft:air"
+  },
+  {
+    "x": 1034,
+    "y": 130,
+    "z": 1104,
+    "state": "minecraft:air"
+  },
+  {
+    "x": 1010,
+    "y": 130,
+    "z": 1140,
+    "state": "minecraft:polished_blackstone_brick_stairs[facing=west,half=top,shape=straight,waterlogged=false]"
+  },
+  {
+    "x": 1033,
+    "y": 131,
+    "z": 1123,
+    "state": "minecraft:air"
+  },
+  {
+    "x": 1014,
+    "y": 132,
+    "z": 1103,
+    "state": "minecraft:air"
+  },
+  {
+    "x": 1032,
+    "y": 132,
+    "z": 1125,
+    "state": "minecraft:air"
+  },
+  {
+    "x": 1034,
+    "y": 133,
+    "z": 1104,
+    "state": "minecraft:air"
+  },
+  {
+    "x": 1009,
+    "y": 133,
+    "z": 1140,
+    "state": "minecraft:air"
+  },
+  {
+    "x": 1033,
+    "y": 134,
+    "z": 1123,
+    "state": "minecraft:air"
+  },
+  {
+    "x": 1015,
+    "y": 135,
+    "z": 1104,
+    "state": "minecraft:air"
+  },
+  {
+    "x": 1008,
+    "y": 161,
+    "z": 1119,
+    "state": "minecraft:polished_blackstone_brick_slab"
+  },
+  {
+    "x": 1011,
+    "y": 163,
+    "z": 1119,
+    "state": "minecraft:air"
+  },
+  {
+    "x": 1014,
+    "y": 165,
+    "z": 1119,
+    "state": "minecraft:air"
+  },
+  {
+    "x": 1035,
+    "y": 166,
+    "z": 1120,
+    "state": "minecraft:air"
+  },
+  {
+    "x": 1017,
+    "y": 167,
+    "z": 1121,
+    "state": "minecraft:air"
+  },
+  {
+    "x": 1033,
+    "y": 168,
+    "z": 1120,
+    "state": "minecraft:air"
+  },
+  {
+    "x": 1028,
+    "y": 169,
+    "z": 1119,
+    "state": "minecraft:air"
+  },
+  {
+    "x": 1016,
+    "y": 169,
+    "z": 1122,
+    "state": "minecraft:air"
+  },
+  {
+    "x": 1029,
+    "y": 170,
+    "z": 1120,
+    "state": "minecraft:air"
+  },
+  {
+    "x": 1029,
+    "y": 170,
+    "z": 1122,
+    "state": "minecraft:air"
+  },
+  {
+    "x": 1014,
+    "y": 171,
+    "z": 1121,
+    "state": "minecraft:air"
+  },
+  {
+    "x": 1027,
+    "y": 171,
+    "z": 1122,
+    "state": "minecraft:air"
+  },
+  {
+    "x": 1017,
+    "y": 172,
+    "z": 1121,
+    "state": "minecraft:air"
+  },
+  {
+    "x": 1028,
+    "y": 172,
+    "z": 1122,
+    "state": "minecraft:air"
+  },
+  {
+    "x": 1034,
+    "y": 173,
+    "z": 1120,
+    "state": "minecraft:air"
+  },
+  {
+    "x": 1025,
+    "y": 173,
+    "z": 1122,
+    "state": "minecraft:air"
+  },
+  {
+    "x": 1031,
+    "y": 174,
+    "z": 1120,
+    "state": "minecraft:air"
+  },
+  {
+    "x": 1021,
+    "y": 174,
+    "z": 1122,
+    "state": "minecraft:air"
+  },
+  {
+    "x": 1028,
+    "y": 175,
+    "z": 1120,
+    "state": "minecraft:air"
+  },
+  {
+    "x": 1022,
+    "y": 175,
+    "z": 1122,
+    "state": "minecraft:air"
+  },
+  {
+    "x": 1018,
+    "y": 176,
+    "z": 1116,
+    "state": "minecraft:gilded_blackstone"
+  },
+  {
+    "x": 1029,
+    "y": 176,
+    "z": 1121,
+    "state": "minecraft:air"
+  },
+  {
+    "x": 1030,
+    "y": 177,
+    "z": 1114,
+    "state": "minecraft:deepslate_tiles"
+  },
+  {
+    "x": 1029,
+    "y": 177,
+    "z": 1120,
+    "state": "minecraft:air"
+  },
+  {
+    "x": 1016,
+    "y": 178,
+    "z": 1113,
+    "state": "minecraft:deepslate_tiles"
+  },
+  {
+    "x": 1013,
+    "y": 178,
+    "z": 1115,
+    "state": "minecraft:deepslate_tiles"
+  },
+  {
+    "x": 1022,
+    "y": 178,
+    "z": 1121,
+    "state": "minecraft:air"
+  },
+  {
+    "x": 1011,
+    "y": 179,
+    "z": 1114,
+    "state": "minecraft:deepslate_tiles"
+  },
+  {
+    "x": 1025,
+    "y": 179,
+    "z": 1120,
+    "state": "minecraft:air"
+  },
+  {
+    "x": 1028,
+    "y": 180,
+    "z": 1120,
+    "state": "minecraft:air"
+  },
+  {
+    "x": 1021,
+    "y": 181,
+    "z": 1122,
+    "state": "minecraft:air"
+  },
+  {
+    "x": 1024,
+    "y": 184,
+    "z": 1122,
+    "state": "minecraft:air"
+  }
+]

@@ -18,6 +18,12 @@ public final class DistortionVeilClient implements ClientModInitializer {
     static long millis() { return System.nanoTime() / 1_000_000; }
     @Override public void onInitializeClient() {
         WorldBossHud.register();
+        HiddenDuelClient.register();
+        EntrancePreviewClient.register();
+        WardPresentationClient.register();
+        WardAftermathClient.register();
+        FinaleClient.register();
+        WorldBossVoidSky.register();
         VisualProtocol.once("veil", () -> PayloadTypeRegistry.playS2C().register(VeilPayload.TYPE, VeilPayload.CODEC));
         ClientPlayNetworking.registerGlobalReceiver(VeilPayload.TYPE, (payload, context) ->
                 context.client().execute(() -> {
@@ -32,6 +38,10 @@ public final class DistortionVeilClient implements ClientModInitializer {
         WorldRenderEvents.AFTER_ENTITIES.register(context -> {
             WingAttachments.closeWorldPass();
             DistortionVeilRenderer.render(context);
+            EntranceRitualRenderer.render(context);
+            WardRitualRenderer.render(context);
+            WardAftermathRenderer.render(context);
+            FinaleRenderer.render(context);
         });
     }
     static VeilPayload frame() {

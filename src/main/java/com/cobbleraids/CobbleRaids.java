@@ -102,6 +102,7 @@ public final class CobbleRaids implements ModInitializer {
             RaidFaultBarrier.safeTick("reward-reminders", server, RaidRewardService::remindTick);
             RaidFaultBarrier.safeTick("world-boss-simulator", server, com.cobbleraids.showdown.WorldBossSimulator::tick);
             RaidFaultBarrier.safeTick("world-boss", server, com.cobbleraids.worldboss.WorldBossService::tick);
+            RaidFaultBarrier.safeTick("world-boss-void-rescue", server, com.cobbleraids.worldboss.WorldBossVoidRescue::tick);
             RaidFaultBarrier.safeTick("duel-raids", server, com.cobbleraids.duel.RaidDuelService::tick);
             RaidFaultBarrier.safeTick("raid-edge", server, com.cobbleraids.presentation.RaidEdgeService::tick);
             RaidFaultBarrier.safeTick("capture-sessions", server, RaidCaptureSessionService::tick);
@@ -234,6 +235,8 @@ public final class CobbleRaids implements ModInitializer {
                 RaidFaultBarrier.guard("shutdown:duel-raids", () -> com.cobbleraids.duel.RaidDuelService.abortAll(server)));
         ServerLifecycleEvents.SERVER_STOPPING.register(server ->
                 RaidFaultBarrier.guard("shutdown:world-boss", () -> com.cobbleraids.worldboss.WorldBossService.onServerStopping(server)));
+        ServerLifecycleEvents.SERVER_STOPPING.register(server ->
+                RaidFaultBarrier.guard("shutdown:world-boss-void-rescue", com.cobbleraids.worldboss.WorldBossVoidRescue::clear));
         ServerLifecycleEvents.SERVER_STOPPING.register(server ->
                 RaidFaultBarrier.guard("shutdown:spawn-scheduler", () -> RaidSpawnScheduler.onServerStopping(server)));
         ServerLifecycleEvents.SERVER_STOPPING.register(server ->

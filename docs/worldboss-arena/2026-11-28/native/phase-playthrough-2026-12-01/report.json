@@ -1,0 +1,427 @@
+{
+  "scope": "native combat-driven ward thresholds and support scoring; normal Adventure captures; admin TEST victory fixture, not a combat-earned kill",
+  "checks": [
+    {
+      "label": "five fighters and one support client ready",
+      "passed": true,
+      "evidence": [
+        "SWfaae0",
+        "SWfaae1",
+        "SWfaae2",
+        "SWfaae3",
+        "SWfaae4",
+        "SWfaae5"
+      ]
+    },
+    {
+      "label": "reward-free TEST preparation",
+      "passed": true,
+      "evidence": ""
+    },
+    {
+      "label": "preparation windows remain gold",
+      "passed": true,
+      "evidence": ""
+    },
+    {
+      "label": "complete framebuffer sanctuary-preparation-1796107201557781800.png",
+      "passed": true,
+      "evidence": ""
+    },
+    {
+      "label": "complete framebuffer sanctuary-preparation-1796107202415900000.png",
+      "passed": true,
+      "evidence": ""
+    },
+    {
+      "label": "capture palette remains yellow",
+      "passed": true,
+      "evidence": ""
+    },
+    {
+      "label": "all native duels start",
+      "passed": true,
+      "evidence": ""
+    },
+    {
+      "label": "first ward opens from actual combat damage",
+      "passed": true,
+      "evidence": ""
+    },
+    {
+      "label": "first ward windows become violet",
+      "passed": true,
+      "evidence": ""
+    },
+    {
+      "label": "complete framebuffer sanctuary-active-ward-one-1796107318970303000.png",
+      "passed": true,
+      "evidence": ""
+    },
+    {
+      "label": "complete framebuffer sanctuary-active-ward-one-1796107319875245500.png",
+      "passed": true,
+      "evidence": ""
+    },
+    {
+      "label": "capture palette remains purple",
+      "passed": true,
+      "evidence": ""
+    },
+    {
+      "label": "ward support admission and six-second focus accepted",
+      "passed": true,
+      "evidence": ""
+    },
+    {
+      "label": "support enters without a native duel",
+      "passed": true,
+      "evidence": ""
+    },
+    {
+      "label": "focus contribution durably acknowledged",
+      "passed": true,
+      "evidence": "\n[SWfaae5] MSG World Boss: you are enrolled automatically while ready inside the bubble. [Pause Battles]\n[SWfaae5] MSG Focus started. Stand still for six seconds.\n[SWfaae5] MSG Ward 1: 1/3 charge | 1/1 helpers | 43s | Focus 6s\n[SWfaae5] MSG Ward 1: 1/3 charge | 1/1 helpers | 42s | Focus 5s\n[SWfaae5] MSG Ward 1: 1/3 charge | 1/1 helpers | 41s | Focus 4s\n[SWfaae5] MSG Ward 1: 1/3 charge | 1/1 helpers | 40s | Focus 3s\n[SWfaae5] MSG Ward 1: 1/3 charge | 1/1 helpers | 39s | Focus 2s\n[SWfaae5] MSG Ward 1: 1/3 charge | 1/1 helpers | 38s | Focus 1s\n[SWfaae5] MSG Ward contribution saved. Merit 20/100.\n"
+    },
+    {
+      "label": "duplicate focus refused",
+      "passed": true,
+      "evidence": "You already focused this ward. Your progress is saved."
+    },
+    {
+      "label": "support walks to cache",
+      "passed": true,
+      "evidence": ""
+    },
+    {
+      "label": "spark collected",
+      "passed": true,
+      "evidence": ""
+    },
+    {
+      "label": "native relay leg reaches 1024.5",
+      "passed": true,
+      "evidence": ""
+    },
+    {
+      "label": "native relay leg reaches 1040.5",
+      "passed": true,
+      "evidence": ""
+    },
+    {
+      "label": "route proof reached pylon",
+      "passed": true,
+      "evidence": ""
+    },
+    {
+      "label": "relay contribution durably acknowledged",
+      "passed": true,
+      "evidence": "/1 helpers | 23s | Spark > 1094, 128, 1040\n[SWfaae5] MSG Pylon reached. Stop moving, then [Deliver Spark] to channel for six seconds.\n[SWfaae5] WALK_DONE {\"x\":1094.5,\"y\":128,\"z\":1040.240398508425}\n[SWfaae5] MSG Spark channel started. Stand still for six seconds.\n[SWfaae5] MSG Ward 1: 2/3 charge | 2/1 helpers | 22s | Spark 6s\n[SWfaae5] MSG Ward 1: 2/3 charge | 2/1 helpers | 21s | Spark 5s\n[SWfaae5] MSG Ward 1: 2/3 charge | 2/1 helpers | 20s | Spark 4s\n[SWfaae5] MSG Ward 1: 2/3 charge | 2/1 helpers | 19s | Spark 3s\n[SWfaae5] MSG Ward 1: 2/3 charge | 2/1 helpers | 18s | Spark 2s\n[SWfaae5] MSG Ward 1: 2/3 charge | 2/1 helpers | 17s | Spark 1s\n[SWfaae5] MSG Ward contribution saved. Merit 50/100.\n"
+    },
+    {
+      "label": "duplicate relay refused",
+      "passed": true,
+      "evidence": "You already delivered a spark for this ward. Your progress is saved."
+    },
+    {
+      "label": "exactly one focus and relay receipt in acknowledged journal",
+      "passed": true,
+      "evidence": {
+        "focuses": 1,
+        "relays": 1
+      }
+    },
+    {
+      "label": "ward-one receipts agree with Merit",
+      "passed": true,
+      "evidence": ""
+    },
+    {
+      "label": "successful ward closure gives gold response",
+      "passed": true,
+      "evidence": ""
+    },
+    {
+      "label": "complete framebuffer sanctuary-ward-success-1796107363786043300.png",
+      "passed": true,
+      "evidence": ""
+    },
+    {
+      "label": "complete framebuffer sanctuary-ward-success-1796107364896632900.png",
+      "passed": true,
+      "evidence": ""
+    },
+    {
+      "label": "capture palette remains yellow",
+      "passed": true,
+      "evidence": ""
+    },
+    {
+      "label": "second ward opens from continued native damage",
+      "passed": true,
+      "evidence": ""
+    },
+    {
+      "label": "final phase windows become crimson",
+      "passed": true,
+      "evidence": ""
+    },
+    {
+      "label": "complete framebuffer sanctuary-final-ward-1796107543407907600.png",
+      "passed": true,
+      "evidence": ""
+    },
+    {
+      "label": "complete framebuffer sanctuary-final-ward-1796107544312542700.png",
+      "passed": true,
+      "evidence": ""
+    },
+    {
+      "label": "capture palette remains red",
+      "passed": true,
+      "evidence": ""
+    },
+    {
+      "label": "hold suppresses escalation with dim windows",
+      "passed": true,
+      "evidence": ""
+    },
+    {
+      "label": "complete framebuffer sanctuary-held-1796107545836691000.png",
+      "passed": true,
+      "evidence": ""
+    },
+    {
+      "label": "complete framebuffer sanctuary-held-1796107546843384800.png",
+      "passed": true,
+      "evidence": ""
+    },
+    {
+      "label": "capture palette remains black",
+      "passed": true,
+      "evidence": ""
+    },
+    {
+      "label": "staff recovery durably enters regroup",
+      "passed": true,
+      "evidence": "World Boss recovery queued. Regroup begins after durable acknowledgement; HP and remaining combat time are preserved."
+    },
+    {
+      "label": "complete framebuffer sanctuary-regroup-1796107547963517100.png",
+      "passed": true,
+      "evidence": ""
+    },
+    {
+      "label": "complete framebuffer sanctuary-regroup-1796107548868534300.png",
+      "passed": true,
+      "evidence": ""
+    },
+    {
+      "label": "capture palette remains black",
+      "passed": true,
+      "evidence": ""
+    },
+    {
+      "label": "two-minute regroup resumes through native clock",
+      "passed": true,
+      "evidence": ""
+    },
+    {
+      "label": "active phase leaves dim palette",
+      "passed": true,
+      "evidence": ""
+    },
+    {
+      "label": "complete framebuffer sanctuary-recovered-1796107668569228000.png",
+      "passed": true,
+      "evidence": ""
+    },
+    {
+      "label": "complete framebuffer sanctuary-recovered-1796107669373747000.png",
+      "passed": true,
+      "evidence": ""
+    },
+    {
+      "label": "admin TEST defeat fixture is explicitly reward-free",
+      "passed": true,
+      "evidence": "World Boss won; the remaining damage went to SWfaae0. Test completed without live rewards or outcome callbacks."
+    },
+    {
+      "label": "complete framebuffer sanctuary-defeat-1796107670505619600.png",
+      "passed": true,
+      "evidence": ""
+    },
+    {
+      "label": "complete framebuffer sanctuary-defeat-1796107671310311400.png",
+      "passed": true,
+      "evidence": ""
+    },
+    {
+      "label": "complete framebuffer sanctuary-aftermath-1796107676422327400.png",
+      "passed": true,
+      "evidence": ""
+    },
+    {
+      "label": "complete framebuffer sanctuary-aftermath-1796107677328006500.png",
+      "passed": true,
+      "evidence": ""
+    },
+    {
+      "label": "capture palette remains yellow",
+      "passed": true,
+      "evidence": ""
+    },
+    {
+      "label": "stop restores authored gold baseline",
+      "passed": true,
+      "evidence": ""
+    },
+    {
+      "label": "focus and relay receipts survive event stop",
+      "passed": true,
+      "evidence": ""
+    }
+  ],
+  "captures": [
+    {
+      "name": "sanctuary-preparation",
+      "palette": "yellow",
+      "camera": {
+        "dimension": "cobbleraids:world_boss_realm",
+        "x": 941.5,
+        "y": 134.61999988555908,
+        "z": 1024.5,
+        "yaw": -90.0,
+        "pitch": -3.45,
+        "viewerSpectator": false
+      },
+      "mode": "Adventure; paused viewer"
+    },
+    {
+      "name": "sanctuary-active-ward-one",
+      "palette": "purple",
+      "camera": {
+        "dimension": "cobbleraids:world_boss_realm",
+        "x": 1085.5,
+        "y": 129.61999988555908,
+        "z": 1039.5,
+        "yaw": -90.0,
+        "pitch": -10.0,
+        "viewerSpectator": false
+      },
+      "mode": "Adventure; paused viewer"
+    },
+    {
+      "name": "sanctuary-ward-success",
+      "palette": "yellow",
+      "camera": {
+        "dimension": "cobbleraids:world_boss_realm",
+        "x": 1085.5,
+        "y": 129.61999988555908,
+        "z": 1039.5,
+        "yaw": -90.0,
+        "pitch": -10.0,
+        "viewerSpectator": false
+      },
+      "mode": "Adventure; paused viewer"
+    },
+    {
+      "name": "sanctuary-final-ward",
+      "palette": "red",
+      "camera": {
+        "dimension": "cobbleraids:world_boss_realm",
+        "x": 1085.5,
+        "y": 129.61999988555908,
+        "z": 1039.5,
+        "yaw": -90.0,
+        "pitch": -10.0,
+        "viewerSpectator": false
+      },
+      "mode": "Adventure; paused viewer"
+    },
+    {
+      "name": "sanctuary-held",
+      "palette": "black",
+      "camera": {
+        "dimension": "cobbleraids:world_boss_realm",
+        "x": 1085.5,
+        "y": 129.61999988555908,
+        "z": 1039.5,
+        "yaw": -90.0,
+        "pitch": -10.0,
+        "viewerSpectator": false
+      },
+      "mode": "Adventure; paused viewer"
+    },
+    {
+      "name": "sanctuary-regroup",
+      "palette": "black",
+      "camera": {
+        "dimension": "cobbleraids:world_boss_realm",
+        "x": 1085.5,
+        "y": 129.61999988555908,
+        "z": 1039.5,
+        "yaw": -90.0,
+        "pitch": -10.0,
+        "viewerSpectator": false
+      },
+      "mode": "Adventure; paused viewer"
+    },
+    {
+      "name": "sanctuary-recovered",
+      "palette": null,
+      "camera": {
+        "dimension": "cobbleraids:world_boss_realm",
+        "x": 1085.5,
+        "y": 129.61999988555908,
+        "z": 1039.5,
+        "yaw": -90.0,
+        "pitch": -10.0,
+        "viewerSpectator": false
+      },
+      "mode": "Adventure; paused viewer"
+    },
+    {
+      "name": "sanctuary-defeat",
+      "palette": null,
+      "camera": {
+        "dimension": "cobbleraids:world_boss_realm",
+        "x": 1085.5,
+        "y": 129.61999988555908,
+        "z": 1039.5,
+        "yaw": -90.0,
+        "pitch": -10.0,
+        "viewerSpectator": false
+      },
+      "mode": "Adventure; paused viewer"
+    },
+    {
+      "name": "sanctuary-aftermath",
+      "palette": "yellow",
+      "camera": {
+        "dimension": "cobbleraids:world_boss_realm",
+        "x": 1085.5,
+        "y": 129.61999988555908,
+        "z": 1039.5,
+        "yaw": -90.0,
+        "pitch": -10.0,
+        "viewerSpectator": false
+      },
+      "mode": "Adventure; paused viewer"
+    }
+  ],
+  "recovery_response": "World Boss recovery queued. Regroup begins after durable acknowledgement; HP and remaining combat time are preserved.",
+  "result": "PASS",
+  "players": [
+    "SWfaae0",
+    "SWfaae1",
+    "SWfaae2",
+    "SWfaae3",
+    "SWfaae4",
+    "SWfaae5"
+  ],
+  "journal_receipts": {
+    "focus": 1,
+    "relay": 1
+  }
+}

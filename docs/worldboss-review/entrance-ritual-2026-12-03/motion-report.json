@@ -1,0 +1,9 @@
+{
+  "scope": "unedited silent native framebuffer sequence; capture overhead excludes performance approval",
+  "frames": 290,
+  "nominal_fps": 20,
+  "duration_ms": 14500,
+  "lossless": true,
+  "bytes": 157628722,
+  "result": "PASS"
+}

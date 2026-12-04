@@ -1,0 +1,140 @@
+[
+  {
+    "command": "cr worldboss test start",
+    "result": "World Boss TEST preparation queued. Status confirms durable start. No live rewards or outcome callbacks will be issued."
+  },
+  {
+    "command": "execute as WorldBossTester run cr worldboss scene skip",
+    "result": ""
+  },
+  {
+    "command": "execute in cobbleraids:world_boss_realm run tp WorldBossTester 1024.5 128 1092.5 180 -8",
+    "result": "Teleported WorldBossTester to 1024.500000, 128.000000, 1092.500000"
+  },
+  {
+    "command": "execute as WorldBossTester run cr worldboss scene camera story Vaelrath 1",
+    "result": "Story visual rehearsal started; campaign identity, victories and history are unchanged."
+  },
+  {
+    "capture": "polish-edge-move-released-2826100.png",
+    "camera": {
+      "presentationElapsed": 2311,
+      "name": "Vaelrath I",
+      "elapsed": -1,
+      "subtitles": true,
+      "reason": "movement",
+      "subtitlesDrawn": true,
+      "overrides": 4370,
+      "overriding": false,
+      "line": "You built your sanctuary upon my prison."
+    },
+    "perspective": "FIRST_PERSON"
+  },
+  {
+    "capture": "polish-edge-move-settled-2377400.png",
+    "camera": {
+      "presentationElapsed": 3312,
+      "name": "Vaelrath I",
+      "elapsed": -1,
+      "subtitles": true,
+      "reason": "movement",
+      "subtitlesDrawn": true,
+      "overrides": 4370,
+      "overriding": false,
+      "line": "You built your sanctuary upon my prison."
+    },
+    "perspective": "FIRST_PERSON"
+  },
+  {
+    "command": "execute as WorldBossTester run cr worldboss scene skip",
+    "result": ""
+  },
+  {
+    "command": "execute in cobbleraids:world_boss_realm run tp WorldBossTester 1024.5 128 1092.5 180 -8",
+    "result": "Teleported WorldBossTester to 1024.500000, 128.000000, 1092.500000"
+  },
+  {
+    "command": "execute as WorldBossTester run cr worldboss scene camera story Vaelrath 1",
+    "result": "Story visual rehearsal started; campaign identity, victories and history are unchanged."
+  },
+  {
+    "capture": "polish-edge-perspective-back-released-2201300.png",
+    "camera": {
+      "presentationElapsed": 2097,
+      "name": "Vaelrath I",
+      "elapsed": -1,
+      "subtitles": true,
+      "reason": "perspective-changed",
+      "subtitlesDrawn": true,
+      "overrides": 4633,
+      "overriding": false,
+      "line": "You built your sanctuary upon my prison."
+    },
+    "perspective": "THIRD_PERSON_BACK"
+  },
+  {
+    "capture": "polish-edge-perspective-back-settled-0056600.png",
+    "camera": {
+      "presentationElapsed": 3097,
+      "name": "Vaelrath I",
+      "elapsed": -1,
+      "subtitles": true,
+      "reason": "perspective-changed",
+      "subtitlesDrawn": true,
+      "overrides": 4633,
+      "overriding": false,
+      "line": "You built your sanctuary upon my prison."
+    },
+    "perspective": "THIRD_PERSON_BACK"
+  },
+  {
+    "command": "execute as WorldBossTester run cr worldboss scene skip",
+    "result": ""
+  },
+  {
+    "command": "execute in cobbleraids:world_boss_realm run tp WorldBossTester 1024.5 128 1092.5 180 -8",
+    "result": "Teleported WorldBossTester to 1024.500000, 128.000000, 1092.500000"
+  },
+  {
+    "command": "execute as WorldBossTester run cr worldboss scene camera story Vaelrath 1",
+    "result": "Story visual rehearsal started; campaign identity, victories and history are unchanged."
+  },
+  {
+    "capture": "polish-edge-resize-fade-8175700.png",
+    "camera": {
+      "presentationElapsed": 13566,
+      "name": "Vaelrath I",
+      "elapsed": 13566,
+      "subtitles": true,
+      "reason": "playing",
+      "subtitlesDrawn": true,
+      "overrides": 6384,
+      "overriding": true,
+      "line": "Step forward. Let your bonds face the dark."
+    },
+    "perspective": "FIRST_PERSON"
+  },
+  {
+    "capture": "polish-edge-resize-returned-8793900.png",
+    "camera": {
+      "presentationElapsed": -1,
+      "name": "Vaelrath I",
+      "elapsed": -1,
+      "subtitles": true,
+      "reason": "server-stop",
+      "subtitlesDrawn": false,
+      "overrides": 6441,
+      "overriding": false,
+      "line": "Step forward. Let your bonds face the dark."
+    },
+    "perspective": "FIRST_PERSON"
+  },
+  {
+    "command": "execute as WorldBossTester run cr worldboss scene skip",
+    "result": ""
+  },
+  {
+    "command": "cr worldboss stop",
+    "result": "World Boss stopped."
+  }
+]

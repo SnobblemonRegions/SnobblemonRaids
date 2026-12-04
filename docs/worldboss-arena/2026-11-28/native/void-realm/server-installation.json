@@ -1,0 +1,7 @@
+{
+  "cold_backup": "C:\\Users\\Facel\\SnobblemonRaids\\build\\sanctuary-native\\void-realm\\cold-recovery-1796084729535672400.zip",
+  "backup_files": 736,
+  "scope": "world/config/server metadata/previous core jar; unchanged dependencies are pinned by manifest",
+  "jar_sha256": "2322809be1c6f1e8b0eba3ced0a9616b6131ebe3571c8eda3d20f45ed3b21c60",
+  "production_deployed": false
+}

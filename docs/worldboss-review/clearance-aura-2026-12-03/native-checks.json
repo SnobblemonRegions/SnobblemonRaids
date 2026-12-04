@@ -1,0 +1,1277 @@
+[
+  {
+    "command": "execute in cobbleraids:world_boss_realm if block 1030 132 1083 minecraft:air run time query daytime",
+    "result": "The time is 13000"
+  },
+  {
+    "command": "execute in cobbleraids:world_boss_realm if block 1030 132 1084 minecraft:air run time query daytime",
+    "result": "The time is 13000"
+  },
+  {
+    "command": "execute in cobbleraids:world_boss_realm if block 1030 132 1085 minecraft:air run time query daytime",
+    "result": "The time is 13000"
+  },
+  {
+    "command": "execute in cobbleraids:world_boss_realm if block 1030 132 1086 minecraft:air run time query daytime",
+    "result": "The time is 13000"
+  },
+  {
+    "command": "execute in cobbleraids:world_boss_realm if block 1030 133 1083 minecraft:air run time query daytime",
+    "result": "The time is 13000"
+  },
+  {
+    "command": "execute in cobbleraids:world_boss_realm if block 1030 133 1084 minecraft:air run time query daytime",
+    "result": "The time is 13000"
+  },
+  {
+    "command": "execute in cobbleraids:world_boss_realm if block 1030 133 1085 minecraft:air run time query daytime",
+    "result": "The time is 13000"
+  },
+  {
+    "command": "execute in cobbleraids:world_boss_realm if block 1030 133 1086 minecraft:air run time query daytime",
+    "result": "The time is 13000"
+  },
+  {
+    "command": "execute in cobbleraids:world_boss_realm if block 1030 134 1083 minecraft:air run time query daytime",
+    "result": "The time is 13000"
+  },
+  {
+    "command": "execute in cobbleraids:world_boss_realm if block 1030 134 1084 minecraft:air run time query daytime",
+    "result": "The time is 13000"
+  },
+  {
+    "command": "execute in cobbleraids:world_boss_realm if block 1030 134 1085 minecraft:air run time query daytime",
+    "result": "The time is 13000"
+  },
+  {
+    "command": "execute in cobbleraids:world_boss_realm if block 1030 134 1086 minecraft:air run time query daytime",
+    "result": "The time is 13000"
+  },
+  {
+    "command": "execute in cobbleraids:world_boss_realm if block 1030 135 1083 minecraft:air run time query daytime",
+    "result": "The time is 13000"
+  },
+  {
+    "command": "execute in cobbleraids:world_boss_realm if block 1030 135 1084 minecraft:air run time query daytime",
+    "result": "The time is 13000"
+  },
+  {
+    "command": "execute in cobbleraids:world_boss_realm if block 1030 135 1085 minecraft:air run time query daytime",
+    "result": "The time is 13000"
+  },
+  {
+    "command": "execute in cobbleraids:world_boss_realm if block 1030 135 1086 minecraft:air run time query daytime",
+    "result": "The time is 13000"
+  },
+  {
+    "command": "execute in cobbleraids:world_boss_realm if block 1030 136 1083 minecraft:air run time query daytime",
+    "result": "The time is 13000"
+  },
+  {
+    "command": "execute in cobbleraids:world_boss_realm if block 1030 136 1084 minecraft:air run time query daytime",
+    "result": "The time is 13000"
+  },
+  {
+    "command": "execute in cobbleraids:world_boss_realm if block 1030 136 1085 minecraft:air run time query daytime",
+    "result": "The time is 13000"
+  },
+  {
+    "command": "execute in cobbleraids:world_boss_realm if block 1030 136 1086 minecraft:air run time query daytime",
+    "result": "The time is 13000"
+  },
+  {
+    "command": "cr worldboss test start",
+    "result": "World Boss TEST preparation queued. Status confirms durable start. No live rewards or outcome callbacks will be issued."
+  },
+  {
+    "command": "execute in cobbleraids:world_boss_realm run fill 1030 132 1083 1030 136 1086 minecraft:stone replace minecraft:air",
+    "result": "Successfully filled 20 block(s)"
+  },
+  {
+    "command": "execute as WorldBossTester run cr worldboss scene skip",
+    "result": ""
+  },
+  {
+    "command": "execute in cobbleraids:world_boss_realm run tp WorldBossTester 1024.5 128 1092.5 180 -8",
+    "result": "Teleported WorldBossTester to 1024.500000, 128.000000, 1092.500000"
+  },
+  {
+    "command": "execute as WorldBossTester run cr worldboss scene camera story Vaelrath 1",
+    "result": "Story visual rehearsal started; campaign identity, victories and history are unchanged."
+  },
+  {
+    "capture": "safety-69735500-obstruction-released.png",
+    "metadata": {
+      "dimension": "cobbleraids:world_boss_realm",
+      "x": 1024.5,
+      "y": 129.61999988555908,
+      "z": 1092.5,
+      "perspective": "FIRST_PERSON",
+      "cameraDetached": false,
+      "eyeDistance": 1.1920928955078125e-07,
+      "yaw": -180.0,
+      "pitch": -8.0,
+      "capturedEpochMillis": 1796360196683,
+      "notifications": {
+        "keepToasts": true,
+        "clock": 38256,
+        "visible": 1,
+        "queued": 0,
+        "beforePresent": false,
+        "duringPresent": false,
+        "fixtures": []
+      },
+      "reloadOverlay": false,
+      "screen": "",
+      "nativeBattle": false,
+      "viewerSpectator": false,
+      "playerX": 1024.5,
+      "playerY": 128.0,
+      "playerZ": 1092.5,
+      "entranceActor": {
+        "restores": 782,
+        "supported": true,
+        "wingYaw": 0.3262301129608021,
+        "draws": 782,
+        "applied": false,
+        "elapsed": 6070,
+        "headPitch": -0.17453292519943295
+      },
+      "wingMotion": {
+        "error": 0.189767475862799,
+        "choreography": "4a68f9f7-fab8-48c6-b0b7-617ec31d24ee",
+        "resets": 2,
+        "resetReason": "pose-change"
+      },
+      "wingLight": {
+        "before": 0,
+        "elapsed": 6070,
+        "after": 112,
+        "changes": 1514
+      },
+      "cameraClearance": {
+        "travel": 0.03860804722456372,
+        "to": {
+          "x": 1029.7756723644875,
+          "y": 133.84944218915902,
+          "z": 1084.9364735368292
+        },
+        "collision": {
+          "minX": 1030.0,
+          "minY": 133.0,
+          "minZ": 1084.0,
+          "maxX": 1031.0,
+          "maxY": 134.0,
+          "maxZ": 1085.0
+        },
+        "from": {
+          "x": 1029.7485164488323,
+          "y": 133.83794519169658,
+          "z": 1084.9613925377075
+        },
+        "reason": "collision",
+        "checks": 660,
+        "radius": 0.25
+      },
+      "entranceCamera": {
+        "elapsed": -1,
+        "name": "Vaelrath I",
+        "presentationElapsed": 6082,
+        "line": "Did you believe I would never wake?",
+        "overriding": false,
+        "overrides": 659,
+        "subtitlesDrawn": true,
+        "reason": "playing",
+        "subtitles": true
+      },
+      "wardPresentation": {
+        "elapsed": -1,
+        "rehearsal": false,
+        "quads": 0,
+        "serial": 0,
+        "kind": -1
+      },
+      "wardAftermath": {
+        "first": 0,
+        "second": 0,
+        "opacity": 1.0,
+        "quads": 0,
+        "held": false
+      },
+      "finale": {
+        "line": "",
+        "detail": 0,
+        "title": "",
+        "quads": 0,
+        "caption": false,
+        "kind": -1,
+        "elapsed": -1,
+        "rehearsal": false,
+        "cue": "",
+        "event": ""
+      },
+      "entranceScore": {
+        "strength": 1.0,
+        "veilOpacity": 0.21999999999999997,
+        "mantleOpacity": 0.18000000000000005,
+        "sealEnergy": 1.0,
+        "roseEnergy": 1.0,
+        "processionHead": 0.0,
+        "riftEnergy": 0.7578024038154594
+      },
+      "entranceRitualQuads": 579
+    }
+  },
+  {
+    "command": "execute in cobbleraids:world_boss_realm if block 1029 133 1084 minecraft:air run time query daytime",
+    "result": "The time is 13000"
+  },
+  {
+    "command": "execute in cobbleraids:world_boss_realm run fill 1030 132 1083 1030 136 1086 minecraft:air replace minecraft:stone",
+    "result": "Successfully filled 20 block(s)"
+  },
+  {
+    "command": "execute in cobbleraids:world_boss_realm if block 1030 132 1083 minecraft:air run time query daytime",
+    "result": "The time is 13000"
+  },
+  {
+    "command": "execute in cobbleraids:world_boss_realm if block 1030 132 1084 minecraft:air run time query daytime",
+    "result": "The time is 13000"
+  },
+  {
+    "command": "execute in cobbleraids:world_boss_realm if block 1030 132 1085 minecraft:air run time query daytime",
+    "result": "The time is 13000"
+  },
+  {
+    "command": "execute in cobbleraids:world_boss_realm if block 1030 132 1086 minecraft:air run time query daytime",
+    "result": "The time is 13000"
+  },
+  {
+    "command": "execute in cobbleraids:world_boss_realm if block 1030 133 1083 minecraft:air run time query daytime",
+    "result": "The time is 13000"
+  },
+  {
+    "command": "execute in cobbleraids:world_boss_realm if block 1030 133 1084 minecraft:air run time query daytime",
+    "result": "The time is 13000"
+  },
+  {
+    "command": "execute in cobbleraids:world_boss_realm if block 1030 133 1085 minecraft:air run time query daytime",
+    "result": "The time is 13000"
+  },
+  {
+    "command": "execute in cobbleraids:world_boss_realm if block 1030 133 1086 minecraft:air run time query daytime",
+    "result": "The time is 13000"
+  },
+  {
+    "command": "execute in cobbleraids:world_boss_realm if block 1030 134 1083 minecraft:air run time query daytime",
+    "result": "The time is 13000"
+  },
+  {
+    "command": "execute in cobbleraids:world_boss_realm if block 1030 134 1084 minecraft:air run time query daytime",
+    "result": "The time is 13000"
+  },
+  {
+    "command": "execute in cobbleraids:world_boss_realm if block 1030 134 1085 minecraft:air run time query daytime",
+    "result": "The time is 13000"
+  },
+  {
+    "command": "execute in cobbleraids:world_boss_realm if block 1030 134 1086 minecraft:air run time query daytime",
+    "result": "The time is 13000"
+  },
+  {
+    "command": "execute in cobbleraids:world_boss_realm if block 1030 135 1083 minecraft:air run time query daytime",
+    "result": "The time is 13000"
+  },
+  {
+    "command": "execute in cobbleraids:world_boss_realm if block 1030 135 1084 minecraft:air run time query daytime",
+    "result": "The time is 13000"
+  },
+  {
+    "command": "execute in cobbleraids:world_boss_realm if block 1030 135 1085 minecraft:air run time query daytime",
+    "result": "The time is 13000"
+  },
+  {
+    "command": "execute in cobbleraids:world_boss_realm if block 1030 135 1086 minecraft:air run time query daytime",
+    "result": "The time is 13000"
+  },
+  {
+    "command": "execute in cobbleraids:world_boss_realm if block 1030 136 1083 minecraft:air run time query daytime",
+    "result": "The time is 13000"
+  },
+  {
+    "command": "execute in cobbleraids:world_boss_realm if block 1030 136 1084 minecraft:air run time query daytime",
+    "result": "The time is 13000"
+  },
+  {
+    "command": "execute in cobbleraids:world_boss_realm if block 1030 136 1085 minecraft:air run time query daytime",
+    "result": "The time is 13000"
+  },
+  {
+    "command": "execute in cobbleraids:world_boss_realm if block 1030 136 1086 minecraft:air run time query daytime",
+    "result": "The time is 13000"
+  },
+  {
+    "command": "execute as WorldBossTester run cr worldboss scene skip",
+    "result": ""
+  },
+  {
+    "command": "execute in cobbleraids:world_boss_realm run tp WorldBossTester 1024.5 128 1092.5 180 -8",
+    "result": "Teleported WorldBossTester to 1024.500000, 128.000000, 1092.500000"
+  },
+  {
+    "command": "execute as WorldBossTester run cr worldboss scene camera story Vaelrath 1",
+    "result": "Story visual rehearsal started; campaign identity, victories and history are unchanged."
+  },
+  {
+    "capture": "safety-69735500-clear-path-2.png",
+    "metadata": {
+      "dimension": "cobbleraids:world_boss_realm",
+      "x": 1024.7553053314796,
+      "y": 131.22962687870603,
+      "z": 1090.1098459191348,
+      "perspective": "FIRST_PERSON",
+      "cameraDetached": true,
+      "eyeDistance": 2.892907882366907,
+      "yaw": -180.22296,
+      "pitch": -7.8075523,
+      "capturedEpochMillis": 1796360199188,
+      "notifications": {
+        "keepToasts": true,
+        "clock": 40760,
+        "visible": 1,
+        "queued": 0,
+        "beforePresent": false,
+        "duringPresent": false,
+        "fixtures": []
+      },
+      "reloadOverlay": false,
+      "screen": "",
+      "nativeBattle": false,
+      "viewerSpectator": false,
+      "playerX": 1024.5,
+      "playerY": 128.0,
+      "playerZ": 1092.5,
+      "entranceActor": {
+        "restores": 1065,
+        "supported": true,
+        "wingYaw": -0.3141592653589793,
+        "draws": 1065,
+        "applied": false,
+        "elapsed": 2051,
+        "headPitch": 0.17766212308935458
+      },
+      "wingMotion": {
+        "error": 0.37916784418260335,
+        "choreography": "31bd4310-1249-4498-ad91-3f04f923a907",
+        "resets": 4,
+        "resetReason": "pose-change"
+      },
+      "wingLight": {
+        "before": 0,
+        "elapsed": 2051,
+        "after": 112,
+        "changes": 2030
+      },
+      "cameraClearance": {
+        "travel": 0.005890338018205529,
+        "to": {
+          "x": 1024.7553053314796,
+          "y": 131.22962687870603,
+          "z": 1090.1098459191348
+        },
+        "collision": "",
+        "from": {
+          "x": 1024.7522431916718,
+          "y": 131.22710837261357,
+          "z": 1090.1142021226228
+        },
+        "reason": "clear",
+        "checks": 265,
+        "radius": 0.25
+      },
+      "entranceCamera": {
+        "elapsed": 2061,
+        "name": "Vaelrath I",
+        "presentationElapsed": 2061,
+        "line": "You built your sanctuary upon my prison.",
+        "overriding": true,
+        "overrides": 924,
+        "subtitlesDrawn": true,
+        "reason": "playing",
+        "subtitles": true
+      },
+      "wardPresentation": {
+        "elapsed": -1,
+        "rehearsal": false,
+        "quads": 0,
+        "serial": 0,
+        "kind": -1
+      },
+      "wardAftermath": {
+        "first": 0,
+        "second": 0,
+        "opacity": 1.0,
+        "quads": 0,
+        "held": false
+      },
+      "finale": {
+        "line": "",
+        "detail": 0,
+        "title": "",
+        "quads": 0,
+        "caption": false,
+        "kind": -1,
+        "elapsed": -1,
+        "rehearsal": false,
+        "cue": "",
+        "event": ""
+      },
+      "entranceScore": {
+        "strength": 1.0,
+        "veilOpacity": 0.21999999999999997,
+        "mantleOpacity": 0.18000000000000005,
+        "sealEnergy": 1.0,
+        "roseEnergy": 0.0,
+        "processionHead": 30.412532862735773,
+        "riftEnergy": 0.0
+      },
+      "entranceRitualQuads": 293
+    }
+  },
+  {
+    "capture": "safety-69735500-clear-path-6.png",
+    "metadata": {
+      "dimension": "cobbleraids:world_boss_realm",
+      "x": 1033.4324596584204,
+      "y": 135.31184052841354,
+      "z": 1081.634517665907,
+      "perspective": "FIRST_PERSON",
+      "cameraDetached": true,
+      "eyeDistance": 15.173812653661065,
+      "yaw": -188.88574,
+      "pitch": -8.133906,
+      "capturedEpochMillis": 1796360203184,
+      "notifications": {
+        "keepToasts": true,
+        "clock": 44757,
+        "visible": 1,
+        "queued": 0,
+        "beforePresent": false,
+        "duringPresent": false,
+        "fixtures": []
+      },
+      "reloadOverlay": false,
+      "screen": "",
+      "nativeBattle": false,
+      "viewerSpectator": false,
+      "playerX": 1024.5,
+      "playerY": 128.0,
+      "playerZ": 1092.5,
+      "entranceActor": {
+        "restores": 1581,
+        "supported": true,
+        "wingYaw": 0.3212956853337905,
+        "draws": 1581,
+        "applied": false,
+        "elapsed": 6049,
+        "headPitch": -0.17453292519943295
+      },
+      "wingMotion": {
+        "error": 0.7493987575695804,
+        "choreography": "31bd4310-1249-4498-ad91-3f04f923a907",
+        "resets": 4,
+        "resetReason": "pose-change"
+      },
+      "wingLight": {
+        "before": 0,
+        "elapsed": 6049,
+        "after": 112,
+        "changes": 3062
+      },
+      "cameraClearance": {
+        "travel": 0.049784290462395284,
+        "to": {
+          "x": 1033.4324596584204,
+          "y": 135.31184052841354,
+          "z": 1081.634517665907
+        },
+        "collision": "",
+        "from": {
+          "x": 1033.3968165940262,
+          "y": 135.2982077704512,
+          "z": 1081.6664894573453
+        },
+        "reason": "clear",
+        "checks": 781,
+        "radius": 0.25
+      },
+      "entranceCamera": {
+        "elapsed": 6060,
+        "name": "Vaelrath I",
+        "presentationElapsed": 6060,
+        "line": "Did you believe I would never wake?",
+        "overriding": true,
+        "overrides": 1440,
+        "subtitlesDrawn": true,
+        "reason": "playing",
+        "subtitles": true
+      },
+      "wardPresentation": {
+        "elapsed": -1,
+        "rehearsal": false,
+        "quads": 0,
+        "serial": 0,
+        "kind": -1
+      },
+      "wardAftermath": {
+        "first": 0,
+        "second": 0,
+        "opacity": 1.0,
+        "quads": 0,
+        "held": false
+      },
+      "finale": {
+        "line": "",
+        "detail": 0,
+        "title": "",
+        "quads": 0,
+        "caption": false,
+        "kind": -1,
+        "elapsed": -1,
+        "rehearsal": false,
+        "cue": "",
+        "event": ""
+      },
+      "entranceScore": {
+        "strength": 1.0,
+        "veilOpacity": 0.21999999999999997,
+        "mantleOpacity": 0.18000000000000005,
+        "sealEnergy": 1.0,
+        "roseEnergy": 1.0,
+        "processionHead": 0.0,
+        "riftEnergy": 0.7491026944
+      },
+      "entranceRitualQuads": 578
+    }
+  },
+  {
+    "capture": "safety-69735500-clear-path-8-5.png",
+    "metadata": {
+      "dimension": "cobbleraids:world_boss_realm",
+      "x": 1043.9433295359638,
+      "y": 138.90352975146624,
+      "z": 1071.8534864353312,
+      "perspective": "FIRST_PERSON",
+      "cameraDetached": true,
+      "eyeDistance": 29.841338950823896,
+      "yaw": -202.86406,
+      "pitch": -7.663551,
+      "capturedEpochMillis": 1796360205689,
+      "notifications": {
+        "keepToasts": true,
+        "clock": 47262,
+        "visible": 1,
+        "queued": 0,
+        "beforePresent": false,
+        "duringPresent": false,
+        "fixtures": []
+      },
+      "reloadOverlay": false,
+      "screen": "",
+      "nativeBattle": false,
+      "viewerSpectator": false,
+      "playerX": 1024.5,
+      "playerY": 128.0,
+      "playerZ": 1092.5,
+      "entranceActor": {
+        "restores": 1903,
+        "supported": true,
+        "wingYaw": 0.4537856055185257,
+        "draws": 1903,
+        "applied": false,
+        "elapsed": 8553,
+        "headPitch": -0.17453292519943295
+      },
+      "wingMotion": {
+        "error": 0.23818108128573343,
+        "choreography": "31bd4310-1249-4498-ad91-3f04f923a907",
+        "resets": 4,
+        "resetReason": "pose-change"
+      },
+      "wingLight": {
+        "before": 0,
+        "elapsed": 8553,
+        "after": 112,
+        "changes": 3706
+      },
+      "cameraClearance": {
+        "travel": 0.013985098557625239,
+        "to": {
+          "x": 1043.9433295359638,
+          "y": 138.90352975146624,
+          "z": 1071.8534864353312
+        },
+        "collision": "",
+        "from": {
+          "x": 1043.9336071568111,
+          "y": 138.90245552919805,
+          "z": 1071.8634816527774
+        },
+        "reason": "clear",
+        "checks": 1103,
+        "radius": 0.25
+      },
+      "entranceCamera": {
+        "elapsed": 8564,
+        "name": "Vaelrath I",
+        "presentationElapsed": 8564,
+        "line": "Did you believe I would never wake?",
+        "overriding": true,
+        "overrides": 1762,
+        "subtitlesDrawn": true,
+        "reason": "playing",
+        "subtitles": true
+      },
+      "wardPresentation": {
+        "elapsed": -1,
+        "rehearsal": false,
+        "quads": 0,
+        "serial": 0,
+        "kind": -1
+      },
+      "wardAftermath": {
+        "first": 0,
+        "second": 0,
+        "opacity": 1.0,
+        "quads": 0,
+        "held": false
+      },
+      "finale": {
+        "line": "",
+        "detail": 0,
+        "title": "",
+        "quads": 0,
+        "caption": false,
+        "kind": -1,
+        "elapsed": -1,
+        "rehearsal": false,
+        "cue": "",
+        "event": ""
+      },
+      "entranceScore": {
+        "strength": 1.0,
+        "veilOpacity": 0.7384182331903142,
+        "mantleOpacity": 0.47728729042668927,
+        "sealEnergy": 0.977562217394794,
+        "roseEnergy": 1.0,
+        "processionHead": 0.0,
+        "riftEnergy": 1.0
+      },
+      "entranceRitualQuads": 537
+    }
+  },
+  {
+    "capture": "safety-69735500-clear-path-13.png",
+    "metadata": {
+      "dimension": "cobbleraids:world_boss_realm",
+      "x": 1025.1060852522257,
+      "y": 129.89033618271628,
+      "z": 1091.8139655864995,
+      "perspective": "FIRST_PERSON",
+      "cameraDetached": false,
+      "eyeDistance": 0.9544968300523317,
+      "yaw": -180.83554,
+      "pitch": -7.965744,
+      "capturedEpochMillis": 1796360210186,
+      "notifications": {
+        "keepToasts": true,
+        "clock": 51759,
+        "visible": 1,
+        "queued": 0,
+        "beforePresent": false,
+        "duringPresent": false,
+        "fixtures": []
+      },
+      "reloadOverlay": false,
+      "screen": "",
+      "nativeBattle": false,
+      "viewerSpectator": false,
+      "playerX": 1024.5,
+      "playerY": 128.0,
+      "playerZ": 1092.5,
+      "entranceActor": {
+        "restores": 2482,
+        "supported": true,
+        "wingYaw": 0.09895692255492251,
+        "draws": 2482,
+        "applied": false,
+        "elapsed": 13050,
+        "headPitch": -0.029687076766476757
+      },
+      "wingMotion": {
+        "error": 0.4703577935202244,
+        "choreography": "31bd4310-1249-4498-ad91-3f04f923a907",
+        "resets": 4,
+        "resetReason": "pose-change"
+      },
+      "wingLight": {
+        "before": 0,
+        "elapsed": 13050,
+        "after": 32,
+        "changes": 4864
+      },
+      "cameraClearance": {
+        "travel": 0.02237658442117954,
+        "to": {
+          "x": 1025.1060852522257,
+          "y": 129.89033618271628,
+          "z": 1091.8139655864995
+        },
+        "collision": "",
+        "from": {
+          "x": 1025.1203036184136,
+          "y": 129.896678691493,
+          "z": 1091.797893182332
+        },
+        "reason": "clear",
+        "checks": 1682,
+        "radius": 0.25
+      },
+      "entranceCamera": {
+        "elapsed": 13062,
+        "name": "Vaelrath I",
+        "presentationElapsed": 13062,
+        "line": "Step forward. Let your bonds face the dark.",
+        "overriding": true,
+        "overrides": 2341,
+        "subtitlesDrawn": true,
+        "reason": "playing",
+        "subtitles": true
+      },
+      "wardPresentation": {
+        "elapsed": -1,
+        "rehearsal": false,
+        "quads": 0,
+        "serial": 0,
+        "kind": -1
+      },
+      "wardAftermath": {
+        "first": 0,
+        "second": 0,
+        "opacity": 1.0,
+        "quads": 0,
+        "held": false
+      },
+      "finale": {
+        "line": "",
+        "detail": 0,
+        "title": "",
+        "quads": 0,
+        "caption": false,
+        "kind": -1,
+        "elapsed": -1,
+        "rehearsal": false,
+        "cue": "",
+        "event": ""
+      },
+      "entranceScore": {
+        "strength": 0.275537179654994,
+        "veilOpacity": 1.0,
+        "mantleOpacity": 1.0,
+        "sealEnergy": 0.0,
+        "roseEnergy": 0.275537179654994,
+        "processionHead": 0.0,
+        "riftEnergy": 0.0
+      },
+      "entranceRitualQuads": 150
+    }
+  },
+  {
+    "capture": "safety-69735500-clear-path-14-8.png",
+    "metadata": {
+      "dimension": "cobbleraids:world_boss_realm",
+      "x": 1024.5,
+      "y": 129.61999988555908,
+      "z": 1092.5,
+      "perspective": "FIRST_PERSON",
+      "cameraDetached": false,
+      "eyeDistance": 1.1920928955078125e-07,
+      "yaw": -180.0,
+      "pitch": -8.0,
+      "capturedEpochMillis": 1796360212185,
+      "notifications": {
+        "keepToasts": true,
+        "clock": 53758,
+        "visible": 1,
+        "queued": 0,
+        "beforePresent": false,
+        "duringPresent": false,
+        "fixtures": []
+      },
+      "reloadOverlay": false,
+      "screen": "",
+      "nativeBattle": false,
+      "viewerSpectator": false,
+      "playerX": 1024.5,
+      "playerY": 128.0,
+      "playerZ": 1092.5,
+      "entranceActor": {
+        "restores": 2604,
+        "supported": true,
+        "wingYaw": 2.23267957310666e-10,
+        "draws": 2604,
+        "applied": false,
+        "elapsed": -1,
+        "headPitch": -6.69803871931998e-11
+      },
+      "wingMotion": {
+        "error": 0.054336750189575816,
+        "choreography": "",
+        "resets": 5,
+        "resetReason": "pose-change"
+      },
+      "wingLight": {
+        "before": 0,
+        "elapsed": 13458,
+        "after": 16,
+        "changes": 4968
+      },
+      "cameraClearance": {
+        "travel": 9.918295790932194e-07,
+        "to": {
+          "x": 1024.500000006994,
+          "y": 129.61999988867845,
+          "z": 1092.4999999920733
+        },
+        "collision": "",
+        "from": {
+          "x": 1024.5000006363803,
+          "y": 129.6200001693847,
+          "z": 1092.499999278769
+        },
+        "reason": "clear",
+        "checks": 1804,
+        "radius": 0.25
+      },
+      "entranceCamera": {
+        "elapsed": -1,
+        "name": "Vaelrath I",
+        "presentationElapsed": -1,
+        "line": "Step forward. Let your bonds face the dark.",
+        "overriding": false,
+        "overrides": 2463,
+        "subtitlesDrawn": false,
+        "reason": "server-stop",
+        "subtitles": true
+      },
+      "wardPresentation": {
+        "elapsed": -1,
+        "rehearsal": false,
+        "quads": 0,
+        "serial": 0,
+        "kind": -1
+      },
+      "wardAftermath": {
+        "first": 0,
+        "second": 0,
+        "opacity": 1.0,
+        "quads": 0,
+        "held": false
+      },
+      "finale": {
+        "line": "",
+        "detail": 0,
+        "title": "",
+        "quads": 0,
+        "caption": false,
+        "kind": -1,
+        "elapsed": -1,
+        "rehearsal": false,
+        "cue": "",
+        "event": ""
+      },
+      "entranceScore": {
+        "strength": 0.0,
+        "veilOpacity": 1.0,
+        "mantleOpacity": 1.0,
+        "sealEnergy": 0.0,
+        "roseEnergy": 0.0,
+        "processionHead": 0.0,
+        "riftEnergy": 0.0
+      },
+      "entranceRitualQuads": 0
+    }
+  },
+  {
+    "command": "execute as WorldBossTester run cr worldboss scene skip",
+    "result": ""
+  },
+  {
+    "command": "execute in cobbleraids:world_boss_realm run tp WorldBossTester 1024.5 128 1092.5 180 -8",
+    "result": "Teleported WorldBossTester to 1024.500000, 128.000000, 1092.500000"
+  },
+  {
+    "command": "execute as WorldBossTester run cr worldboss scene camera story Vaelrath 1",
+    "result": "Story visual rehearsal started; campaign identity, victories and history are unchanged."
+  },
+  {
+    "capture": "safety-69735500-full-spread.png",
+    "metadata": {
+      "dimension": "cobbleraids:world_boss_realm",
+      "x": 1043.9970521723008,
+      "y": 138.90805055523907,
+      "z": 1071.7978707385114,
+      "perspective": "FIRST_PERSON",
+      "cameraDetached": true,
+      "eyeDistance": 29.91623442876626,
+      "yaw": -202.98875,
+      "pitch": -7.6505055,
+      "capturedEpochMillis": 1796360221187,
+      "notifications": {
+        "keepToasts": true,
+        "clock": 62759,
+        "visible": 1,
+        "queued": 0,
+        "beforePresent": false,
+        "duringPresent": false,
+        "fixtures": []
+      },
+      "reloadOverlay": false,
+      "screen": "",
+      "nativeBattle": false,
+      "viewerSpectator": false,
+      "playerX": 1024.5,
+      "playerY": 128.0,
+      "playerZ": 1092.5,
+      "entranceActor": {
+        "restores": 3710,
+        "supported": true,
+        "wingYaw": 0.4537856055185257,
+        "draws": 3710,
+        "applied": false,
+        "elapsed": 8594,
+        "headPitch": -0.17453292519943295
+      },
+      "wingMotion": {
+        "error": 0.3161476725882664,
+        "choreography": "20684be6-c2bb-4bd2-bc62-bd1ebb79d53f",
+        "resets": 6,
+        "resetReason": "pose-change"
+      },
+      "wingLight": {
+        "before": 0,
+        "elapsed": 8594,
+        "after": 112,
+        "changes": 7130
+      },
+      "cameraClearance": {
+        "travel": 0.013900142737643702,
+        "to": {
+          "x": 1043.9970521723008,
+          "y": 138.90805055523907,
+          "z": 1071.7978707385114
+        },
+        "collision": "",
+        "from": {
+          "x": 1043.9874315490215,
+          "y": 138.90744468650033,
+          "z": 1071.8078852529238
+        },
+        "reason": "clear",
+        "checks": 1106,
+        "radius": 0.25
+      },
+      "entranceCamera": {
+        "elapsed": 8607,
+        "name": "Vaelrath I",
+        "presentationElapsed": 8607,
+        "line": "Did you believe I would never wake?",
+        "overriding": true,
+        "overrides": 3569,
+        "subtitlesDrawn": true,
+        "reason": "playing",
+        "subtitles": true
+      },
+      "wardPresentation": {
+        "elapsed": -1,
+        "rehearsal": false,
+        "quads": 0,
+        "serial": 0,
+        "kind": -1
+      },
+      "wardAftermath": {
+        "first": 0,
+        "second": 0,
+        "opacity": 1.0,
+        "quads": 0,
+        "held": false
+      },
+      "finale": {
+        "line": "",
+        "detail": 0,
+        "title": "",
+        "quads": 0,
+        "caption": false,
+        "kind": -1,
+        "elapsed": -1,
+        "rehearsal": false,
+        "cue": "",
+        "event": ""
+      },
+      "entranceScore": {
+        "strength": 1.0,
+        "veilOpacity": 0.7550879597815896,
+        "mantleOpacity": 0.502819299290614,
+        "sealEnergy": 0.9725264595350988,
+        "roseEnergy": 1.0,
+        "processionHead": 0.0,
+        "riftEnergy": 1.0
+      },
+      "entranceRitualQuads": 537
+    }
+  },
+  {
+    "command": "execute as WorldBossTester run cr worldboss scene skip",
+    "result": ""
+  },
+  {
+    "capture": "safety-69735500-hard-skip.png",
+    "metadata": {
+      "dimension": "cobbleraids:world_boss_realm",
+      "x": 1024.5,
+      "y": 129.61999988555908,
+      "z": 1092.5,
+      "perspective": "FIRST_PERSON",
+      "cameraDetached": false,
+      "eyeDistance": 1.1920928955078125e-07,
+      "yaw": -180.0,
+      "pitch": -8.0,
+      "capturedEpochMillis": 1796360221686,
+      "notifications": {
+        "keepToasts": true,
+        "clock": 63258,
+        "visible": 1,
+        "queued": 0,
+        "beforePresent": false,
+        "duringPresent": false,
+        "fixtures": []
+      },
+      "reloadOverlay": false,
+      "screen": "",
+      "nativeBattle": false,
+      "viewerSpectator": false,
+      "playerX": 1024.5,
+      "playerY": 128.0,
+      "playerZ": 1092.5,
+      "entranceActor": {
+        "restores": 3724,
+        "supported": true,
+        "wingYaw": 0.4537856055185257,
+        "draws": 3724,
+        "applied": false,
+        "elapsed": -1,
+        "headPitch": -0.17453292519943295
+      },
+      "wingMotion": {
+        "error": 0.26870786388987467,
+        "choreography": "",
+        "resets": 7,
+        "resetReason": "pose-change"
+      },
+      "wingLight": {
+        "before": 0,
+        "elapsed": 8709,
+        "after": 112,
+        "changes": 7158
+      },
+      "cameraClearance": {
+        "travel": 0.012435755897114407,
+        "to": {
+          "x": 1044.1023519129992,
+          "y": 138.90348152370177,
+          "z": 1071.6853654610102
+        },
+        "collision": "",
+        "from": {
+          "x": 1044.0940934662106,
+          "y": 138.9051327811843,
+          "z": 1071.6945152932544
+        },
+        "reason": "clear",
+        "checks": 1120,
+        "radius": 0.25
+      },
+      "entranceCamera": {
+        "elapsed": -1,
+        "name": "Vaelrath I",
+        "presentationElapsed": -1,
+        "line": "Did you believe I would never wake?",
+        "overriding": false,
+        "overrides": 3583,
+        "subtitlesDrawn": false,
+        "reason": "server-stop",
+        "subtitles": true
+      },
+      "wardPresentation": {
+        "elapsed": -1,
+        "rehearsal": false,
+        "quads": 0,
+        "serial": 0,
+        "kind": -1
+      },
+      "wardAftermath": {
+        "first": 0,
+        "second": 0,
+        "opacity": 1.0,
+        "quads": 0,
+        "held": false
+      },
+      "finale": {
+        "line": "",
+        "detail": 0,
+        "title": "",
+        "quads": 0,
+        "caption": false,
+        "kind": -1,
+        "elapsed": -1,
+        "rehearsal": false,
+        "cue": "",
+        "event": ""
+      },
+      "entranceScore": {
+        "strength": 0.0,
+        "veilOpacity": 1.0,
+        "mantleOpacity": 1.0,
+        "sealEnergy": 0.0,
+        "roseEnergy": 0.0,
+        "processionHead": 0.0,
+        "riftEnergy": 0.0
+      },
+      "entranceRitualQuads": 0
+    }
+  },
+  {
+    "capture": "safety-69735500-native-settled.png",
+    "metadata": {
+      "dimension": "cobbleraids:world_boss_realm",
+      "x": 1024.5,
+      "y": 129.61999988555908,
+      "z": 1092.5,
+      "perspective": "FIRST_PERSON",
+      "cameraDetached": false,
+      "eyeDistance": 1.1920928955078125e-07,
+      "yaw": -180.0,
+      "pitch": -8.0,
+      "capturedEpochMillis": 1796360222685,
+      "notifications": {
+        "keepToasts": true,
+        "clock": 64258,
+        "visible": 1,
+        "queued": 0,
+        "beforePresent": false,
+        "duringPresent": false,
+        "fixtures": []
+      },
+      "reloadOverlay": false,
+      "screen": "",
+      "nativeBattle": false,
+      "viewerSpectator": false,
+      "playerX": 1024.5,
+      "playerY": 128.0,
+      "playerZ": 1092.5,
+      "entranceActor": {
+        "restores": 3724,
+        "supported": true,
+        "wingYaw": 0.4537856055185257,
+        "draws": 3724,
+        "applied": false,
+        "elapsed": -1,
+        "headPitch": -0.17453292519943295
+      },
+      "wingMotion": {
+        "error": 0.23636400223789686,
+        "choreography": "",
+        "resets": 7,
+        "resetReason": "pose-change"
+      },
+      "wingLight": {
+        "before": 0,
+        "elapsed": 8709,
+        "after": 112,
+        "changes": 7158
+      },
+      "cameraClearance": {
+        "travel": 0.012435755897114407,
+        "to": {
+          "x": 1044.1023519129992,
+          "y": 138.90348152370177,
+          "z": 1071.6853654610102
+        },
+        "collision": "",
+        "from": {
+          "x": 1044.0940934662106,
+          "y": 138.9051327811843,
+          "z": 1071.6945152932544
+        },
+        "reason": "clear",
+        "checks": 1120,
+        "radius": 0.25
+      },
+      "entranceCamera": {
+        "elapsed": -1,
+        "name": "Vaelrath I",
+        "presentationElapsed": -1,
+        "line": "Did you believe I would never wake?",
+        "overriding": false,
+        "overrides": 3583,
+        "subtitlesDrawn": false,
+        "reason": "server-stop",
+        "subtitles": true
+      },
+      "wardPresentation": {
+        "elapsed": -1,
+        "rehearsal": false,
+        "quads": 0,
+        "serial": 0,
+        "kind": -1
+      },
+      "wardAftermath": {
+        "first": 0,
+        "second": 0,
+        "opacity": 1.0,
+        "quads": 0,
+        "held": false
+      },
+      "finale": {
+        "line": "",
+        "detail": 0,
+        "title": "",
+        "quads": 0,
+        "caption": false,
+        "kind": -1,
+        "elapsed": -1,
+        "rehearsal": false,
+        "cue": "",
+        "event": ""
+      },
+      "entranceScore": {
+        "strength": 0.0,
+        "veilOpacity": 1.0,
+        "mantleOpacity": 1.0,
+        "sealEnergy": 0.0,
+        "roseEnergy": 0.0,
+        "processionHead": 0.0,
+        "riftEnergy": 0.0
+      },
+      "entranceRitualQuads": 0
+    }
+  },
+  {
+    "command": "execute as WorldBossTester run cr worldboss scene skip",
+    "result": ""
+  },
+  {
+    "command": "cr worldboss stop",
+    "result": "World Boss stopped."
+  }
+]

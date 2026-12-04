@@ -1,0 +1,17 @@
+{
+  "version": "v09",
+  "baseline": "ceremonial-v08",
+  "commands": 1745,
+  "changed_blocks": 7052,
+  "schematic_sha256": "ab7b7a128dc5ce94311c8599d432f2f425787185bcc9b2422f42c293b174dccb",
+  "exact_delta_reconstruction": true,
+  "galleries": [
+    -158,
+    -122,
+    -66,
+    -26,
+    22,
+    158
+  ],
+  "production_deployed": false
+}

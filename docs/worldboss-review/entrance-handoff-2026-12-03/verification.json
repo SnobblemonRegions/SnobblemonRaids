@@ -1,0 +1,53 @@
+{
+  "result": "PASS",
+  "scope": "Facing and camera handoff correction on isolated TEST Giratina/v10; not live or capacity approval",
+  "artifacts": {
+    "core": {
+      "name": "CobbleRaids-0.8.211-worldboss-playtest.jar",
+      "sha256": "aae6ef9398ea83a30120d331583df43d0c6f78855dfdebcbd80889d001308c8b"
+    },
+    "companion": {
+      "name": "CobbleRaids-Radar-Client-0.4.2+1.21.1.jar",
+      "sha256": "f6969c460f2c252f356256a4e1381fcdad6a4db93c010fb8ab6c8d5c7203144d"
+    },
+    "development_probe": {
+      "name": "CobbleRaids-Radar-Probe.jar",
+      "sha256": "ab2627c97b158d1f19c803ee9043978146637e6466ec85b0e3714ff48b225554"
+    }
+  },
+  "junit": {
+    "core": {
+      "tests": 1452,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "companion": {
+      "tests": 73,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    }
+  },
+  "native_source": "C:\\Users\\Facel\\SnobblemonRaids\\build\\sanctuary-native\\entrance-handoff-1796343518457866300",
+  "red_native_source": "C:\\Users\\Facel\\SnobblemonRaids\\build\\sanctuary-native\\entrance-handoff-1796341868453036900",
+  "config_sha256": "f91e086006aab6164585c75e503801727f74d5dec21009f0f5f85675d652f800",
+  "actual_world_cold_backup_sha256": "869d9e228f425bdb6c8cb5b3e7334a625fcad4d51ddd2fe7578c44ee53cfa750",
+  "actual_world": "rehearsal-world",
+  "active_worldboss": false,
+  "daily_launches": false,
+  "live_dispatch": false,
+  "preview": {
+    "file": "entrance-camera-fixed-preview.webp",
+    "frames": 289,
+    "nominal_fps": 20,
+    "source_pngs": "C:\\Users\\Facel\\SnobblemonRaids\\build\\sanctuary-native\\capture\\screenshots",
+    "prefix": "facing-9050077200",
+    "preview_size": [
+      960,
+      540
+    ],
+    "preview_encoding": "lossy WebP quality 88; original PNG sequence retained; not a performance measurement",
+    "bytes": 15811048
+  }
+}

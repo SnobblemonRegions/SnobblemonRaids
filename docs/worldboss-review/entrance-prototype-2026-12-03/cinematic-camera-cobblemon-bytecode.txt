@@ -1,0 +1,145 @@
+Compiled from "CameraMixin.java"
+public abstract class com.cobblemon.mod.common.mixin.client.CameraMixin implements com.cobblemon.mod.common.duck.CameraDuck {
+  private float field_18721;
+
+  private float field_18722;
+
+  private net.minecraft.world.level.BlockGetter field_18710;
+
+  private net.minecraft.world.entity.Entity field_18711;
+
+  private org.joml.Vector3f field_18714;
+
+  private org.joml.Vector3f field_18715;
+
+  private org.joml.Vector3f field_18716;
+
+  private float field_18718;
+
+  private float field_18717;
+
+  public com.cobblemon.mod.common.mixin.client.CameraMixin();
+    Code:
+       0: aload_0
+       1: invokespecial #29                 // Method java/lang/Object."<init>":()V
+       4: return
+
+  protected abstract void method_19322(net.minecraft.world.phys.Vec3);
+
+  public net.minecraft.world.level.BlockGetter cobblemon$getLevel();
+    Code:
+       0: aload_0
+       1: getfield      #37                 // Field field_18710:Lnet/minecraft/world/level/BlockGetter;
+       4: areturn
+
+  public net.minecraft.world.entity.Entity cobblemon$getEntity();
+    Code:
+       0: aload_0
+       1: getfield      #41                 // Field field_18711:Lnet/minecraft/world/entity/Entity;
+       4: areturn
+
+  public org.joml.Vector3f cobblemon$getForwards();
+    Code:
+       0: aload_0
+       1: getfield      #45                 // Field field_18714:Lorg/joml/Vector3f;
+       4: areturn
+
+  public org.joml.Vector3f cobblemon$getUp();
+    Code:
+       0: aload_0
+       1: getfield      #48                 // Field field_18715:Lorg/joml/Vector3f;
+       4: areturn
+
+  public org.joml.Vector3f cobblemon$getLeft();
+    Code:
+       0: aload_0
+       1: getfield      #51                 // Field field_18716:Lorg/joml/Vector3f;
+       4: areturn
+
+  public float cobblemon$getXRot();
+    Code:
+       0: aload_0
+       1: getfield      #55                 // Field field_18717:F
+       4: freturn
+
+  public void cobblemon$setXRot(float);
+    Code:
+       0: aload_0
+       1: fload_1
+       2: putfield      #55                 // Field field_18717:F
+       5: return
+
+  public float cobblemon$getYRot();
+    Code:
+       0: aload_0
+       1: getfield      #61                 // Field field_18718:F
+       4: freturn
+
+  public void cobblemon$setYRot(float);
+    Code:
+       0: aload_0
+       1: fload_1
+       2: putfield      #61                 // Field field_18718:F
+       5: return
+
+  public void cobblemon$positionCamera(net.minecraft.client.Camera, double, double, double, com.llamalad7.mixinextras.injector.wrapoperation.Operation<java.lang.Void>, boolean);
+    Code:
+       0: aload_1
+       1: invokevirtual #89                 // Method net/minecraft/client/Camera.getEntity:()Lnet/minecraft/world/entity/Entity;
+       4: astore        10
+       6: aload         10
+       8: invokevirtual #94                 // Method net/minecraft/world/entity/Entity.getVehicle:()Lnet/minecraft/world/entity/Entity;
+      11: astore        11
+      13: getstatic     #100                // Field com/cobblemon/mod/common/client/MountedPokemonAnimationRenderController.INSTANCE:Lcom/cobblemon/mod/common/client/MountedPokemonAnimationRenderController;
+      16: invokevirtual #103                // Method com/cobblemon/mod/common/client/MountedPokemonAnimationRenderController.reset:()V
+      19: aload         11
+      21: instanceof    #105                // class com/cobblemon/mod/common/api/riding/Rideable
+      24: ifeq          64
+      27: getstatic     #110                // Field com/cobblemon/mod/common/client/render/camera/MountedCameraRenderer.INSTANCE:Lcom/cobblemon/mod/common/client/render/camera/MountedCameraRenderer;
+      30: aload_1
+      31: aload         10
+      33: aload         11
+      35: iload         9
+      37: aload_0
+      38: getfield      #112                // Field field_18721:F
+      41: f2d
+      42: aload_0
+      43: getfield      #114                // Field field_18722:F
+      46: f2d
+      47: invokevirtual #118                // Method com/cobblemon/mod/common/client/render/camera/MountedCameraRenderer.getCameraPosition:(Lnet/minecraft/client/Camera;Lnet/minecraft/world/entity/Entity;Lnet/minecraft/world/entity/Entity;ZDD)Lnet/minecraft/world/phys/Vec3;
+      50: astore        12
+      52: aload         12
+      54: ifnull        64
+      57: aload_0
+      58: aload         12
+      60: invokevirtual #120                // Method method_19322:(Lnet/minecraft/world/phys/Vec3;)V
+      63: return
+      64: getstatic     #110                // Field com/cobblemon/mod/common/client/render/camera/MountedCameraRenderer.INSTANCE:Lcom/cobblemon/mod/common/client/render/camera/MountedCameraRenderer;
+      67: aconst_null
+      68: invokevirtual #124                // Method com/cobblemon/mod/common/client/render/camera/MountedCameraRenderer.setSmoothRotation:(Lorg/joml/Quaternionf;)V
+      71: aload         8
+      73: iconst_4
+      74: anewarray     #4                  // class java/lang/Object
+      77: dup
+      78: iconst_0
+      79: aload_1
+      80: aastore
+      81: dup
+      82: iconst_1
+      83: dload_2
+      84: invokestatic  #130                // Method java/lang/Double.valueOf:(D)Ljava/lang/Double;
+      87: aastore
+      88: dup
+      89: iconst_2
+      90: dload         4
+      92: invokestatic  #130                // Method java/lang/Double.valueOf:(D)Ljava/lang/Double;
+      95: aastore
+      96: dup
+      97: iconst_3
+      98: dload         6
+     100: invokestatic  #130                // Method java/lang/Double.valueOf:(D)Ljava/lang/Double;
+     103: aastore
+     104: invokeinterface #136,  2          // InterfaceMethod com/llamalad7/mixinextras/injector/wrapoperation/Operation.call:([Ljava/lang/Object;)Ljava/lang/Object;
+     109: pop
+     110: return
+}

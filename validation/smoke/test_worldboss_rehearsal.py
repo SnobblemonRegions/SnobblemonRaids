@@ -13,6 +13,18 @@ import worldboss_rehearsal as rehearsal
 from worldboss_process import validate_identity,WindowsProcess,previous_exited
 
 
+class ShutdownRaceTest(unittest.TestCase):
+    def test_access_denied_does_not_confirm_exit_or_abort_the_bounded_wait(self):
+        manifest={'pid':123,'java':'owned-java.exe','process_creation_filetime':456}
+        denied=PermissionError('Process image unavailable during shutdown');denied.winerror=5
+        with patch('worldboss_process.WindowsProcess',side_effect=denied):
+            self.assertFalse(previous_exited(manifest))
+        with patch('worldboss_process.WindowsProcess') as mocked:
+            process=mocked.return_value.__enter__.return_value
+            process.alive.return_value=True;process.identity.side_effect=denied
+            self.assertFalse(previous_exited(manifest))
+
+
 class RehearsalSafetyTest(unittest.TestCase):
     @unittest.skipUnless(os.name=='nt','Windows process handles only')
     def test_real_owned_child_is_terminated_through_its_verified_handle(self):

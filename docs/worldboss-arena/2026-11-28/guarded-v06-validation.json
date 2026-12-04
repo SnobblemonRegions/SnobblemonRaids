@@ -1,0 +1,11 @@
+{
+  "version": "v06",
+  "baseline": "grand-v05",
+  "changed_blocks": 2675,
+  "commands": 558,
+  "guard_height": 3,
+  "edge_columns": 735,
+  "exact_delta_reconstruction": true,
+  "schematic_sha256": "8e3542bd908a070636156469f910277359162f559f30d142255ee854652775d3",
+  "production_deployed": false
+}

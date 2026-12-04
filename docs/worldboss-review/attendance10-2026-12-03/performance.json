@@ -1,0 +1,69 @@
+{
+  "result": "PASS",
+  "scope": "Declared phases on this host/modpack/fixture only; not production/client-FPS signoff",
+  "min_players_required": 10,
+  "phases": {
+    "admission": {
+      "ticks": 658,
+      "p95_ms": 4.2111,
+      "p99_ms": 8.5522,
+      "max_ms": 43.6895,
+      "min_players": 10,
+      "max_players": 10,
+      "max_start_interval_ms": 53.5316,
+      "passed": true
+    },
+    "combat": {
+      "ticks": 2503,
+      "p95_ms": 5.0359,
+      "p99_ms": 7.6658,
+      "max_ms": 19.5719,
+      "min_players": 10,
+      "max_players": 10,
+      "max_start_interval_ms": 64.1054,
+      "passed": true
+    },
+    "hold": {
+      "ticks": 144,
+      "p95_ms": 3.6246,
+      "p99_ms": 6.3276,
+      "max_ms": 8.9364,
+      "min_players": 10,
+      "max_players": 10,
+      "max_start_interval_ms": 52.8797,
+      "passed": true
+    },
+    "regroup": {
+      "ticks": 2404,
+      "p95_ms": 3.236,
+      "p99_ms": 4.2923,
+      "max_ms": 7.64,
+      "min_players": 10,
+      "max_players": 10,
+      "max_start_interval_ms": 58.9268,
+      "passed": true
+    },
+    "resumed": {
+      "ticks": 253,
+      "p95_ms": 7.6552,
+      "p99_ms": 10.4002,
+      "max_ms": 21.8158,
+      "min_players": 10,
+      "max_players": 10,
+      "max_start_interval_ms": 52.181,
+      "passed": true
+    },
+    "cleanup": {
+      "ticks": 140,
+      "p95_ms": 3.1288,
+      "p99_ms": 3.9339,
+      "max_ms": 4.5124,
+      "min_players": 10,
+      "max_players": 10,
+      "max_start_interval_ms": 51.2936,
+      "passed": true
+    }
+  },
+  "all_recorded_ticks": 6180,
+  "all_recorded_max_ms": 51.0617
+}

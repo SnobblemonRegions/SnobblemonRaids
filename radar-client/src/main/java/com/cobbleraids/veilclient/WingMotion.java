@@ -15,12 +15,21 @@ final class WingMotion {
     private UUID owner;
     private Object model;
     private List<V> previous;
+    private Object choreography;
+    private long resets;
+    private String resetReason="idle";
+    private double error;
     private long at;
     List<V> update(UUID nextOwner, Object nextModel, List<V> points, long millis) {
+        return update(nextOwner,nextModel,points,millis,null);
+    }
+    List<V> update(UUID nextOwner, Object nextModel, List<V> points, long millis,Object nextChoreography) {
         long elapsed = millis - at;
+        boolean poseChanged=!java.util.Objects.equals(choreography,nextChoreography);
         if (!nextOwner.equals(owner) || model != nextModel || previous == null || previous.size() != points.size()
-                || elapsed < 0 || elapsed > 250 || points.getFirst().sub(previous.getFirst()).length() > 8) {
+                || poseChanged || elapsed < 0 || elapsed > 250 || points.getFirst().sub(previous.getFirst()).length() > 8) {
             previous = List.copyOf(points);
+            resets++;resetReason=poseChanged?"pose-change":"owner-model-gap";
         } else {
             var next = new ArrayList<V>(points.size());
             for (int i = 0; i < points.size(); i++) {
@@ -30,8 +39,10 @@ final class WingMotion {
             }
             previous = List.copyOf(next);
         }
-        owner = nextOwner; model = nextModel; at = millis;
+        error=0;for(int i=0;i<points.size();i++)error=Math.max(error,points.get(i).sub(previous.get(i)).length());
+        owner = nextOwner; model = nextModel; at = millis;choreography=nextChoreography;
         return previous;
     }
-    void clear() { owner = null; model = null; previous = null; at = 0; }
+    java.util.Map<String,Object> diagnostics() {return java.util.Map.of("resets",resets,"resetReason",resetReason,"error",error,"choreography",choreography==null?"":choreography.toString());}
+    void clear() { owner = null; model = null; previous = null; at = 0;choreography=null;error=0; }
 }

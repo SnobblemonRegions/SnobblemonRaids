@@ -1,0 +1,150 @@
+{
+  "scope": "real ordinary Cobblemon battle interrupts camera; not world-boss duel/phase or performance approval",
+  "result": "PASS",
+  "spawn": "Spawned giratina raid at 1029 128 1093 in world_boss_realm",
+  "join": "WorldBossTester: STARTED_RECRUITMENT",
+  "before": [
+    {
+      "dimension": "cobbleraids:world_boss_realm",
+      "x": 1024.7820220197634,
+      "y": 131.2514138098763,
+      "z": 1090.0720936679022,
+      "yaw": -180.24643,
+      "pitch": -7.811369,
+      "capturedEpochMillis": 1796309032477,
+      "reloadOverlay": false,
+      "screen": "",
+      "nativeBattle": false,
+      "viewerSpectator": false,
+      "playerX": 1022.5,
+      "playerY": 128.0,
+      "playerZ": 1092.5,
+      "entranceCamera": {
+        "elapsed": 2127,
+        "reason": "playing",
+        "subtitlesDrawn": true,
+        "presentationElapsed": 2127,
+        "subtitles": true,
+        "overrides": 4885,
+        "overriding": true
+      },
+      "entranceScore": {
+        "strength": 1.0,
+        "veilOpacity": 0.21999999999999997,
+        "mantleOpacity": 0.18000000000000005,
+        "sealEnergy": 1.0,
+        "roseEnergy": 0.0,
+        "processionHead": 27.687859552161548,
+        "riftEnergy": 0.0
+      },
+      "entranceRitualQuads": 294
+    },
+    {
+      "dimension": "cobbleraids:world_boss_realm",
+      "x": 1024.7337036647075,
+      "y": 131.21176263880616,
+      "z": 1090.1407098868572,
+      "yaw": -180.20398,
+      "pitch": -7.804397,
+      "capturedEpochMillis": 1796309032349,
+      "reloadOverlay": false,
+      "screen": "",
+      "nativeBattle": false,
+      "viewerSpectator": false,
+      "playerX": 1026.5,
+      "playerY": 128.0,
+      "playerZ": 1092.5,
+      "entranceCamera": {
+        "subtitles": true,
+        "presentationElapsed": 2003,
+        "subtitlesDrawn": true,
+        "reason": "playing",
+        "elapsed": 2003,
+        "overriding": true,
+        "overrides": 3350
+      },
+      "entranceScore": {
+        "strength": 1.0,
+        "veilOpacity": 0.21999999999999997,
+        "mantleOpacity": 0.18000000000000005,
+        "sealEnergy": 1.0,
+        "roseEnergy": 0.0,
+        "processionHead": 32.829771229315845,
+        "riftEnergy": 0.0
+      },
+      "entranceRitualQuads": 292
+    }
+  ],
+  "battle": [
+    {
+      "dimension": "cobbleraids:world_boss_realm",
+      "x": 1022.5,
+      "y": 129.61999988555908,
+      "z": 1092.5,
+      "yaw": -180.0,
+      "pitch": -8.0,
+      "capturedEpochMillis": 1796309043476,
+      "reloadOverlay": false,
+      "screen": "com.cobblemon.mod.common.client.gui.battle.BattleGUI",
+      "nativeBattle": true,
+      "viewerSpectator": false,
+      "playerX": 1022.5,
+      "playerY": 128.0,
+      "playerZ": 1092.5,
+      "entranceCamera": {
+        "elapsed": -1,
+        "reason": "camera-handoff",
+        "subtitlesDrawn": false,
+        "presentationElapsed": 13130,
+        "subtitles": true,
+        "overrides": 6108,
+        "overriding": false
+      },
+      "entranceScore": {
+        "strength": 0.2320722191278083,
+        "veilOpacity": 1.0,
+        "mantleOpacity": 1.0,
+        "sealEnergy": 0.0,
+        "roseEnergy": 0.2320722191278083,
+        "processionHead": 0.0,
+        "riftEnergy": 0.0
+      },
+      "entranceRitualQuads": 150
+    },
+    {
+      "dimension": "cobbleraids:world_boss_realm",
+      "x": 1040.4655100560153,
+      "y": 136.29525953710817,
+      "z": 1075.563683484626,
+      "yaw": -200.626,
+      "pitch": -7.1550713,
+      "capturedEpochMillis": 1796309043357,
+      "reloadOverlay": false,
+      "screen": "",
+      "nativeBattle": false,
+      "viewerSpectator": false,
+      "playerX": 1026.5,
+      "playerY": 128.0,
+      "playerZ": 1092.5,
+      "entranceCamera": {
+        "subtitles": true,
+        "presentationElapsed": 13011,
+        "subtitlesDrawn": true,
+        "reason": "playing",
+        "elapsed": 13011,
+        "overriding": true,
+        "overrides": 4773
+      },
+      "entranceScore": {
+        "strength": 0.30986505207527626,
+        "veilOpacity": 1.0,
+        "mantleOpacity": 1.0,
+        "sealEnergy": 0.0,
+        "roseEnergy": 0.30986505207527626,
+        "processionHead": 0.0,
+        "riftEnergy": 0.0
+      },
+      "entranceRitualQuads": 150
+    }
+  ]
+}

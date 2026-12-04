@@ -1,0 +1,37 @@
+{
+  "result": "PASS",
+  "scope": "TEST-only finale; real natural TEST victory, labelled escape rehearsal; no live economy, natural-timeout, acting/audio or performance approval",
+  "artifacts": {
+    "core": {
+      "name": "CobbleRaids-0.8.211-worldboss-playtest.jar",
+      "sha256": "bbe644675eb28f1efb4b185ce22861bdc3a3784dd198c93920aa8f90ed762453"
+    },
+    "companion": {
+      "name": "CobbleRaids-Radar-Client-0.4.2+1.21.1.jar",
+      "sha256": "c8ee10c3e8356af73d936b8bb84f3f430471154939bb129066967b18fb70b469"
+    }
+  },
+  "junit": {
+    "core": {
+      "tests": 1441,
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0
+    },
+    "companion": {
+      "tests": 63,
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0
+    }
+  },
+  "private_probe_sha256": "67701f733da83a89324dc18823d61adf95d669c837001b6f6e351574001d89f2",
+  "natural_snapshot_sha256": "76046e17bfb4a9b143f1483dcbd863d5b72130c3de183bff444917bd7fcd0614",
+  "restored_config_sha256": "f91e086006aab6164585c75e503801727f74d5dec21009f0f5f85675d652f800",
+  "native_sources": {
+    "visual": "C:\\Users\\Facel\\SnobblemonRaids\\build\\sanctuary-native\\finale-1796322271088784500",
+    "natural_victory": "C:\\Users\\Facel\\SnobblemonRaids\\build\\sanctuary-native\\natural-finale-1796322333052227800"
+  },
+  "active_worldboss": false,
+  "daily_launches": false
+}

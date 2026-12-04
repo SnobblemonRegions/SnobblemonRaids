@@ -25,7 +25,7 @@ def sockets():
             for v in [-1,0,1]:faces.append(dict(x=s['x']-u*dz,y=s['y']+v,z=s['z']+u*dx,backingX=s['backingX']-u*dz,backingZ=s['backingZ']+u*dx))
     return faces
 
-def build():
+def build(omit_cloisters=()):
     d,_=base.make();C=base.C;Y=base.FEET;b=base.kit.b
     def cell(x,y,z,block):d.set(C+x,Y+y,C+z,b(block))
     def fill(x1,y1,z1,x2,y2,z2,block):d.fill(C+x1,Y+y1,C+z1,C+x2,Y+y2,C+z2,b(block))
@@ -64,6 +64,7 @@ def build():
         fill(x-3,h-7,z-3,x+3,h-6,z+3,'gilded_blackstone')
     # Broken cloister bays behind the court. A pointed window faces the center of each.
     for index,degrees in enumerate([-145,-100,-55,-10,145]):
+        if degrees in omit_cloisters:continue
         a=math.radians(degrees);cx=round(105*math.cos(a));cz=round(105*math.sin(a));h=[16,21,24,18,16][index]
         for yy in range(-11,0):d.disc(C+cx,C+cz,4+(yy+11)*.7,Y+yy,Y+yy,b('deepslate'))
         for u in range(-9,10):

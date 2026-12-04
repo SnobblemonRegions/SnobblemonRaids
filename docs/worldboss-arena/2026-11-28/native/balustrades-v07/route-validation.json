@@ -1,0 +1,36 @@
+{
+  "result": "PASS",
+  "phase_panes": 126,
+  "permanent_backings": 126,
+  "legs": [
+    {
+      "target": [
+        1094.5,
+        128,
+        1024.5
+      ],
+      "actual": [
+        1094.5,
+        128.0,
+        1024.4550695479268
+      ],
+      "physics": true
+    },
+    {
+      "target": [
+        1094.5,
+        128,
+        1040.5
+      ],
+      "actual": [
+        1094.5,
+        128.0,
+        1040.2464339771907
+      ],
+      "physics": true
+    }
+  ],
+  "ward_scoring_retested": false,
+  "production_deployed": false,
+  "scope": "one physics client, no capacity or performance claim"
+}

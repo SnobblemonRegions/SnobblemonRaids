@@ -1,0 +1,34 @@
+{
+  "result": "PASS",
+  "native_block_checks": 166,
+  "legs": [
+    {
+      "target": [
+        1024.5,
+        128,
+        1092.5
+      ],
+      "server_position": [
+        1024.5,
+        128.0,
+        1092.6230186881212
+      ],
+      "physics": true
+    },
+    {
+      "target": [
+        1024.5,
+        128,
+        1140.5
+      ],
+      "server_position": [
+        1024.5,
+        128.0,
+        1140.3582575855976
+      ],
+      "physics": true
+    }
+  ],
+  "production_deployed": false,
+  "scope": "one native physics client; no capacity, scoring or live-start claim"
+}

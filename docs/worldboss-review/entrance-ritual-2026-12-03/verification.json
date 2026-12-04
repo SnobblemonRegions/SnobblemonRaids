@@ -1,0 +1,50 @@
+{
+  "scope": "fixed v10 Giratina TEST entrance visual score; single graphical client; no production/performance approval",
+  "native_cases": [
+    "complete",
+    "skip",
+    "movement",
+    "stop",
+    "menu",
+    "effects-minimal",
+    "effects-off"
+  ],
+  "full_sampled_quads": [
+    294,
+    558,
+    246,
+    0
+  ],
+  "minimal_sampled_quads": 86,
+  "off_sampled_quads": 0,
+  "hard_caps": {
+    "full": 640,
+    "minimal": 160
+  },
+  "tests": {
+    "build/test-results/test": {
+      "tests": 1433,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "radar-client/build/test-results/test": {
+      "tests": 43,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    }
+  },
+  "artifacts": {
+    "CobbleRaids-0.8.211-worldboss-playtest.jar": "b3b355c118732ce80bb7638bd2af48c00a1870432583e7b14006d462dbf62deb",
+    "CobbleRaids-Radar-Client-0.4.2+1.21.1.jar": "71b3d7b423626b629df16ae1c635843172865875b889cc66153aa6d100c0f0f4"
+  },
+  "preview": {
+    "bytes": 28932880,
+    "frames": 290,
+    "duration_ms": 14500,
+    "nominal_fps": 20,
+    "encoding": "WebP quality 90 review copy; unchanged native PNG frames and lossless master retained privately",
+    "audio": false
+  }
+}

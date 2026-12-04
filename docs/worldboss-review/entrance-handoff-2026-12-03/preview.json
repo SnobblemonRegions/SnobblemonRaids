@@ -1,0 +1,13 @@
+{
+  "file": "entrance-camera-fixed-preview.webp",
+  "frames": 289,
+  "nominal_fps": 20,
+  "source_pngs": "C:\\Users\\Facel\\SnobblemonRaids\\build\\sanctuary-native\\capture\\screenshots",
+  "prefix": "facing-9050077200",
+  "preview_size": [
+    960,
+    540
+  ],
+  "preview_encoding": "lossy WebP quality 88; original PNG sequence retained; not a performance measurement",
+  "bytes": 15811048
+}

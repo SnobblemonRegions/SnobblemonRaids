@@ -1,0 +1,39 @@
+{
+  "result": "PASS",
+  "scope": "Two graphical clients; labelled TEST community rehearsals; not live rewards or load approval",
+  "artifacts": {
+    "core": {
+      "name": "CobbleRaids-0.8.211-worldboss-playtest.jar",
+      "sha256": "6b83d9c0a5fdb60059436fd0c69a71c27df5cf3f553994eb95dc7b2388eda0d3"
+    },
+    "companion": {
+      "name": "CobbleRaids-Radar-Client-0.4.2+1.21.1.jar",
+      "sha256": "58cf073725dae03e3160cf12717333fd7c0d5aed1b91b7c516ee0577a0da1b7a"
+    },
+    "development_probe": {
+      "name": "CobbleRaids-Radar-Probe.jar",
+      "sha256": "9979ac9ea1ea1c6159986c014555b67aea11ff339ba3dee8e595465f48673d07"
+    }
+  },
+  "junit": {
+    "core": {
+      "tests": 1445,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "companion": {
+      "tests": 63,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    }
+  },
+  "native_source": "C:\\Users\\Facel\\SnobblemonRaids\\build\\sanctuary-native\\finale-audience-1796328513065317700",
+  "natural_source": "C:\\Users\\Facel\\SnobblemonRaids\\build\\sanctuary-native\\natural-finale-1796328688913348800",
+  "config_sha256": "f91e086006aab6164585c75e503801727f74d5dec21009f0f5f85675d652f800",
+  "active_worldboss": false,
+  "daily_launches": false,
+  "witness_closed": true,
+  "live_dispatch": false
+}

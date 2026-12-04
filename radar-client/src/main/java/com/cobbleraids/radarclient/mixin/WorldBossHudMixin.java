@@ -40,6 +40,12 @@ public abstract class WorldBossHudMixin {
             cobbleraids$hiddenHud = null;
             if (reserve > 0) gui.pose().popPose();
         }
+        try {com.cobbleraids.veilclient.EntrancePreviewClient.drawAmbient(gui);}
+        catch(RuntimeException failure) {com.cobbleraids.veilclient.EntrancePreviewClient.fault(failure);}
+        try {com.cobbleraids.veilclient.WardPresentationClient.draw(gui);}
+        catch(RuntimeException failure) {com.cobbleraids.veilclient.DistortionVeilClient.reportFault("ward-hud",failure);}
+        try {com.cobbleraids.veilclient.FinaleClient.draw(gui);}
+        catch(RuntimeException failure) {com.cobbleraids.veilclient.DistortionVeilClient.reportFault("finale-hud",failure);}
     }
     @ModifyExpressionValue(method="render",at=@At(value="INVOKE",target="Ljava/util/Map;values()Ljava/util/Collection;"))
     private Collection<LerpingBossEvent> cobbleraids$keepOtherBars(Collection<LerpingBossEvent> original) {

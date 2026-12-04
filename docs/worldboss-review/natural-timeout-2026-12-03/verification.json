@@ -1,0 +1,49 @@
+{
+  "result": "PASS",
+  "scope": "full unaccelerated 15-active-minute TEST clock, one protocol participant and one graphical observer; no live reward/capacity approval",
+  "active_clock_millis": 900000,
+  "observed_wall_seconds": 900.1870000000054,
+  "samples": 188,
+  "max_clock_wall_gap_seconds": 1.9510000000000218,
+  "outcome": {
+    "phase": "EXPIRED",
+    "close_reason": "TIMEOUT",
+    "paid": true,
+    "defeated": false,
+    "remaining_health_units": 8000000
+  },
+  "artifacts": {
+    "core": {
+      "name": "CobbleRaids-0.8.211-worldboss-playtest.jar",
+      "sha256": "bbe644675eb28f1efb4b185ce22861bdc3a3784dd198c93920aa8f90ed762453"
+    },
+    "companion": {
+      "name": "CobbleRaids-Radar-Client-0.4.2+1.21.1.jar",
+      "sha256": "c8ee10c3e8356af73d936b8bb84f3f430471154939bb129066967b18fb70b469"
+    }
+  },
+  "unchanged_build_junit": {
+    "core": {
+      "tests": 1441,
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0
+    },
+    "companion": {
+      "tests": 63,
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0
+    }
+  },
+  "private_duels": {
+    "starts": 9,
+    "ends": 9,
+    "selected_actions": 0
+  },
+  "snapshot_sha256": "3ed494e44d28183150179cca2ab9c021c17bdc24e5903983e05da9e5fe1b7773",
+  "restored_config_sha256": "f91e086006aab6164585c75e503801727f74d5dec21009f0f5f85675d652f800",
+  "native_source": "C:\\Users\\Facel\\SnobblemonRaids\\build\\sanctuary-native\\natural-timeout-1796325088986036800",
+  "active_worldboss": false,
+  "daily_launches": false
+}

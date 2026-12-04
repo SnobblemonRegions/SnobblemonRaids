@@ -1,0 +1,304 @@
+{
+  "scope": "isolated TEST camera prototype; no community/phase/audio/performance approval",
+  "cases": {
+    "complete": [
+      {
+        "dimension": "cobbleraids:world_boss_realm",
+        "x": 1024.776278784179,
+        "y": 131.24675804855653,
+        "z": 1090.0801713277115,
+        "yaw": -180.2414,
+        "pitch": -7.8105564,
+        "viewerSpectator": false,
+        "playerX": 1024.5,
+        "playerY": 128.0,
+        "playerZ": 1092.5,
+        "entranceCamera": {
+          "elapsed": 2115,
+          "reason": "playing",
+          "overriding": true,
+          "overrides": 3434
+        }
+      },
+      {
+        "dimension": "cobbleraids:world_boss_realm",
+        "x": 1038.5384482165935,
+        "y": 137.1934120395855,
+        "z": 1077.0032455577343,
+        "yaw": -194.9697,
+        "pitch": -8.048426,
+        "viewerSpectator": false,
+        "playerX": 1024.5,
+        "playerY": 128.0,
+        "playerZ": 1092.5,
+        "entranceCamera": {
+          "elapsed": 7119,
+          "reason": "playing",
+          "overriding": true,
+          "overrides": 4080
+        }
+      },
+      {
+        "dimension": "cobbleraids:world_boss_realm",
+        "x": 1054.0255455006247,
+        "y": 142.79908554764467,
+        "z": 1059.3267707751147,
+        "yaw": -220.30899,
+        "pitch": -6.402224,
+        "viewerSpectator": false,
+        "playerX": 1024.5,
+        "playerY": 128.0,
+        "playerZ": 1092.5,
+        "entranceCamera": {
+          "elapsed": 12113,
+          "reason": "playing",
+          "overriding": true,
+          "overrides": 4726
+        }
+      },
+      {
+        "dimension": "cobbleraids:world_boss_realm",
+        "x": 1024.5,
+        "y": 129.61999988555908,
+        "z": 1092.5,
+        "yaw": -180.0,
+        "pitch": -8.0,
+        "viewerSpectator": false,
+        "playerX": 1024.5,
+        "playerY": 128.0,
+        "playerZ": 1092.5,
+        "entranceCamera": {
+          "elapsed": -1,
+          "reason": "server-stop",
+          "overriding": false,
+          "overrides": 4971
+        }
+      }
+    ],
+    "skip": {
+      "before": {
+        "dimension": "cobbleraids:world_boss_realm",
+        "x": 1025.9239549059769,
+        "y": 132.00941040994422,
+        "z": 1088.6918476396722,
+        "yaw": -181.27075,
+        "pitch": -7.926,
+        "viewerSpectator": false,
+        "playerX": 1024.5,
+        "playerY": 128.0,
+        "playerZ": 1092.5,
+        "entranceCamera": {
+          "elapsed": 3495,
+          "reason": "playing",
+          "overriding": true,
+          "overrides": 5421
+        }
+      },
+      "after": {
+        "dimension": "cobbleraids:world_boss_realm",
+        "x": 1024.5,
+        "y": 129.61999988555908,
+        "z": 1092.5,
+        "yaw": -180.0,
+        "pitch": -8.0,
+        "viewerSpectator": false,
+        "playerX": 1024.5,
+        "playerY": 128.0,
+        "playerZ": 1092.5,
+        "entranceCamera": {
+          "elapsed": -1,
+          "reason": "server-stop",
+          "overriding": false,
+          "overrides": 5437
+        }
+      },
+      "late": {
+        "dimension": "cobbleraids:world_boss_realm",
+        "x": 1024.5,
+        "y": 129.61999988555908,
+        "z": 1092.5,
+        "yaw": -180.0,
+        "pitch": -8.0,
+        "viewerSpectator": false,
+        "playerX": 1024.5,
+        "playerY": 128.0,
+        "playerZ": 1092.5,
+        "entranceCamera": {
+          "elapsed": -1,
+          "reason": "server-stop",
+          "overriding": false,
+          "overrides": 5437
+        }
+      }
+    },
+    "movement": {
+      "before": {
+        "dimension": "cobbleraids:world_boss_realm",
+        "x": 1025.4020954118068,
+        "y": 131.69300046283163,
+        "z": 1089.2826922915037,
+        "yaw": -180.79779,
+        "pitch": -7.88211,
+        "viewerSpectator": false,
+        "playerX": 1024.5,
+        "playerY": 128.0,
+        "playerZ": 1092.5,
+        "entranceCamera": {
+          "elapsed": 3053,
+          "reason": "playing",
+          "overriding": true,
+          "overrides": 5831
+        }
+      },
+      "after": {
+        "dimension": "cobbleraids:world_boss_realm",
+        "x": 1024.5,
+        "y": 129.61999988555908,
+        "z": 1092.2898600153544,
+        "yaw": -180.0,
+        "pitch": -8.0,
+        "viewerSpectator": false,
+        "playerX": 1024.5,
+        "playerY": 128.0,
+        "playerZ": 1092.2898600153544,
+        "entranceCamera": {
+          "elapsed": -1,
+          "reason": "movement",
+          "overriding": false,
+          "overrides": 5857
+        }
+      },
+      "late": {
+        "dimension": "cobbleraids:world_boss_realm",
+        "x": 1024.5,
+        "y": 129.61999988555908,
+        "z": 1092.2898600153544,
+        "yaw": -180.0,
+        "pitch": -8.0,
+        "viewerSpectator": false,
+        "playerX": 1024.5,
+        "playerY": 128.0,
+        "playerZ": 1092.2898600153544,
+        "entranceCamera": {
+          "elapsed": -1,
+          "reason": "movement",
+          "overriding": false,
+          "overrides": 5857
+        }
+      }
+    },
+    "stop": {
+      "before": {
+        "dimension": "cobbleraids:world_boss_realm",
+        "x": 1025.3595582441162,
+        "y": 131.66552046409123,
+        "z": 1089.3330719284686,
+        "yaw": -180.75958,
+        "pitch": -7.878048,
+        "viewerSpectator": false,
+        "playerX": 1024.5,
+        "playerY": 128.0,
+        "playerZ": 1092.5,
+        "entranceCamera": {
+          "elapsed": 3009,
+          "reason": "playing",
+          "overriding": true,
+          "overrides": 6245
+        }
+      },
+      "after": {
+        "dimension": "cobbleraids:world_boss_realm",
+        "x": 1024.5,
+        "y": 129.61999988555908,
+        "z": 1092.5,
+        "yaw": -180.0,
+        "pitch": -8.0,
+        "viewerSpectator": false,
+        "playerX": 1024.5,
+        "playerY": 128.0,
+        "playerZ": 1092.5,
+        "entranceCamera": {
+          "elapsed": -1,
+          "reason": "event-ended",
+          "overriding": false,
+          "overrides": 6264
+        }
+      },
+      "late": {
+        "dimension": "cobbleraids:world_boss_realm",
+        "x": 1024.5,
+        "y": 129.61999988555908,
+        "z": 1092.5,
+        "yaw": -180.0,
+        "pitch": -8.0,
+        "viewerSpectator": false,
+        "playerX": 1024.5,
+        "playerY": 128.0,
+        "playerZ": 1092.5,
+        "entranceCamera": {
+          "elapsed": -1,
+          "reason": "event-ended",
+          "overriding": false,
+          "overrides": 6264
+        }
+      }
+    },
+    "menu": {
+      "before": {
+        "dimension": "cobbleraids:world_boss_realm",
+        "x": 1025.4269601281978,
+        "y": 131.7089238234048,
+        "z": 1089.253428565124,
+        "yaw": -180.82013,
+        "pitch": -7.884445,
+        "viewerSpectator": false,
+        "playerX": 1024.5,
+        "playerY": 128.0,
+        "playerZ": 1092.5,
+        "entranceCamera": {
+          "elapsed": 3079,
+          "reason": "playing",
+          "overriding": true,
+          "overrides": 6661
+        }
+      },
+      "after": {
+        "dimension": "cobbleraids:world_boss_realm",
+        "x": 1024.5,
+        "y": 129.61999988555908,
+        "z": 1092.5,
+        "yaw": -180.0,
+        "pitch": -8.0,
+        "viewerSpectator": false,
+        "playerX": 1024.5,
+        "playerY": 128.0,
+        "playerZ": 1092.5,
+        "entranceCamera": {
+          "elapsed": -1,
+          "reason": "camera-handoff",
+          "overriding": false,
+          "overrides": 6680
+        }
+      },
+      "late": {
+        "dimension": "cobbleraids:world_boss_realm",
+        "x": 1024.5,
+        "y": 129.61999988555908,
+        "z": 1092.5,
+        "yaw": -180.0,
+        "pitch": -8.0,
+        "viewerSpectator": false,
+        "playerX": 1024.5,
+        "playerY": 128.0,
+        "playerZ": 1092.5,
+        "entranceCamera": {
+          "elapsed": -1,
+          "reason": "camera-handoff",
+          "overriding": false,
+          "overrides": 6680
+        }
+      }
+    }
+  },
+  "result": "PASS"
+}

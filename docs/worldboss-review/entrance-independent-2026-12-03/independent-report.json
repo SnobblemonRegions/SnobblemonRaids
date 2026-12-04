@@ -1,0 +1,1240 @@
+{
+  "scope": "two graphical clients on loopback; TEST-only; no WAN, sound or production capacity approval",
+  "result": "PASS",
+  "cases": {
+    "freeview_movement_subtitles_skip": {
+      "before": [
+        {
+          "dimension": "cobbleraids:world_boss_realm",
+          "x": 1025.8110418793715,
+          "y": 131.94373287419373,
+          "z": 1088.8160619667563,
+          "yaw": -181.16779,
+          "pitch": -7.91731,
+          "capturedEpochMillis": 1796308906976,
+          "reloadOverlay": false,
+          "screen": "",
+          "nativeBattle": false,
+          "viewerSpectator": false,
+          "playerX": 1022.5,
+          "playerY": 128.0,
+          "playerZ": 1092.5,
+          "entranceCamera": {
+            "elapsed": 3412,
+            "reason": "playing",
+            "subtitlesDrawn": true,
+            "presentationElapsed": 3412,
+            "subtitles": true,
+            "overrides": 1734,
+            "overriding": true
+          },
+          "entranceScore": {
+            "strength": 1.0,
+            "veilOpacity": 0.21999999999999997,
+            "mantleOpacity": 0.18000000000000005,
+            "sealEnergy": 1.0,
+            "roseEnergy": 0.020859041851872397,
+            "processionHead": 0.015633979339864545,
+            "riftEnergy": 0.0
+          },
+          "entranceRitualQuads": 351
+        },
+        {
+          "dimension": "cobbleraids:world_boss_realm",
+          "x": 1026.5,
+          "y": 129.61999988555908,
+          "z": 1092.5,
+          "yaw": -180.0,
+          "pitch": -8.0,
+          "capturedEpochMillis": 1796308906847,
+          "reloadOverlay": false,
+          "screen": "",
+          "nativeBattle": false,
+          "viewerSpectator": false,
+          "playerX": 1026.5,
+          "playerY": 128.0,
+          "playerZ": 1092.5,
+          "entranceCamera": {
+            "subtitles": true,
+            "presentationElapsed": 3282,
+            "subtitlesDrawn": true,
+            "reason": "playing",
+            "elapsed": -1,
+            "overriding": false,
+            "overrides": 0
+          },
+          "entranceScore": {
+            "strength": 1.0,
+            "veilOpacity": 0.21999999999999997,
+            "mantleOpacity": 0.18000000000000005,
+            "sealEnergy": 1.0,
+            "roseEnergy": 0.007178750801343999,
+            "processionHead": 0.22244118706934124,
+            "riftEnergy": 0.0
+          },
+          "entranceRitualQuads": 344
+        }
+      ],
+      "movement": [
+        {
+          "dimension": "cobbleraids:world_boss_realm",
+          "x": 1022.5,
+          "y": 129.61999988555908,
+          "z": 1092.2898600153544,
+          "yaw": -180.0,
+          "pitch": -8.0,
+          "capturedEpochMillis": 1796308908475,
+          "reloadOverlay": false,
+          "screen": "",
+          "nativeBattle": false,
+          "viewerSpectator": false,
+          "playerX": 1022.5,
+          "playerY": 128.0,
+          "playerZ": 1092.2898600153544,
+          "entranceCamera": {
+            "elapsed": -1,
+            "reason": "movement",
+            "subtitlesDrawn": true,
+            "presentationElapsed": 4910,
+            "subtitles": true,
+            "overrides": 1753,
+            "overriding": false
+          },
+          "entranceScore": {
+            "strength": 1.0,
+            "veilOpacity": 0.21999999999999997,
+            "mantleOpacity": 0.18000000000000005,
+            "sealEnergy": 1.0,
+            "roseEnergy": 0.743772916545679,
+            "processionHead": 0.0,
+            "riftEnergy": 0.23906383341855464
+          },
+          "entranceRitualQuads": 568
+        },
+        {
+          "dimension": "cobbleraids:world_boss_realm",
+          "x": 1026.5,
+          "y": 129.61999988555908,
+          "z": 1092.5,
+          "yaw": -180.0,
+          "pitch": -8.0,
+          "capturedEpochMillis": 1796308908349,
+          "reloadOverlay": false,
+          "screen": "",
+          "nativeBattle": false,
+          "viewerSpectator": false,
+          "playerX": 1026.5,
+          "playerY": 128.0,
+          "playerZ": 1092.5,
+          "entranceCamera": {
+            "subtitles": true,
+            "presentationElapsed": 4784,
+            "subtitlesDrawn": true,
+            "reason": "playing",
+            "elapsed": -1,
+            "overriding": false,
+            "overrides": 0
+          },
+          "entranceScore": {
+            "strength": 1.0,
+            "veilOpacity": 0.21999999999999997,
+            "mantleOpacity": 0.18000000000000005,
+            "sealEnergy": 1.0,
+            "roseEnergy": 0.6733037098976647,
+            "processionHead": 0.0,
+            "riftEnergy": 0.191949099018606
+          },
+          "entranceRitualQuads": 556
+        }
+      ],
+      "muted": [
+        {
+          "dimension": "cobbleraids:world_boss_realm",
+          "x": 1022.5,
+          "y": 129.61999988555908,
+          "z": 1092.2898600153544,
+          "yaw": -180.0,
+          "pitch": -8.0,
+          "capturedEpochMillis": 1796308909973,
+          "reloadOverlay": false,
+          "screen": "",
+          "nativeBattle": false,
+          "viewerSpectator": false,
+          "playerX": 1022.5,
+          "playerY": 128.0,
+          "playerZ": 1092.2898600153544,
+          "entranceCamera": {
+            "elapsed": -1,
+            "reason": "movement",
+            "subtitlesDrawn": false,
+            "presentationElapsed": 6409,
+            "subtitles": false,
+            "overrides": 1753,
+            "overriding": false
+          },
+          "entranceScore": {
+            "strength": 1.0,
+            "veilOpacity": 0.21999999999999997,
+            "mantleOpacity": 0.18000000000000005,
+            "sealEnergy": 1.0,
+            "roseEnergy": 1.0,
+            "processionHead": 0.0,
+            "riftEnergy": 0.8710512804950208
+          },
+          "entranceRitualQuads": 575
+        },
+        {
+          "dimension": "cobbleraids:world_boss_realm",
+          "x": 1026.5,
+          "y": 129.61999988555908,
+          "z": 1092.5,
+          "yaw": -180.0,
+          "pitch": -8.0,
+          "capturedEpochMillis": 1796308909852,
+          "reloadOverlay": false,
+          "screen": "",
+          "nativeBattle": false,
+          "viewerSpectator": false,
+          "playerX": 1026.5,
+          "playerY": 128.0,
+          "playerZ": 1092.5,
+          "entranceCamera": {
+            "subtitles": true,
+            "presentationElapsed": 6287,
+            "subtitlesDrawn": true,
+            "reason": "playing",
+            "elapsed": -1,
+            "overriding": false,
+            "overrides": 0
+          },
+          "entranceScore": {
+            "strength": 1.0,
+            "veilOpacity": 0.21999999999999997,
+            "mantleOpacity": 0.18000000000000005,
+            "sealEnergy": 1.0,
+            "roseEnergy": 1.0,
+            "processionHead": 0.0,
+            "riftEnergy": 0.8325937224203478
+          },
+          "entranceRitualQuads": 578
+        }
+      ],
+      "resumed": [
+        {
+          "dimension": "cobbleraids:world_boss_realm",
+          "x": 1022.5,
+          "y": 129.61999988555908,
+          "z": 1092.2898600153544,
+          "yaw": -180.0,
+          "pitch": -8.0,
+          "capturedEpochMillis": 1796308911476,
+          "reloadOverlay": false,
+          "screen": "",
+          "nativeBattle": false,
+          "viewerSpectator": false,
+          "playerX": 1022.5,
+          "playerY": 128.0,
+          "playerZ": 1092.2898600153544,
+          "entranceCamera": {
+            "elapsed": -1,
+            "reason": "movement",
+            "subtitlesDrawn": true,
+            "presentationElapsed": 7912,
+            "subtitles": true,
+            "overrides": 1753,
+            "overriding": false
+          },
+          "entranceScore": {
+            "strength": 1.0,
+            "veilOpacity": 0.4722374304031619,
+            "mantleOpacity": 0.20822706360371712,
+            "sealEnergy": 1.0,
+            "roseEnergy": 1.0,
+            "processionHead": 0.0,
+            "riftEnergy": 1.0
+          },
+          "entranceRitualQuads": 543
+        },
+        {
+          "dimension": "cobbleraids:world_boss_realm",
+          "x": 1026.5,
+          "y": 129.61999988555908,
+          "z": 1092.5,
+          "yaw": -180.0,
+          "pitch": -8.0,
+          "capturedEpochMillis": 1796308911351,
+          "reloadOverlay": false,
+          "screen": "",
+          "nativeBattle": false,
+          "viewerSpectator": false,
+          "playerX": 1026.5,
+          "playerY": 128.0,
+          "playerZ": 1092.5,
+          "entranceCamera": {
+            "subtitles": true,
+            "presentationElapsed": 7786,
+            "subtitlesDrawn": true,
+            "reason": "playing",
+            "elapsed": -1,
+            "overriding": false,
+            "overrides": 0
+          },
+          "entranceScore": {
+            "strength": 1.0,
+            "veilOpacity": 0.4250095136860108,
+            "mantleOpacity": 0.19026666310799345,
+            "sealEnergy": 1.0,
+            "roseEnergy": 1.0,
+            "processionHead": 0.0,
+            "riftEnergy": 1.0
+          },
+          "entranceRitualQuads": 546
+        }
+      ],
+      "skip": [
+        {
+          "dimension": "cobbleraids:world_boss_realm",
+          "x": 1022.5,
+          "y": 129.61999988555908,
+          "z": 1092.2898600153544,
+          "yaw": -180.0,
+          "pitch": -8.0,
+          "capturedEpochMillis": 1796308912470,
+          "reloadOverlay": false,
+          "screen": "",
+          "nativeBattle": false,
+          "viewerSpectator": false,
+          "playerX": 1022.5,
+          "playerY": 128.0,
+          "playerZ": 1092.2898600153544,
+          "entranceCamera": {
+            "elapsed": -1,
+            "reason": "server-stop",
+            "subtitlesDrawn": false,
+            "presentationElapsed": -1,
+            "subtitles": true,
+            "overrides": 1753,
+            "overriding": false
+          },
+          "entranceScore": {
+            "strength": 0.0,
+            "veilOpacity": 1.0,
+            "mantleOpacity": 1.0,
+            "sealEnergy": 0.0,
+            "roseEnergy": 0.0,
+            "processionHead": 0.0,
+            "riftEnergy": 0.0
+          },
+          "entranceRitualQuads": 0
+        },
+        {
+          "dimension": "cobbleraids:world_boss_realm",
+          "x": 1026.5,
+          "y": 129.61999988555908,
+          "z": 1092.5,
+          "yaw": -180.0,
+          "pitch": -8.0,
+          "capturedEpochMillis": 1796308912847,
+          "reloadOverlay": false,
+          "screen": "",
+          "nativeBattle": false,
+          "viewerSpectator": false,
+          "playerX": 1026.5,
+          "playerY": 128.0,
+          "playerZ": 1092.5,
+          "entranceCamera": {
+            "subtitles": true,
+            "presentationElapsed": 9282,
+            "subtitlesDrawn": true,
+            "reason": "playing",
+            "elapsed": -1,
+            "overriding": false,
+            "overrides": 0
+          },
+          "entranceScore": {
+            "strength": 1.0,
+            "veilOpacity": 0.9516821703241043,
+            "mantleOpacity": 0.8798177116566793,
+            "sealEnergy": 0.8087629072623373,
+            "roseEnergy": 1.0,
+            "processionHead": 0.0,
+            "riftEnergy": 1.0
+          },
+          "entranceRitualQuads": 537
+        }
+      ]
+    },
+    "late_dimension_arrival": [
+      {
+        "dimension": "cobbleraids:world_boss_realm",
+        "x": 1043.9132053126348,
+        "y": 139.09414055166553,
+        "z": 1071.8325619013888,
+        "yaw": -202.30072,
+        "pitch": -7.7672906,
+        "capturedEpochMillis": 1796308924470,
+        "reloadOverlay": false,
+        "screen": "",
+        "nativeBattle": false,
+        "viewerSpectator": false,
+        "playerX": 1022.5,
+        "playerY": 128.0,
+        "playerZ": 1092.5,
+        "entranceCamera": {
+          "elapsed": 8206,
+          "reason": "playing",
+          "subtitlesDrawn": true,
+          "presentationElapsed": 8206,
+          "subtitles": true,
+          "overrides": 2813,
+          "overriding": true
+        },
+        "entranceScore": {
+          "strength": 1.0,
+          "veilOpacity": 0.5916220327602395,
+          "mantleOpacity": 0.2952832948616333,
+          "sealEnergy": 0.9987374340620482,
+          "roseEnergy": 1.0,
+          "processionHead": 0.0,
+          "riftEnergy": 1.0
+        },
+        "entranceRitualQuads": 540
+      },
+      {
+        "dimension": "cobbleraids:world_boss_realm",
+        "x": 1026.5,
+        "y": 129.61999988555908,
+        "z": 1092.5,
+        "yaw": -180.0,
+        "pitch": -8.0,
+        "capturedEpochMillis": 1796308924351,
+        "reloadOverlay": false,
+        "screen": "",
+        "nativeBattle": false,
+        "viewerSpectator": false,
+        "playerX": 1026.5,
+        "playerY": 128.0,
+        "playerZ": 1092.5,
+        "entranceCamera": {
+          "subtitles": true,
+          "presentationElapsed": 8086,
+          "subtitlesDrawn": true,
+          "reason": "playing",
+          "elapsed": -1,
+          "overriding": false,
+          "overrides": 0
+        },
+        "entranceScore": {
+          "strength": 1.0,
+          "veilOpacity": 0.5418716001753761,
+          "mantleOpacity": 0.2519560215526816,
+          "sealEnergy": 0.9999037938118545,
+          "roseEnergy": 1.0,
+          "processionHead": 0.0,
+          "riftEnergy": 1.0
+        },
+        "entranceRitualQuads": 540
+      }
+    ],
+    "staff_hold": {
+      "before": [
+        {
+          "dimension": "cobbleraids:world_boss_realm",
+          "x": 1025.4169530860331,
+          "y": 131.7025274415017,
+          "z": 1089.265189982711,
+          "yaw": -180.81116,
+          "pitch": -7.8835087,
+          "capturedEpochMillis": 1796308930974,
+          "reloadOverlay": false,
+          "screen": "",
+          "nativeBattle": false,
+          "viewerSpectator": false,
+          "playerX": 1022.5,
+          "playerY": 128.0,
+          "playerZ": 1092.5,
+          "entranceCamera": {
+            "elapsed": 3069,
+            "reason": "playing",
+            "subtitlesDrawn": true,
+            "presentationElapsed": 3069,
+            "subtitles": true,
+            "overrides": 3226,
+            "overriding": true
+          },
+          "entranceScore": {
+            "strength": 1.0,
+            "veilOpacity": 0.21999999999999997,
+            "mantleOpacity": 0.18000000000000005,
+            "sealEnergy": 1.0,
+            "roseEnergy": 0.000117511003058,
+            "processionHead": 1.535107777032612,
+            "riftEnergy": 0.0
+          },
+          "entranceRitualQuads": 311
+        },
+        {
+          "dimension": "cobbleraids:world_boss_realm",
+          "x": 1025.8545744138812,
+          "y": 131.96921142788733,
+          "z": 1088.7679695217369,
+          "yaw": -181.20746,
+          "pitch": -7.9207067,
+          "capturedEpochMillis": 1796308931349,
+          "reloadOverlay": false,
+          "screen": "",
+          "nativeBattle": false,
+          "viewerSpectator": false,
+          "playerX": 1026.5,
+          "playerY": 128.0,
+          "playerZ": 1092.5,
+          "entranceCamera": {
+            "subtitles": true,
+            "presentationElapsed": 3446,
+            "subtitlesDrawn": true,
+            "reason": "playing",
+            "elapsed": 3446,
+            "overriding": true,
+            "overrides": 444
+          },
+          "entranceScore": {
+            "strength": 1.0,
+            "veilOpacity": 0.21999999999999997,
+            "mantleOpacity": 0.18000000000000005,
+            "sealEnergy": 1.0,
+            "roseEnergy": 0.02596637939641916,
+            "processionHead": 0.003674387323839401,
+            "riftEnergy": 0.0
+          },
+          "entranceRitualQuads": 351
+        }
+      ],
+      "after": [
+        {
+          "dimension": "cobbleraids:world_boss_realm",
+          "x": 1022.5,
+          "y": 129.61999988555908,
+          "z": 1092.5,
+          "yaw": -180.0,
+          "pitch": -8.0,
+          "capturedEpochMillis": 1796308932974,
+          "reloadOverlay": false,
+          "screen": "",
+          "nativeBattle": false,
+          "viewerSpectator": false,
+          "playerX": 1022.5,
+          "playerY": 128.0,
+          "playerZ": 1092.5,
+          "entranceCamera": {
+            "elapsed": -1,
+            "reason": "server-stop",
+            "subtitlesDrawn": false,
+            "presentationElapsed": -1,
+            "subtitles": true,
+            "overrides": 3300,
+            "overriding": false
+          },
+          "entranceScore": {
+            "strength": 0.0,
+            "veilOpacity": 1.0,
+            "mantleOpacity": 1.0,
+            "sealEnergy": 0.0,
+            "roseEnergy": 0.0,
+            "processionHead": 0.0,
+            "riftEnergy": 0.0
+          },
+          "entranceRitualQuads": 0
+        },
+        {
+          "dimension": "cobbleraids:world_boss_realm",
+          "x": 1026.5,
+          "y": 129.61999988555908,
+          "z": 1092.5,
+          "yaw": -180.0,
+          "pitch": -8.0,
+          "capturedEpochMillis": 1796308932850,
+          "reloadOverlay": false,
+          "screen": "",
+          "nativeBattle": false,
+          "viewerSpectator": false,
+          "playerX": 1026.5,
+          "playerY": 128.0,
+          "playerZ": 1092.5,
+          "entranceCamera": {
+            "subtitles": true,
+            "presentationElapsed": -1,
+            "subtitlesDrawn": false,
+            "reason": "server-stop",
+            "elapsed": -1,
+            "overriding": false,
+            "overrides": 470
+          },
+          "entranceScore": {
+            "strength": 0.0,
+            "veilOpacity": 1.0,
+            "mantleOpacity": 1.0,
+            "sealEnergy": 0.0,
+            "roseEnergy": 0.0,
+            "processionHead": 0.0,
+            "riftEnergy": 0.0
+          },
+          "entranceRitualQuads": 0
+        }
+      ],
+      "late": [
+        {
+          "dimension": "cobbleraids:world_boss_realm",
+          "x": 1022.5,
+          "y": 129.61999988555908,
+          "z": 1092.5,
+          "yaw": -180.0,
+          "pitch": -8.0,
+          "capturedEpochMillis": 1796308935975,
+          "reloadOverlay": false,
+          "screen": "",
+          "nativeBattle": false,
+          "viewerSpectator": false,
+          "playerX": 1022.5,
+          "playerY": 128.0,
+          "playerZ": 1092.5,
+          "entranceCamera": {
+            "elapsed": -1,
+            "reason": "server-stop",
+            "subtitlesDrawn": false,
+            "presentationElapsed": -1,
+            "subtitles": true,
+            "overrides": 3300,
+            "overriding": false
+          },
+          "entranceScore": {
+            "strength": 0.0,
+            "veilOpacity": 1.0,
+            "mantleOpacity": 1.0,
+            "sealEnergy": 0.0,
+            "roseEnergy": 0.0,
+            "processionHead": 0.0,
+            "riftEnergy": 0.0
+          },
+          "entranceRitualQuads": 0
+        },
+        {
+          "dimension": "cobbleraids:world_boss_realm",
+          "x": 1026.5,
+          "y": 129.61999988555908,
+          "z": 1092.5,
+          "yaw": -180.0,
+          "pitch": -8.0,
+          "capturedEpochMillis": 1796308935846,
+          "reloadOverlay": false,
+          "screen": "",
+          "nativeBattle": false,
+          "viewerSpectator": false,
+          "playerX": 1026.5,
+          "playerY": 128.0,
+          "playerZ": 1092.5,
+          "entranceCamera": {
+            "subtitles": true,
+            "presentationElapsed": -1,
+            "subtitlesDrawn": false,
+            "reason": "server-stop",
+            "elapsed": -1,
+            "overriding": false,
+            "overrides": 470
+          },
+          "entranceScore": {
+            "strength": 0.0,
+            "veilOpacity": 1.0,
+            "mantleOpacity": 1.0,
+            "sealEnergy": 0.0,
+            "roseEnergy": 0.0,
+            "processionHead": 0.0,
+            "riftEnergy": 0.0
+          },
+          "entranceRitualQuads": 0
+        }
+      ]
+    },
+    "resource_reload": {
+      "before": [
+        {
+          "dimension": "cobbleraids:world_boss_realm",
+          "x": 1025.3586094140026,
+          "y": 131.66490396073465,
+          "z": 1089.3342003833968,
+          "yaw": -180.75873,
+          "pitch": -7.8779564,
+          "capturedEpochMillis": 1796308942479,
+          "reloadOverlay": false,
+          "screen": "",
+          "nativeBattle": false,
+          "viewerSpectator": false,
+          "playerX": 1022.5,
+          "playerY": 128.0,
+          "playerZ": 1092.5,
+          "entranceCamera": {
+            "elapsed": 3009,
+            "reason": "playing",
+            "subtitlesDrawn": true,
+            "presentationElapsed": 3009,
+            "subtitles": true,
+            "overrides": 3688,
+            "overriding": true
+          },
+          "entranceScore": {
+            "strength": 1.0,
+            "veilOpacity": 0.21999999999999997,
+            "mantleOpacity": 0.18000000000000005,
+            "sealEnergy": 1.0,
+            "roseEnergy": 2.6878645800000003e-07,
+            "processionHead": 2.1960203707008654,
+            "riftEnergy": 0.0
+          },
+          "entranceRitualQuads": 309
+        },
+        {
+          "dimension": "cobbleraids:world_boss_realm",
+          "x": 1025.7685605760246,
+          "y": 131.91867051747934,
+          "z": 1088.863250663193,
+          "yaw": -181.12912,
+          "pitch": -7.913938,
+          "capturedEpochMillis": 1796308942849,
+          "reloadOverlay": false,
+          "screen": "",
+          "nativeBattle": false,
+          "viewerSpectator": false,
+          "playerX": 1026.5,
+          "playerY": 128.0,
+          "playerZ": 1092.5,
+          "entranceCamera": {
+            "subtitles": true,
+            "presentationElapsed": 3379,
+            "subtitlesDrawn": true,
+            "reason": "playing",
+            "elapsed": 3379,
+            "overriding": true,
+            "overrides": 906
+          },
+          "entranceScore": {
+            "strength": 1.0,
+            "veilOpacity": 0.21999999999999997,
+            "mantleOpacity": 0.18000000000000005,
+            "sealEnergy": 1.0,
+            "roseEnergy": 0.016535144831367875,
+            "processionHead": 0.03997204494750495,
+            "riftEnergy": 0.0
+          },
+          "entranceRitualQuads": 351
+        }
+      ],
+      "during": [
+        {
+          "dimension": "cobbleraids:world_boss_realm",
+          "x": 1022.5,
+          "y": 129.61999988555908,
+          "z": 1092.5,
+          "yaw": -180.0,
+          "pitch": -8.0,
+          "capturedEpochMillis": 1796308943979,
+          "reloadOverlay": true,
+          "screen": "",
+          "nativeBattle": false,
+          "viewerSpectator": false,
+          "playerX": 1022.5,
+          "playerY": 128.0,
+          "playerZ": 1092.5,
+          "entranceCamera": {
+            "elapsed": -1,
+            "reason": "resource-reload",
+            "subtitlesDrawn": false,
+            "presentationElapsed": -1,
+            "subtitles": true,
+            "overrides": 3759,
+            "overriding": false
+          },
+          "entranceScore": {
+            "strength": 0.0,
+            "veilOpacity": 1.0,
+            "mantleOpacity": 1.0,
+            "sealEnergy": 0.0,
+            "roseEnergy": 0.0,
+            "processionHead": 0.0,
+            "riftEnergy": 0.0
+          },
+          "entranceRitualQuads": 0
+        },
+        {
+          "dimension": "cobbleraids:world_boss_realm",
+          "x": 1027.5903397398615,
+          "y": 132.8732211286671,
+          "z": 1086.9904191241374,
+          "yaw": -182.83115,
+          "pitch": -8.022132,
+          "capturedEpochMillis": 1796308943853,
+          "reloadOverlay": false,
+          "screen": "",
+          "nativeBattle": false,
+          "viewerSpectator": false,
+          "playerX": 1026.5,
+          "playerY": 128.0,
+          "playerZ": 1092.5,
+          "entranceCamera": {
+            "subtitles": true,
+            "presentationElapsed": 4383,
+            "subtitlesDrawn": true,
+            "reason": "playing",
+            "elapsed": 4383,
+            "overriding": true,
+            "overrides": 1030
+          },
+          "entranceScore": {
+            "strength": 1.0,
+            "veilOpacity": 0.21999999999999997,
+            "mantleOpacity": 0.18000000000000005,
+            "sealEnergy": 1.0,
+            "roseEnergy": 0.42717105365480607,
+            "processionHead": 0.0,
+            "riftEnergy": 0.07509794829246862
+          },
+          "entranceRitualQuads": 535
+        }
+      ],
+      "after": [
+        {
+          "dimension": "cobbleraids:world_boss_realm",
+          "x": 1022.5,
+          "y": 129.61999988555908,
+          "z": 1092.5,
+          "yaw": -180.0,
+          "pitch": -8.0,
+          "capturedEpochMillis": 1796308947454,
+          "reloadOverlay": true,
+          "screen": "",
+          "nativeBattle": false,
+          "viewerSpectator": false,
+          "playerX": 1022.5,
+          "playerY": 128.0,
+          "playerZ": 1092.5,
+          "entranceCamera": {
+            "elapsed": -1,
+            "reason": "resource-reload",
+            "subtitlesDrawn": false,
+            "presentationElapsed": -1,
+            "subtitles": true,
+            "overrides": 3759,
+            "overriding": false
+          },
+          "entranceScore": {
+            "strength": 0.0,
+            "veilOpacity": 1.0,
+            "mantleOpacity": 1.0,
+            "sealEnergy": 0.0,
+            "roseEnergy": 0.0,
+            "processionHead": 0.0,
+            "riftEnergy": 0.0
+          },
+          "entranceRitualQuads": 0
+        },
+        {
+          "dimension": "cobbleraids:world_boss_realm",
+          "x": 1037.3292780990378,
+          "y": 136.75781705092493,
+          "z": 1078.1150797818568,
+          "yaw": -193.45697,
+          "pitch": -8.083491,
+          "capturedEpochMillis": 1796308946346,
+          "reloadOverlay": false,
+          "screen": "",
+          "nativeBattle": false,
+          "viewerSpectator": false,
+          "playerX": 1026.5,
+          "playerY": 128.0,
+          "playerZ": 1092.5,
+          "entranceCamera": {
+            "subtitles": true,
+            "presentationElapsed": 6877,
+            "subtitlesDrawn": true,
+            "reason": "playing",
+            "elapsed": 6877,
+            "overriding": true,
+            "overrides": 1338
+          },
+          "entranceScore": {
+            "strength": 1.0,
+            "veilOpacity": 0.22824084266030997,
+            "mantleOpacity": 0.18000000000000005,
+            "sealEnergy": 1.0,
+            "roseEnergy": 1.0,
+            "processionHead": 0.0,
+            "riftEnergy": 0.9704949617143596
+          },
+          "entranceRitualQuads": 564
+        }
+      ]
+    },
+    "menu_freeview": {
+      "before": [
+        {
+          "dimension": "cobbleraids:world_boss_realm",
+          "x": 1025.4771889128408,
+          "y": 131.7407896979078,
+          "z": 1089.194710849484,
+          "yaw": -180.86536,
+          "pitch": -7.8890758,
+          "capturedEpochMillis": 1796308953974,
+          "reloadOverlay": false,
+          "screen": "",
+          "nativeBattle": false,
+          "viewerSpectator": false,
+          "playerX": 1022.5,
+          "playerY": 128.0,
+          "playerZ": 1092.5,
+          "entranceCamera": {
+            "elapsed": 3127,
+            "reason": "playing",
+            "subtitlesDrawn": true,
+            "presentationElapsed": 3127,
+            "subtitles": true,
+            "overrides": 4158,
+            "overriding": true
+          },
+          "entranceScore": {
+            "strength": 1.0,
+            "veilOpacity": 0.21999999999999997,
+            "mantleOpacity": 0.18000000000000005,
+            "sealEnergy": 1.0,
+            "roseEnergy": 0.0007113011990594321,
+            "processionHead": 1.026760828776483,
+            "riftEnergy": 0.0
+          },
+          "entranceRitualQuads": 311
+        },
+        {
+          "dimension": "cobbleraids:world_boss_realm",
+          "x": 1025.9336795933991,
+          "y": 132.01500623054588,
+          "z": 1088.6812277857093,
+          "yaw": -181.27966,
+          "pitch": -7.926731,
+          "capturedEpochMillis": 1796308954351,
+          "reloadOverlay": false,
+          "screen": "",
+          "nativeBattle": false,
+          "viewerSpectator": false,
+          "playerX": 1026.5,
+          "playerY": 128.0,
+          "playerZ": 1092.5,
+          "entranceCamera": {
+            "subtitles": true,
+            "presentationElapsed": 3503,
+            "subtitlesDrawn": true,
+            "reason": "playing",
+            "elapsed": 3503,
+            "overriding": true,
+            "overrides": 1932
+          },
+          "entranceScore": {
+            "strength": 1.0,
+            "veilOpacity": 0.21999999999999997,
+            "mantleOpacity": 0.18000000000000005,
+            "sealEnergy": 1.0,
+            "roseEnergy": 0.036075310298647974,
+            "processionHead": 0.0,
+            "riftEnergy": 4.214005330078125e-09
+          },
+          "entranceRitualQuads": 354
+        }
+      ],
+      "opened": [
+        {
+          "dimension": "cobbleraids:world_boss_realm",
+          "x": 1022.5,
+          "y": 129.61999988555908,
+          "z": 1092.5,
+          "yaw": -180.0,
+          "pitch": -8.0,
+          "capturedEpochMillis": 1796308955474,
+          "reloadOverlay": false,
+          "screen": "net.minecraft.class_433",
+          "nativeBattle": false,
+          "viewerSpectator": false,
+          "playerX": 1022.5,
+          "playerY": 128.0,
+          "playerZ": 1092.5,
+          "entranceCamera": {
+            "elapsed": -1,
+            "reason": "camera-handoff",
+            "subtitlesDrawn": false,
+            "presentationElapsed": 4628,
+            "subtitles": true,
+            "overrides": 4223,
+            "overriding": false
+          },
+          "entranceScore": {
+            "strength": 1.0,
+            "veilOpacity": 0.21999999999999997,
+            "mantleOpacity": 0.18000000000000005,
+            "sealEnergy": 1.0,
+            "roseEnergy": 0.5796124869071202,
+            "processionHead": 0.0,
+            "riftEnergy": 0.14009700200659195
+          },
+          "entranceRitualQuads": 552
+        },
+        {
+          "dimension": "cobbleraids:world_boss_realm",
+          "x": 1027.8841648910084,
+          "y": 133.01191001199726,
+          "z": 1086.7065561576167,
+          "yaw": -183.11395,
+          "pitch": -8.034661,
+          "capturedEpochMillis": 1796308955348,
+          "reloadOverlay": false,
+          "screen": "",
+          "nativeBattle": false,
+          "viewerSpectator": false,
+          "playerX": 1026.5,
+          "playerY": 128.0,
+          "playerZ": 1092.5,
+          "entranceCamera": {
+            "subtitles": true,
+            "presentationElapsed": 4501,
+            "subtitlesDrawn": true,
+            "reason": "playing",
+            "elapsed": 4501,
+            "overriding": true,
+            "overrides": 2060
+          },
+          "entranceScore": {
+            "strength": 1.0,
+            "veilOpacity": 0.21999999999999997,
+            "mantleOpacity": 0.18000000000000005,
+            "sealEnergy": 1.0,
+            "roseEnergy": 0.5006249998148147,
+            "processionHead": 0.0,
+            "riftEnergy": 0.10377947263668942
+          },
+          "entranceRitualQuads": 536
+        }
+      ],
+      "closed": [
+        {
+          "dimension": "cobbleraids:world_boss_realm",
+          "x": 1022.5,
+          "y": 129.61999988555908,
+          "z": 1092.5,
+          "yaw": -180.0,
+          "pitch": -8.0,
+          "capturedEpochMillis": 1796308956478,
+          "reloadOverlay": false,
+          "screen": "",
+          "nativeBattle": false,
+          "viewerSpectator": false,
+          "playerX": 1022.5,
+          "playerY": 128.0,
+          "playerZ": 1092.5,
+          "entranceCamera": {
+            "elapsed": -1,
+            "reason": "playing",
+            "subtitlesDrawn": true,
+            "presentationElapsed": 5632,
+            "subtitles": true,
+            "overrides": 4223,
+            "overriding": false
+          },
+          "entranceScore": {
+            "strength": 1.0,
+            "veilOpacity": 0.21999999999999997,
+            "mantleOpacity": 0.18000000000000005,
+            "sealEnergy": 1.0,
+            "roseEnergy": 0.9847718018153689,
+            "processionHead": 0.0,
+            "riftEnergy": 0.561695549812358
+          },
+          "entranceRitualQuads": 584
+        },
+        {
+          "dimension": "cobbleraids:world_boss_realm",
+          "x": 1031.120362891074,
+          "y": 134.4048267297901,
+          "z": 1083.7130767574276,
+          "yaw": -186.37952,
+          "pitch": -8.119369,
+          "capturedEpochMillis": 1796308956352,
+          "reloadOverlay": false,
+          "screen": "",
+          "nativeBattle": false,
+          "viewerSpectator": false,
+          "playerX": 1026.5,
+          "playerY": 128.0,
+          "playerZ": 1092.5,
+          "entranceCamera": {
+            "subtitles": true,
+            "presentationElapsed": 5505,
+            "subtitlesDrawn": true,
+            "reason": "playing",
+            "elapsed": 5505,
+            "overriding": true,
+            "overrides": 2188
+          },
+          "entranceScore": {
+            "strength": 1.0,
+            "veilOpacity": 0.21999999999999997,
+            "mantleOpacity": 0.18000000000000005,
+            "sealEnergy": 1.0,
+            "roseEnergy": 0.9654629707562502,
+            "processionHead": 0.0,
+            "riftEnergy": 0.5023437402343933
+          },
+          "entranceRitualQuads": 584
+        }
+      ]
+    },
+    "dimension_cleanup": {
+      "away": [
+        {
+          "dimension": "minecraft:overworld",
+          "x": 0.5,
+          "y": 129.61999988555908,
+          "z": 0.5,
+          "yaw": -180.0,
+          "pitch": -8.0,
+          "capturedEpochMillis": 1796308963980,
+          "reloadOverlay": false,
+          "screen": "",
+          "nativeBattle": false,
+          "viewerSpectator": false,
+          "playerX": 0.5,
+          "playerY": 128.0,
+          "playerZ": 0.5,
+          "entranceCamera": {
+            "elapsed": -1,
+            "reason": "presentation-ended",
+            "subtitlesDrawn": false,
+            "presentationElapsed": -1,
+            "subtitles": true,
+            "overrides": 4611,
+            "overriding": false
+          },
+          "entranceScore": {
+            "strength": 0.0,
+            "veilOpacity": 1.0,
+            "mantleOpacity": 1.0,
+            "sealEnergy": 0.0,
+            "roseEnergy": 0.0,
+            "processionHead": 0.0,
+            "riftEnergy": 0.0
+          },
+          "entranceRitualQuads": 0
+        },
+        {
+          "dimension": "cobbleraids:world_boss_realm",
+          "x": 1027.7524629507586,
+          "y": 132.95010891338984,
+          "z": 1086.8333887313586,
+          "yaw": -182.98688,
+          "pitch": -8.029172,
+          "capturedEpochMillis": 1796308964352,
+          "reloadOverlay": false,
+          "screen": "",
+          "nativeBattle": false,
+          "viewerSpectator": false,
+          "playerX": 1026.5,
+          "playerY": 128.0,
+          "playerZ": 1092.5,
+          "entranceCamera": {
+            "subtitles": true,
+            "presentationElapsed": 4449,
+            "subtitlesDrawn": true,
+            "reason": "playing",
+            "elapsed": 4449,
+            "overriding": true,
+            "overrides": 2794
+          },
+          "entranceScore": {
+            "strength": 1.0,
+            "veilOpacity": 0.21999999999999997,
+            "mantleOpacity": 0.18000000000000005,
+            "sealEnergy": 1.0,
+            "roseEnergy": 0.46814955648085804,
+            "processionHead": 0.0,
+            "riftEnergy": 0.09052795702521335
+          },
+          "entranceRitualQuads": 537
+        }
+      ],
+      "back": [
+        {
+          "dimension": "cobbleraids:world_boss_realm",
+          "x": 1022.5,
+          "y": 129.61999988555908,
+          "z": 1092.5,
+          "yaw": -180.0,
+          "pitch": -8.0,
+          "capturedEpochMillis": 1796308966472,
+          "reloadOverlay": false,
+          "screen": "",
+          "nativeBattle": false,
+          "viewerSpectator": false,
+          "playerX": 1022.5,
+          "playerY": 128.0,
+          "playerZ": 1092.5,
+          "entranceCamera": {
+            "elapsed": -1,
+            "reason": "presentation-ended",
+            "subtitlesDrawn": false,
+            "presentationElapsed": -1,
+            "subtitles": true,
+            "overrides": 4611,
+            "overriding": false
+          },
+          "entranceScore": {
+            "strength": 0.0,
+            "veilOpacity": 1.0,
+            "mantleOpacity": 1.0,
+            "sealEnergy": 0.0,
+            "roseEnergy": 0.0,
+            "processionHead": 0.0,
+            "riftEnergy": 0.0
+          },
+          "entranceRitualQuads": 0
+        },
+        {
+          "dimension": "cobbleraids:world_boss_realm",
+          "x": 1035.207269633803,
+          "y": 135.9801413390635,
+          "z": 1080.0397873013496,
+          "yaw": -190.91193,
+          "pitch": -8.122548,
+          "capturedEpochMillis": 1796308966347,
+          "reloadOverlay": false,
+          "screen": "",
+          "nativeBattle": false,
+          "viewerSpectator": false,
+          "playerX": 1026.5,
+          "playerY": 128.0,
+          "playerZ": 1092.5,
+          "entranceCamera": {
+            "subtitles": true,
+            "presentationElapsed": 6443,
+            "subtitlesDrawn": true,
+            "reason": "playing",
+            "elapsed": 6443,
+            "overriding": true,
+            "overrides": 3052
+          },
+          "entranceScore": {
+            "strength": 1.0,
+            "veilOpacity": 0.21999999999999997,
+            "mantleOpacity": 0.18000000000000005,
+            "sealEnergy": 1.0,
+            "roseEnergy": 1.0,
+            "processionHead": 0.0,
+            "riftEnergy": 0.8808878876268338
+          },
+          "entranceRitualQuads": 575
+        }
+      ]
+    }
+  }
+}

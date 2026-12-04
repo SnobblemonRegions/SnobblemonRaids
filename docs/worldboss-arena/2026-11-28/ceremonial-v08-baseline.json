@@ -1,0 +1,386 @@
+[
+  {
+    "x": 1002,
+    "y": 117,
+    "z": 921,
+    "state": "minecraft:deepslate"
+  },
+  {
+    "x": 915,
+    "y": 121,
+    "z": 1038,
+    "state": "minecraft:air"
+  },
+  {
+    "x": 1116,
+    "y": 122,
+    "z": 1078,
+    "state": "minecraft:air"
+  },
+  {
+    "x": 1120,
+    "y": 123,
+    "z": 1082,
+    "state": "minecraft:air"
+  },
+  {
+    "x": 998,
+    "y": 125,
+    "z": 924,
+    "state": "minecraft:deepslate"
+  },
+  {
+    "x": 1003,
+    "y": 126,
+    "z": 925,
+    "state": "minecraft:deepslate"
+  },
+  {
+    "x": 1014,
+    "y": 127,
+    "z": 924,
+    "state": "minecraft:deepslate"
+  },
+  {
+    "x": 1037,
+    "y": 127,
+    "z": 959,
+    "state": "minecraft:stone_bricks"
+  },
+  {
+    "x": 1051,
+    "y": 127,
+    "z": 964,
+    "state": "minecraft:smooth_stone"
+  },
+  {
+    "x": 1043,
+    "y": 127,
+    "z": 969,
+    "state": "minecraft:stone_bricks"
+  },
+  {
+    "x": 1007,
+    "y": 127,
+    "z": 974,
+    "state": "minecraft:smooth_stone"
+  },
+  {
+    "x": 1064,
+    "y": 127,
+    "z": 977,
+    "state": "minecraft:polished_andesite"
+  },
+  {
+    "x": 1031,
+    "y": 127,
+    "z": 981,
+    "state": "minecraft:smooth_stone"
+  },
+  {
+    "x": 1008,
+    "y": 127,
+    "z": 986,
+    "state": "minecraft:polished_andesite"
+  },
+  {
+    "x": 1079,
+    "y": 127,
+    "z": 990,
+    "state": "minecraft:stone_bricks"
+  },
+  {
+    "x": 972,
+    "y": 127,
+    "z": 994,
+    "state": "minecraft:smooth_stone"
+  },
+  {
+    "x": 986,
+    "y": 127,
+    "z": 997,
+    "state": "minecraft:smooth_stone"
+  },
+  {
+    "x": 978,
+    "y": 127,
+    "z": 1000,
+    "state": "minecraft:smooth_stone"
+  },
+  {
+    "x": 1087,
+    "y": 127,
+    "z": 1002,
+    "state": "minecraft:stone_bricks"
+  },
+  {
+    "x": 1055,
+    "y": 127,
+    "z": 1005,
+    "state": "minecraft:tuff_bricks"
+  },
+  {
+    "x": 992,
+    "y": 127,
+    "z": 1008,
+    "state": "minecraft:smooth_stone"
+  },
+  {
+    "x": 1048,
+    "y": 127,
+    "z": 1010,
+    "state": "minecraft:smooth_stone"
+  },
+  {
+    "x": 1005,
+    "y": 127,
+    "z": 1013,
+    "state": "minecraft:stone_bricks"
+  },
+  {
+    "x": 994,
+    "y": 127,
+    "z": 1016,
+    "state": "minecraft:ochre_froglight"
+  },
+  {
+    "x": 1030,
+    "y": 127,
+    "z": 1019,
+    "state": "minecraft:polished_andesite"
+  },
+  {
+    "x": 1076,
+    "y": 127,
+    "z": 1022,
+    "state": "minecraft:stone_bricks"
+  },
+  {
+    "x": 1046,
+    "y": 127,
+    "z": 1025,
+    "state": "minecraft:stone_bricks"
+  },
+  {
+    "x": 1087,
+    "y": 127,
+    "z": 1028,
+    "state": "minecraft:smooth_stone"
+  },
+  {
+    "x": 972,
+    "y": 127,
+    "z": 1032,
+    "state": "minecraft:smooth_stone"
+  },
+  {
+    "x": 993,
+    "y": 127,
+    "z": 1035,
+    "state": "minecraft:cracked_stone_bricks"
+  },
+  {
+    "x": 917,
+    "y": 127,
+    "z": 1038,
+    "state": "minecraft:air"
+  },
+  {
+    "x": 1053,
+    "y": 127,
+    "z": 1040,
+    "state": "minecraft:polished_andesite"
+  },
+  {
+    "x": 1050,
+    "y": 127,
+    "z": 1043,
+    "state": "minecraft:polished_andesite"
+  },
+  {
+    "x": 1028,
+    "y": 127,
+    "z": 1046,
+    "state": "minecraft:polished_andesite"
+  },
+  {
+    "x": 1008,
+    "y": 127,
+    "z": 1049,
+    "state": "minecraft:polished_andesite"
+  },
+  {
+    "x": 1028,
+    "y": 127,
+    "z": 1052,
+    "state": "minecraft:smooth_stone"
+  },
+  {
+    "x": 1069,
+    "y": 127,
+    "z": 1055,
+    "state": "minecraft:smooth_stone"
+  },
+  {
+    "x": 977,
+    "y": 127,
+    "z": 1059,
+    "state": "minecraft:polished_andesite"
+  },
+  {
+    "x": 967,
+    "y": 127,
+    "z": 1063,
+    "state": "minecraft:stone_bricks"
+  },
+  {
+    "x": 1067,
+    "y": 127,
+    "z": 1066,
+    "state": "minecraft:polished_andesite"
+  },
+  {
+    "x": 1036,
+    "y": 127,
+    "z": 1070,
+    "state": "minecraft:stone_bricks"
+  },
+  {
+    "x": 1008,
+    "y": 127,
+    "z": 1074,
+    "state": "minecraft:polished_andesite"
+  },
+  {
+    "x": 1010,
+    "y": 127,
+    "z": 1078,
+    "state": "minecraft:stone_bricks"
+  },
+  {
+    "x": 1047,
+    "y": 127,
+    "z": 1082,
+    "state": "minecraft:cracked_stone_bricks"
+  },
+  {
+    "x": 1011,
+    "y": 127,
+    "z": 1087,
+    "state": "minecraft:polished_andesite"
+  },
+  {
+    "x": 1027,
+    "y": 127,
+    "z": 1093,
+    "state": "minecraft:stone_bricks"
+  },
+  {
+    "x": 1121,
+    "y": 128,
+    "z": 1082,
+    "state": "minecraft:air"
+  },
+  {
+    "x": 1119,
+    "y": 129,
+    "z": 1080,
+    "state": "minecraft:air"
+  },
+  {
+    "x": 935,
+    "y": 130,
+    "z": 1092,
+    "state": "minecraft:air"
+  },
+  {
+    "x": 914,
+    "y": 132,
+    "z": 1009,
+    "state": "minecraft:air"
+  },
+  {
+    "x": 937,
+    "y": 133,
+    "z": 1090,
+    "state": "minecraft:air"
+  },
+  {
+    "x": 1014,
+    "y": 135,
+    "z": 923,
+    "state": "minecraft:polished_deepslate"
+  },
+  {
+    "x": 1118,
+    "y": 136,
+    "z": 1081,
+    "state": "minecraft:air"
+  },
+  {
+    "x": 1014,
+    "y": 138,
+    "z": 922,
+    "state": "minecraft:chiseled_stone_bricks"
+  },
+  {
+    "x": 915,
+    "y": 139,
+    "z": 1040,
+    "state": "minecraft:air"
+  },
+  {
+    "x": 938,
+    "y": 140,
+    "z": 1092,
+    "state": "minecraft:air"
+  },
+  {
+    "x": 997,
+    "y": 142,
+    "z": 921,
+    "state": "minecraft:stone_bricks"
+  },
+  {
+    "x": 997,
+    "y": 143,
+    "z": 923,
+    "state": "minecraft:stone_bricks"
+  },
+  {
+    "x": 999,
+    "y": 144,
+    "z": 925,
+    "state": "minecraft:stone_bricks"
+  },
+  {
+    "x": 1005,
+    "y": 145,
+    "z": 921,
+    "state": "minecraft:stone_bricks"
+  },
+  {
+    "x": 1010,
+    "y": 146,
+    "z": 918,
+    "state": "minecraft:polished_blackstone_bricks"
+  },
+  {
+    "x": 1117,
+    "y": 146,
+    "z": 1082,
+    "state": "minecraft:air"
+  },
+  {
+    "x": 938,
+    "y": 147,
+    "z": 1091,
+    "state": "minecraft:air"
+  },
+  {
+    "x": 1000,
+    "y": 152,
+    "z": 928,
+    "state": "minecraft:polished_blackstone_slab"
+  }
+]

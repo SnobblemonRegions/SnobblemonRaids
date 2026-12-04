@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.cobbleraids.worldboss.WorldBossOutcomeRecoveryIntegrationTest" tests="7" skipped="0" failures="0" errors="0" timestamp="2026-12-01T12:14:14.463Z" hostname="DESKTOP-75C8BUV" time="0.213">
+  <properties/>
+  <testcase name="pointFileRollbackCannotTurnAnUnfinishedVictoryIntoASecondPayment()" classname="com.cobbleraids.worldboss.WorldBossOutcomeRecoveryIntegrationTest" time="0.018"/>
+  <testcase name="journalFromAnotherRecoverySetCannotAcceptExistingCoinReceipts()" classname="com.cobbleraids.worldboss.WorldBossOutcomeRecoveryIntegrationTest" time="0.015"/>
+  <testcase name="restart after settlement boundary 0" classname="com.cobbleraids.worldboss.WorldBossOutcomeRecoveryIntegrationTest" time="0.042"/>
+  <testcase name="restart after settlement boundary 1" classname="com.cobbleraids.worldboss.WorldBossOutcomeRecoveryIntegrationTest" time="0.028"/>
+  <testcase name="restart after settlement boundary 2" classname="com.cobbleraids.worldboss.WorldBossOutcomeRecoveryIntegrationTest" time="0.032"/>
+  <testcase name="restart after settlement boundary 3" classname="com.cobbleraids.worldboss.WorldBossOutcomeRecoveryIntegrationTest" time="0.03"/>
+  <testcase name="restart after settlement boundary 4" classname="com.cobbleraids.worldboss.WorldBossOutcomeRecoveryIntegrationTest" time="0.03"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

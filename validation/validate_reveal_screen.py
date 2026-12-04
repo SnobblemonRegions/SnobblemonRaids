@@ -57,6 +57,36 @@ def validate_physical_side_boundary() -> None:
                 assert "WorldBossService.battlePresentation(player)" in text
                 assert "registerGlobalReceiver" not in text
                 assert "playC2S" not in text
+            elif path == JAVA / "worldboss/WorldBossHiddenDuels.java":
+                assert "ServerPlayNetworking.canSend(player, HiddenDuelPayload.TYPE)" in text
+                assert "PayloadTypeRegistry.playS2C()" in text
+                assert "WorldBossService.hiddenDuelCopies()" in text
+                assert "registerGlobalReceiver" not in text
+                assert "playC2S" not in text
+            elif path == JAVA / "worldboss/WorldBossEntrancePreview.java":
+                assert "ServerPlayNetworking.canSend(player,EntranceStoryPayload.TYPE)" in text
+                assert "PayloadTypeRegistry.playS2C()" in text
+                assert "DistortionVeilPrototype.enabled(state)" in text
+                assert "WorldBossClock.Phase.PREPARING" in text
+                assert "registerGlobalReceiver" not in text and "playC2S" not in text
+                assert "teleport" not in text and "setGameMode" not in text
+            elif path == JAVA / "worldboss/WorldBossFinalePresentation.java":
+                assert "ServerPlayNetworking.canSend(player,FinalePayload.TYPE)" in text
+                assert "PayloadTypeRegistry.playS2C()" in text
+                assert "DistortionVeilPrototype.enabled(state)" in text
+                assert "registerGlobalReceiver" not in text and "playC2S" not in text
+                assert "teleport" not in text and "setGameMode" not in text
+            elif path == JAVA / "worldboss/WorldBossWardAftermath.java":
+                assert "ServerPlayNetworking.canSend(player,WardAftermathPayload.TYPE)" in text
+                assert "PayloadTypeRegistry.playS2C()" in text
+                assert "registerGlobalReceiver" not in text and "playC2S" not in text
+                assert "teleport" not in text and "setGameMode" not in text
+            elif path == JAVA / "worldboss/WorldBossWardPresentationBridge.java":
+                assert "ServerPlayNetworking.canSend(player,WardPresentationPayload.TYPE)" in text
+                assert "PayloadTypeRegistry.playS2C()" in text
+                assert "DistortionVeilPrototype.enabled(s)" in text
+                assert "registerGlobalReceiver" not in text and "playC2S" not in text
+                assert "teleport" not in text and "setGameMode" not in text
             else:
                 assert path == JAVA / "worldboss/DistortionVeilPrototype.java", f"{path} registers an unexpected packet"
                 assert "ServerPlayNetworking.canSend(player, VeilPayload.TYPE)" in text

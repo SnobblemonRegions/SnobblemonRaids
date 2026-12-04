@@ -1,0 +1,415 @@
+{
+  "result": "PASS",
+  "scope": "one legitimate protocol fighter and two graphical observers, one arriving during the secured finale; synthetic TEST health, no live reward or balance approval",
+  "captures": {
+    "closed-1": {
+      "dimension": "cobbleraids:world_boss_realm",
+      "x": 1038.5,
+      "y": 129.61999988555908,
+      "z": 1070.5,
+      "yaw": 163.0,
+      "pitch": -8.0,
+      "capturedEpochMillis": 1796328710016,
+      "reloadOverlay": false,
+      "screen": "",
+      "nativeBattle": false,
+      "viewerSpectator": false,
+      "playerX": 1038.5,
+      "playerY": 128.0,
+      "playerZ": 1070.5,
+      "entranceCamera": {
+        "reason": "disconnected",
+        "elapsed": -1,
+        "overriding": false,
+        "overrides": 0,
+        "subtitles": false,
+        "presentationElapsed": -1,
+        "subtitlesDrawn": false
+      },
+      "wardPresentation": {
+        "serial": 1,
+        "quads": 0,
+        "rehearsal": false,
+        "elapsed": -1,
+        "kind": 0
+      },
+      "wardAftermath": {
+        "quads": 0,
+        "opacity": 0.0,
+        "second": 0,
+        "first": 0,
+        "held": false
+      },
+      "finale": {
+        "caption": true,
+        "event": "b3cad720-c0d5-490b-9397-0e463ff71a82",
+        "elapsed": 1329,
+        "rehearsal": false,
+        "quads": 288,
+        "detail": 2,
+        "cue": "e998dbe0-bb76-40ea-9674-2cafe32341ba",
+        "kind": 0
+      },
+      "entranceScore": {
+        "strength": 0.0,
+        "veilOpacity": 1.0,
+        "mantleOpacity": 1.0,
+        "sealEnergy": 0.0,
+        "roseEnergy": 0.0,
+        "processionHead": 0.0,
+        "riftEnergy": 0.0
+      },
+      "entranceRitualQuads": 0
+    },
+    "closed-5": {
+      "dimension": "cobbleraids:world_boss_realm",
+      "x": 1038.5,
+      "y": 129.61999988555908,
+      "z": 1070.5,
+      "yaw": 163.0,
+      "pitch": -8.0,
+      "capturedEpochMillis": 1796328714012,
+      "reloadOverlay": false,
+      "screen": "",
+      "nativeBattle": false,
+      "viewerSpectator": false,
+      "playerX": 1038.5,
+      "playerY": 128.0,
+      "playerZ": 1070.5,
+      "entranceCamera": {
+        "reason": "disconnected",
+        "elapsed": -1,
+        "overriding": false,
+        "overrides": 0,
+        "subtitles": false,
+        "presentationElapsed": -1,
+        "subtitlesDrawn": false
+      },
+      "wardPresentation": {
+        "serial": 1,
+        "quads": 0,
+        "rehearsal": false,
+        "elapsed": -1,
+        "kind": 0
+      },
+      "wardAftermath": {
+        "quads": 0,
+        "opacity": 0.0,
+        "second": 0,
+        "first": 0,
+        "held": false
+      },
+      "finale": {
+        "caption": true,
+        "event": "b3cad720-c0d5-490b-9397-0e463ff71a82",
+        "elapsed": 5326,
+        "rehearsal": false,
+        "quads": 471,
+        "detail": 2,
+        "cue": "e998dbe0-bb76-40ea-9674-2cafe32341ba",
+        "kind": 0
+      },
+      "entranceScore": {
+        "strength": 0.0,
+        "veilOpacity": 1.0,
+        "mantleOpacity": 1.0,
+        "sealEnergy": 0.0,
+        "roseEnergy": 0.0,
+        "processionHead": 0.0,
+        "riftEnergy": 0.0
+      },
+      "entranceRitualQuads": 0
+    },
+    "witness-late": {
+      "dimension": "cobbleraids:world_boss_realm",
+      "x": 1032.5,
+      "y": 129.61999988555908,
+      "z": 1070.5,
+      "yaw": 170.0,
+      "pitch": -8.0,
+      "capturedEpochMillis": 1796328714411,
+      "reloadOverlay": false,
+      "screen": "",
+      "nativeBattle": false,
+      "viewerSpectator": false,
+      "playerX": 1032.5,
+      "playerY": 128.0,
+      "playerZ": 1070.5,
+      "entranceCamera": {
+        "overriding": false,
+        "overrides": 0,
+        "subtitles": false,
+        "presentationElapsed": -1,
+        "subtitlesDrawn": false,
+        "reason": "idle",
+        "elapsed": -1
+      },
+      "wardPresentation": {
+        "rehearsal": false,
+        "elapsed": -1,
+        "kind": -1,
+        "serial": 0,
+        "quads": 0
+      },
+      "wardAftermath": {
+        "opacity": 0.0,
+        "second": 0,
+        "first": 0,
+        "held": false,
+        "quads": 0
+      },
+      "finale": {
+        "event": "b3cad720-c0d5-490b-9397-0e463ff71a82",
+        "elapsed": 5722,
+        "rehearsal": false,
+        "quads": 471,
+        "detail": 2,
+        "cue": "e998dbe0-bb76-40ea-9674-2cafe32341ba",
+        "kind": 0,
+        "caption": true
+      },
+      "entranceScore": {
+        "strength": 0.0,
+        "veilOpacity": 1.0,
+        "mantleOpacity": 1.0,
+        "sealEnergy": 0.0,
+        "roseEnergy": 0.0,
+        "processionHead": 0.0,
+        "riftEnergy": 0.0
+      },
+      "entranceRitualQuads": 0
+    },
+    "closed-9": {
+      "dimension": "cobbleraids:world_boss_realm",
+      "x": 1038.5,
+      "y": 129.61999988555908,
+      "z": 1070.5,
+      "yaw": 163.0,
+      "pitch": -8.0,
+      "capturedEpochMillis": 1796328718010,
+      "reloadOverlay": false,
+      "screen": "",
+      "nativeBattle": false,
+      "viewerSpectator": false,
+      "playerX": 1038.5,
+      "playerY": 128.0,
+      "playerZ": 1070.5,
+      "entranceCamera": {
+        "reason": "disconnected",
+        "elapsed": -1,
+        "overriding": false,
+        "overrides": 0,
+        "subtitles": false,
+        "presentationElapsed": -1,
+        "subtitlesDrawn": false
+      },
+      "wardPresentation": {
+        "serial": 1,
+        "quads": 0,
+        "rehearsal": false,
+        "elapsed": -1,
+        "kind": 0
+      },
+      "wardAftermath": {
+        "quads": 0,
+        "opacity": 0.0,
+        "second": 0,
+        "first": 0,
+        "held": false
+      },
+      "finale": {
+        "caption": true,
+        "event": "b3cad720-c0d5-490b-9397-0e463ff71a82",
+        "elapsed": 9324,
+        "rehearsal": false,
+        "quads": 375,
+        "detail": 2,
+        "cue": "e998dbe0-bb76-40ea-9674-2cafe32341ba",
+        "kind": 0
+      },
+      "entranceScore": {
+        "strength": 0.0,
+        "veilOpacity": 1.0,
+        "mantleOpacity": 1.0,
+        "sealEnergy": 0.0,
+        "roseEnergy": 0.0,
+        "processionHead": 0.0,
+        "riftEnergy": 0.0
+      },
+      "entranceRitualQuads": 0
+    },
+    "closed-12": {
+      "dimension": "cobbleraids:world_boss_realm",
+      "x": 1038.5,
+      "y": 129.61999988555908,
+      "z": 1070.5,
+      "yaw": 163.0,
+      "pitch": -8.0,
+      "capturedEpochMillis": 1796328721013,
+      "reloadOverlay": false,
+      "screen": "",
+      "nativeBattle": false,
+      "viewerSpectator": false,
+      "playerX": 1038.5,
+      "playerY": 128.0,
+      "playerZ": 1070.5,
+      "entranceCamera": {
+        "reason": "disconnected",
+        "elapsed": -1,
+        "overriding": false,
+        "overrides": 0,
+        "subtitles": false,
+        "presentationElapsed": -1,
+        "subtitlesDrawn": false
+      },
+      "wardPresentation": {
+        "serial": 1,
+        "quads": 0,
+        "rehearsal": false,
+        "elapsed": -1,
+        "kind": 0
+      },
+      "wardAftermath": {
+        "quads": 0,
+        "opacity": 0.0,
+        "second": 0,
+        "first": 0,
+        "held": false
+      },
+      "finale": {
+        "caption": false,
+        "event": "b3cad720-c0d5-490b-9397-0e463ff71a82",
+        "elapsed": -1,
+        "rehearsal": false,
+        "quads": 0,
+        "detail": 2,
+        "cue": "e998dbe0-bb76-40ea-9674-2cafe32341ba",
+        "kind": 0
+      },
+      "entranceScore": {
+        "strength": 0.0,
+        "veilOpacity": 1.0,
+        "mantleOpacity": 1.0,
+        "sealEnergy": 0.0,
+        "roseEnergy": 0.0,
+        "processionHead": 0.0,
+        "riftEnergy": 0.0
+      },
+      "entranceRitualQuads": 0
+    },
+    "witness-cleanup": {
+      "dimension": "cobbleraids:world_boss_realm",
+      "x": 1032.5,
+      "y": 129.61999988555908,
+      "z": 1070.5,
+      "yaw": 170.0,
+      "pitch": -8.0,
+      "capturedEpochMillis": 1796328721405,
+      "reloadOverlay": false,
+      "screen": "",
+      "nativeBattle": false,
+      "viewerSpectator": false,
+      "playerX": 1032.5,
+      "playerY": 128.0,
+      "playerZ": 1070.5,
+      "entranceCamera": {
+        "overriding": false,
+        "overrides": 0,
+        "subtitles": false,
+        "presentationElapsed": -1,
+        "subtitlesDrawn": false,
+        "reason": "idle",
+        "elapsed": -1
+      },
+      "wardPresentation": {
+        "rehearsal": false,
+        "elapsed": -1,
+        "kind": -1,
+        "serial": 0,
+        "quads": 0
+      },
+      "wardAftermath": {
+        "opacity": 0.0,
+        "second": 0,
+        "first": 0,
+        "held": false,
+        "quads": 0
+      },
+      "finale": {
+        "event": "b3cad720-c0d5-490b-9397-0e463ff71a82",
+        "elapsed": -1,
+        "rehearsal": false,
+        "quads": 0,
+        "detail": 2,
+        "cue": "e998dbe0-bb76-40ea-9674-2cafe32341ba",
+        "kind": 0,
+        "caption": false
+      },
+      "entranceScore": {
+        "strength": 0.0,
+        "veilOpacity": 1.0,
+        "mantleOpacity": 1.0,
+        "sealEnergy": 0.0,
+        "roseEnergy": 0.0,
+        "processionHead": 0.0,
+        "riftEnergy": 0.0
+      },
+      "entranceRitualQuads": 0
+    }
+  },
+  "opening": {
+    "event": [
+      -1278552288,
+      -1059763957,
+      -1818816954,
+      1073158786
+    ],
+    "active": true,
+    "test": true,
+    "paid": false,
+    "defeated": false,
+    "health": {
+      "damage_units": [],
+      "max_units": 400000,
+      "current_units": 400000,
+      "fractional_units": [],
+      "version": 1
+    },
+    "phase": "ACTIVE",
+    "reward_plan": null,
+    "sequence": 1305
+  },
+  "closed": {
+    "event": [
+      -1278552288,
+      -1059763957,
+      -1818816954,
+      1073158786
+    ],
+    "active": false,
+    "test": true,
+    "paid": true,
+    "defeated": true,
+    "health": {
+      "damage_units": [
+        {
+          "units": 400000,
+          "player": [
+            25074675,
+            -1122748327,
+            -2000310991,
+            -629055354
+          ]
+        }
+      ],
+      "max_units": 400000,
+      "current_units": 0,
+      "fractional_units": [],
+      "version": 1
+    },
+    "phase": "ACTIVE",
+    "reward_plan": [],
+    "sequence": 1314
+  },
+  "restored_config_sha256": "f91e086006aab6164585c75e503801727f74d5dec21009f0f5f85675d652f800"
+}

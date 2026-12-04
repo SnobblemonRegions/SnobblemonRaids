@@ -1,0 +1,55 @@
+{
+  "date": "2026-12-03",
+  "scope": "Caption safe areas and bounded native notification deferral",
+  "tests": {
+    "build/test-results/test": {
+      "tests": 1452,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "radar-client/build/test-results/test": {
+      "tests": 86,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    }
+  },
+  "ci_result": "WINDOWS CI-EQUIVALENT CHECKS: PASS for 0.8.211-worldboss-playtest",
+  "ci_log": "C:\\Users\\Facel\\SnobblemonRaids\\build\\caption-toast-ci.log",
+  "install": {
+    "mods": [
+      {
+        "name": "CobbleRaids-Radar-Client-0.4.2+1.21.1.jar",
+        "sha256": "4185d56df6886afb4e4345c7f590f01c41aa66bb44f274bea8cfa8e85e5c0998"
+      },
+      {
+        "name": "CobbleRaids-Radar-Probe.jar",
+        "sha256": "8bfdc53c038fd681774656bfeaf0cc1b0b2ee24bcc2acc0ecd4b9d991f864f06"
+      }
+    ],
+    "client_pid": 25332,
+    "log": "C:\\Users\\Facel\\SnobblemonRaids\\build\\latest-mods-2026-11-26\\client\\console-polish-1796357799356563000.log",
+    "server_unchanged": true
+  },
+  "native_proof": "C:\\Users\\Facel\\SnobblemonRaids\\build\\sanctuary-native\\caption-toast-final-1796357799345549100",
+  "baseline_proof": "C:\\Users\\Facel\\SnobblemonRaids\\build\\sanctuary-native\\caption-toast-baseline-1796351337364188000",
+  "native_keep_toasts": true,
+  "entrance_visible_timer_resume_offset_ms": 13990,
+  "finale_visible_timer_resume_offset_ms": 5935,
+  "native_notification_queue_preserved": true,
+  "captions_checked": [
+    "Normal high-GUI-scale finale line",
+    "256-character word-wrapped text, both pages",
+    "256-character unbroken word"
+  ],
+  "remaining": [
+    "Actor silhouette/readability",
+    "Near-plane and swept camera clearance",
+    "Hard-skip aura continuity",
+    "BattleGUI caption overlap and extra notification renderers",
+    "Authored/localized chapter reading-time review",
+    "Multiple GPU/shader and 30-50-player acceptance"
+  ],
+  "no_live_deployment": true
+}

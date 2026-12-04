@@ -82,4 +82,6 @@ def previous_exited(manifest):
     except OSError as missing:
         if getattr(missing, "winerror", None) == 87:  # ERROR_INVALID_PARAMETER: no process with this PID.
             return True
+        if getattr(missing, "winerror", None) == 5:
+            return False  # Shutdown can temporarily deny image queries; exit is not yet confirmed.
         raise

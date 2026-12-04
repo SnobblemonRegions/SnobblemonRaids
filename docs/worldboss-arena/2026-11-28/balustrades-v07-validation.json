@@ -1,0 +1,11 @@
+{
+  "version": "v07",
+  "baseline": "guarded-v06",
+  "changed_blocks": 2904,
+  "commands": 1526,
+  "guard_height": 3,
+  "edge_columns": 735,
+  "exact_delta_reconstruction": true,
+  "schematic_sha256": "a813b6f884d4c1846b584df3f5d9f07482680b2c7f2a6712cfa75de4aa7858c3",
+  "production_deployed": false
+}

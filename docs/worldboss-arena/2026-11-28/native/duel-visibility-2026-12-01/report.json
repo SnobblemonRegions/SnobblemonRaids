@@ -1,0 +1,7 @@
+{
+  "result": "PASS",
+  "obstructed_fraction": 0.10089846314560036,
+  "limit": 0.18,
+  "scope": "one paused native duel; fixed Adventure camera; excludes UI and hand; baseline-relative image obstruction",
+  "production_deployed": false
+}

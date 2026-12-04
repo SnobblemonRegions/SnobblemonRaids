@@ -39,6 +39,10 @@ public final class DistortionVeilRenderer {
         try {
             poses.translate(scene.x() - camera.x, scene.y() - camera.y, scene.z() - camera.z);
             double t = DistortionVeilClient.seconds(), opacity = DistortionVeilClient.opacity();
+            var entrance = EntranceChoreography.at(EntrancePreviewClient.choreographyAge());
+            double groundOpacity = .35 + .65 * entrance.veilOpacity();
+            var ward=WardPresentationClient.frame();
+            if(ward!=null)groundOpacity*=1-.65*WardChoreography.at(WardPresentationClient.age(),ward.serial(),ward.kind()).strength();
             Vec3 eye = camera.subtract(scene.x(), scene.y(), scene.z());
             int curtains = scene.detail() == 2 ? 14 : 6;
             VertexConsumer silk = DRAW.getBuffer(RenderType.entityTranslucent(SILK));
@@ -49,12 +53,12 @@ public final class DistortionVeilRenderer {
                 double[] widths = new double[segments + 1];
                 for (int j = 0; j <= segments; j++) {
                     double u = j / (double) segments;
-                    points.add(vector(boundary(scene.radius(), phase, u, t)));
+                    points.add(vector(boundary(scene.radius() * (.88 + .12 * entrance.veilOpacity()), phase, u, t)));
                     widths[j] = (3.8 + 1.5 * Math.sin(phase + 1)) * Math.pow(Math.sin(Math.PI * u), .7) + .2;
                 }
                 var strip = RibbonStrip.build(points, widths, new V(0, 1, 0));
                 double breath = .7 + .3 * Math.sin(t * .55 + phase);
-                stroke(poses, silk, strip, i % 4 == 0 ? SCARLET : VIOLET, opacity * .82 * breath,
+                stroke(poses, silk, strip, i % 4 == 0 ? SCARLET : VIOLET, opacity * .82 * breath * entrance.veilOpacity(),
                         2, -t * .055, false);
 
             }
@@ -71,7 +75,7 @@ public final class DistortionVeilRenderer {
                     Vec3 side = new Vec3(-along.z, 0, along.x).normalize().scale(.85 + .35 * Math.sin(t * .4 + phase + u * 8));
                     quad(poses, mist, at.subtract(along).subtract(side), at.subtract(along).add(side),
                             at.add(along).add(side), at.add(along).subtract(side), i % 5 == 0 ? SCARLET : VIOLET,
-                            opacity * .58 * Math.sin(Math.PI * u), 0, 1);
+                            opacity * groundOpacity * .58 * Math.sin(Math.PI * u), 0, 1);
                 }
             }
             DRAW.endBatch();
@@ -89,18 +93,18 @@ public final class DistortionVeilRenderer {
                     double size = (.11 + .22 * pulse) * (scene.radius() / 72.0);
                     Vec3 at = new Vec3(Math.cos(angle) * r, .16 + .13 * Math.sin(u * 22 - t + phase), Math.sin(angle) * r);
                     billboard(poses, sparks, at, eye, size, j % 17 == 0 ? SCARLET : LILAC,
-                            opacity * (.18 + .7 * pulse) * Math.sin(Math.PI * u));
+                            opacity * groundOpacity * (.18 + .7 * pulse) * Math.sin(Math.PI * u));
                 }
             }
             // Slowly ascending embers make the boundary legible at long range without filling the arena.
             for (int i = 0; i < (scene.detail() == 2 ? 110 : 32); i++) {
                 double phase = i * 2.3999632297, u = fract(i * .61803398875 + t * .025);
-                var at = boundary(scene.radius(), phase, u, t);
+                var at = boundary(scene.radius() * (.88 + .12 * entrance.veilOpacity()), phase, u, t);
                 billboard(poses, sparks, at, eye, .16 + .28 * Math.sin(Math.PI * u),
-                        i % 9 == 0 ? SCARLET : LILAC, opacity * .8 * Math.sin(Math.PI * u));
+                        i % 9 == 0 ? SCARLET : LILAC, opacity * entrance.veilOpacity() * .8 * Math.sin(Math.PI * u));
             }
             DRAW.endBatch();
-            mantle(context, poses, scene, eye, t, opacity);
+            mantle(context, poses, scene, eye, t, opacity * entrance.mantleOpacity());
         } catch (RuntimeException failure) {
             failed = true;
             LoggerFactory.getLogger("CobbleRaids/DistortionVeil").error("[CobbleRaids] Disabled Distortion Veil after a rendering failure", failure);

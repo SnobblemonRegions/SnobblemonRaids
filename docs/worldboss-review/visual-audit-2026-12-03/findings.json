@@ -1,0 +1,76 @@
+{
+  "scope": "Visual analysis only; no player-facing code changed",
+  "native_source": "C:\\Users\\Facel\\SnobblemonRaids\\build\\sanctuary-native\\entrance-handoff-1796343518457866300",
+  "layout_source": "C:\\Users\\Facel\\SnobblemonRaids\\build\\sanctuary-native\\ui-visual-audit-1796344549126086300",
+  "findings": [
+    {
+      "id": "V1",
+      "priority": "P1",
+      "status": "observed and measured",
+      "issue": "Fast final camera pullback",
+      "evidence": {
+        "blocks_per_second": 27.675761553314167,
+        "interval_seconds": 0.505
+      },
+      "action": "Redistribute the return travel or finish closer to native view; keep input-driven releases immediate."
+    },
+    {
+      "id": "V2",
+      "priority": "P1",
+      "status": "reproduced native layout defect",
+      "issue": "Long name hides the result and overlaps party HUD",
+      "evidence": "C:\\Users\\Facel\\SnobblemonRaids\\build\\sanctuary-native\\ui-visual-audit-1796344549126086300",
+      "action": "Give the outcome a reserved region; fit the name separately and respect HUD safe areas."
+    },
+    {
+      "id": "V3",
+      "priority": "P2",
+      "status": "observed transition polish issue",
+      "issue": "Letterbox and full HUD switch abruptly at camera release",
+      "evidence": "Corrected recording frames 274 and 288; Gui.render cancellation is binary.",
+      "action": "Ease presentation chrome/HUD visibility without delaying input handoff."
+    },
+    {
+      "id": "V4",
+      "priority": "P2",
+      "status": "observed art-direction issue",
+      "issue": "Dark wing detail and early head acting are hard to read",
+      "evidence": "Contact sheet early wide shots and native crops at frames 160/240.",
+      "action": "Use restrained silhouette backlight and coordinate medium framing with the head lift; avoid washing out the black material."
+    },
+    {
+      "id": "V5",
+      "priority": "P1 verification gap",
+      "status": "confirmed render-path exposure; unfiltered native occurrence not tested",
+      "issue": "Toast notifications can overlay the cinematic; recorder clears them",
+      "evidence": "GameRenderer renders ToastComponent after Gui.render; private probe clears toasts at lines 79/124.",
+      "action": "Run unfiltered overlay capture, then define temporary notification priority/defer behavior rather than deleting notifications."
+    },
+    {
+      "id": "V6",
+      "priority": "P2",
+      "status": "code-confirmed risk; current short English lines fit",
+      "issue": "Long captions are centered without wrapping or text fitting",
+      "evidence": "EntrancePreviewClient lines 113-115; FinaleClient lines 55-57.",
+      "action": "Wrap captions with a bounded readable safe area; verify localization and battle UI transitions."
+    },
+    {
+      "id": "V7",
+      "priority": "P2",
+      "status": "unreproduced code-supported risk",
+      "issue": "Camera collision guard checks the center block only",
+      "evidence": "EntrancePreviewClient lines 94-96.",
+      "action": "Verify near-plane/corner clearance and path obstructions, including permitted off-center starting positions."
+    },
+    {
+      "id": "V8",
+      "priority": "P2",
+      "status": "unreproduced code-supported risk",
+      "issue": "Wing aura can trail the old pose briefly after a hard actor skip",
+      "evidence": "WingMotion retains owner/model filter state with up to 100 ms tip smoothing; actor returns to native immediately.",
+      "action": "High-rate capture of skip at full wing spread; reset the filter on a discontinuous pose exit if separation appears."
+    }
+  ],
+  "baseline_junit": 1525,
+  "new_full_ci_run": false
+}

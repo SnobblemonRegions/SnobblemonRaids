@@ -1,0 +1,27 @@
+{"command": "list", "response": "There are 2 of a max of 80 players online: WorldBossTester, WorldBossWitness"}
+{"command": "list", "response": "There are 2 of a max of 80 players online: WorldBossTester, WorldBossWitness"}
+{"command": "cr worldboss stop", "response": "No World Boss is active, and no leftover bosses stand at its last spot."}
+{"command": "gamemode adventure WorldBossTester", "response": "Set WorldBossTester's game mode to Adventure Mode"}
+{"command": "clear WorldBossTester", "response": "No items were found on player WorldBossTester"}
+{"command": "execute in cobbleraids:world_boss_realm run tp WorldBossTester 1022.5 128 1092.5 180 -8", "response": "Teleported WorldBossTester to 1022.500000, 128.000000, 1092.500000"}
+{"command": "gamemode adventure WorldBossWitness", "response": "Set WorldBossWitness's game mode to Adventure Mode"}
+{"command": "clear WorldBossWitness", "response": "No items were found on player WorldBossWitness"}
+{"command": "execute in cobbleraids:world_boss_realm run tp WorldBossWitness 1026.5 128 1092.5 180 -8", "response": "Teleported WorldBossWitness to 1026.500000, 128.000000, 1092.500000"}
+{"command": "cr worldboss test start", "response": "World Boss TEST preparation queued. Status confirms durable start. No live rewards or outcome callbacks will be issued."}
+{"command": "cr worldboss status", "response": "Enabled: true; live launches require an activated daily season.World Boss control save: pending startWorld Boss arena recovery: readyNo active season.No staged season.Daily launches: false (12:00 and 20:00 America/New_York)Archived/active seasons: 0, occurrence receipts: 0Boss cobbleraids:giratina (20b7468b-acc9-449e-a74d-c355f3e6c35e)TEST encounter: live rewards and world-boss outcome listeners are disabled.Pool 1 / 1 (100% left)Opening health: awaiting ready rosterAt about X 1025, Z 1025 in cobbleraids:world_boss_realm, 15 active min remainingTiming: PREPARING, reason: NONE, recovery count: 0/2, conservative offline ms: 0Players who hit it: 0, duelling now: 0, chained: 0Participant slots: 0/50, ready queue: 0, paused: 0"}
+{"command": "execute as WorldBossTester run cr worldboss scene camera with WorldBossWitness", "response": "Paired entrance rehearsal started on a shared timeline. Each viewer can leave independently."}
+{"command": "cr worldboss stop", "response": "World Boss stopped."}
+{"command": "gamemode adventure WorldBossTester", "response": ""}
+{"command": "clear WorldBossTester", "response": "No items were found on player WorldBossTester"}
+{"command": "execute in cobbleraids:world_boss_realm run tp WorldBossTester 1022.5 128 1092.5 180 -8", "response": "Teleported WorldBossTester to 1022.500000, 128.000000, 1092.500000"}
+{"command": "gamemode adventure WorldBossWitness", "response": ""}
+{"command": "clear WorldBossWitness", "response": "No items were found on player WorldBossWitness"}
+{"command": "execute in cobbleraids:world_boss_realm run tp WorldBossWitness 1026.5 128 1092.5 180 -8", "response": "Teleported WorldBossWitness to 1026.500000, 128.000000, 1092.500000"}
+{"command": "cr worldboss test start", "response": "World Boss TEST preparation queued. Status confirms durable start. No live rewards or outcome callbacks will be issued."}
+{"command": "cr worldboss status", "response": "Enabled: true; live launches require an activated daily season.World Boss control save: pending startWorld Boss arena recovery: readyNo active season.No staged season.Daily launches: false (12:00 and 20:00 America/New_York)Archived/active seasons: 0, occurrence receipts: 0Boss cobbleraids:giratina (e10b8508-ce2b-4097-a1a3-28adfa63077d)TEST encounter: live rewards and world-boss outcome listeners are disabled.Pool 1 / 1 (100% left)Opening health: awaiting ready rosterAt about X 1025, Z 1025 in cobbleraids:world_boss_realm, 15 active min remainingTiming: PREPARING, reason: NONE, recovery count: 0/2, conservative offline ms: 0Players who hit it: 0, duelling now: 0, chained: 0Participant slots: 0/50, ready queue: 0, paused: 0"}
+{"command": "execute as WorldBossTester run cr worldboss scene camera with WorldBossWitness", "response": "Paired entrance rehearsal started on a shared timeline. Each viewer can leave independently."}
+{"command": "execute as WorldBossTester run cr worldboss scene skip", "response": ""}
+{"command": "cr worldboss stop", "response": "World Boss stopped."}
+{"command": "execute as WorldBossTester run cr worldboss scene skip", "response": ""}
+{"command": "execute as WorldBossWitness run cr worldboss scene skip", "response": ""}
+{"command": "cr worldboss status", "response": "Enabled: true; live launches require an activated daily season.World Boss control save: noneWorld Boss arena recovery: readyNo active season.No staged season.Daily launches: false (12:00 and 20:00 America/New_York)Archived/active seasons: 0, occurrence receipts: 0No World Boss is active."}

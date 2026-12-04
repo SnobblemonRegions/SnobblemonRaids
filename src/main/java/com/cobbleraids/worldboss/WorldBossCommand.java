@@ -21,6 +21,26 @@ public final class WorldBossCommand {
     private static final int ADMIN_PERMISSION_LEVEL = 2;
 
     private WorldBossCommand() {}
+    private static int cinematicStory(CommandContext<CommandSourceStack> ctx,boolean entrance) throws com.mojang.brigadier.exceptions.CommandSyntaxException {
+        String name=com.mojang.brigadier.arguments.StringArgumentType.getString(ctx,"name");
+        long awakening=com.mojang.brigadier.arguments.LongArgumentType.getLong(ctx,"awakening");
+        var player=ctx.getSource().getPlayerOrException();String problem;
+        if(entrance)problem=WorldBossEntrancePreview.story(player,name,awakening);
+        else {
+            String outcome=com.mojang.brigadier.arguments.StringArgumentType.getString(ctx,"outcome");
+            problem=WorldBossFinalePresentation.story(player,switch(outcome) {case "victory"->0;case "escape"->1;default->-1;},name,awakening);
+        }
+        if(problem!=null) {ctx.getSource().sendFailure(Component.literal(problem));return 0;}
+        ctx.getSource().sendSuccess(()->Component.literal("Story visual rehearsal started; campaign identity, victories and history are unchanged."),false);return 1;
+    }
+
+    private static int finaleRehearsal(CommandContext<CommandSourceStack> ctx,boolean community) throws com.mojang.brigadier.exceptions.CommandSyntaxException {
+        String name=com.mojang.brigadier.arguments.StringArgumentType.getString(ctx,"outcome");
+        int kind=switch(name) {case "victory"->0;case "escape"->1;default->-1;};
+        String problem=WorldBossFinalePresentation.preview(ctx.getSource().getPlayerOrException(),kind,community);
+        if(problem!=null) {ctx.getSource().sendFailure(Component.literal(problem));return 0;}
+        ctx.getSource().sendSuccess(()->Component.literal("Finale visual rehearsal started; no rewards, result or history changed."),false);return 1;
+    }
 
     public static void build(CommandDispatcher<CommandSourceStack> dispatcher) {
         dispatcher.register(Commands.literal("cobbleraids")
@@ -34,20 +54,55 @@ public final class WorldBossCommand {
                                 .then(Commands.literal("preview").requires(source -> source.hasPermission(ADMIN_PERMISSION_LEVEL))
                                         .then(Commands.argument("kind", com.mojang.brigadier.arguments.StringArgumentType.word()).executes(ctx -> scenePreview(ctx, 1))
                                                 .then(Commands.argument("awakening", com.mojang.brigadier.arguments.LongArgumentType.longArg(1)).executes(ctx -> scenePreview(ctx, com.mojang.brigadier.arguments.LongArgumentType.getLong(ctx, "awakening"))))))
+                                .then(Commands.literal("camera").requires(source -> source.hasPermission(ADMIN_PERMISSION_LEVEL))
+                                        .then(Commands.literal("story").then(Commands.argument("name",com.mojang.brigadier.arguments.StringArgumentType.string())
+                                                .then(Commands.argument("awakening",com.mojang.brigadier.arguments.LongArgumentType.longArg(1)).executes(ctx -> cinematicStory(ctx,true)))))
+                                        .executes(ctx -> {
+                                            String problem=WorldBossEntrancePreview.start(ctx.getSource().getPlayerOrException());
+                                            if(problem!=null) {ctx.getSource().sendFailure(Component.literal(problem));return 0;}
+                                            ctx.getSource().sendSuccess(()->Component.literal("Entrance camera rehearsal started. Move or Esc for free view; scene skip dismisses the presentation."),false);return 1;
+                                        })
+                                        .then(Commands.literal("with").then(Commands.argument("viewer",net.minecraft.commands.arguments.EntityArgument.player())
+                                                .executes(ctx -> {
+                                                    String problem=WorldBossEntrancePreview.startTogether(ctx.getSource().getPlayerOrException(),net.minecraft.commands.arguments.EntityArgument.getPlayer(ctx,"viewer"));
+                                                    if(problem!=null) {ctx.getSource().sendFailure(Component.literal(problem));return 0;}
+                                                    ctx.getSource().sendSuccess(()->Component.literal("Paired entrance rehearsal started on a shared timeline. Each viewer can leave independently."),false);return 1;
+                                                }))))
+                                .then(Commands.literal("follow").requires(source -> source.hasPermission(ADMIN_PERMISSION_LEVEL))
+                                        .then(Commands.argument("viewer",net.minecraft.commands.arguments.EntityArgument.player()).executes(ctx -> {
+                                            String problem=WorldBossEntrancePreview.follow(ctx.getSource().getPlayerOrException(),net.minecraft.commands.arguments.EntityArgument.getPlayer(ctx,"viewer"));
+                                            if(problem!=null) {ctx.getSource().sendFailure(Component.literal(problem));return 0;}
+                                            ctx.getSource().sendSuccess(()->Component.literal("Entrance catch-up cue sent; late viewers retain their native camera."),false);return 1;
+                                        })))
                                 .then(Commands.literal("catalogue").requires(source -> source.hasPermission(ADMIN_PERMISSION_LEVEL)).executes(ctx -> {
                                     for (var script : WorldBossSceneScript.catalogue()) ctx.getSource().sendSuccess(() -> Component.literal(script.id() + " | script_sha256=" + script.fingerprint() + " | maximum recording=" + (script.durationMillis() - 1000) + "ms"), false);
                                     return 1;
                                 }))
+                                .then(Commands.literal("ward").requires(source -> source.hasPermission(ADMIN_PERMISSION_LEVEL))
+                                        .then(Commands.argument("serial",com.mojang.brigadier.arguments.IntegerArgumentType.integer(1,2))
+                                                .then(Commands.argument("beat",com.mojang.brigadier.arguments.StringArgumentType.word()).executes(ctx -> {
+                                                    String name=com.mojang.brigadier.arguments.StringArgumentType.getString(ctx,"beat");
+                                                    int kind=switch(name) {case "open"->0;case "success"->1;case "failed"->2;default->-1;};
+                                                    String problem=WorldBossWardPresentationBridge.preview(ctx.getSource().getPlayerOrException(),com.mojang.brigadier.arguments.IntegerArgumentType.getInteger(ctx,"serial"),kind);
+                                                    if(problem!=null) {ctx.getSource().sendFailure(Component.literal(problem));return 0;}
+                                                    ctx.getSource().sendSuccess(()->Component.literal("Ward visual rehearsal queued; ward scoring and outcomes are unchanged."),false);return 1;
+                                                }))))
+                                .then(Commands.literal("finale").requires(source -> source.hasPermission(ADMIN_PERMISSION_LEVEL))
+                                        .then(Commands.literal("story").then(Commands.argument("name",com.mojang.brigadier.arguments.StringArgumentType.string())
+                                                .then(Commands.argument("awakening",com.mojang.brigadier.arguments.LongArgumentType.longArg(1))
+                                                        .then(Commands.argument("outcome",com.mojang.brigadier.arguments.StringArgumentType.word()).executes(ctx -> cinematicStory(ctx,false))))))
+                                        .then(Commands.literal("community").then(Commands.argument("outcome",com.mojang.brigadier.arguments.StringArgumentType.word()).executes(ctx -> finaleRehearsal(ctx,true))))
+                                        .then(Commands.argument("outcome",com.mojang.brigadier.arguments.StringArgumentType.word()).executes(ctx -> finaleRehearsal(ctx,false))))
                                 .then(Commands.literal("skip").executes(ctx -> { WorldBossScenes.skip(ctx.getSource().getPlayerOrException()); return 1; }))
                                 .then(Commands.literal("voice").then(Commands.argument("volume", com.mojang.brigadier.arguments.IntegerArgumentType.integer(0, 100))
-                                        .executes(ctx -> presentationResult(ctx, WorldBossScenes.options(ctx.getSource().getPlayerOrException(), com.mojang.brigadier.arguments.IntegerArgumentType.getInteger(ctx, "volume"), null, null)))))
+                                        .executes(ctx -> sceneSettingResult(ctx, WorldBossScenes.options(ctx.getSource().getPlayerOrException(), com.mojang.brigadier.arguments.IntegerArgumentType.getInteger(ctx, "volume"), null, null)))))
                                 .then(Commands.literal("subtitles")
-                                        .then(Commands.literal("on").executes(ctx -> presentationResult(ctx, WorldBossScenes.options(ctx.getSource().getPlayerOrException(), null, true, null))))
-                                        .then(Commands.literal("off").executes(ctx -> presentationResult(ctx, WorldBossScenes.options(ctx.getSource().getPlayerOrException(), null, false, null)))))
+                                        .then(Commands.literal("on").executes(ctx -> sceneSettingResult(ctx, WorldBossScenes.options(ctx.getSource().getPlayerOrException(), null, true, null))))
+                                        .then(Commands.literal("off").executes(ctx -> sceneSettingResult(ctx, WorldBossScenes.options(ctx.getSource().getPlayerOrException(), null, false, null)))))
                                 .then(Commands.literal("effects")
-                                        .then(Commands.literal("full").executes(ctx -> presentationResult(ctx, WorldBossScenes.options(ctx.getSource().getPlayerOrException(), null, null, WorldBossBenefits.Effects.FULL))))
-                                        .then(Commands.literal("minimal").executes(ctx -> presentationResult(ctx, WorldBossScenes.options(ctx.getSource().getPlayerOrException(), null, null, WorldBossBenefits.Effects.MINIMAL))))
-                                        .then(Commands.literal("off").executes(ctx -> presentationResult(ctx, WorldBossScenes.options(ctx.getSource().getPlayerOrException(), null, null, WorldBossBenefits.Effects.OFF)))))
+                                        .then(Commands.literal("full").executes(ctx -> sceneSettingResult(ctx, WorldBossScenes.options(ctx.getSource().getPlayerOrException(), null, null, WorldBossBenefits.Effects.FULL))))
+                                        .then(Commands.literal("minimal").executes(ctx -> sceneSettingResult(ctx, WorldBossScenes.options(ctx.getSource().getPlayerOrException(), null, null, WorldBossBenefits.Effects.MINIMAL))))
+                                        .then(Commands.literal("off").executes(ctx -> sceneSettingResult(ctx, WorldBossScenes.options(ctx.getSource().getPlayerOrException(), null, null, WorldBossBenefits.Effects.OFF)))))
                                 .then(Commands.literal("transcript").then(Commands.argument("season", com.mojang.brigadier.arguments.StringArgumentType.word())
                                         .then(Commands.argument("kind", com.mojang.brigadier.arguments.StringArgumentType.word()).executes(ctx -> sceneHistory(ctx, false, null))
                                                 .then(Commands.argument("awakening", com.mojang.brigadier.arguments.LongArgumentType.longArg(1)).executes(ctx -> sceneHistory(ctx, false, com.mojang.brigadier.arguments.LongArgumentType.getLong(ctx, "awakening")))))))
@@ -264,6 +319,10 @@ public final class WorldBossCommand {
         catch (IllegalArgumentException invalid) { ctx.getSource().sendFailure(Component.literal("Choose entrance, victory or escape.")); return 0; }
         String problem = WorldBossScenes.preview(ctx.getSource().getPlayerOrException(), kind, awakening);
         if (problem != null) { ctx.getSource().sendFailure(Component.literal(problem)); return 0; } return 1;
+    }
+    private static int sceneSettingResult(CommandContext<CommandSourceStack> ctx, String problem) {
+        if (problem != null) { ctx.getSource().sendFailure(Component.literal(problem)); return 0; }
+        ctx.getSource().sendSuccess(() -> Component.literal("World Boss presentation settings saved.").withStyle(ChatFormatting.AQUA), false); return 1;
     }
     private static int presentationResult(CommandContext<CommandSourceStack> ctx, String problem) {
         if (problem != null) { ctx.getSource().sendFailure(Component.literal(problem)); return 0; }

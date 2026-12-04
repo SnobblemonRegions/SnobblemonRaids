@@ -1,0 +1,28 @@
+{
+  "scope": "single-viewer isolated entrance proof; not final cinematic or capacity approval",
+  "native_cases": [
+    "complete",
+    "skip",
+    "movement",
+    "stop",
+    "menu"
+  ],
+  "artifacts": {
+    "CobbleRaids-0.8.211-worldboss-playtest.jar": "af12bf837b4d7e79b56e8a410c7dc645534f378cec9c2dcb7006c75aba1e6f0a",
+    "CobbleRaids-Radar-Client-0.4.2+1.21.1.jar": "09557211164af79dd7c39d4d074925a84c7f9a8cd2719163b75973271e0ebcc3"
+  },
+  "tests": {
+    "build/test-results/test": {
+      "tests": 1433,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "radar-client/build/test-results/test": {
+      "tests": 38,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    }
+  }
+}

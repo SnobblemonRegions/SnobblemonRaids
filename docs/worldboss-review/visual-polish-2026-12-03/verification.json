@@ -1,0 +1,45 @@
+{
+  "date": "2026-12-03",
+  "scope": "Client visual polish; no production deployment or live launch",
+  "core_tests": 1452,
+  "companion_tests": 80,
+  "failures": 0,
+  "errors": 0,
+  "skipped": 0,
+  "ci_log": "C:\\Users\\Facel\\SnobblemonRaids\\build\\visual-polish-ci.log",
+  "ci_result": "WINDOWS CI-EQUIVALENT CHECKS: PASS for 0.8.211-worldboss-playtest",
+  "test_client_install": {
+    "mods": [
+      {
+        "name": "CobbleRaids-Radar-Client-0.4.2+1.21.1.jar",
+        "sha256": "5f9d2fdba162208139a79a397a1f91ef2ae4bb2214e89d740bedeeeb8d3551f0"
+      },
+      {
+        "name": "CobbleRaids-Radar-Probe.jar",
+        "sha256": "ab2627c97b158d1f19c803ee9043978146637e6466ec85b0e3714ff48b225554"
+      }
+    ],
+    "client_pid": 4484,
+    "log": "C:\\Users\\Facel\\SnobblemonRaids\\build\\latest-mods-2026-11-26\\client\\console-polish-1796348159454776700.log",
+    "server_unchanged": true
+  },
+  "core_server_sha256": "aae6ef9398ea83a30120d331583df43d0c6f78855dfdebcbd80889d001308c8b",
+  "proof": "C:\\Users\\Facel\\SnobblemonRaids\\build\\sanctuary-native\\visual-polish-1796348159284790300",
+  "recorded_frames": 290,
+  "near_black_floor_frames": 0,
+  "native_sampled_return_max": 9.13496689631102,
+  "visual_review": [
+    "Native 1280x720 entrance and handoff",
+    "High GUI scale legal 64-character name, awakening XXXVIII",
+    "Movement and third-person handoff",
+    "960x720 resize during fade after rendered-frame wait"
+  ],
+  "remaining": [
+    "Actor silhouette/readability",
+    "Unfiltered native notifications",
+    "Caption wrapping and party-HUD safe area",
+    "Near-plane/swept camera obstruction",
+    "Hard-skip aura filter continuity",
+    "World Boss BattleGUI finale overlap, multiple GPUs/shaders, 30-50-player acceptance"
+  ]
+}

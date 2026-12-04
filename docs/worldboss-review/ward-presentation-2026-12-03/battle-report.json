@@ -1,0 +1,130 @@
+{
+  "result": "PASS",
+  "scope": "real ordinary Cobblemon battle and labelled visual ward rehearsal; not real world-boss ward scoring acceptance",
+  "before": {
+    "dimension": "cobbleraids:world_boss_realm",
+    "x": 1038.5,
+    "y": 129.61999988555908,
+    "z": 1070.5,
+    "yaw": 163.0,
+    "pitch": -8.0,
+    "capturedEpochMillis": 1796313297231,
+    "reloadOverlay": false,
+    "screen": "com.cobblemon.mod.common.client.gui.battle.BattleGUI",
+    "nativeBattle": true,
+    "viewerSpectator": false,
+    "playerX": 1038.5,
+    "playerY": 128.0,
+    "playerZ": 1070.5,
+    "entranceCamera": {
+      "elapsed": -1,
+      "reason": "idle",
+      "subtitlesDrawn": false,
+      "presentationElapsed": -1,
+      "subtitles": false,
+      "overrides": 0,
+      "overriding": false
+    },
+    "wardPresentation": {
+      "quads": 0,
+      "serial": 1,
+      "kind": 0,
+      "elapsed": -1,
+      "rehearsal": true
+    },
+    "entranceScore": {
+      "strength": 0.0,
+      "veilOpacity": 1.0,
+      "mantleOpacity": 1.0,
+      "sealEnergy": 0.0,
+      "roseEnergy": 0.0,
+      "processionHead": 0.0,
+      "riftEnergy": 0.0
+    },
+    "entranceRitualQuads": 0
+  },
+  "during": {
+    "dimension": "cobbleraids:world_boss_realm",
+    "x": 1038.5,
+    "y": 129.61999988555908,
+    "z": 1070.5,
+    "yaw": 163.0,
+    "pitch": -8.0,
+    "capturedEpochMillis": 1796313298733,
+    "reloadOverlay": false,
+    "screen": "com.cobblemon.mod.common.client.gui.battle.BattleGUI",
+    "nativeBattle": true,
+    "viewerSpectator": false,
+    "playerX": 1038.5,
+    "playerY": 128.0,
+    "playerZ": 1070.5,
+    "entranceCamera": {
+      "elapsed": -1,
+      "reason": "idle",
+      "subtitlesDrawn": false,
+      "presentationElapsed": -1,
+      "subtitles": false,
+      "overrides": 0,
+      "overriding": false
+    },
+    "wardPresentation": {
+      "quads": 415,
+      "serial": 2,
+      "kind": 1,
+      "elapsed": 1358,
+      "rehearsal": true
+    },
+    "entranceScore": {
+      "strength": 0.0,
+      "veilOpacity": 1.0,
+      "mantleOpacity": 1.0,
+      "sealEnergy": 0.0,
+      "roseEnergy": 0.0,
+      "processionHead": 0.0,
+      "riftEnergy": 0.0
+    },
+    "entranceRitualQuads": 0
+  },
+  "after": {
+    "dimension": "cobbleraids:world_boss_realm",
+    "x": 1038.5,
+    "y": 129.61999988555908,
+    "z": 1070.5,
+    "yaw": 163.0,
+    "pitch": -8.0,
+    "capturedEpochMillis": 1796313301731,
+    "reloadOverlay": false,
+    "screen": "com.cobblemon.mod.common.client.gui.battle.BattleGUI",
+    "nativeBattle": true,
+    "viewerSpectator": false,
+    "playerX": 1038.5,
+    "playerY": 128.0,
+    "playerZ": 1070.5,
+    "entranceCamera": {
+      "elapsed": -1,
+      "reason": "idle",
+      "subtitlesDrawn": false,
+      "presentationElapsed": -1,
+      "subtitles": false,
+      "overrides": 0,
+      "overriding": false
+    },
+    "wardPresentation": {
+      "quads": 0,
+      "serial": 2,
+      "kind": 1,
+      "elapsed": -1,
+      "rehearsal": true
+    },
+    "entranceScore": {
+      "strength": 0.0,
+      "veilOpacity": 1.0,
+      "mantleOpacity": 1.0,
+      "sealEnergy": 0.0,
+      "roseEnergy": 0.0,
+      "processionHead": 0.0,
+      "riftEnergy": 0.0
+    },
+    "entranceRitualQuads": 0
+  }
+}

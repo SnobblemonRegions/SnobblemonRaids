@@ -1,0 +1,13 @@
+{
+  "type": "cobbleraids:world_boss_void",
+  "generator": {
+    "type": "minecraft:flat",
+    "settings": {
+      "biome": "cobbleraids:world_boss_void",
+      "lakes": false,
+      "features": false,
+      "layers": [],
+      "structure_overrides": []
+    }
+  }
+}

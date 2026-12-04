@@ -1,0 +1,90 @@
+{"command": "cr worldboss status", "response": "Enabled: true; live launches require an activated daily season.World Boss control save: noneWorld Boss arena recovery: readyNo active season.No staged season.Daily launches: false (12:00 and 20:00 America/New_York)Archived/active seasons: 0, occurrence receipts: 0No World Boss is active."}
+{"command": "list", "response": "There are 0 of a max of 80 players online: "}
+{"command": "cr worldboss preflight", "response": "World Boss enabled: trueArena safety: scoped native protection and reserved duel lanes; direct mod/command world writes and native party placement require separate verification.Recovery: 8e78e9b3-7548-43e7-8de8-f69d7466fefc, journal sequence 1, retained payout promises 0World Boss simulator: ready (private world-boss simulator)World Boss simulator tickets: pending=0, open=0, closing=0, closed=0, input=0, output=0, terminated=falseWorld Boss login continuations: pending=0, queued=0, applied=0, rejected=0, discarded=0; directories prepared=0; startup codecs=true, templates=16, dexFunctions=true, pathNodes=true, navigationContext=true, commandPacket=true, restingControl=true, entityMap=true, playerFunctionHolders=true, loginTypes=true, profileCachePrimingCalls=2, partyFunctions=true, worldFunctions=true; managed async consoles=1, rolling logs=1; command node maps=0, packet node maps=1; protocol setup: queued=0, prepared=0, consumed=0, failed=0, fallbacks=0; profile cache IO: prepared=0, opened=0, used=0, released=0, pending=0, fallbacks=2, errors=0, pinned=true; POI read ahead: queued=0, cached=0, outstanding=0, reads=0, published=0, hits=0, pendingFallbacks=0, readFailures=0, invalidations=3968, writeInvalidations=36, skipped=0, failed=falseWorld Boss player autosaves: idleWorld Boss world NBT autosaves: idleWorld Boss advancement autosaves: pending=0, scheduled=0, processed=0, superseded=0, failed=false; advancement IO: pending=0, bytes=0, submitted=0, completed=0, failed=falseWorld Boss card stat diagnostics routed to DEBUG: 0World Boss Cards INFO output: idleWorld Boss control save: noneWorld Boss arena recovery: readyRecorded voice assets: 0/9; missing recordings use scene text and vanilla cues. Voice quality signoff remains separate.cobbleraids:giratina rules_fingerprint: f210d521b5973af4a8d2a3c3449227ac27a5b7999bf024834b57223a39a2d91aLive start blocked: measured calibration is missing or its rules fingerprint changed; use /cr worldboss preflightArena basic geometry/arrival checks: readyNo active season.No staged season.Daily launches: false (12:00 and 20:00 America/New_York)Archived/active seasons: 0, occurrence receipts: 0Full release verification remains incomplete."}
+{"command": "wbperf start attendance10", "response": "WBPERF recording attendance10"}
+{"command": "wbperf mark initialization", "response": "WBPERF phase initialization"}
+{"command": "givepokemonother CBa49edc0 raichu level=40 moves=thunderbolt,discharge,thunder,nuzzle", "response": "Gave Raichu to CBa49edc0."}
+{"command": "givepokemonother CBa49edc0 lapras level=40 moves=icebeam,aurorabeam,waterpulse,dragonpulse", "response": "Gave Lapras to CBa49edc0."}
+{"command": "givepokemonother CBa49edc0 arcanine level=40 moves=flamethrower,crunch,firefang,flareblitz", "response": "Gave Arcanine to CBa49edc0."}
+{"command": "givepokemonother CBa49edc0 vaporeon level=40 moves=waterpulse,icebeam,surf,hydropump", "response": "Gave Vaporeon to CBa49edc0."}
+{"command": "givepokemonother CBa49edc0 umbreon level=40 moves=snarl,darkpulse,shadowball,psychic", "response": "Gave Umbreon to CBa49edc0."}
+{"command": "givepokemonother CBa49edc0 altaria level=40 moves=dragonpulse,dragonbreath,moonblast,flamethrower", "response": "Gave Altaria to CBa49edc0."}
+{"command": "execute in cobbleraids:world_boss_realm run tp CBa49edc0 1072.5 128 1024.5 90.0 0", "response": "Teleported CBa49edc0 to 1072.500000, 128.000000, 1024.500000"}
+{"command": "givepokemonother CBa49edc1 lapras level=40 moves=icebeam,aurorabeam,waterpulse,dragonpulse", "response": "Gave Lapras to CBa49edc1."}
+{"command": "givepokemonother CBa49edc1 arcanine level=40 moves=flamethrower,crunch,firefang,flareblitz", "response": "Gave Arcanine to CBa49edc1."}
+{"command": "givepokemonother CBa49edc1 vaporeon level=40 moves=waterpulse,icebeam,surf,hydropump", "response": "Gave Vaporeon to CBa49edc1."}
+{"command": "givepokemonother CBa49edc1 umbreon level=40 moves=snarl,darkpulse,shadowball,psychic", "response": "Gave Umbreon to CBa49edc1."}
+{"command": "givepokemonother CBa49edc1 altaria level=40 moves=dragonpulse,dragonbreath,moonblast,flamethrower", "response": "Gave Altaria to CBa49edc1."}
+{"command": "givepokemonother CBa49edc1 raichu level=40 moves=thunderbolt,discharge,thunder,nuzzle", "response": "Gave Raichu to CBa49edc1."}
+{"command": "execute in cobbleraids:world_boss_realm run tp CBa49edc1 1063.5 128 1052.5 125.676408221862 0", "response": "Teleported CBa49edc1 to 1063.500000, 128.000000, 1052.500000"}
+{"command": "givepokemonother CBa49edc2 gardevoir level=70 moves=moonblast,psychic,shadowball,drainingkiss", "response": "Gave Gardevoir to CBa49edc2."}
+{"command": "givepokemonother CBa49edc2 flygon level=70 moves=dragonclaw,dragonbreath,crunch,earthquake", "response": "Gave Flygon to CBa49edc2."}
+{"command": "givepokemonother CBa49edc2 corviknight level=70 moves=bravebird,drillpeck,steelwing,powertrip", "response": "Gave Corviknight to CBa49edc2."}
+{"command": "givepokemonother CBa49edc2 lapras level=70 moves=icebeam,surf,dragonpulse,waterpulse", "response": "Gave Lapras to CBa49edc2."}
+{"command": "givepokemonother CBa49edc2 absol level=70 moves=nightslash,crunch,playrough,psychocut", "response": "Gave Absol to CBa49edc2."}
+{"command": "givepokemonother CBa49edc2 vaporeon level=70 moves=icebeam,surf,shadowball,waterpulse", "response": "Gave Vaporeon to CBa49edc2."}
+{"command": "execute in cobbleraids:world_boss_realm run tp CBa49edc2 1039.5 128 1070.5 161.93952806380082 0", "response": "Teleported CBa49edc2 to 1039.500000, 128.000000, 1070.500000"}
+{"command": "givepokemonother CBa49edc3 corviknight level=70 moves=bravebird,drillpeck,steelwing,powertrip", "response": "Gave Corviknight to CBa49edc3."}
+{"command": "givepokemonother CBa49edc3 lapras level=70 moves=icebeam,surf,dragonpulse,waterpulse", "response": "Gave Lapras to CBa49edc3."}
+{"command": "givepokemonother CBa49edc3 absol level=70 moves=nightslash,crunch,playrough,psychocut", "response": "Gave Absol to CBa49edc3."}
+{"command": "givepokemonother CBa49edc3 vaporeon level=70 moves=icebeam,surf,shadowball,waterpulse", "response": "Gave Vaporeon to CBa49edc3."}
+{"command": "givepokemonother CBa49edc3 gardevoir level=70 moves=moonblast,psychic,shadowball,drainingkiss", "response": "Gave Gardevoir to CBa49edc3."}
+{"command": "givepokemonother CBa49edc3 flygon level=70 moves=dragonclaw,dragonbreath,crunch,earthquake", "response": "Gave Flygon to CBa49edc3."}
+{"command": "execute in cobbleraids:world_boss_realm run tp CBa49edc3 1009.5 128 1070.5 -161.93952806380082 0", "response": "Teleported CBa49edc3 to 1009.500000, 128.000000, 1070.500000"}
+{"command": "givepokemonother CBa49edc4 blissey level=100 moves=icebeam,shadowball,dazzlinggleam,flamethrower", "response": "Gave Blissey to CBa49edc4."}
+{"command": "givepokemonother CBa49edc4 glaceon level=100 moves=icebeam,blizzard,shadowball,icywind", "response": "Gave Glaceon to CBa49edc4."}
+{"command": "givepokemonother CBa49edc4 garchomp level=100 moves=dragonclaw,dragonrush,crunch,earthquake", "response": "Gave Garchomp to CBa49edc4."}
+{"command": "givepokemonother CBa49edc4 weavile level=100 moves=iciclecrash,iceshard,nightslash,throatchop", "response": "Gave Weavile to CBa49edc4."}
+{"command": "givepokemonother CBa49edc4 tyranitar level=100 moves=crunch,stoneedge,icefang,earthquake", "response": "Gave Tyranitar to CBa49edc4."}
+{"command": "givepokemonother CBa49edc4 sylveon level=100 moves=moonblast,drainingkiss,shadowball,psychic", "response": "Gave Sylveon to CBa49edc4."}
+{"command": "execute in cobbleraids:world_boss_realm run tp CBa49edc4 985.5 128 1052.5 -125.676408221862 0", "response": "Teleported CBa49edc4 to 985.500000, 128.000000, 1052.500000"}
+{"command": "givepokemonother CBa49edc5 raichu level=40 moves=thunderbolt,discharge,thunder,nuzzle", "response": "Gave Raichu to CBa49edc5."}
+{"command": "givepokemonother CBa49edc5 lapras level=40 moves=icebeam,aurorabeam,waterpulse,dragonpulse", "response": "Gave Lapras to CBa49edc5."}
+{"command": "givepokemonother CBa49edc5 arcanine level=40 moves=flamethrower,crunch,firefang,flareblitz", "response": "Gave Arcanine to CBa49edc5."}
+{"command": "givepokemonother CBa49edc5 vaporeon level=40 moves=waterpulse,icebeam,surf,hydropump", "response": "Gave Vaporeon to CBa49edc5."}
+{"command": "givepokemonother CBa49edc5 umbreon level=40 moves=snarl,darkpulse,shadowball,psychic", "response": "Gave Umbreon to CBa49edc5."}
+{"command": "givepokemonother CBa49edc5 altaria level=40 moves=dragonpulse,dragonbreath,moonblast,flamethrower", "response": "Gave Altaria to CBa49edc5."}
+{"command": "execute in cobbleraids:world_boss_realm run tp CBa49edc5 976.5 128 1024.5 -90.0 0", "response": "Teleported CBa49edc5 to 976.500000, 128.000000, 1024.500000"}
+{"command": "givepokemonother CBa49edc6 lapras level=40 moves=icebeam,aurorabeam,waterpulse,dragonpulse", "response": "Gave Lapras to CBa49edc6."}
+{"command": "givepokemonother CBa49edc6 arcanine level=40 moves=flamethrower,crunch,firefang,flareblitz", "response": "Gave Arcanine to CBa49edc6."}
+{"command": "givepokemonother CBa49edc6 vaporeon level=40 moves=waterpulse,icebeam,surf,hydropump", "response": "Gave Vaporeon to CBa49edc6."}
+{"command": "givepokemonother CBa49edc6 umbreon level=40 moves=snarl,darkpulse,shadowball,psychic", "response": "Gave Umbreon to CBa49edc6."}
+{"command": "givepokemonother CBa49edc6 altaria level=40 moves=dragonpulse,dragonbreath,moonblast,flamethrower", "response": "Gave Altaria to CBa49edc6."}
+{"command": "givepokemonother CBa49edc6 raichu level=40 moves=thunderbolt,discharge,thunder,nuzzle", "response": "Gave Raichu to CBa49edc6."}
+{"command": "execute in cobbleraids:world_boss_realm run tp CBa49edc6 985.5 128 996.5 -54.32359177813802 0", "response": "Teleported CBa49edc6 to 985.500000, 128.000000, 996.500000"}
+{"command": "givepokemonother CBa49edc7 gardevoir level=70 moves=moonblast,psychic,shadowball,drainingkiss", "response": "Gave Gardevoir to CBa49edc7."}
+{"command": "givepokemonother CBa49edc7 flygon level=70 moves=dragonclaw,dragonbreath,crunch,earthquake", "response": "Gave Flygon to CBa49edc7."}
+{"command": "givepokemonother CBa49edc7 corviknight level=70 moves=bravebird,drillpeck,steelwing,powertrip", "response": "Gave Corviknight to CBa49edc7."}
+{"command": "givepokemonother CBa49edc7 lapras level=70 moves=icebeam,surf,dragonpulse,waterpulse", "response": "Gave Lapras to CBa49edc7."}
+{"command": "givepokemonother CBa49edc7 absol level=70 moves=nightslash,crunch,playrough,psychocut", "response": "Gave Absol to CBa49edc7."}
+{"command": "givepokemonother CBa49edc7 vaporeon level=70 moves=icebeam,surf,shadowball,waterpulse", "response": "Gave Vaporeon to CBa49edc7."}
+{"command": "execute in cobbleraids:world_boss_realm run tp CBa49edc7 1009.5 128 978.5 -18.060471936199185 0", "response": "Teleported CBa49edc7 to 1009.500000, 128.000000, 978.500000"}
+{"command": "givepokemonother CBa49edc8 corviknight level=70 moves=bravebird,drillpeck,steelwing,powertrip", "response": "Gave Corviknight to CBa49edc8."}
+{"command": "givepokemonother CBa49edc8 lapras level=70 moves=icebeam,surf,dragonpulse,waterpulse", "response": "Gave Lapras to CBa49edc8."}
+{"command": "givepokemonother CBa49edc8 absol level=70 moves=nightslash,crunch,playrough,psychocut", "response": "Gave Absol to CBa49edc8."}
+{"command": "givepokemonother CBa49edc8 vaporeon level=70 moves=icebeam,surf,shadowball,waterpulse", "response": "Gave Vaporeon to CBa49edc8."}
+{"command": "givepokemonother CBa49edc8 gardevoir level=70 moves=moonblast,psychic,shadowball,drainingkiss", "response": "Gave Gardevoir to CBa49edc8."}
+{"command": "givepokemonother CBa49edc8 flygon level=70 moves=dragonclaw,dragonbreath,crunch,earthquake", "response": "Gave Flygon to CBa49edc8."}
+{"command": "execute in cobbleraids:world_boss_realm run tp CBa49edc8 1039.5 128 978.5 18.060471936199185 0", "response": "Teleported CBa49edc8 to 1039.500000, 128.000000, 978.500000"}
+{"command": "givepokemonother CBa49edc9 blissey level=100 moves=icebeam,shadowball,dazzlinggleam,flamethrower", "response": "Gave Blissey to CBa49edc9."}
+{"command": "givepokemonother CBa49edc9 glaceon level=100 moves=icebeam,blizzard,shadowball,icywind", "response": "Gave Glaceon to CBa49edc9."}
+{"command": "givepokemonother CBa49edc9 garchomp level=100 moves=dragonclaw,dragonrush,crunch,earthquake", "response": "Gave Garchomp to CBa49edc9."}
+{"command": "givepokemonother CBa49edc9 weavile level=100 moves=iciclecrash,iceshard,nightslash,throatchop", "response": "Gave Weavile to CBa49edc9."}
+{"command": "givepokemonother CBa49edc9 tyranitar level=100 moves=crunch,stoneedge,icefang,earthquake", "response": "Gave Tyranitar to CBa49edc9."}
+{"command": "givepokemonother CBa49edc9 sylveon level=100 moves=moonblast,drainingkiss,shadowball,psychic", "response": "Gave Sylveon to CBa49edc9."}
+{"command": "execute in cobbleraids:world_boss_realm run tp CBa49edc9 1063.5 128 996.5 54.32359177813802 0", "response": "Teleported CBa49edc9 to 1063.500000, 128.000000, 996.500000"}
+{"command": "wbperf tick-id", "response": "WBPERF tick-id=394"}
+{"command": "wbperf tick-id", "response": "WBPERF tick-id=394"}
+{"command": "wbperf tick-id", "response": "WBPERF tick-id=398"}
+{"command": "wbperf mark admission", "response": "WBPERF phase admission"}
+{"command": "cr worldboss test start", "response": "World Boss TEST preparation queued. Status confirms durable start. No live rewards or outcome callbacks will be issued."}
+{"command": "wbperf mark combat", "response": "WBPERF phase combat"}
+{"command": "wbperf mark hold", "response": "WBPERF phase hold"}
+{"command": "cr worldboss control hold", "response": "World Boss combat is suspended. Hold save queued; status confirms durable acknowledgement."}
+{"command": "cr worldboss status", "response": "Enabled: true; live launches require an activated daily season.World Boss control save: pending staff holdWorld Boss arena recovery: readyNo active season.No staged season.Daily launches: false (12:00 and 20:00 America/New_York)Archived/active seasons: 0, occurrence receipts: 0Boss cobbleraids:giratina (8cb0d66b-5d70-4d6c-b697-d77cfc7c06d8)TEST encounter: live rewards and world-boss outcome listeners are disabled.Pool 71475 / 80000 (89% left)Opening roster locked: 10, fixed HP: 80000, calibration: TEST_ONLY_UNCALIBRATEDAt about X 1025, Z 1025 in cobbleraids:world_boss_realm, 13 active min remainingTiming: HELD, reason: STAFF, recovery count: 0/2, conservative offline ms: 0Players who hit it: 10, duelling now: 0, chained: 0Participant slots: 0/50, ready queue: 0, paused: 0"}
+{"command": "cr worldboss status", "response": "Enabled: true; live launches require an activated daily season.World Boss control save: pending staff holdWorld Boss arena recovery: readyNo active season.No staged season.Daily launches: false (12:00 and 20:00 America/New_York)Archived/active seasons: 0, occurrence receipts: 0Boss cobbleraids:giratina (8cb0d66b-5d70-4d6c-b697-d77cfc7c06d8)TEST encounter: live rewards and world-boss outcome listeners are disabled.Pool 71475 / 80000 (89% left)Opening roster locked: 10, fixed HP: 80000, calibration: TEST_ONLY_UNCALIBRATEDAt about X 1025, Z 1025 in cobbleraids:world_boss_realm, 13 active min remainingTiming: HELD, reason: STAFF, recovery count: 0/2, conservative offline ms: 0Players who hit it: 10, duelling now: 0, chained: 0Participant slots: 0/50, ready queue: 0, paused: 0"}
+{"command": "wbperf mark regroup", "response": "WBPERF phase regroup"}
+{"command": "cr worldboss control recover", "response": "World Boss recovery queued. Regroup begins after durable acknowledgement; HP and remaining combat time are preserved."}
+{"command": "cr worldboss status", "response": "Enabled: true; live launches require an activated daily season.World Boss control save: pending recoveryWorld Boss arena recovery: readyNo active season.No staged season.Daily launches: false (12:00 and 20:00 America/New_York)Archived/active seasons: 0, occurrence receipts: 0Boss cobbleraids:giratina (8cb0d66b-5d70-4d6c-b697-d77cfc7c06d8)TEST encounter: live rewards and world-boss outcome listeners are disabled.Pool 71475 / 80000 (89% left)Opening roster locked: 10, fixed HP: 80000, calibration: TEST_ONLY_UNCALIBRATEDAt about X 1025, Z 1025 in cobbleraids:world_boss_realm, 13 active min remainingTiming: REGROUP, reason: NONE, recovery count: 0/2, conservative offline ms: 0Players who hit it: 10, duelling now: 0, chained: 0Participant slots: 0/50, ready queue: 10, paused: 0"}
+{"command": "cr worldboss stop", "response": "World Boss stopped."}
+{"command": "wbperf stop", "response": "WBPERF {\"count\":3703,\"dropped\":0,\"p50Ms\":3.0469,\"p95Ms\":6.1334,\"p99Ms\":13.7439,\"maxMs\":209.019,\"over250ms\":0,\"minPlayers\":0,\"maxPlayers\":10,\"maxIntervalMs\":225.9826} file=wbperf-attendance10-7cc42148-8c2d-48d8-986e-a412e5a2820e.json"}

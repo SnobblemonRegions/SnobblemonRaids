@@ -1,0 +1,24 @@
+{
+  "blocked_landing_holds_without_nogravity": [
+    1108.5,
+    113.0,
+    1024.5
+  ],
+  "landing_repair_recovers": [
+    1024.5,
+    128.0,
+    1116.5
+  ],
+  "active_test_fall_preserves_original_return": {
+    "home": [
+      1024.5,
+      128.0,
+      1116.5
+    ],
+    "returned": [
+      1024.5,
+      128.0,
+      1116.5
+    ]
+  }
+}

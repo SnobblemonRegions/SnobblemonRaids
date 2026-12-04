@@ -152,7 +152,7 @@ public record WorldBossCampaign(Map<String, Season> seasons, Season staged, Stri
         return new WorldBossCampaign(seasons, staged, active, enabled, enabledAt, wall, events);
     }
     private static boolean safeText(String value, int max) { return value != null && value.length() <= max && value.chars().noneMatch(Character::isISOControl) && value.indexOf('\u00a7') < 0; }
-    private static String numeral(long value) {
+    static String numeral(long value) {
         if (value > 3999) return Long.toString(value);
         int[] numbers = {1000,900,500,400,100,90,50,40,10,9,5,4,1};
         String[] letters = {"M","CM","D","CD","C","XC","L","XL","X","IX","V","IV","I"};

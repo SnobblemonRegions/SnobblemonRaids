@@ -1,0 +1,12 @@
+{
+  "version": "v08",
+  "baseline": "balustrades-v07",
+  "commands": 2954,
+  "changed_blocks": 16360,
+  "schematic_sha256": "992b9aab1309bc58c154b7a865f158892be6e2e7e64570c252541314045ad4a9",
+  "exact_delta_reconstruction": true,
+  "removed_cloisters": [
+    -100
+  ],
+  "production_deployed": false
+}

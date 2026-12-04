@@ -1,0 +1,768 @@
+{
+  "result": "PASS",
+  "scope": "one graphical client; labelled named awakening rehearsals, not a live season or real seasonal victory",
+  "cases": {
+    "third_entrance": [
+      {
+        "dimension": "cobbleraids:world_boss_realm",
+        "x": 1024.6815401420286,
+        "y": 131.1676295793729,
+        "z": 1090.2166009325347,
+        "yaw": -180.15826,
+        "pitch": -7.796504,
+        "capturedEpochMillis": 1796333991102,
+        "reloadOverlay": false,
+        "screen": "",
+        "nativeBattle": false,
+        "viewerSpectator": false,
+        "playerX": 1024.5,
+        "playerY": 128.0,
+        "playerZ": 1092.5,
+        "entranceCamera": {
+          "subtitlesDrawn": true,
+          "overrides": 237,
+          "overriding": true,
+          "line": "Twice you have sealed this gate.",
+          "presentationElapsed": 1846,
+          "name": "Vaelrath III",
+          "elapsed": 1846,
+          "subtitles": true,
+          "reason": "playing"
+        },
+        "wardPresentation": {
+          "quads": 0,
+          "rehearsal": false,
+          "elapsed": -1,
+          "kind": -1,
+          "serial": 0
+        },
+        "wardAftermath": {
+          "opacity": 1.0,
+          "second": 0,
+          "first": 0,
+          "held": false,
+          "quads": 0
+        },
+        "finale": {
+          "rehearsal": false,
+          "elapsed": -1,
+          "kind": -1,
+          "caption": false,
+          "quads": 0,
+          "title": "",
+          "detail": 0,
+          "line": "",
+          "event": "",
+          "cue": ""
+        },
+        "entranceScore": {
+          "strength": 1.0,
+          "veilOpacity": 0.21999999999999997,
+          "mantleOpacity": 0.18000000000000005,
+          "sealEnergy": 1.0,
+          "roseEnergy": 0.0,
+          "processionHead": 39.36695357844641,
+          "riftEnergy": 0.0
+        },
+        "entranceRitualQuads": 292
+      },
+      {
+        "dimension": "cobbleraids:world_boss_realm",
+        "x": 1034.7621364327124,
+        "y": 135.8143053141649,
+        "z": 1080.4405495735052,
+        "yaw": -190.39517,
+        "pitch": -8.127206,
+        "capturedEpochMillis": 1796333995604,
+        "reloadOverlay": false,
+        "screen": "",
+        "nativeBattle": false,
+        "viewerSpectator": false,
+        "playerX": 1024.5,
+        "playerY": 128.0,
+        "playerZ": 1092.5,
+        "entranceCamera": {
+          "subtitlesDrawn": true,
+          "overrides": 819,
+          "overriding": true,
+          "line": "Twice you have mistaken survival for victory.",
+          "presentationElapsed": 6349,
+          "name": "Vaelrath III",
+          "elapsed": 6349,
+          "subtitles": true,
+          "reason": "playing"
+        },
+        "wardPresentation": {
+          "quads": 0,
+          "rehearsal": false,
+          "elapsed": -1,
+          "kind": -1,
+          "serial": 0
+        },
+        "wardAftermath": {
+          "opacity": 1.0,
+          "second": 0,
+          "first": 0,
+          "held": false,
+          "quads": 0
+        },
+        "finale": {
+          "rehearsal": false,
+          "elapsed": -1,
+          "kind": -1,
+          "caption": false,
+          "quads": 0,
+          "title": "",
+          "detail": 0,
+          "line": "",
+          "event": "",
+          "cue": ""
+        },
+        "entranceScore": {
+          "strength": 1.0,
+          "veilOpacity": 0.21999999999999997,
+          "mantleOpacity": 0.18000000000000005,
+          "sealEnergy": 1.0,
+          "roseEnergy": 1.0,
+          "processionHead": 0.0,
+          "riftEnergy": 0.8527439497770267
+        },
+        "entranceRitualQuads": 575
+      },
+      {
+        "dimension": "cobbleraids:world_boss_realm",
+        "x": 1053.3369418538882,
+        "y": 142.52054194587961,
+        "z": 1060.4869109235353,
+        "yaw": -218.70581,
+        "pitch": -6.5616198,
+        "capturedEpochMillis": 1796334000600,
+        "reloadOverlay": false,
+        "screen": "",
+        "nativeBattle": false,
+        "viewerSpectator": false,
+        "playerX": 1024.5,
+        "playerY": 128.0,
+        "playerZ": 1092.5,
+        "entranceCamera": {
+          "subtitlesDrawn": true,
+          "overrides": 1464,
+          "overriding": true,
+          "line": "Show me what your sanctuary is worth.",
+          "presentationElapsed": 11346,
+          "name": "Vaelrath III",
+          "elapsed": 11346,
+          "subtitles": true,
+          "reason": "playing"
+        },
+        "wardPresentation": {
+          "quads": 0,
+          "rehearsal": false,
+          "elapsed": -1,
+          "kind": -1,
+          "serial": 0
+        },
+        "wardAftermath": {
+          "opacity": 1.0,
+          "second": 0,
+          "first": 0,
+          "held": false,
+          "quads": 0
+        },
+        "finale": {
+          "rehearsal": false,
+          "elapsed": -1,
+          "kind": -1,
+          "caption": false,
+          "quads": 0,
+          "title": "",
+          "detail": 0,
+          "line": "",
+          "event": "",
+          "cue": ""
+        },
+        "entranceScore": {
+          "strength": 1.0,
+          "veilOpacity": 1.0,
+          "mantleOpacity": 1.0,
+          "sealEnergy": 0.03368906643851344,
+          "roseEnergy": 1.0,
+          "processionHead": 0.0,
+          "riftEnergy": 0.7825606738685762
+        },
+        "entranceRitualQuads": 514
+      },
+      {
+        "dimension": "cobbleraids:world_boss_realm",
+        "x": 1024.5,
+        "y": 129.61999988555908,
+        "z": 1092.5,
+        "yaw": -180.0,
+        "pitch": -8.0,
+        "capturedEpochMillis": 1796334004600,
+        "reloadOverlay": false,
+        "screen": "",
+        "nativeBattle": false,
+        "viewerSpectator": false,
+        "playerX": 1024.5,
+        "playerY": 128.0,
+        "playerZ": 1092.5,
+        "entranceCamera": {
+          "subtitlesDrawn": false,
+          "overrides": 1806,
+          "overriding": false,
+          "line": "Show me what your sanctuary is worth.",
+          "presentationElapsed": -1,
+          "name": "Vaelrath III",
+          "elapsed": -1,
+          "subtitles": true,
+          "reason": "server-stop"
+        },
+        "wardPresentation": {
+          "quads": 0,
+          "rehearsal": false,
+          "elapsed": -1,
+          "kind": -1,
+          "serial": 0
+        },
+        "wardAftermath": {
+          "opacity": 1.0,
+          "second": 0,
+          "first": 0,
+          "held": false,
+          "quads": 0
+        },
+        "finale": {
+          "rehearsal": false,
+          "elapsed": -1,
+          "kind": -1,
+          "caption": false,
+          "quads": 0,
+          "title": "",
+          "detail": 0,
+          "line": "",
+          "event": "",
+          "cue": ""
+        },
+        "entranceScore": {
+          "strength": 0.0,
+          "veilOpacity": 1.0,
+          "mantleOpacity": 1.0,
+          "sealEnergy": 0.0,
+          "roseEnergy": 0.0,
+          "processionHead": 0.0,
+          "riftEnergy": 0.0
+        },
+        "entranceRitualQuads": 0
+      }
+    ],
+    "victory_1": {
+      "early": {
+        "dimension": "cobbleraids:world_boss_realm",
+        "x": 1038.5,
+        "y": 129.61999988555908,
+        "z": 1070.5,
+        "yaw": 163.0,
+        "pitch": -8.0,
+        "capturedEpochMillis": 1796334006605,
+        "reloadOverlay": false,
+        "screen": "",
+        "nativeBattle": false,
+        "viewerSpectator": false,
+        "playerX": 1038.5,
+        "playerY": 128.0,
+        "playerZ": 1070.5,
+        "entranceCamera": {
+          "subtitlesDrawn": false,
+          "overrides": 1806,
+          "overriding": false,
+          "line": "Show me what your sanctuary is worth.",
+          "presentationElapsed": -1,
+          "name": "Vaelrath III",
+          "elapsed": -1,
+          "subtitles": true,
+          "reason": "server-stop"
+        },
+        "wardPresentation": {
+          "quads": 0,
+          "rehearsal": false,
+          "elapsed": -1,
+          "kind": -1,
+          "serial": 0
+        },
+        "wardAftermath": {
+          "opacity": 0.0,
+          "second": 0,
+          "first": 0,
+          "held": false,
+          "quads": 0
+        },
+        "finale": {
+          "rehearsal": true,
+          "elapsed": 1537,
+          "kind": 0,
+          "caption": true,
+          "quads": 312,
+          "title": "REHEARSAL  /  Vaelrath I  /  CONTAINMENT RESTORED",
+          "detail": 2,
+          "line": "Remember this victory, little trainers.",
+          "event": "f336a814-8175-4a97-85e3-5873c8648766",
+          "cue": "8b0c6a31-8e1a-48d5-afe2-8bc030d75fb7"
+        },
+        "entranceScore": {
+          "strength": 0.0,
+          "veilOpacity": 1.0,
+          "mantleOpacity": 1.0,
+          "sealEnergy": 0.0,
+          "roseEnergy": 0.0,
+          "processionHead": 0.0,
+          "riftEnergy": 0.0
+        },
+        "entranceRitualQuads": 0
+      },
+      "vow": {
+        "dimension": "cobbleraids:world_boss_realm",
+        "x": 1038.5,
+        "y": 129.61999988555908,
+        "z": 1070.5,
+        "yaw": 163.0,
+        "pitch": -8.0,
+        "capturedEpochMillis": 1796334013604,
+        "reloadOverlay": false,
+        "screen": "",
+        "nativeBattle": false,
+        "viewerSpectator": false,
+        "playerX": 1038.5,
+        "playerY": 128.0,
+        "playerZ": 1070.5,
+        "entranceCamera": {
+          "subtitlesDrawn": false,
+          "overrides": 1806,
+          "overriding": false,
+          "line": "Show me what your sanctuary is worth.",
+          "presentationElapsed": -1,
+          "name": "Vaelrath III",
+          "elapsed": -1,
+          "subtitles": true,
+          "reason": "server-stop"
+        },
+        "wardPresentation": {
+          "quads": 0,
+          "rehearsal": false,
+          "elapsed": -1,
+          "kind": -1,
+          "serial": 0
+        },
+        "wardAftermath": {
+          "opacity": 0.0,
+          "second": 0,
+          "first": 0,
+          "held": false,
+          "quads": 0
+        },
+        "finale": {
+          "rehearsal": true,
+          "elapsed": 8539,
+          "kind": 0,
+          "caption": true,
+          "quads": 467,
+          "title": "REHEARSAL  /  Vaelrath I  /  CONTAINMENT RESTORED",
+          "detail": 2,
+          "line": "I will return stronger.",
+          "event": "f336a814-8175-4a97-85e3-5873c8648766",
+          "cue": "8b0c6a31-8e1a-48d5-afe2-8bc030d75fb7"
+        },
+        "entranceScore": {
+          "strength": 0.0,
+          "veilOpacity": 1.0,
+          "mantleOpacity": 1.0,
+          "sealEnergy": 0.0,
+          "roseEnergy": 0.0,
+          "processionHead": 0.0,
+          "riftEnergy": 0.0
+        },
+        "entranceRitualQuads": 0
+      },
+      "cleanup": {
+        "dimension": "cobbleraids:world_boss_realm",
+        "x": 1038.5,
+        "y": 129.61999988555908,
+        "z": 1070.5,
+        "yaw": 163.0,
+        "pitch": -8.0,
+        "capturedEpochMillis": 1796334017105,
+        "reloadOverlay": false,
+        "screen": "",
+        "nativeBattle": false,
+        "viewerSpectator": false,
+        "playerX": 1038.5,
+        "playerY": 128.0,
+        "playerZ": 1070.5,
+        "entranceCamera": {
+          "subtitlesDrawn": false,
+          "overrides": 1806,
+          "overriding": false,
+          "line": "Show me what your sanctuary is worth.",
+          "presentationElapsed": -1,
+          "name": "Vaelrath III",
+          "elapsed": -1,
+          "subtitles": true,
+          "reason": "server-stop"
+        },
+        "wardPresentation": {
+          "quads": 0,
+          "rehearsal": false,
+          "elapsed": -1,
+          "kind": -1,
+          "serial": 0
+        },
+        "wardAftermath": {
+          "opacity": 0.0,
+          "second": 0,
+          "first": 0,
+          "held": false,
+          "quads": 0
+        },
+        "finale": {
+          "rehearsal": true,
+          "elapsed": -1,
+          "kind": 0,
+          "caption": false,
+          "quads": 0,
+          "title": "REHEARSAL  /  Vaelrath I  /  CONTAINMENT RESTORED",
+          "detail": 2,
+          "line": "I will return stronger.",
+          "event": "f336a814-8175-4a97-85e3-5873c8648766",
+          "cue": "8b0c6a31-8e1a-48d5-afe2-8bc030d75fb7"
+        },
+        "entranceScore": {
+          "strength": 0.0,
+          "veilOpacity": 1.0,
+          "mantleOpacity": 1.0,
+          "sealEnergy": 0.0,
+          "roseEnergy": 0.0,
+          "processionHead": 0.0,
+          "riftEnergy": 0.0
+        },
+        "entranceRitualQuads": 0
+      }
+    },
+    "victory_2": {
+      "early": {
+        "dimension": "cobbleraids:world_boss_realm",
+        "x": 1038.5,
+        "y": 129.61999988555908,
+        "z": 1070.5,
+        "yaw": 163.0,
+        "pitch": -8.0,
+        "capturedEpochMillis": 1796334019099,
+        "reloadOverlay": false,
+        "screen": "",
+        "nativeBattle": false,
+        "viewerSpectator": false,
+        "playerX": 1038.5,
+        "playerY": 128.0,
+        "playerZ": 1070.5,
+        "entranceCamera": {
+          "subtitlesDrawn": false,
+          "overrides": 1806,
+          "overriding": false,
+          "line": "Show me what your sanctuary is worth.",
+          "presentationElapsed": -1,
+          "name": "Vaelrath III",
+          "elapsed": -1,
+          "subtitles": true,
+          "reason": "server-stop"
+        },
+        "wardPresentation": {
+          "quads": 0,
+          "rehearsal": false,
+          "elapsed": -1,
+          "kind": -1,
+          "serial": 0
+        },
+        "wardAftermath": {
+          "opacity": 0.0,
+          "second": 0,
+          "first": 0,
+          "held": false,
+          "quads": 0
+        },
+        "finale": {
+          "rehearsal": true,
+          "elapsed": 1828,
+          "kind": 0,
+          "caption": true,
+          "quads": 453,
+          "title": "REHEARSAL  /  Vaelrath II  /  CONTAINMENT RESTORED",
+          "detail": 2,
+          "line": "That bond... I had forgotten its strength.",
+          "event": "f336a814-8175-4a97-85e3-5873c8648766",
+          "cue": "2dd33ca5-fd6c-429f-a8c4-7217dc199737"
+        },
+        "entranceScore": {
+          "strength": 0.0,
+          "veilOpacity": 1.0,
+          "mantleOpacity": 1.0,
+          "sealEnergy": 0.0,
+          "roseEnergy": 0.0,
+          "processionHead": 0.0,
+          "riftEnergy": 0.0
+        },
+        "entranceRitualQuads": 0
+      },
+      "vow": {
+        "dimension": "cobbleraids:world_boss_realm",
+        "x": 1038.5,
+        "y": 129.61999988555908,
+        "z": 1070.5,
+        "yaw": 163.0,
+        "pitch": -8.0,
+        "capturedEpochMillis": 1796334026104,
+        "reloadOverlay": false,
+        "screen": "",
+        "nativeBattle": false,
+        "viewerSpectator": false,
+        "playerX": 1038.5,
+        "playerY": 128.0,
+        "playerZ": 1070.5,
+        "entranceCamera": {
+          "subtitlesDrawn": false,
+          "overrides": 1806,
+          "overriding": false,
+          "line": "Show me what your sanctuary is worth.",
+          "presentationElapsed": -1,
+          "name": "Vaelrath III",
+          "elapsed": -1,
+          "subtitles": true,
+          "reason": "server-stop"
+        },
+        "wardPresentation": {
+          "quads": 0,
+          "rehearsal": false,
+          "elapsed": -1,
+          "kind": -1,
+          "serial": 0
+        },
+        "wardAftermath": {
+          "opacity": 0.0,
+          "second": 0,
+          "first": 0,
+          "held": false,
+          "quads": 0
+        },
+        "finale": {
+          "rehearsal": true,
+          "elapsed": 8832,
+          "kind": 0,
+          "caption": true,
+          "quads": 443,
+          "title": "REHEARSAL  /  Vaelrath II  /  CONTAINMENT RESTORED",
+          "detail": 2,
+          "line": "Guard this sanctuary. I will return stronger.",
+          "event": "f336a814-8175-4a97-85e3-5873c8648766",
+          "cue": "2dd33ca5-fd6c-429f-a8c4-7217dc199737"
+        },
+        "entranceScore": {
+          "strength": 0.0,
+          "veilOpacity": 1.0,
+          "mantleOpacity": 1.0,
+          "sealEnergy": 0.0,
+          "roseEnergy": 0.0,
+          "processionHead": 0.0,
+          "riftEnergy": 0.0
+        },
+        "entranceRitualQuads": 0
+      },
+      "cleanup": {
+        "dimension": "cobbleraids:world_boss_realm",
+        "x": 1038.5,
+        "y": 129.61999988555908,
+        "z": 1070.5,
+        "yaw": 163.0,
+        "pitch": -8.0,
+        "capturedEpochMillis": 1796334029105,
+        "reloadOverlay": false,
+        "screen": "",
+        "nativeBattle": false,
+        "viewerSpectator": false,
+        "playerX": 1038.5,
+        "playerY": 128.0,
+        "playerZ": 1070.5,
+        "entranceCamera": {
+          "subtitlesDrawn": false,
+          "overrides": 1806,
+          "overriding": false,
+          "line": "Show me what your sanctuary is worth.",
+          "presentationElapsed": -1,
+          "name": "Vaelrath III",
+          "elapsed": -1,
+          "subtitles": true,
+          "reason": "server-stop"
+        },
+        "wardPresentation": {
+          "quads": 0,
+          "rehearsal": false,
+          "elapsed": -1,
+          "kind": -1,
+          "serial": 0
+        },
+        "wardAftermath": {
+          "opacity": 0.0,
+          "second": 0,
+          "first": 0,
+          "held": false,
+          "quads": 0
+        },
+        "finale": {
+          "rehearsal": true,
+          "elapsed": -1,
+          "kind": 0,
+          "caption": false,
+          "quads": 0,
+          "title": "REHEARSAL  /  Vaelrath II  /  CONTAINMENT RESTORED",
+          "detail": 2,
+          "line": "Guard this sanctuary. I will return stronger.",
+          "event": "f336a814-8175-4a97-85e3-5873c8648766",
+          "cue": "2dd33ca5-fd6c-429f-a8c4-7217dc199737"
+        },
+        "entranceScore": {
+          "strength": 0.0,
+          "veilOpacity": 1.0,
+          "mantleOpacity": 1.0,
+          "sealEnergy": 0.0,
+          "roseEnergy": 0.0,
+          "processionHead": 0.0,
+          "riftEnergy": 0.0
+        },
+        "entranceRitualQuads": 0
+      }
+    },
+    "third_escape": {
+      "dimension": "cobbleraids:world_boss_realm",
+      "x": 1038.5,
+      "y": 129.61999988555908,
+      "z": 1070.5,
+      "yaw": 163.0,
+      "pitch": -8.0,
+      "capturedEpochMillis": 1796334031102,
+      "reloadOverlay": false,
+      "screen": "",
+      "nativeBattle": false,
+      "viewerSpectator": false,
+      "playerX": 1038.5,
+      "playerY": 128.0,
+      "playerZ": 1070.5,
+      "entranceCamera": {
+        "subtitlesDrawn": false,
+        "overrides": 1806,
+        "overriding": false,
+        "line": "Show me what your sanctuary is worth.",
+        "presentationElapsed": -1,
+        "name": "Vaelrath III",
+        "elapsed": -1,
+        "subtitles": true,
+        "reason": "server-stop"
+      },
+      "wardPresentation": {
+        "quads": 0,
+        "rehearsal": false,
+        "elapsed": -1,
+        "kind": -1,
+        "serial": 0
+      },
+      "wardAftermath": {
+        "opacity": 0.0,
+        "second": 0,
+        "first": 0,
+        "held": false,
+        "quads": 0
+      },
+      "finale": {
+        "rehearsal": true,
+        "elapsed": 1827,
+        "kind": 1,
+        "caption": true,
+        "quads": 471,
+        "title": "REHEARSAL  /  Vaelrath III  /  WITHDRAWS",
+        "detail": 2,
+        "line": "Your wards are failing.",
+        "event": "f336a814-8175-4a97-85e3-5873c8648766",
+        "cue": "8718e5cc-0dd1-41a4-9981-70dcdd153cf4"
+      },
+      "entranceScore": {
+        "strength": 0.0,
+        "veilOpacity": 1.0,
+        "mantleOpacity": 1.0,
+        "sealEnergy": 0.0,
+        "roseEnergy": 0.0,
+        "processionHead": 0.0,
+        "riftEnergy": 0.0
+      },
+      "entranceRitualQuads": 0
+    },
+    "long_name": {
+      "dimension": "cobbleraids:world_boss_realm",
+      "x": 1038.5,
+      "y": 129.61999988555908,
+      "z": 1070.5,
+      "yaw": 163.0,
+      "pitch": -8.0,
+      "capturedEpochMillis": 1796334032606,
+      "reloadOverlay": false,
+      "screen": "",
+      "nativeBattle": false,
+      "viewerSpectator": false,
+      "playerX": 1038.5,
+      "playerY": 128.0,
+      "playerZ": 1070.5,
+      "entranceCamera": {
+        "subtitlesDrawn": false,
+        "overrides": 1806,
+        "overriding": false,
+        "line": "Show me what your sanctuary is worth.",
+        "presentationElapsed": -1,
+        "name": "Vaelrath III",
+        "elapsed": -1,
+        "subtitles": true,
+        "reason": "server-stop"
+      },
+      "wardPresentation": {
+        "quads": 0,
+        "rehearsal": false,
+        "elapsed": -1,
+        "kind": -1,
+        "serial": 0
+      },
+      "wardAftermath": {
+        "opacity": 0.0,
+        "second": 0,
+        "first": 0,
+        "held": false,
+        "quads": 0
+      },
+      "finale": {
+        "rehearsal": true,
+        "elapsed": 1324,
+        "kind": 0,
+        "caption": true,
+        "quads": 288,
+        "title": "REHEARSAL  /  WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW 9223372036854775807  /  CONTAINMENT RESTORED",
+        "detail": 2,
+        "line": "That bond... I had forgotten its strength.",
+        "event": "f336a814-8175-4a97-85e3-5873c8648766",
+        "cue": "7a38afa9-c29d-4207-9e09-0b4fe108680d"
+      },
+      "entranceScore": {
+        "strength": 0.0,
+        "veilOpacity": 1.0,
+        "mantleOpacity": 1.0,
+        "sealEnergy": 0.0,
+        "roseEnergy": 0.0,
+        "processionHead": 0.0,
+        "riftEnergy": 0.0
+      },
+      "entranceRitualQuads": 0
+    }
+  }
+}

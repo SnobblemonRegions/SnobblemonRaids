@@ -25,6 +25,9 @@ public final class DistortionVeilPrototype {
     private DistortionVeilPrototype() {}
     public static void register() {
         WorldBossHudBridge.register();
+        WorldBossEntrancePreview.register();
+        WorldBossWardPresentationBridge.register();
+        WorldBossFinalePresentation.register();
         VisualProtocol.once("veil", () -> PayloadTypeRegistry.playS2C().register(VeilPayload.TYPE, VeilPayload.CODEC));
     }
     static boolean enabled(WorldBossState state) {
@@ -74,6 +77,7 @@ public final class DistortionVeilPrototype {
         }
     }
     static void clear(MinecraftServer server) {
+        WorldBossWardPresentationBridge.clear();
         for (var viewer : VIEWERS.values()) {
             if (server.getPlayerList().getPlayer(viewer.player().getUUID()) == viewer.player()) stop(viewer);
         }

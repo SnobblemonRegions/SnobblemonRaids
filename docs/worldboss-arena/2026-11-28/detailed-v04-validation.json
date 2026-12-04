@@ -1,0 +1,14 @@
+{
+  "version": "v04",
+  "baseline": "authored-v03",
+  "changed_blocks": 48334,
+  "commands": 13467,
+  "court_clear_height": 8,
+  "ward_route_clear_height": 8,
+  "observer_stands": 25,
+  "phase_panes": 126,
+  "exact_delta_reconstruction": true,
+  "schematic_sha256": "0b6e13fcfdbb4ac696d60caefc6c9cc5ce455d68e2472879bca060c2f195c735",
+  "production_deployed": false,
+  "capacity_approval": false
+}

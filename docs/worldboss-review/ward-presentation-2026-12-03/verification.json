@@ -1,0 +1,35 @@
+{
+  "result": "PASS",
+  "scope": "TEST-only visual rehearsal plus ordinary native battle; actual multiplayer ward completion and performance remain unapproved",
+  "junit": {
+    "core": {
+      "tests": 1437,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "companion": {
+      "tests": 55,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    }
+  },
+  "artifacts": {
+    "core": {
+      "name": "CobbleRaids-0.8.211-worldboss-playtest.jar",
+      "sha256": "6a4540a4391e8e8d77b835e8dbf8305ba3a1e6387124389a7d2030fdd33d1dae"
+    },
+    "companion": {
+      "name": "CobbleRaids-Radar-Client-0.4.2+1.21.1.jar",
+      "sha256": "4a6a64b1d230a0348644b954e1fcae038b10b191da177ab2cb46f83f53b756af"
+    }
+  },
+  "private_probe_sha256": "351bbf3d6967638555cc25d6993ca6f09015ace273ebd9b8e37ed55d6d3943ca",
+  "native_sources": {
+    "visual": "C:\\Users\\Facel\\SnobblemonRaids\\build\\sanctuary-native\\ward-presentation-1796313230231690300",
+    "battle": "C:\\Users\\Facel\\SnobblemonRaids\\build\\sanctuary-native\\ward-battle-1796313272778426300"
+  },
+  "active_worldboss": false,
+  "daily_launches": false
+}

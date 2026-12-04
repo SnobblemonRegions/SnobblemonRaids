@@ -120,3 +120,20 @@ The first native continuation is recorded in [NATIVE-REVIEW.md](NATIVE-REVIEW.md
 The [varied-party continuation](VARIED-PARTY-REVIEW-2026-11-29.md) records five six-Pokémon rosters, six concurrent native duels, persisted party identity checks and the movement-hint overlap fix found through the actual battle camera.
 
 This package begins the arena design and gives it a buildable spatial foundation. It is not a final artistic acceptance, a fifty-player capacity certificate or a production deployment.
+
+The [November 30 detailed v04 review](DETAILED-REVIEW-2026-11-30.md) records the completed architecture detailing pass, continuous rear arcades/foundations, revised court and arrival paving, native ward-route walks and final schematic. It supersedes the earlier unfinished-detailing notes for that geometry; the release acceptance gates remain explicit in the dated review.
+
+The subsequent [grand v05 review](GRAND-REVIEW-2026-11-30.md) adds the monumental entrance, cathedral/rose window, twin rear spires and layered skyline requested after v04. It records 13 geometry tests, native route/material checks and the architectural views of that revision.
+
+[Guarded v06](GUARDED-REVIEW-2026-11-30.md) introduced the complete playable enclosure. V03-v05 inherited open court edges and a bridge without an end guard. V06 closes the complete playable perimeter and landing, raises observer guards, and records 17 geometry tests plus 16 native sprint/jump edge attempts. The earlier support/clearance and arrival-readiness results did not prove containment.
+
+**The current styled playable review is [balustrades v07](BALUSTRADES-REVIEW-2026-11-30.md).** It retains the guarded envelope, replaces the plain court/landing glass sheets with sculpted masonry and violet insets, frames the observer view, and records 21 geometry tests plus the repeated 16 native edge attempts. The full raised observer floor is explicitly preserved after decoration.
+
+
+The [ceremonial v08 continuation](CEREMONIAL-REVIEW-2026-11-30.md) replaces patchwork paving, clears the cathedral overlap and finishes arcade terminations while retaining the closed guards. The [dedicated realm review](VOID-REALM-2026-11-30.md) records the opt-in void dimension, scoped sky and independent fall recovery. These dated reviews supersede the earlier undecided-dimension proposal for this implementation; production activation remains separate.
+
+
+The [vaulted v09 continuation](VAULTED-REVIEW-2026-11-30.md) develops six rear galleries, cathedral window tracery and eye-level floor inlay detail. The complete arch-depth regression, final native block checks and camera-verified views define its current verification scope.
+
+
+The [processional v10 continuation](PROCESSIONAL-REVIEW-2026-11-30.md) finishes the approach paving, outward light piers and integrated gate-window pediment. It records the 96-block native arrival walk, rerun boundary attempts, final block checks and camera-verified entrance views.
