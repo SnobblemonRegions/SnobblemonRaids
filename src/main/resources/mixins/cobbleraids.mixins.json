@@ -22,7 +22,8 @@
     "battle.RaidActiveBattlePokemonMixin",
     "battle.RaidBattleMessagePnxMixin",
     "battle.RaidPlayerTeleportLockMixin",
-    "battle.RaidPacketTeleportLockMixin"
+    "battle.RaidPacketTeleportLockMixin",
+    "compat.CobblemonCardsBinderGuardMixin"
   ],
   "injectors": {
     "defaultRequire": 1
