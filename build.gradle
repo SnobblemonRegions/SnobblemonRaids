@@ -3,7 +3,7 @@ plugins {
     id 'maven-publish'
 }
 
-version = '0.8.210'
+version = '0.8.211'
 group = 'com.cobbleraids'
 
 base {

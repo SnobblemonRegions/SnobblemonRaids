@@ -1,5 +1,10 @@
 # CobbleRaids changelog
 
+## 0.8.211 (2026-12-04)
+
+### Fixed
+- Raid and tower bosses keep their own species when a player nearby wears a Cobblemon Cards Binder. The Binder could turn a boss into a random Pokémon of its type, such as a Klink on Rootvale floor 1.
+
 ## 0.8.210 (2026-11-29)
 
 ### Fixed
