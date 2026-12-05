@@ -70,6 +70,8 @@ public final class RaidStats {
         RaidStatsStore.book().victory(definition.rarityTier(), victors, damageOf(raid), seconds,
                 !raid.getRenownTitle().isEmpty(), names(server), window());
         RaidStatsStore.touch(server);
+        RaidStatsLog.raidEnded(definition.id(), definition.rarityTier(), true, victors, damageOf(raid), seconds,
+                !raid.getRenownTitle().isEmpty(), "party");
     }
 
     public static void onLoss(MinecraftServer server, RaidSession raid) {
@@ -78,6 +80,9 @@ public final class RaidStats {
         Set<UUID> remaining = new HashSet<>(raid.getActiveParticipants());
         RaidStatsStore.book().loss(remaining, damageOf(raid), names(server), window());
         RaidStatsStore.touch(server);
+        RaidDefinition definition = RaidDefinitionRegistry.get(raid.getDefinitionId());
+        RaidStatsLog.raidEnded(raid.getDefinitionId(), definition == null ? null : definition.rarityTier(), false, remaining,
+                damageOf(raid), raid.getElapsedCombatTicks() / 20, !raid.getRenownTitle().isEmpty(), "party");
     }
 
     /**
@@ -98,6 +103,7 @@ public final class RaidStats {
                 RaidStatsStore.book().loss(new HashSet<>(players), damage, names(server), window());
             }
             RaidStatsStore.touch(server);
+            RaidStatsLog.raidEnded(definitionId, definition == null ? null : definition.rarityTier(), won, players, damage, seconds, renown, "duel");
         } catch (RuntimeException ex) {
             RaidLog.error("Recording a duel raid's stats failed", ex);
         }
@@ -108,6 +114,7 @@ public final class RaidStats {
         if (!counts(raid)) return;
         RaidStatsStore.book().fled(player, names(server), window());
         RaidStatsStore.touch(server);
+        RaidStatsLog.left(player, raid.getDefinitionId(), "left");
     }
 
     public static void onCatch(MinecraftServer server, UUID player) {
@@ -118,6 +125,7 @@ public final class RaidStats {
     public static void onPointsEarned(MinecraftServer server, UUID player, int points) {
         RaidStatsStore.book().points(player, points, names(server), window());
         RaidStatsStore.touch(server);
+        RaidStatsLog.pointsEarned(player, points);
     }
 
     // ---------------------------------------------------------------- helpers

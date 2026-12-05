@@ -85,6 +85,7 @@ public final class CobbleRaids implements ModInitializer {
         RaidBattleEventCoordinator.register();
         // One class owns the registration order, which is load-bearing; see RaidCommands.
         RaidCommands.register();
+        com.cobbleraids.stats.RaidStatsHooks.install();
         WebUi.register();
         RaidBossInteractionListener.register();
         RaidPlaceholders.registerIfPresent();

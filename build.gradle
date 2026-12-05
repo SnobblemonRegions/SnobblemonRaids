@@ -23,6 +23,11 @@ repositories {
         }
         filter { includeGroup 'maven.modrinth' }
     }
+    // Snobble Stats, the developer stats library shared with AscensionLib and CobbleTowers, kept in the repo so CI needs no network for it.
+    exclusiveContent {
+        forRepository { maven { url = file('libs/maven') } }
+        filter { includeGroup 'com.snobble' }
+    }
 }
 
 dependencies {
@@ -41,6 +46,10 @@ dependencies {
     // into this jar (an operator installs nothing extra); a standalone copy of the same or a newer release is used instead if one is present.
     modImplementation 'eu.pb4:polymer-virtual-entity:0.9.19+1.21.1'
     include 'eu.pb4:polymer-virtual-entity:0.9.19+1.21.1'
+    // Snobble Stats (plain Java): the developer stats and event log, nested in the jar. Fabric Loader keeps one copy, the newest,
+    // when AscensionLib and CobbleTowers carry it too, so nothing extra is installed.
+    implementation 'com.snobble:snobble-stats:1.0.0'
+    include 'com.snobble:snobble-stats:1.0.0'
     // Compile-only: the %cobbleraids:points% token is published when this is installed and
     // skipped when it is not, so it must never be pulled in as a hard dependency.
     modCompileOnly 'maven.modrinth:eXts2L7r:U5bhVym2' // Text Placeholder API 2.4.2+1.21
