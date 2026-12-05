@@ -203,6 +203,7 @@ public final class VeilCaptureProbe implements ClientModInitializer {
     capture.addProperty("viewerSpectator",client.player.isSpectator());
     capture.addProperty("playerX",client.player.getX());capture.addProperty("playerY",client.player.getY());capture.addProperty("playerZ",client.player.getZ());
     capture.add("entranceActor",new com.google.gson.Gson().toJsonTree(com.cobbleraids.veilclient.WingAttachments.actorDiagnostics()));
+    capture.add("finaleActor",new com.google.gson.Gson().toJsonTree(com.cobbleraids.veilclient.FinaleActor.diagnostics()));
     capture.add("wingMotion",new com.google.gson.Gson().toJsonTree(com.cobbleraids.veilclient.WingAttachments.motionDiagnostics()));
     capture.add("wingLight",new com.google.gson.Gson().toJsonTree(com.cobbleraids.veilclient.WingAttachments.lightDiagnostics()));
     capture.add("cameraClearance",new com.google.gson.Gson().toJsonTree(com.cobbleraids.veilclient.EntrancePreviewClient.clearanceDiagnostics()));

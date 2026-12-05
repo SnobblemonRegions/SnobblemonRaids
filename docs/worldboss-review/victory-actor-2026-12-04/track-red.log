@@ -1,0 +1,157 @@
+To honour the JVM settings for this build a single-use Daemon process will be forked. For more on this, please refer to https://docs.gradle.org/8.14.3/userguide/gradle_daemon.html#sec:disabling_the_daemon in the Gradle documentation.
+Daemon will be stopped at the end of the build
+
+> Configure project :
+Fabric Loom: 1.13.6
+
+> Configure project :radar-client
+Fabric Loom: 1.13.6
+
+> Task :radar-client:compileJava UP-TO-DATE
+> Task :radar-client:processResources UP-TO-DATE
+> Task :radar-client:classes UP-TO-DATE
+
+> Task :radar-client:compileTestJava FAILED
+C:\Users\Facel\SnobblemonRaids\build\latest-mods-2026-11-26\SnobblemonRaids\radar-client\src\test\java\com\cobbleraids\veilclient\VictoryActorTrackTest.java:23: error: package VictoryActorTrack does not exist
+ private double[] values(VictoryActorTrack.Frame f) {var p=f.pose();return new double[]{p.headPitch(),p.headYaw(),p.neckPitch(),p.chestPitch(),p.wingYaw(),p.wingPitch(),p.shoulderRoll(),p.tipYaw(),p.mouthPitch(),f.scale(),f.height(),f.depth()};}
+                                          ^
+C:\Users\Facel\SnobblemonRaids\build\latest-mods-2026-11-26\SnobblemonRaids\radar-client\src\test\java\com\cobbleraids\veilclient\VictoryActorTrackTest.java:6: error: cannot find symbol
+  assertTrue(VictoryActorTrack.at(500).pose().headPitch()<Math.toRadians(-5));
+             ^
+  symbol:   variable VictoryActorTrack
+  location: class VictoryActorTrackTest
+C:\Users\Facel\SnobblemonRaids\build\latest-mods-2026-11-26\SnobblemonRaids\radar-client\src\test\java\com\cobbleraids\veilclient\VictoryActorTrackTest.java:7: error: cannot find symbol
+  var bound=VictoryActorTrack.at(5500);assertTrue(bound.pose().headPitch()>Math.toRadians(10));assertTrue(bound.pose().wingYaw()<Math.toRadians(-12));
+            ^
+  symbol:   variable VictoryActorTrack
+  location: class VictoryActorTrackTest
+C:\Users\Facel\SnobblemonRaids\build\latest-mods-2026-11-26\SnobblemonRaids\radar-client\src\test\java\com\cobbleraids\veilclient\VictoryActorTrackTest.java:8: error: cannot find symbol
+  var vow=VictoryActorTrack.at(8300);assertTrue(vow.visible());assertEquals(1,vow.scale());assertTrue(vow.pose().headPitch()<Math.toRadians(-5));assertTrue(vow.pose().mouthPitch()>Math.toRadians(3));
+          ^
+  symbol:   variable VictoryActorTrack
+  location: class VictoryActorTrackTest
+C:\Users\Facel\SnobblemonRaids\build\latest-mods-2026-11-26\SnobblemonRaids\radar-client\src\test\java\com\cobbleraids\veilclient\VictoryActorTrackTest.java:9: error: cannot find symbol
+  var retreat=VictoryActorTrack.at(9600);assertTrue(retreat.visible());assertTrue(retreat.scale()<.8);assertTrue(retreat.height()>2);assertTrue(retreat.depth()<-2);
+              ^
+  symbol:   variable VictoryActorTrack
+  location: class VictoryActorTrackTest
+C:\Users\Facel\SnobblemonRaids\build\latest-mods-2026-11-26\SnobblemonRaids\radar-client\src\test\java\com\cobbleraids\veilclient\VictoryActorTrackTest.java:10: error: cannot find symbol
+  assertFalse(VictoryActorTrack.at(10600).visible());assertFalse(VictoryActorTrack.at(11000).visible());assertFalse(VictoryActorTrack.at(-1).visible());
+              ^
+  symbol:   variable VictoryActorTrack
+  location: class VictoryActorTrackTest
+C:\Users\Facel\SnobblemonRaids\build\latest-mods-2026-11-26\SnobblemonRaids\radar-client\src\test\java\com\cobbleraids\veilclient\VictoryActorTrackTest.java:10: error: cannot find symbol
+  assertFalse(VictoryActorTrack.at(10600).visible());assertFalse(VictoryActorTrack.at(11000).visible());assertFalse(VictoryActorTrack.at(-1).visible());
+                                                                 ^
+  symbol:   variable VictoryActorTrack
+  location: class VictoryActorTrackTest
+C:\Users\Facel\SnobblemonRaids\build\latest-mods-2026-11-26\SnobblemonRaids\radar-client\src\test\java\com\cobbleraids\veilclient\VictoryActorTrackTest.java:10: error: cannot find symbol
+  assertFalse(VictoryActorTrack.at(10600).visible());assertFalse(VictoryActorTrack.at(11000).visible());assertFalse(VictoryActorTrack.at(-1).visible());
+                                                                                                                    ^
+  symbol:   variable VictoryActorTrack
+  location: class VictoryActorTrackTest
+C:\Users\Facel\SnobblemonRaids\build\latest-mods-2026-11-26\SnobblemonRaids\radar-client\src\test\java\com\cobbleraids\veilclient\VictoryActorTrackTest.java:13: error: cannot find symbol
+  double[] previous=values(VictoryActorTrack.at(0));
+                           ^
+  symbol:   variable VictoryActorTrack
+  location: class VictoryActorTrackTest
+C:\Users\Facel\SnobblemonRaids\build\latest-mods-2026-11-26\SnobblemonRaids\radar-client\src\test\java\com\cobbleraids\veilclient\VictoryActorTrackTest.java:15: error: cannot find symbol
+   var frame=VictoryActorTrack.at(time);assertEquals(frame,VictoryActorTrack.at(time));double[] current=values(frame);
+             ^
+  symbol:   variable VictoryActorTrack
+  location: class VictoryActorTrackTest
+C:\Users\Facel\SnobblemonRaids\build\latest-mods-2026-11-26\SnobblemonRaids\radar-client\src\test\java\com\cobbleraids\veilclient\VictoryActorTrackTest.java:15: error: cannot find symbol
+   var frame=VictoryActorTrack.at(time);assertEquals(frame,VictoryActorTrack.at(time));double[] current=values(frame);
+                                                           ^
+  symbol:   variable VictoryActorTrack
+  location: class VictoryActorTrackTest
+C:\Users\Facel\SnobblemonRaids\build\latest-mods-2026-11-26\SnobblemonRaids\radar-client\src\test\java\com\cobbleraids\veilclient\VictoryActorTrackTest.java:21: error: cannot find symbol
+  assertEquals(EntranceActorTrack.NATIVE,VictoryActorTrack.at(0).pose());assertEquals(EntranceActorTrack.NATIVE,VictoryActorTrack.at(11000).pose());
+                                         ^
+  symbol:   variable VictoryActorTrack
+  location: class VictoryActorTrackTest
+C:\Users\Facel\SnobblemonRaids\build\latest-mods-2026-11-26\SnobblemonRaids\radar-client\src\test\java\com\cobbleraids\veilclient\VictoryActorTrackTest.java:21: error: cannot find symbol
+  assertEquals(EntranceActorTrack.NATIVE,VictoryActorTrack.at(0).pose());assertEquals(EntranceActorTrack.NATIVE,VictoryActorTrack.at(11000).pose());
+                                                                                                                ^
+  symbol:   variable VictoryActorTrack
+  location: class VictoryActorTrackTest
+13 errors
+
+[Incubating] Problems report is available at: file:///C:/Users/Facel/SnobblemonRaids/build/latest-mods-2026-11-26/SnobblemonRaids/build/reports/problems/problems-report.html
+
+FAILURE: Build failed with an exception.
+
+* What went wrong:
+Execution failed for task ':radar-client:compileTestJava'.
+> Compilation failed; see the compiler output below.
+  C:\Users\Facel\SnobblemonRaids\build\latest-mods-2026-11-26\SnobblemonRaids\radar-client\src\test\java\com\cobbleraids\veilclient\VictoryActorTrackTest.java:6: error: cannot find symbol
+    assertTrue(VictoryActorTrack.at(500).pose().headPitch()<Math.toRadians(-5));
+               ^
+    symbol:   variable VictoryActorTrack
+    location: class VictoryActorTrackTest
+  C:\Users\Facel\SnobblemonRaids\build\latest-mods-2026-11-26\SnobblemonRaids\radar-client\src\test\java\com\cobbleraids\veilclient\VictoryActorTrackTest.java:7: error: cannot find symbol
+    var bound=VictoryActorTrack.at(5500);assertTrue(bound.pose().headPitch()>Math.toRadians(10));assertTrue(bound.pose().wingYaw()<Math.toRadians(-12));
+              ^
+    symbol:   variable VictoryActorTrack
+    location: class VictoryActorTrackTest
+  C:\Users\Facel\SnobblemonRaids\build\latest-mods-2026-11-26\SnobblemonRaids\radar-client\src\test\java\com\cobbleraids\veilclient\VictoryActorTrackTest.java:8: error: cannot find symbol
+    var vow=VictoryActorTrack.at(8300);assertTrue(vow.visible());assertEquals(1,vow.scale());assertTrue(vow.pose().headPitch()<Math.toRadians(-5));assertTrue(vow.pose().mouthPitch()>Math.toRadians(3));
+            ^
+    symbol:   variable VictoryActorTrack
+    location: class VictoryActorTrackTest
+  C:\Users\Facel\SnobblemonRaids\build\latest-mods-2026-11-26\SnobblemonRaids\radar-client\src\test\java\com\cobbleraids\veilclient\VictoryActorTrackTest.java:9: error: cannot find symbol
+    var retreat=VictoryActorTrack.at(9600);assertTrue(retreat.visible());assertTrue(retreat.scale()<.8);assertTrue(retreat.height()>2);assertTrue(retreat.depth()<-2);
+                ^
+    symbol:   variable VictoryActorTrack
+    location: class VictoryActorTrackTest
+  C:\Users\Facel\SnobblemonRaids\build\latest-mods-2026-11-26\SnobblemonRaids\radar-client\src\test\java\com\cobbleraids\veilclient\VictoryActorTrackTest.java:10: error: cannot find symbol
+    assertFalse(VictoryActorTrack.at(10600).visible());assertFalse(VictoryActorTrack.at(11000).visible());assertFalse(VictoryActorTrack.at(-1).visible());
+                ^
+    symbol:   variable VictoryActorTrack
+    location: class VictoryActorTrackTest
+  C:\Users\Facel\SnobblemonRaids\build\latest-mods-2026-11-26\SnobblemonRaids\radar-client\src\test\java\com\cobbleraids\veilclient\VictoryActorTrackTest.java:10: error: cannot find symbol
+    assertFalse(VictoryActorTrack.at(10600).visible());assertFalse(VictoryActorTrack.at(11000).visible());assertFalse(VictoryActorTrack.at(-1).visible());
+                                                                   ^
+    symbol:   variable VictoryActorTrack
+    location: class VictoryActorTrackTest
+  C:\Users\Facel\SnobblemonRaids\build\latest-mods-2026-11-26\SnobblemonRaids\radar-client\src\test\java\com\cobbleraids\veilclient\VictoryActorTrackTest.java:10: error: cannot find symbol
+    assertFalse(VictoryActorTrack.at(10600).visible());assertFalse(VictoryActorTrack.at(11000).visible());assertFalse(VictoryActorTrack.at(-1).visible());
+                                                                                                                      ^
+    symbol:   variable VictoryActorTrack
+    location: class VictoryActorTrackTest
+  C:\Users\Facel\SnobblemonRaids\build\latest-mods-2026-11-26\SnobblemonRaids\radar-client\src\test\java\com\cobbleraids\veilclient\VictoryActorTrackTest.java:13: error: cannot find symbol
+    double[] previous=values(VictoryActorTrack.at(0));
+                             ^
+    symbol:   variable VictoryActorTrack
+    location: class VictoryActorTrackTest
+  C:\Users\Facel\SnobblemonRaids\build\latest-mods-2026-11-26\SnobblemonRaids\radar-client\src\test\java\com\cobbleraids\veilclient\VictoryActorTrackTest.java:15: error: cannot find symbol
+     var frame=VictoryActorTrack.at(time);assertEquals(frame,VictoryActorTrack.at(time));double[] current=values(frame);
+               ^
+    symbol:   variable VictoryActorTrack
+    location: class VictoryActorTrackTest
+  C:\Users\Facel\SnobblemonRaids\build\latest-mods-2026-11-26\SnobblemonRaids\radar-client\src\test\java\com\cobbleraids\veilclient\VictoryActorTrackTest.java:15: error: cannot find symbol
+     var frame=VictoryActorTrack.at(time);assertEquals(frame,VictoryActorTrack.at(time));double[] current=values(frame);
+                                                             ^
+    symbol:   variable VictoryActorTrack
+    location: class VictoryActorTrackTest
+  C:\Users\Facel\SnobblemonRaids\build\latest-mods-2026-11-26\SnobblemonRaids\radar-client\src\test\java\com\cobbleraids\veilclient\VictoryActorTrackTest.java:21: error: cannot find symbol
+    assertEquals(EntranceActorTrack.NATIVE,VictoryActorTrack.at(0).pose());assertEquals(EntranceActorTrack.NATIVE,VictoryActorTrack.at(11000).pose());
+                                           ^
+    symbol:   variable VictoryActorTrack
+    location: class VictoryActorTrackTest
+  C:\Users\Facel\SnobblemonRaids\build\latest-mods-2026-11-26\SnobblemonRaids\radar-client\src\test\java\com\cobbleraids\veilclient\VictoryActorTrackTest.java:21: error: cannot find symbol
+    assertEquals(EntranceActorTrack.NATIVE,VictoryActorTrack.at(0).pose());assertEquals(EntranceActorTrack.NATIVE,VictoryActorTrack.at(11000).pose());
+                                                                                                                  ^
+    symbol:   variable VictoryActorTrack
+    location: class VictoryActorTrackTest
+  C:\Users\Facel\SnobblemonRaids\build\latest-mods-2026-11-26\SnobblemonRaids\radar-client\src\test\java\com\cobbleraids\veilclient\VictoryActorTrackTest.java:23: error: package VictoryActorTrack does not exist
+   private double[] values(VictoryActorTrack.Frame f) {var p=f.pose();return new double[]{p.headPitch(),p.headYaw(),p.neckPitch(),p.chestPitch(),p.wingYaw(),p.wingPitch(),p.shoulderRoll(),p.tipYaw(),p.mouthPitch(),f.scale(),f.height(),f.depth()};}
+                                            ^
+  13 errors
+
+* Try:
+> Check your code and dependencies to fix the compilation error(s)
+> Run with --scan to get full insights.
+
+BUILD FAILED in 8s
+3 actionable tasks: 1 executed, 2 up-to-date

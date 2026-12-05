@@ -24,6 +24,8 @@ final class FinaleRenderer {
   if(cue==null || cue.detail()==0 || age<0)return;var score=FinaleChoreography.at(age,cue.kind());if(score.strength()<=0)return;
   var poses=context.matrixStack();if(poses==null)return;Vec3 camera=context.camera().getPosition(),eye=camera.subtract(cue.x(),cue.y(),cue.z());
   int budget=cue.detail()==2?480:128,segments=cue.detail()==2?48:12;
+  boolean actor=cue.kind()==0 && FinaleActor.playing();var performance=FinaleActorTrack.at(age,cue.kind());
+  int groundSegments=actor?(cue.detail()==2?32:8):segments;
   poses.pushPose();
   try {
    poses.translate(cue.x()-camera.x,cue.y()-camera.y,cue.z()-camera.z);
@@ -33,11 +35,22 @@ final class FinaleRenderer {
     Vec3 a=rift(side,u,score.rift()),b=rift(side,v,score.rift());Vec3 across=new Vec3(b.y-a.y,-(b.x-a.x),0).normalize().scale(.35+.8*Math.sin(Math.PI*(u+v)/2));
     strip(poses,silk,a,b,across,0xBE9CFF,score.rift()*.92*Math.sin(Math.PI*(u+v)/2),u*3-age*.00015,v*3-age*.00015,budget);
    }
-   for(int arm=0;arm<3;arm++)for(int i=0;i<segments;i++) {
-    double u=i/(double)segments,v=(i+1)/(double)segments;Vec3 a=trace(arm,u,age,cue.kind(),score.progress()),b=trace(arm,v,age,cue.kind(),score.progress());
+   for(int arm=0;arm<3;arm++)for(int i=0;i<groundSegments;i++) {
+    double u=i/(double)groundSegments,v=(i+1)/(double)groundSegments;Vec3 a=trace(arm,u,age,cue.kind(),score.progress()),b=trace(arm,v,age,cue.kind(),score.progress());
     Vec3 side=new Vec3(-(b.z-a.z),0,b.x-a.x).normalize().scale(.45+.35*Math.sin(Math.PI*(u+v)/2));
     int color=cue.kind()==0 && score.gold()>.4?0xFFE2A0:cue.kind()==1?0xD78AC4:0xCBB0FF;
     strip(poses,silk,a,b,side,color,score.strength()*.85*Math.sin(Math.PI*(u+v)/2),u*3-age*.00022,v*3-age*.00022,budget);
+   }
+   if(actor) {
+    int turns=cue.detail()==2?32:8;
+    for(int arm=0;arm<2;arm++)for(int i=0;i<turns;i++) {
+     double u=i/(double)turns,v=(i+1)/(double)turns;
+     Vec3 a=binding(arm,u,age,score.gold(),performance),b=binding(arm,v,age,score.gold(),performance);
+     Vec3 side=b.subtract(a).cross(eye.subtract(a.add(b).scale(.5)));
+     if(side.lengthSqr()<1e-8)side=new Vec3(1,0,0);
+     strip(poses,silk,a,b,side.normalize().scale((.65+.3*Math.sin(Math.PI*(u+v)/2))*performance.scale()),0xFFF0C1,
+      score.gold()*.95*Math.sin(Math.PI*(u+v)/2),u*3-age*.0003,v*3-age*.0003,budget);
+    }
    }
    // Six flowing links reconnect the actual architectural ribs. Escape pulls the same contour back into the gate.
    int links=cue.detail()==2?16:4;
@@ -55,10 +68,14 @@ final class FinaleRenderer {
     }
    }
    DRAW.endBatch();var mote=DRAW.getBuffer(RenderType.entityTranslucentEmissive(MOTE));
-   int beads=cue.detail()==2?16:4;
+   int beads=actor?(cue.detail()==2?8:2):(cue.detail()==2?16:4);
    for(int arm=0;arm<3;arm++)for(int i=0;i<beads;i++) {
     double u=(i+.5)/beads,wave=.5+.5*Math.sin(u*23-age*.002+arm);
     dot(poses,mote,trace(arm,u,age,cue.kind(),score.progress()),eye,.5+.65*wave,cue.kind()==0?0xFFE6AD:0xD4A9FF,score.strength()*(.45+.45*wave),budget);
+   }
+   if(actor)for(int arm=0;arm<2;arm++)for(int i=0;i<(cue.detail()==2?6:2);i++) {
+    double u=(i/(cue.detail()==2?6.0:2.0)+age*.00012)%1;
+    dot(poses,mote,binding(arm,u,age,score.gold(),performance),eye,.55*performance.scale(),0xFFF5D2,score.gold()*.9*Math.sin(Math.PI*u),budget);
    }
    for(int i=0;i<EntranceArchitecture.LIGHTS.length;i++) {
     if(i%(cue.detail()==2?2:6)!=0)continue;var s=EntranceArchitecture.LIGHTS[i];
@@ -77,6 +94,10 @@ final class FinaleRenderer {
    try {DRAW.endBatch();}catch(RuntimeException failure) {failed=true;FinaleClient.fault(failure);}
    finally {poses.popPose();}
   }
+ }
+ private static Vec3 binding(int arm,double u,long age,double gold,FinaleActorTrack.Frame actor) {
+  double angle=arm*Math.PI+u*Math.PI*2.6+age*.00065,radius=(14-3*gold)*actor.scale();
+  return new Vec3(Math.cos(angle)*radius,(2+22*u)*actor.scale()+actor.height(),Math.sin(angle)*radius+actor.depth());
  }
  private static Vec3 rift(int side,double u,double energy) {double wave=Math.sin(Math.PI*u);return new Vec3(side*(.5+9*energy)*wave,1+32*u,-9+2*wave);}
  private static Vec3 link(EntranceArchitecture.Socket socket,double u,int rib,long age) {

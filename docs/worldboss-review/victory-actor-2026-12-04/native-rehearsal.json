@@ -1,0 +1,3866 @@
+{
+  "result": "PASS",
+  "scope": "native visual encore after verified showpiece removal; labelled TEST victory rehearsal, not gameplay outcome injection",
+  "cases": {
+    "source-92383200": {
+      "dimension": "cobbleraids:world_boss_realm",
+      "x": 1024.5,
+      "y": 129.61999988555908,
+      "z": 1080.5,
+      "perspective": "FIRST_PERSON",
+      "cameraDetached": false,
+      "eyeDistance": 1.1920928955078125e-07,
+      "yaw": -180.0,
+      "pitch": -8.0,
+      "capturedEpochMillis": 1796429599168,
+      "notifications": {
+        "keepToasts": true,
+        "clock": 12257,
+        "visible": 2,
+        "queued": 0,
+        "beforePresent": false,
+        "duringPresent": false,
+        "fixtures": []
+      },
+      "reloadOverlay": false,
+      "screen": "",
+      "nativeBattle": false,
+      "viewerSpectator": false,
+      "playerX": 1024.5,
+      "playerY": 128.0,
+      "playerZ": 1080.5,
+      "entranceActor": {
+        "headPitch": 0.0,
+        "wingYaw": 0.0,
+        "restores": 0,
+        "track": "native",
+        "elapsed": -1,
+        "applied": false,
+        "supported": true,
+        "draws": 0
+      },
+      "victoryActor": {
+        "removed": false,
+        "depth": 0.0,
+        "rendered": false,
+        "height": 0.0,
+        "scale": 0.0,
+        "elapsed": -1,
+        "failed": false,
+        "draws": 0
+      },
+      "wingMotion": {
+        "error": 0.337768367538545,
+        "resetReason": "owner-model-gap",
+        "resets": 2,
+        "choreography": ""
+      },
+      "wingLight": {
+        "changes": 0,
+        "after": 0,
+        "elapsed": -1,
+        "before": 0
+      },
+      "cameraClearance": {
+        "travel": 0.0,
+        "radius": 0.0,
+        "checks": 0,
+        "reason": "idle",
+        "from": "",
+        "collision": "",
+        "to": ""
+      },
+      "finaleLayout": {
+        "headerTop": 8,
+        "battleDock": false
+      },
+      "entranceCamera": {
+        "presentationElapsed": -1,
+        "name": "",
+        "elapsed": -1,
+        "subtitles": false,
+        "reason": "idle",
+        "subtitlesDrawn": false,
+        "overrides": 0,
+        "overriding": false,
+        "line": ""
+      },
+      "wardPresentation": {
+        "elapsed": -1,
+        "kind": -1,
+        "serial": 0,
+        "quads": 0,
+        "rehearsal": false
+      },
+      "wardGuidance": {
+        "target": [],
+        "channel": 0,
+        "serial": 0,
+        "panelBottom": -1,
+        "remaining": 0,
+        "active": false,
+        "quads": 0,
+        "charge": 0,
+        "role": "NONE",
+        "helpers": 0
+      },
+      "wardAftermath": {
+        "second": 0,
+        "first": 0,
+        "held": false,
+        "quads": 0,
+        "opacity": 1.0
+      },
+      "finale": {
+        "detail": 0,
+        "line": "",
+        "event": "",
+        "cue": "",
+        "rehearsal": false,
+        "elapsed": -1,
+        "kind": -1,
+        "caption": false,
+        "quads": 0,
+        "title": ""
+      },
+      "entranceScore": {
+        "strength": 0.0,
+        "veilOpacity": 1.0,
+        "mantleOpacity": 1.0,
+        "sealEnergy": 0.0,
+        "roseEnergy": 0.0,
+        "processionHead": 0.0,
+        "riftEnergy": 0.0
+      },
+      "entranceRitualQuads": 0
+    },
+    "impact": {
+      "dimension": "cobbleraids:world_boss_realm",
+      "x": 1024.5,
+      "y": 129.61999988555908,
+      "z": 1080.5,
+      "perspective": "FIRST_PERSON",
+      "cameraDetached": false,
+      "eyeDistance": 1.1920928955078125e-07,
+      "yaw": -180.0,
+      "pitch": -8.0,
+      "capturedEpochMillis": 1796429600670,
+      "notifications": {
+        "keepToasts": true,
+        "clock": 13758,
+        "visible": 2,
+        "queued": 0,
+        "beforePresent": false,
+        "duringPresent": false,
+        "fixtures": []
+      },
+      "reloadOverlay": false,
+      "screen": "",
+      "nativeBattle": false,
+      "viewerSpectator": false,
+      "playerX": 1024.5,
+      "playerY": 128.0,
+      "playerZ": 1080.5,
+      "entranceActor": {
+        "headPitch": -0.158497752144392,
+        "wingYaw": 0.0001028085616698608,
+        "restores": 143,
+        "track": "victory",
+        "elapsed": 1113,
+        "applied": false,
+        "supported": true,
+        "draws": 143
+      },
+      "victoryActor": {
+        "removed": true,
+        "depth": -0.0,
+        "rendered": true,
+        "height": 0.0,
+        "scale": 1.0,
+        "elapsed": 1113,
+        "failed": false,
+        "draws": 143
+      },
+      "wingMotion": {
+        "error": 0.06468943776092481,
+        "resetReason": "pose-change",
+        "resets": 3,
+        "choreography": "a0cc9b7d-5ba2-4478-8a97-0b323906db14"
+      },
+      "wingLight": {
+        "changes": 0,
+        "after": 0,
+        "elapsed": -1,
+        "before": 0
+      },
+      "cameraClearance": {
+        "travel": 0.0,
+        "radius": 0.0,
+        "checks": 0,
+        "reason": "idle",
+        "from": "",
+        "collision": "",
+        "to": ""
+      },
+      "finaleLayout": {
+        "headerTop": 8,
+        "battleDock": false
+      },
+      "entranceCamera": {
+        "presentationElapsed": -1,
+        "name": "",
+        "elapsed": -1,
+        "subtitles": false,
+        "reason": "idle",
+        "subtitlesDrawn": false,
+        "overrides": 0,
+        "overriding": false,
+        "line": ""
+      },
+      "wardPresentation": {
+        "elapsed": -1,
+        "kind": -1,
+        "serial": 0,
+        "quads": 0,
+        "rehearsal": false
+      },
+      "wardGuidance": {
+        "target": [],
+        "channel": 0,
+        "serial": 0,
+        "panelBottom": -1,
+        "remaining": 0,
+        "active": false,
+        "quads": 0,
+        "charge": 0,
+        "role": "NONE",
+        "helpers": 0
+      },
+      "wardAftermath": {
+        "second": 0,
+        "first": 0,
+        "held": false,
+        "quads": 0,
+        "opacity": 0.0
+      },
+      "finale": {
+        "detail": 2,
+        "line": "Remember this victory, little trainers.",
+        "event": "70cdf4b8-5429-4f6f-aec4-cdc9f532c010",
+        "cue": "a0cc9b7d-5ba2-4478-8a97-0b323906db14",
+        "rehearsal": true,
+        "elapsed": 1124,
+        "kind": 0,
+        "caption": true,
+        "quads": 212,
+        "title": "REHEARSAL  /  Giratina I  /  CONTAINMENT RESTORED"
+      },
+      "entranceScore": {
+        "strength": 0.0,
+        "veilOpacity": 1.0,
+        "mantleOpacity": 1.0,
+        "sealEnergy": 0.0,
+        "roseEnergy": 0.0,
+        "processionHead": 0.0,
+        "riftEnergy": 0.0
+      },
+      "entranceRitualQuads": 0
+    },
+    "struggle": {
+      "dimension": "cobbleraids:world_boss_realm",
+      "x": 1024.5,
+      "y": 129.61999988555908,
+      "z": 1080.5,
+      "perspective": "FIRST_PERSON",
+      "cameraDetached": false,
+      "eyeDistance": 1.1920928955078125e-07,
+      "yaw": -180.0,
+      "pitch": -8.0,
+      "capturedEpochMillis": 1796429602671,
+      "notifications": {
+        "keepToasts": true,
+        "clock": 15760,
+        "visible": 2,
+        "queued": 0,
+        "beforePresent": false,
+        "duringPresent": false,
+        "fixtures": []
+      },
+      "reloadOverlay": false,
+      "screen": "",
+      "nativeBattle": false,
+      "viewerSpectator": false,
+      "playerX": 1024.5,
+      "playerY": 128.0,
+      "playerZ": 1080.5,
+      "entranceActor": {
+        "headPitch": 0.044081313036263274,
+        "wingYaw": -0.1686668273220024,
+        "restores": 397,
+        "track": "victory",
+        "elapsed": 3120,
+        "applied": false,
+        "supported": true,
+        "draws": 397
+      },
+      "victoryActor": {
+        "removed": true,
+        "depth": -0.0,
+        "rendered": true,
+        "height": 0.0,
+        "scale": 1.0,
+        "elapsed": 3120,
+        "failed": false,
+        "draws": 397
+      },
+      "wingMotion": {
+        "error": 0.573396839105841,
+        "resetReason": "pose-change",
+        "resets": 3,
+        "choreography": "a0cc9b7d-5ba2-4478-8a97-0b323906db14"
+      },
+      "wingLight": {
+        "changes": 0,
+        "after": 0,
+        "elapsed": -1,
+        "before": 0
+      },
+      "cameraClearance": {
+        "travel": 0.0,
+        "radius": 0.0,
+        "checks": 0,
+        "reason": "idle",
+        "from": "",
+        "collision": "",
+        "to": ""
+      },
+      "finaleLayout": {
+        "headerTop": 8,
+        "battleDock": false
+      },
+      "entranceCamera": {
+        "presentationElapsed": -1,
+        "name": "",
+        "elapsed": -1,
+        "subtitles": false,
+        "reason": "idle",
+        "subtitlesDrawn": false,
+        "overrides": 0,
+        "overriding": false,
+        "line": ""
+      },
+      "wardPresentation": {
+        "elapsed": -1,
+        "kind": -1,
+        "serial": 0,
+        "quads": 0,
+        "rehearsal": false
+      },
+      "wardGuidance": {
+        "target": [],
+        "channel": 0,
+        "serial": 0,
+        "panelBottom": -1,
+        "remaining": 0,
+        "active": false,
+        "quads": 0,
+        "charge": 0,
+        "role": "NONE",
+        "helpers": 0
+      },
+      "wardAftermath": {
+        "second": 0,
+        "first": 0,
+        "held": false,
+        "quads": 0,
+        "opacity": 0.0
+      },
+      "finale": {
+        "detail": 2,
+        "line": "Remember this victory, little trainers.",
+        "event": "70cdf4b8-5429-4f6f-aec4-cdc9f532c010",
+        "cue": "a0cc9b7d-5ba2-4478-8a97-0b323906db14",
+        "rehearsal": true,
+        "elapsed": 3132,
+        "kind": 0,
+        "caption": true,
+        "quads": 475,
+        "title": "REHEARSAL  /  Giratina I  /  CONTAINMENT RESTORED"
+      },
+      "entranceScore": {
+        "strength": 0.0,
+        "veilOpacity": 1.0,
+        "mantleOpacity": 1.0,
+        "sealEnergy": 0.0,
+        "roseEnergy": 0.0,
+        "processionHead": 0.0,
+        "riftEnergy": 0.0
+      },
+      "entranceRitualQuads": 0
+    },
+    "bound": {
+      "dimension": "cobbleraids:world_boss_realm",
+      "x": 1024.5,
+      "y": 129.61999988555908,
+      "z": 1080.5,
+      "perspective": "FIRST_PERSON",
+      "cameraDetached": false,
+      "eyeDistance": 1.1920928955078125e-07,
+      "yaw": -180.0,
+      "pitch": -8.0,
+      "capturedEpochMillis": 1796429605169,
+      "notifications": {
+        "keepToasts": true,
+        "clock": 18258,
+        "visible": 2,
+        "queued": 0,
+        "beforePresent": false,
+        "duringPresent": false,
+        "fixtures": []
+      },
+      "reloadOverlay": false,
+      "screen": "",
+      "nativeBattle": false,
+      "viewerSpectator": false,
+      "playerX": 1024.5,
+      "playerY": 128.0,
+      "playerZ": 1080.5,
+      "entranceActor": {
+        "headPitch": 0.2792526803190927,
+        "wingYaw": -0.3141592653589793,
+        "restores": 717,
+        "track": "victory",
+        "elapsed": 5619,
+        "applied": false,
+        "supported": true,
+        "draws": 717
+      },
+      "victoryActor": {
+        "removed": true,
+        "depth": -0.0,
+        "rendered": true,
+        "height": 0.0,
+        "scale": 1.0,
+        "elapsed": 5619,
+        "failed": false,
+        "draws": 717
+      },
+      "wingMotion": {
+        "error": 1.0655931896892729e-05,
+        "resetReason": "pose-change",
+        "resets": 3,
+        "choreography": "a0cc9b7d-5ba2-4478-8a97-0b323906db14"
+      },
+      "wingLight": {
+        "changes": 0,
+        "after": 0,
+        "elapsed": -1,
+        "before": 0
+      },
+      "cameraClearance": {
+        "travel": 0.0,
+        "radius": 0.0,
+        "checks": 0,
+        "reason": "idle",
+        "from": "",
+        "collision": "",
+        "to": ""
+      },
+      "finaleLayout": {
+        "headerTop": 8,
+        "battleDock": false
+      },
+      "entranceCamera": {
+        "presentationElapsed": -1,
+        "name": "",
+        "elapsed": -1,
+        "subtitles": false,
+        "reason": "idle",
+        "subtitlesDrawn": false,
+        "overrides": 0,
+        "overriding": false,
+        "line": ""
+      },
+      "wardPresentation": {
+        "elapsed": -1,
+        "kind": -1,
+        "serial": 0,
+        "quads": 0,
+        "rehearsal": false
+      },
+      "wardGuidance": {
+        "target": [],
+        "channel": 0,
+        "serial": 0,
+        "panelBottom": -1,
+        "remaining": 0,
+        "active": false,
+        "quads": 0,
+        "charge": 0,
+        "role": "NONE",
+        "helpers": 0
+      },
+      "wardAftermath": {
+        "second": 0,
+        "first": 0,
+        "held": false,
+        "quads": 0,
+        "opacity": 0.0
+      },
+      "finale": {
+        "detail": 2,
+        "line": "I will remember every wound.",
+        "event": "70cdf4b8-5429-4f6f-aec4-cdc9f532c010",
+        "cue": "a0cc9b7d-5ba2-4478-8a97-0b323906db14",
+        "rehearsal": true,
+        "elapsed": 5630,
+        "kind": 0,
+        "caption": true,
+        "quads": 475,
+        "title": "REHEARSAL  /  Giratina I  /  CONTAINMENT RESTORED"
+      },
+      "entranceScore": {
+        "strength": 0.0,
+        "veilOpacity": 1.0,
+        "mantleOpacity": 1.0,
+        "sealEnergy": 0.0,
+        "roseEnergy": 0.0,
+        "processionHead": 0.0,
+        "riftEnergy": 0.0
+      },
+      "entranceRitualQuads": 0
+    },
+    "vow": {
+      "dimension": "cobbleraids:world_boss_realm",
+      "x": 1024.5,
+      "y": 129.61999988555908,
+      "z": 1080.5,
+      "perspective": "FIRST_PERSON",
+      "cameraDetached": false,
+      "eyeDistance": 1.1920928955078125e-07,
+      "yaw": -180.0,
+      "pitch": -8.0,
+      "capturedEpochMillis": 1796429607673,
+      "notifications": {
+        "keepToasts": true,
+        "clock": 20762,
+        "visible": 2,
+        "queued": 0,
+        "beforePresent": false,
+        "duringPresent": false,
+        "fixtures": []
+      },
+      "reloadOverlay": false,
+      "screen": "",
+      "nativeBattle": false,
+      "viewerSpectator": false,
+      "playerX": 1024.5,
+      "playerY": 128.0,
+      "playerZ": 1080.5,
+      "entranceActor": {
+        "headPitch": -0.17453292519943295,
+        "wingYaw": -0.3141592653589793,
+        "restores": 1039,
+        "track": "victory",
+        "elapsed": 8123,
+        "applied": false,
+        "supported": true,
+        "draws": 1039
+      },
+      "victoryActor": {
+        "removed": true,
+        "depth": -0.0,
+        "rendered": true,
+        "height": 0.0,
+        "scale": 1.0,
+        "elapsed": 8123,
+        "failed": false,
+        "draws": 1039
+      },
+      "wingMotion": {
+        "error": 0.004997132528550735,
+        "resetReason": "pose-change",
+        "resets": 3,
+        "choreography": "a0cc9b7d-5ba2-4478-8a97-0b323906db14"
+      },
+      "wingLight": {
+        "changes": 0,
+        "after": 0,
+        "elapsed": -1,
+        "before": 0
+      },
+      "cameraClearance": {
+        "travel": 0.0,
+        "radius": 0.0,
+        "checks": 0,
+        "reason": "idle",
+        "from": "",
+        "collision": "",
+        "to": ""
+      },
+      "finaleLayout": {
+        "headerTop": 8,
+        "battleDock": false
+      },
+      "entranceCamera": {
+        "presentationElapsed": -1,
+        "name": "",
+        "elapsed": -1,
+        "subtitles": false,
+        "reason": "idle",
+        "subtitlesDrawn": false,
+        "overrides": 0,
+        "overriding": false,
+        "line": ""
+      },
+      "wardPresentation": {
+        "elapsed": -1,
+        "kind": -1,
+        "serial": 0,
+        "quads": 0,
+        "rehearsal": false
+      },
+      "wardGuidance": {
+        "target": [],
+        "channel": 0,
+        "serial": 0,
+        "panelBottom": -1,
+        "remaining": 0,
+        "active": false,
+        "quads": 0,
+        "charge": 0,
+        "role": "NONE",
+        "helpers": 0
+      },
+      "wardAftermath": {
+        "second": 0,
+        "first": 0,
+        "held": false,
+        "quads": 0,
+        "opacity": 0.0
+      },
+      "finale": {
+        "detail": 2,
+        "line": "I will remember every wound.",
+        "event": "70cdf4b8-5429-4f6f-aec4-cdc9f532c010",
+        "cue": "a0cc9b7d-5ba2-4478-8a97-0b323906db14",
+        "rehearsal": true,
+        "elapsed": 8134,
+        "kind": 0,
+        "caption": true,
+        "quads": 475,
+        "title": "REHEARSAL  /  Giratina I  /  CONTAINMENT RESTORED"
+      },
+      "entranceScore": {
+        "strength": 0.0,
+        "veilOpacity": 1.0,
+        "mantleOpacity": 1.0,
+        "sealEnergy": 0.0,
+        "roseEnergy": 0.0,
+        "processionHead": 0.0,
+        "riftEnergy": 0.0
+      },
+      "entranceRitualQuads": 0
+    },
+    "withdrawal": {
+      "dimension": "cobbleraids:world_boss_realm",
+      "x": 1024.5,
+      "y": 129.61999988555908,
+      "z": 1080.5,
+      "perspective": "FIRST_PERSON",
+      "cameraDetached": false,
+      "eyeDistance": 1.1920928955078125e-07,
+      "yaw": -180.0,
+      "pitch": -8.0,
+      "capturedEpochMillis": 1796429609173,
+      "notifications": {
+        "keepToasts": true,
+        "clock": 22262,
+        "visible": 2,
+        "queued": 0,
+        "beforePresent": false,
+        "duringPresent": false,
+        "fixtures": []
+      },
+      "reloadOverlay": false,
+      "screen": "",
+      "nativeBattle": false,
+      "viewerSpectator": false,
+      "playerX": 1024.5,
+      "playerY": 128.0,
+      "playerZ": 1080.5,
+      "entranceActor": {
+        "headPitch": -0.0019565979720095263,
+        "wingYaw": -0.3141592653589793,
+        "restores": 1232,
+        "track": "victory",
+        "elapsed": 9623,
+        "applied": false,
+        "supported": true,
+        "draws": 1232
+      },
+      "victoryActor": {
+        "removed": true,
+        "depth": -6.258658761981769,
+        "rendered": true,
+        "height": 6.258658761981769,
+        "scale": 0.4784451031681859,
+        "elapsed": 9623,
+        "failed": false,
+        "draws": 1232
+      },
+      "wingMotion": {
+        "error": 1.855052938875215,
+        "resetReason": "pose-change",
+        "resets": 3,
+        "choreography": "a0cc9b7d-5ba2-4478-8a97-0b323906db14"
+      },
+      "wingLight": {
+        "changes": 0,
+        "after": 0,
+        "elapsed": -1,
+        "before": 0
+      },
+      "cameraClearance": {
+        "travel": 0.0,
+        "radius": 0.0,
+        "checks": 0,
+        "reason": "idle",
+        "from": "",
+        "collision": "",
+        "to": ""
+      },
+      "finaleLayout": {
+        "headerTop": 8,
+        "battleDock": false
+      },
+      "entranceCamera": {
+        "presentationElapsed": -1,
+        "name": "",
+        "elapsed": -1,
+        "subtitles": false,
+        "reason": "idle",
+        "subtitlesDrawn": false,
+        "overrides": 0,
+        "overriding": false,
+        "line": ""
+      },
+      "wardPresentation": {
+        "elapsed": -1,
+        "kind": -1,
+        "serial": 0,
+        "quads": 0,
+        "rehearsal": false
+      },
+      "wardGuidance": {
+        "target": [],
+        "channel": 0,
+        "serial": 0,
+        "panelBottom": -1,
+        "remaining": 0,
+        "active": false,
+        "quads": 0,
+        "charge": 0,
+        "role": "NONE",
+        "helpers": 0
+      },
+      "wardAftermath": {
+        "second": 0,
+        "first": 0,
+        "held": false,
+        "quads": 0,
+        "opacity": 0.0
+      },
+      "finale": {
+        "detail": 2,
+        "line": "I will return stronger.",
+        "event": "70cdf4b8-5429-4f6f-aec4-cdc9f532c010",
+        "cue": "a0cc9b7d-5ba2-4478-8a97-0b323906db14",
+        "rehearsal": true,
+        "elapsed": 9634,
+        "kind": 0,
+        "caption": true,
+        "quads": 475,
+        "title": "REHEARSAL  /  Giratina I  /  CONTAINMENT RESTORED"
+      },
+      "entranceScore": {
+        "strength": 0.0,
+        "veilOpacity": 1.0,
+        "mantleOpacity": 1.0,
+        "sealEnergy": 0.0,
+        "roseEnergy": 0.0,
+        "processionHead": 0.0,
+        "riftEnergy": 0.0
+      },
+      "entranceRitualQuads": 0
+    },
+    "actor-gone": {
+      "dimension": "cobbleraids:world_boss_realm",
+      "x": 1024.5,
+      "y": 129.61999988555908,
+      "z": 1080.5,
+      "perspective": "FIRST_PERSON",
+      "cameraDetached": false,
+      "eyeDistance": 1.1920928955078125e-07,
+      "yaw": -180.0,
+      "pitch": -8.0,
+      "capturedEpochMillis": 1796429610673,
+      "notifications": {
+        "keepToasts": true,
+        "clock": 23762,
+        "visible": 2,
+        "queued": 0,
+        "beforePresent": false,
+        "duringPresent": false,
+        "fixtures": []
+      },
+      "reloadOverlay": false,
+      "screen": "",
+      "nativeBattle": false,
+      "viewerSpectator": false,
+      "playerX": 1024.5,
+      "playerY": 128.0,
+      "playerZ": 1080.5,
+      "entranceActor": {
+        "headPitch": 0.0,
+        "wingYaw": -0.25129607705846657,
+        "restores": 1357,
+        "track": "native",
+        "elapsed": -1,
+        "applied": false,
+        "supported": false,
+        "draws": 1357
+      },
+      "victoryActor": {
+        "removed": false,
+        "depth": 0.0,
+        "rendered": false,
+        "height": 0.0,
+        "scale": 0.0,
+        "elapsed": -1,
+        "failed": false,
+        "draws": 1357
+      },
+      "wingMotion": {
+        "error": 0.0,
+        "resetReason": "pose-change",
+        "resets": 3,
+        "choreography": ""
+      },
+      "wingLight": {
+        "changes": 0,
+        "after": 0,
+        "elapsed": -1,
+        "before": 0
+      },
+      "cameraClearance": {
+        "travel": 0.0,
+        "radius": 0.0,
+        "checks": 0,
+        "reason": "idle",
+        "from": "",
+        "collision": "",
+        "to": ""
+      },
+      "finaleLayout": {
+        "headerTop": 8,
+        "battleDock": false
+      },
+      "entranceCamera": {
+        "presentationElapsed": -1,
+        "name": "",
+        "elapsed": -1,
+        "subtitles": false,
+        "reason": "idle",
+        "subtitlesDrawn": false,
+        "overrides": 0,
+        "overriding": false,
+        "line": ""
+      },
+      "wardPresentation": {
+        "elapsed": -1,
+        "kind": -1,
+        "serial": 0,
+        "quads": 0,
+        "rehearsal": false
+      },
+      "wardGuidance": {
+        "target": [],
+        "channel": 0,
+        "serial": 0,
+        "panelBottom": -1,
+        "remaining": 0,
+        "active": false,
+        "quads": 0,
+        "charge": 0,
+        "role": "NONE",
+        "helpers": 0
+      },
+      "wardAftermath": {
+        "second": 0,
+        "first": 0,
+        "held": false,
+        "quads": 0,
+        "opacity": 0.0
+      },
+      "finale": {
+        "detail": 2,
+        "line": "I will return stronger.",
+        "event": "70cdf4b8-5429-4f6f-aec4-cdc9f532c010",
+        "cue": "a0cc9b7d-5ba2-4478-8a97-0b323906db14",
+        "rehearsal": true,
+        "elapsed": -1,
+        "kind": 0,
+        "caption": false,
+        "quads": 0,
+        "title": "REHEARSAL  /  Giratina I  /  CONTAINMENT RESTORED"
+      },
+      "entranceScore": {
+        "strength": 0.0,
+        "veilOpacity": 1.0,
+        "mantleOpacity": 1.0,
+        "sealEnergy": 0.0,
+        "roseEnergy": 0.0,
+        "processionHead": 0.0,
+        "riftEnergy": 0.0
+      },
+      "entranceRitualQuads": 0
+    },
+    "ended": {
+      "dimension": "cobbleraids:world_boss_realm",
+      "x": 1024.5,
+      "y": 129.61999988555908,
+      "z": 1080.5,
+      "perspective": "FIRST_PERSON",
+      "cameraDetached": false,
+      "eyeDistance": 1.1920928955078125e-07,
+      "yaw": -180.0,
+      "pitch": -8.0,
+      "capturedEpochMillis": 1796429611667,
+      "notifications": {
+        "keepToasts": true,
+        "clock": 24755,
+        "visible": 2,
+        "queued": 0,
+        "beforePresent": false,
+        "duringPresent": false,
+        "fixtures": []
+      },
+      "reloadOverlay": false,
+      "screen": "",
+      "nativeBattle": false,
+      "viewerSpectator": false,
+      "playerX": 1024.5,
+      "playerY": 128.0,
+      "playerZ": 1080.5,
+      "entranceActor": {
+        "headPitch": 0.0,
+        "wingYaw": -0.25129607705846657,
+        "restores": 1357,
+        "track": "native",
+        "elapsed": -1,
+        "applied": false,
+        "supported": false,
+        "draws": 1357
+      },
+      "victoryActor": {
+        "removed": false,
+        "depth": 0.0,
+        "rendered": false,
+        "height": 0.0,
+        "scale": 0.0,
+        "elapsed": -1,
+        "failed": false,
+        "draws": 1357
+      },
+      "wingMotion": {
+        "error": 0.0,
+        "resetReason": "pose-change",
+        "resets": 3,
+        "choreography": ""
+      },
+      "wingLight": {
+        "changes": 0,
+        "after": 0,
+        "elapsed": -1,
+        "before": 0
+      },
+      "cameraClearance": {
+        "travel": 0.0,
+        "radius": 0.0,
+        "checks": 0,
+        "reason": "idle",
+        "from": "",
+        "collision": "",
+        "to": ""
+      },
+      "finaleLayout": {
+        "headerTop": 8,
+        "battleDock": false
+      },
+      "entranceCamera": {
+        "presentationElapsed": -1,
+        "name": "",
+        "elapsed": -1,
+        "subtitles": false,
+        "reason": "idle",
+        "subtitlesDrawn": false,
+        "overrides": 0,
+        "overriding": false,
+        "line": ""
+      },
+      "wardPresentation": {
+        "elapsed": -1,
+        "kind": -1,
+        "serial": 0,
+        "quads": 0,
+        "rehearsal": false
+      },
+      "wardGuidance": {
+        "target": [],
+        "channel": 0,
+        "serial": 0,
+        "panelBottom": -1,
+        "remaining": 0,
+        "active": false,
+        "quads": 0,
+        "charge": 0,
+        "role": "NONE",
+        "helpers": 0
+      },
+      "wardAftermath": {
+        "second": 0,
+        "first": 0,
+        "held": false,
+        "quads": 0,
+        "opacity": 0.0
+      },
+      "finale": {
+        "detail": 2,
+        "line": "I will return stronger.",
+        "event": "70cdf4b8-5429-4f6f-aec4-cdc9f532c010",
+        "cue": "a0cc9b7d-5ba2-4478-8a97-0b323906db14",
+        "rehearsal": true,
+        "elapsed": -1,
+        "kind": 0,
+        "caption": false,
+        "quads": 0,
+        "title": "REHEARSAL  /  Giratina I  /  CONTAINMENT RESTORED"
+      },
+      "entranceScore": {
+        "strength": 0.0,
+        "veilOpacity": 1.0,
+        "mantleOpacity": 1.0,
+        "sealEnergy": 0.0,
+        "roseEnergy": 0.0,
+        "processionHead": 0.0,
+        "riftEnergy": 0.0
+      },
+      "entranceRitualQuads": 0
+    },
+    "no-source-fallback": {
+      "dimension": "cobbleraids:world_boss_realm",
+      "x": 1024.5,
+      "y": 129.61999988555908,
+      "z": 1080.5,
+      "perspective": "FIRST_PERSON",
+      "cameraDetached": false,
+      "eyeDistance": 1.1920928955078125e-07,
+      "yaw": -180.0,
+      "pitch": -8.0,
+      "capturedEpochMillis": 1796429617666,
+      "notifications": {
+        "keepToasts": true,
+        "clock": 30754,
+        "visible": 2,
+        "queued": 0,
+        "beforePresent": false,
+        "duringPresent": false,
+        "fixtures": []
+      },
+      "reloadOverlay": false,
+      "screen": "",
+      "nativeBattle": false,
+      "viewerSpectator": false,
+      "playerX": 1024.5,
+      "playerY": 128.0,
+      "playerZ": 1080.5,
+      "entranceActor": {
+        "headPitch": 0.0,
+        "wingYaw": -0.25129607705846657,
+        "restores": 1357,
+        "track": "native",
+        "elapsed": -1,
+        "applied": false,
+        "supported": false,
+        "draws": 1357
+      },
+      "victoryActor": {
+        "removed": false,
+        "depth": 0.0,
+        "rendered": false,
+        "height": 0.0,
+        "scale": 0.0,
+        "elapsed": -1,
+        "failed": false,
+        "draws": 1357
+      },
+      "wingMotion": {
+        "error": 0.0,
+        "resetReason": "pose-change",
+        "resets": 3,
+        "choreography": ""
+      },
+      "wingLight": {
+        "changes": 0,
+        "after": 0,
+        "elapsed": -1,
+        "before": 0
+      },
+      "cameraClearance": {
+        "travel": 0.0,
+        "radius": 0.0,
+        "checks": 0,
+        "reason": "idle",
+        "from": "",
+        "collision": "",
+        "to": ""
+      },
+      "finaleLayout": {
+        "headerTop": 8,
+        "battleDock": false
+      },
+      "entranceCamera": {
+        "presentationElapsed": -1,
+        "name": "",
+        "elapsed": -1,
+        "subtitles": false,
+        "reason": "idle",
+        "subtitlesDrawn": false,
+        "overrides": 0,
+        "overriding": false,
+        "line": ""
+      },
+      "wardPresentation": {
+        "elapsed": -1,
+        "kind": -1,
+        "serial": 0,
+        "quads": 0,
+        "rehearsal": false
+      },
+      "wardGuidance": {
+        "target": [],
+        "channel": 0,
+        "serial": 0,
+        "panelBottom": -1,
+        "remaining": 0,
+        "active": false,
+        "quads": 0,
+        "charge": 0,
+        "role": "NONE",
+        "helpers": 0
+      },
+      "wardAftermath": {
+        "second": 0,
+        "first": 0,
+        "held": false,
+        "quads": 0,
+        "opacity": 0.0
+      },
+      "finale": {
+        "detail": 2,
+        "line": "Remember this victory, little trainers.",
+        "event": "70cdf4b8-5429-4f6f-aec4-cdc9f532c010",
+        "cue": "d84a128b-19a3-431c-9326-a5c9c89c043d",
+        "rehearsal": true,
+        "elapsed": 2197,
+        "kind": 0,
+        "caption": true,
+        "quads": 465,
+        "title": "REHEARSAL  /  Giratina I  /  CONTAINMENT RESTORED"
+      },
+      "entranceScore": {
+        "strength": 0.0,
+        "veilOpacity": 1.0,
+        "mantleOpacity": 1.0,
+        "sealEnergy": 0.0,
+        "roseEnergy": 0.0,
+        "processionHead": 0.0,
+        "riftEnergy": 0.0
+      },
+      "entranceRitualQuads": 0
+    },
+    "source-91849000": {
+      "dimension": "cobbleraids:world_boss_realm",
+      "x": 1024.5,
+      "y": 129.61999988555908,
+      "z": 1080.5,
+      "perspective": "FIRST_PERSON",
+      "cameraDetached": false,
+      "eyeDistance": 1.1920928955078125e-07,
+      "yaw": -180.0,
+      "pitch": -8.0,
+      "capturedEpochMillis": 1796429621168,
+      "notifications": {
+        "keepToasts": true,
+        "clock": 34257,
+        "visible": 2,
+        "queued": 0,
+        "beforePresent": false,
+        "duringPresent": false,
+        "fixtures": []
+      },
+      "reloadOverlay": false,
+      "screen": "",
+      "nativeBattle": false,
+      "viewerSpectator": false,
+      "playerX": 1024.5,
+      "playerY": 128.0,
+      "playerZ": 1080.5,
+      "entranceActor": {
+        "headPitch": 0.0,
+        "wingYaw": -0.25129607705846657,
+        "restores": 1357,
+        "track": "native",
+        "elapsed": -1,
+        "applied": false,
+        "supported": true,
+        "draws": 1357
+      },
+      "victoryActor": {
+        "removed": false,
+        "depth": 0.0,
+        "rendered": false,
+        "height": 0.0,
+        "scale": 0.0,
+        "elapsed": -1,
+        "failed": false,
+        "draws": 1357
+      },
+      "wingMotion": {
+        "error": 0.33527300589356146,
+        "resetReason": "owner-model-gap",
+        "resets": 4,
+        "choreography": ""
+      },
+      "wingLight": {
+        "changes": 0,
+        "after": 0,
+        "elapsed": -1,
+        "before": 0
+      },
+      "cameraClearance": {
+        "travel": 0.0,
+        "radius": 0.0,
+        "checks": 0,
+        "reason": "idle",
+        "from": "",
+        "collision": "",
+        "to": ""
+      },
+      "finaleLayout": {
+        "headerTop": 8,
+        "battleDock": false
+      },
+      "entranceCamera": {
+        "presentationElapsed": -1,
+        "name": "",
+        "elapsed": -1,
+        "subtitles": false,
+        "reason": "idle",
+        "subtitlesDrawn": false,
+        "overrides": 0,
+        "overriding": false,
+        "line": ""
+      },
+      "wardPresentation": {
+        "elapsed": -1,
+        "kind": -1,
+        "serial": 0,
+        "quads": 0,
+        "rehearsal": false
+      },
+      "wardGuidance": {
+        "target": [],
+        "channel": 0,
+        "serial": 0,
+        "panelBottom": -1,
+        "remaining": 0,
+        "active": false,
+        "quads": 0,
+        "charge": 0,
+        "role": "NONE",
+        "helpers": 0
+      },
+      "wardAftermath": {
+        "second": 0,
+        "first": 0,
+        "held": false,
+        "quads": 0,
+        "opacity": 1.0
+      },
+      "finale": {
+        "detail": 2,
+        "line": "Remember this victory, little trainers.",
+        "event": "70cdf4b8-5429-4f6f-aec4-cdc9f532c010",
+        "cue": "d84a128b-19a3-431c-9326-a5c9c89c043d",
+        "rehearsal": true,
+        "elapsed": -1,
+        "kind": 0,
+        "caption": false,
+        "quads": 0,
+        "title": "REHEARSAL  /  Giratina I  /  CONTAINMENT RESTORED"
+      },
+      "entranceScore": {
+        "strength": 0.0,
+        "veilOpacity": 1.0,
+        "mantleOpacity": 1.0,
+        "sealEnergy": 0.0,
+        "roseEnergy": 0.0,
+        "processionHead": 0.0,
+        "riftEnergy": 0.0
+      },
+      "entranceRitualQuads": 0
+    },
+    "minimal": {
+      "dimension": "cobbleraids:world_boss_realm",
+      "x": 1024.5,
+      "y": 129.61999988555908,
+      "z": 1080.5,
+      "perspective": "FIRST_PERSON",
+      "cameraDetached": false,
+      "eyeDistance": 1.1920928955078125e-07,
+      "yaw": -180.0,
+      "pitch": -8.0,
+      "capturedEpochMillis": 1796429624670,
+      "notifications": {
+        "keepToasts": true,
+        "clock": 37758,
+        "visible": 2,
+        "queued": 0,
+        "beforePresent": false,
+        "duringPresent": false,
+        "fixtures": []
+      },
+      "reloadOverlay": false,
+      "screen": "",
+      "nativeBattle": false,
+      "viewerSpectator": false,
+      "playerX": 1024.5,
+      "playerY": 128.0,
+      "playerZ": 1080.5,
+      "entranceActor": {
+        "headPitch": 0.022519855879692133,
+        "wingYaw": -0.24254621878506485,
+        "restores": 1787,
+        "track": "victory",
+        "elapsed": 3334,
+        "applied": false,
+        "supported": true,
+        "draws": 1787
+      },
+      "victoryActor": {
+        "removed": true,
+        "depth": -0.0,
+        "rendered": true,
+        "height": 0.0,
+        "scale": 1.0,
+        "elapsed": 3334,
+        "failed": false,
+        "draws": 1787
+      },
+      "wingMotion": {
+        "error": 0.7722210732302036,
+        "resetReason": "pose-change",
+        "resets": 5,
+        "choreography": "1537266c-01a0-4e01-b2bd-697ffb2c0ed3"
+      },
+      "wingLight": {
+        "changes": 0,
+        "after": 0,
+        "elapsed": -1,
+        "before": 0
+      },
+      "cameraClearance": {
+        "travel": 0.0,
+        "radius": 0.0,
+        "checks": 0,
+        "reason": "idle",
+        "from": "",
+        "collision": "",
+        "to": ""
+      },
+      "finaleLayout": {
+        "headerTop": 8,
+        "battleDock": false
+      },
+      "entranceCamera": {
+        "presentationElapsed": -1,
+        "name": "",
+        "elapsed": -1,
+        "subtitles": false,
+        "reason": "idle",
+        "subtitlesDrawn": false,
+        "overrides": 0,
+        "overriding": false,
+        "line": ""
+      },
+      "wardPresentation": {
+        "elapsed": -1,
+        "kind": -1,
+        "serial": 0,
+        "quads": 0,
+        "rehearsal": false
+      },
+      "wardGuidance": {
+        "target": [],
+        "channel": 0,
+        "serial": 0,
+        "panelBottom": -1,
+        "remaining": 0,
+        "active": false,
+        "quads": 0,
+        "charge": 0,
+        "role": "NONE",
+        "helpers": 0
+      },
+      "wardAftermath": {
+        "second": 0,
+        "first": 0,
+        "held": false,
+        "quads": 0,
+        "opacity": 0.0
+      },
+      "finale": {
+        "detail": 1,
+        "line": "Remember this victory, little trainers.",
+        "event": "dd17e9d2-1cda-4e07-acba-fede8467d8c1",
+        "cue": "1537266c-01a0-4e01-b2bd-697ffb2c0ed3",
+        "rehearsal": true,
+        "elapsed": 3344,
+        "kind": 0,
+        "caption": true,
+        "quads": 127,
+        "title": "REHEARSAL  /  Giratina I  /  CONTAINMENT RESTORED"
+      },
+      "entranceScore": {
+        "strength": 0.0,
+        "veilOpacity": 1.0,
+        "mantleOpacity": 1.0,
+        "sealEnergy": 0.0,
+        "roseEnergy": 0.0,
+        "processionHead": 0.0,
+        "riftEnergy": 0.0
+      },
+      "entranceRitualQuads": 0
+    },
+    "source-58052000": {
+      "dimension": "cobbleraids:world_boss_realm",
+      "x": 1024.5,
+      "y": 129.61999988555908,
+      "z": 1080.5,
+      "perspective": "FIRST_PERSON",
+      "cameraDetached": false,
+      "eyeDistance": 1.1920928955078125e-07,
+      "yaw": -180.0,
+      "pitch": -8.0,
+      "capturedEpochMillis": 1796429628169,
+      "notifications": {
+        "keepToasts": true,
+        "clock": 41257,
+        "visible": 1,
+        "queued": 0,
+        "beforePresent": false,
+        "duringPresent": false,
+        "fixtures": []
+      },
+      "reloadOverlay": false,
+      "screen": "",
+      "nativeBattle": false,
+      "viewerSpectator": false,
+      "playerX": 1024.5,
+      "playerY": 128.0,
+      "playerZ": 1080.5,
+      "entranceActor": {
+        "headPitch": 0.008008304560298553,
+        "wingYaw": -0.3076033168089725,
+        "restores": 1810,
+        "track": "native",
+        "elapsed": -1,
+        "applied": false,
+        "supported": true,
+        "draws": 1810
+      },
+      "victoryActor": {
+        "removed": false,
+        "depth": 0.0,
+        "rendered": false,
+        "height": 0.0,
+        "scale": 0.0,
+        "elapsed": -1,
+        "failed": false,
+        "draws": 1810
+      },
+      "wingMotion": {
+        "error": 0.3403289486529171,
+        "resetReason": "owner-model-gap",
+        "resets": 6,
+        "choreography": ""
+      },
+      "wingLight": {
+        "changes": 0,
+        "after": 0,
+        "elapsed": -1,
+        "before": 0
+      },
+      "cameraClearance": {
+        "travel": 0.0,
+        "radius": 0.0,
+        "checks": 0,
+        "reason": "idle",
+        "from": "",
+        "collision": "",
+        "to": ""
+      },
+      "finaleLayout": {
+        "headerTop": 8,
+        "battleDock": false
+      },
+      "entranceCamera": {
+        "presentationElapsed": -1,
+        "name": "",
+        "elapsed": -1,
+        "subtitles": false,
+        "reason": "idle",
+        "subtitlesDrawn": false,
+        "overrides": 0,
+        "overriding": false,
+        "line": ""
+      },
+      "wardPresentation": {
+        "elapsed": -1,
+        "kind": -1,
+        "serial": 0,
+        "quads": 0,
+        "rehearsal": false
+      },
+      "wardGuidance": {
+        "target": [],
+        "channel": 0,
+        "serial": 0,
+        "panelBottom": -1,
+        "remaining": 0,
+        "active": false,
+        "quads": 0,
+        "charge": 0,
+        "role": "NONE",
+        "helpers": 0
+      },
+      "wardAftermath": {
+        "second": 0,
+        "first": 0,
+        "held": false,
+        "quads": 0,
+        "opacity": 1.0
+      },
+      "finale": {
+        "detail": 1,
+        "line": "Remember this victory, little trainers.",
+        "event": "dd17e9d2-1cda-4e07-acba-fede8467d8c1",
+        "cue": "1537266c-01a0-4e01-b2bd-697ffb2c0ed3",
+        "rehearsal": true,
+        "elapsed": -1,
+        "kind": 0,
+        "caption": false,
+        "quads": 0,
+        "title": "REHEARSAL  /  Giratina I  /  CONTAINMENT RESTORED"
+      },
+      "entranceScore": {
+        "strength": 0.0,
+        "veilOpacity": 1.0,
+        "mantleOpacity": 1.0,
+        "sealEnergy": 0.0,
+        "roseEnergy": 0.0,
+        "processionHead": 0.0,
+        "riftEnergy": 0.0
+      },
+      "entranceRitualQuads": 0
+    },
+    "off": {
+      "dimension": "cobbleraids:world_boss_realm",
+      "x": 1024.5,
+      "y": 129.61999988555908,
+      "z": 1080.5,
+      "perspective": "FIRST_PERSON",
+      "cameraDetached": false,
+      "eyeDistance": 1.1920928955078125e-07,
+      "yaw": -180.0,
+      "pitch": -8.0,
+      "capturedEpochMillis": 1796429631672,
+      "notifications": {
+        "keepToasts": true,
+        "clock": 44760,
+        "visible": 1,
+        "queued": 0,
+        "beforePresent": false,
+        "duringPresent": false,
+        "fixtures": []
+      },
+      "reloadOverlay": false,
+      "screen": "",
+      "nativeBattle": false,
+      "viewerSpectator": false,
+      "playerX": 1024.5,
+      "playerY": 128.0,
+      "playerZ": 1080.5,
+      "entranceActor": {
+        "headPitch": 0.008008304560298553,
+        "wingYaw": -0.3076033168089725,
+        "restores": 1810,
+        "track": "native",
+        "elapsed": -1,
+        "applied": false,
+        "supported": false,
+        "draws": 1810
+      },
+      "victoryActor": {
+        "removed": false,
+        "depth": 0.0,
+        "rendered": false,
+        "height": 0.0,
+        "scale": 0.0,
+        "elapsed": -1,
+        "failed": false,
+        "draws": 1810
+      },
+      "wingMotion": {
+        "error": 0.0,
+        "resetReason": "owner-model-gap",
+        "resets": 6,
+        "choreography": ""
+      },
+      "wingLight": {
+        "changes": 0,
+        "after": 0,
+        "elapsed": -1,
+        "before": 0
+      },
+      "cameraClearance": {
+        "travel": 0.0,
+        "radius": 0.0,
+        "checks": 0,
+        "reason": "idle",
+        "from": "",
+        "collision": "",
+        "to": ""
+      },
+      "finaleLayout": {
+        "headerTop": 8,
+        "battleDock": false
+      },
+      "entranceCamera": {
+        "presentationElapsed": -1,
+        "name": "",
+        "elapsed": -1,
+        "subtitles": false,
+        "reason": "idle",
+        "subtitlesDrawn": false,
+        "overrides": 0,
+        "overriding": false,
+        "line": ""
+      },
+      "wardPresentation": {
+        "elapsed": -1,
+        "kind": -1,
+        "serial": 0,
+        "quads": 0,
+        "rehearsal": false
+      },
+      "wardGuidance": {
+        "target": [],
+        "channel": 0,
+        "serial": 0,
+        "panelBottom": -1,
+        "remaining": 0,
+        "active": false,
+        "quads": 0,
+        "charge": 0,
+        "role": "NONE",
+        "helpers": 0
+      },
+      "wardAftermath": {
+        "second": 0,
+        "first": 0,
+        "held": false,
+        "quads": 0,
+        "opacity": 0.0
+      },
+      "finale": {
+        "detail": 0,
+        "line": "Remember this victory, little trainers.",
+        "event": "c1b5212b-d4ff-44a9-9fd2-2b3f11b2fab0",
+        "cue": "72cd1b8c-e32b-496a-9a55-e7bdcc51e5ce",
+        "rehearsal": true,
+        "elapsed": 3378,
+        "kind": 0,
+        "caption": true,
+        "quads": 0,
+        "title": "REHEARSAL  /  Giratina I  /  CONTAINMENT RESTORED"
+      },
+      "entranceScore": {
+        "strength": 0.0,
+        "veilOpacity": 1.0,
+        "mantleOpacity": 1.0,
+        "sealEnergy": 0.0,
+        "roseEnergy": 0.0,
+        "processionHead": 0.0,
+        "riftEnergy": 0.0
+      },
+      "entranceRitualQuads": 0
+    },
+    "source-23704600": {
+      "dimension": "cobbleraids:world_boss_realm",
+      "x": 1024.5,
+      "y": 129.61999988555908,
+      "z": 1080.5,
+      "perspective": "FIRST_PERSON",
+      "cameraDetached": false,
+      "eyeDistance": 1.1920928955078125e-07,
+      "yaw": -180.0,
+      "pitch": -8.0,
+      "capturedEpochMillis": 1796429635170,
+      "notifications": {
+        "keepToasts": true,
+        "clock": 48258,
+        "visible": 1,
+        "queued": 0,
+        "beforePresent": false,
+        "duringPresent": false,
+        "fixtures": []
+      },
+      "reloadOverlay": false,
+      "screen": "",
+      "nativeBattle": false,
+      "viewerSpectator": false,
+      "playerX": 1024.5,
+      "playerY": 128.0,
+      "playerZ": 1080.5,
+      "entranceActor": {
+        "headPitch": 0.008008304560298553,
+        "wingYaw": -0.3076033168089725,
+        "restores": 1810,
+        "track": "native",
+        "elapsed": -1,
+        "applied": false,
+        "supported": true,
+        "draws": 1810
+      },
+      "victoryActor": {
+        "removed": false,
+        "depth": 0.0,
+        "rendered": false,
+        "height": 0.0,
+        "scale": 0.0,
+        "elapsed": -1,
+        "failed": false,
+        "draws": 1810
+      },
+      "wingMotion": {
+        "error": 0.3347752252009598,
+        "resetReason": "owner-model-gap",
+        "resets": 7,
+        "choreography": ""
+      },
+      "wingLight": {
+        "changes": 0,
+        "after": 0,
+        "elapsed": -1,
+        "before": 0
+      },
+      "cameraClearance": {
+        "travel": 0.0,
+        "radius": 0.0,
+        "checks": 0,
+        "reason": "idle",
+        "from": "",
+        "collision": "",
+        "to": ""
+      },
+      "finaleLayout": {
+        "headerTop": 8,
+        "battleDock": false
+      },
+      "entranceCamera": {
+        "presentationElapsed": -1,
+        "name": "",
+        "elapsed": -1,
+        "subtitles": false,
+        "reason": "idle",
+        "subtitlesDrawn": false,
+        "overrides": 0,
+        "overriding": false,
+        "line": ""
+      },
+      "wardPresentation": {
+        "elapsed": -1,
+        "kind": -1,
+        "serial": 0,
+        "quads": 0,
+        "rehearsal": false
+      },
+      "wardGuidance": {
+        "target": [],
+        "channel": 0,
+        "serial": 0,
+        "panelBottom": -1,
+        "remaining": 0,
+        "active": false,
+        "quads": 0,
+        "charge": 0,
+        "role": "NONE",
+        "helpers": 0
+      },
+      "wardAftermath": {
+        "second": 0,
+        "first": 0,
+        "held": false,
+        "quads": 0,
+        "opacity": 1.0
+      },
+      "finale": {
+        "detail": 0,
+        "line": "Remember this victory, little trainers.",
+        "event": "c1b5212b-d4ff-44a9-9fd2-2b3f11b2fab0",
+        "cue": "72cd1b8c-e32b-496a-9a55-e7bdcc51e5ce",
+        "rehearsal": true,
+        "elapsed": -1,
+        "kind": 0,
+        "caption": false,
+        "quads": 0,
+        "title": "REHEARSAL  /  Giratina I  /  CONTAINMENT RESTORED"
+      },
+      "entranceScore": {
+        "strength": 0.0,
+        "veilOpacity": 1.0,
+        "mantleOpacity": 1.0,
+        "sealEnergy": 0.0,
+        "roseEnergy": 0.0,
+        "processionHead": 0.0,
+        "riftEnergy": 0.0
+      },
+      "entranceRitualQuads": 0
+    },
+    "skip-before": {
+      "dimension": "cobbleraids:world_boss_realm",
+      "x": 1024.5,
+      "y": 129.61999988555908,
+      "z": 1080.5,
+      "perspective": "FIRST_PERSON",
+      "cameraDetached": false,
+      "eyeDistance": 1.1920928955078125e-07,
+      "yaw": -180.0,
+      "pitch": -8.0,
+      "capturedEpochMillis": 1796429637169,
+      "notifications": {
+        "keepToasts": true,
+        "clock": 50257,
+        "visible": 1,
+        "queued": 0,
+        "beforePresent": false,
+        "duringPresent": false,
+        "fixtures": []
+      },
+      "reloadOverlay": false,
+      "screen": "",
+      "nativeBattle": false,
+      "viewerSpectator": false,
+      "playerX": 1024.5,
+      "playerY": 128.0,
+      "playerZ": 1080.5,
+      "entranceActor": {
+        "headPitch": -0.04087310631553647,
+        "wingYaw": -0.10347868964257545,
+        "restores": 2043,
+        "track": "victory",
+        "elapsed": 1799,
+        "applied": false,
+        "supported": true,
+        "draws": 2043
+      },
+      "victoryActor": {
+        "removed": true,
+        "depth": -0.0,
+        "rendered": true,
+        "height": 0.0,
+        "scale": 1.0,
+        "elapsed": 1799,
+        "failed": false,
+        "draws": 2043
+      },
+      "wingMotion": {
+        "error": 0.4699544045227915,
+        "resetReason": "pose-change",
+        "resets": 8,
+        "choreography": "34c85fcf-f318-46ff-8798-e44433fc12b4"
+      },
+      "wingLight": {
+        "changes": 0,
+        "after": 0,
+        "elapsed": -1,
+        "before": 0
+      },
+      "cameraClearance": {
+        "travel": 0.0,
+        "radius": 0.0,
+        "checks": 0,
+        "reason": "idle",
+        "from": "",
+        "collision": "",
+        "to": ""
+      },
+      "finaleLayout": {
+        "headerTop": 8,
+        "battleDock": false
+      },
+      "entranceCamera": {
+        "presentationElapsed": -1,
+        "name": "",
+        "elapsed": -1,
+        "subtitles": false,
+        "reason": "idle",
+        "subtitlesDrawn": false,
+        "overrides": 0,
+        "overriding": false,
+        "line": ""
+      },
+      "wardPresentation": {
+        "elapsed": -1,
+        "kind": -1,
+        "serial": 0,
+        "quads": 0,
+        "rehearsal": false
+      },
+      "wardGuidance": {
+        "target": [],
+        "channel": 0,
+        "serial": 0,
+        "panelBottom": -1,
+        "remaining": 0,
+        "active": false,
+        "quads": 0,
+        "charge": 0,
+        "role": "NONE",
+        "helpers": 0
+      },
+      "wardAftermath": {
+        "second": 0,
+        "first": 0,
+        "held": false,
+        "quads": 0,
+        "opacity": 0.0
+      },
+      "finale": {
+        "detail": 2,
+        "line": "Remember this victory, little trainers.",
+        "event": "ecf58cba-9efb-4e8d-a5ca-2c98ce8ad9dd",
+        "cue": "34c85fcf-f318-46ff-8798-e44433fc12b4",
+        "rehearsal": true,
+        "elapsed": 1809,
+        "kind": 0,
+        "caption": true,
+        "quads": 453,
+        "title": "REHEARSAL  /  Giratina I  /  CONTAINMENT RESTORED"
+      },
+      "entranceScore": {
+        "strength": 0.0,
+        "veilOpacity": 1.0,
+        "mantleOpacity": 1.0,
+        "sealEnergy": 0.0,
+        "roseEnergy": 0.0,
+        "processionHead": 0.0,
+        "riftEnergy": 0.0
+      },
+      "entranceRitualQuads": 0
+    },
+    "skip-after": {
+      "dimension": "cobbleraids:world_boss_realm",
+      "x": 1024.5,
+      "y": 129.61999988555908,
+      "z": 1080.5,
+      "perspective": "FIRST_PERSON",
+      "cameraDetached": false,
+      "eyeDistance": 1.1920928955078125e-07,
+      "yaw": -180.0,
+      "pitch": -8.0,
+      "capturedEpochMillis": 1796429638167,
+      "notifications": {
+        "keepToasts": true,
+        "clock": 51255,
+        "visible": 1,
+        "queued": 0,
+        "beforePresent": false,
+        "duringPresent": false,
+        "fixtures": []
+      },
+      "reloadOverlay": false,
+      "screen": "",
+      "nativeBattle": false,
+      "viewerSpectator": false,
+      "playerX": 1024.5,
+      "playerY": 128.0,
+      "playerZ": 1080.5,
+      "entranceActor": {
+        "headPitch": -0.042797463503531585,
+        "wingYaw": -0.11918945611629846,
+        "restores": 2057,
+        "track": "native",
+        "elapsed": -1,
+        "applied": false,
+        "supported": false,
+        "draws": 2057
+      },
+      "victoryActor": {
+        "removed": false,
+        "depth": 0.0,
+        "rendered": false,
+        "height": 0.0,
+        "scale": 0.0,
+        "elapsed": -1,
+        "failed": false,
+        "draws": 2057
+      },
+      "wingMotion": {
+        "error": 0.0,
+        "resetReason": "pose-change",
+        "resets": 8,
+        "choreography": ""
+      },
+      "wingLight": {
+        "changes": 0,
+        "after": 0,
+        "elapsed": -1,
+        "before": 0
+      },
+      "cameraClearance": {
+        "travel": 0.0,
+        "radius": 0.0,
+        "checks": 0,
+        "reason": "idle",
+        "from": "",
+        "collision": "",
+        "to": ""
+      },
+      "finaleLayout": {
+        "headerTop": 8,
+        "battleDock": false
+      },
+      "entranceCamera": {
+        "presentationElapsed": -1,
+        "name": "",
+        "elapsed": -1,
+        "subtitles": false,
+        "reason": "idle",
+        "subtitlesDrawn": false,
+        "overrides": 0,
+        "overriding": false,
+        "line": ""
+      },
+      "wardPresentation": {
+        "elapsed": -1,
+        "kind": -1,
+        "serial": 0,
+        "quads": 0,
+        "rehearsal": false
+      },
+      "wardGuidance": {
+        "target": [],
+        "channel": 0,
+        "serial": 0,
+        "panelBottom": -1,
+        "remaining": 0,
+        "active": false,
+        "quads": 0,
+        "charge": 0,
+        "role": "NONE",
+        "helpers": 0
+      },
+      "wardAftermath": {
+        "second": 0,
+        "first": 0,
+        "held": false,
+        "quads": 0,
+        "opacity": 0.0
+      },
+      "finale": {
+        "detail": 2,
+        "line": "Remember this victory, little trainers.",
+        "event": "ecf58cba-9efb-4e8d-a5ca-2c98ce8ad9dd",
+        "cue": "34c85fcf-f318-46ff-8798-e44433fc12b4",
+        "rehearsal": true,
+        "elapsed": -1,
+        "kind": 0,
+        "caption": false,
+        "quads": 0,
+        "title": "REHEARSAL  /  Giratina I  /  CONTAINMENT RESTORED"
+      },
+      "entranceScore": {
+        "strength": 0.0,
+        "veilOpacity": 1.0,
+        "mantleOpacity": 1.0,
+        "sealEnergy": 0.0,
+        "roseEnergy": 0.0,
+        "processionHead": 0.0,
+        "riftEnergy": 0.0
+      },
+      "entranceRitualQuads": 0
+    },
+    "skip-late": {
+      "dimension": "cobbleraids:world_boss_realm",
+      "x": 1024.5,
+      "y": 129.61999988555908,
+      "z": 1080.5,
+      "perspective": "FIRST_PERSON",
+      "cameraDetached": false,
+      "eyeDistance": 1.1920928955078125e-07,
+      "yaw": -180.0,
+      "pitch": -8.0,
+      "capturedEpochMillis": 1796429639667,
+      "notifications": {
+        "keepToasts": true,
+        "clock": 52755,
+        "visible": 1,
+        "queued": 0,
+        "beforePresent": false,
+        "duringPresent": false,
+        "fixtures": []
+      },
+      "reloadOverlay": false,
+      "screen": "",
+      "nativeBattle": false,
+      "viewerSpectator": false,
+      "playerX": 1024.5,
+      "playerY": 128.0,
+      "playerZ": 1080.5,
+      "entranceActor": {
+        "headPitch": -0.042797463503531585,
+        "wingYaw": -0.11918945611629846,
+        "restores": 2057,
+        "track": "native",
+        "elapsed": -1,
+        "applied": false,
+        "supported": false,
+        "draws": 2057
+      },
+      "victoryActor": {
+        "removed": false,
+        "depth": 0.0,
+        "rendered": false,
+        "height": 0.0,
+        "scale": 0.0,
+        "elapsed": -1,
+        "failed": false,
+        "draws": 2057
+      },
+      "wingMotion": {
+        "error": 0.0,
+        "resetReason": "pose-change",
+        "resets": 8,
+        "choreography": ""
+      },
+      "wingLight": {
+        "changes": 0,
+        "after": 0,
+        "elapsed": -1,
+        "before": 0
+      },
+      "cameraClearance": {
+        "travel": 0.0,
+        "radius": 0.0,
+        "checks": 0,
+        "reason": "idle",
+        "from": "",
+        "collision": "",
+        "to": ""
+      },
+      "finaleLayout": {
+        "headerTop": 8,
+        "battleDock": false
+      },
+      "entranceCamera": {
+        "presentationElapsed": -1,
+        "name": "",
+        "elapsed": -1,
+        "subtitles": false,
+        "reason": "idle",
+        "subtitlesDrawn": false,
+        "overrides": 0,
+        "overriding": false,
+        "line": ""
+      },
+      "wardPresentation": {
+        "elapsed": -1,
+        "kind": -1,
+        "serial": 0,
+        "quads": 0,
+        "rehearsal": false
+      },
+      "wardGuidance": {
+        "target": [],
+        "channel": 0,
+        "serial": 0,
+        "panelBottom": -1,
+        "remaining": 0,
+        "active": false,
+        "quads": 0,
+        "charge": 0,
+        "role": "NONE",
+        "helpers": 0
+      },
+      "wardAftermath": {
+        "second": 0,
+        "first": 0,
+        "held": false,
+        "quads": 0,
+        "opacity": 0.0
+      },
+      "finale": {
+        "detail": 2,
+        "line": "Remember this victory, little trainers.",
+        "event": "ecf58cba-9efb-4e8d-a5ca-2c98ce8ad9dd",
+        "cue": "34c85fcf-f318-46ff-8798-e44433fc12b4",
+        "rehearsal": true,
+        "elapsed": -1,
+        "kind": 0,
+        "caption": false,
+        "quads": 0,
+        "title": "REHEARSAL  /  Giratina I  /  CONTAINMENT RESTORED"
+      },
+      "entranceScore": {
+        "strength": 0.0,
+        "veilOpacity": 1.0,
+        "mantleOpacity": 1.0,
+        "sealEnergy": 0.0,
+        "roseEnergy": 0.0,
+        "processionHead": 0.0,
+        "riftEnergy": 0.0
+      },
+      "entranceRitualQuads": 0
+    },
+    "source-05495900": {
+      "dimension": "cobbleraids:world_boss_realm",
+      "x": 1024.5,
+      "y": 129.61999988555908,
+      "z": 1080.5,
+      "perspective": "FIRST_PERSON",
+      "cameraDetached": false,
+      "eyeDistance": 1.1920928955078125e-07,
+      "yaw": -180.0,
+      "pitch": -8.0,
+      "capturedEpochMillis": 1796429643168,
+      "notifications": {
+        "keepToasts": true,
+        "clock": 56256,
+        "visible": 1,
+        "queued": 0,
+        "beforePresent": false,
+        "duringPresent": false,
+        "fixtures": []
+      },
+      "reloadOverlay": false,
+      "screen": "",
+      "nativeBattle": false,
+      "viewerSpectator": false,
+      "playerX": 1024.5,
+      "playerY": 128.0,
+      "playerZ": 1080.5,
+      "entranceActor": {
+        "headPitch": -0.042797463503531585,
+        "wingYaw": -0.11918945611629846,
+        "restores": 2057,
+        "track": "native",
+        "elapsed": -1,
+        "applied": false,
+        "supported": true,
+        "draws": 2057
+      },
+      "victoryActor": {
+        "removed": false,
+        "depth": 0.0,
+        "rendered": false,
+        "height": 0.0,
+        "scale": 0.0,
+        "elapsed": -1,
+        "failed": false,
+        "draws": 2057
+      },
+      "wingMotion": {
+        "error": 0.33781050641493876,
+        "resetReason": "owner-model-gap",
+        "resets": 9,
+        "choreography": ""
+      },
+      "wingLight": {
+        "changes": 0,
+        "after": 0,
+        "elapsed": -1,
+        "before": 0
+      },
+      "cameraClearance": {
+        "travel": 0.0,
+        "radius": 0.0,
+        "checks": 0,
+        "reason": "idle",
+        "from": "",
+        "collision": "",
+        "to": ""
+      },
+      "finaleLayout": {
+        "headerTop": 8,
+        "battleDock": false
+      },
+      "entranceCamera": {
+        "presentationElapsed": -1,
+        "name": "",
+        "elapsed": -1,
+        "subtitles": false,
+        "reason": "idle",
+        "subtitlesDrawn": false,
+        "overrides": 0,
+        "overriding": false,
+        "line": ""
+      },
+      "wardPresentation": {
+        "elapsed": -1,
+        "kind": -1,
+        "serial": 0,
+        "quads": 0,
+        "rehearsal": false
+      },
+      "wardGuidance": {
+        "target": [],
+        "channel": 0,
+        "serial": 0,
+        "panelBottom": -1,
+        "remaining": 0,
+        "active": false,
+        "quads": 0,
+        "charge": 0,
+        "role": "NONE",
+        "helpers": 0
+      },
+      "wardAftermath": {
+        "second": 0,
+        "first": 0,
+        "held": false,
+        "quads": 0,
+        "opacity": 1.0
+      },
+      "finale": {
+        "detail": 2,
+        "line": "Remember this victory, little trainers.",
+        "event": "ecf58cba-9efb-4e8d-a5ca-2c98ce8ad9dd",
+        "cue": "34c85fcf-f318-46ff-8798-e44433fc12b4",
+        "rehearsal": true,
+        "elapsed": -1,
+        "kind": 0,
+        "caption": false,
+        "quads": 0,
+        "title": "REHEARSAL  /  Giratina I  /  CONTAINMENT RESTORED"
+      },
+      "entranceScore": {
+        "strength": 0.0,
+        "veilOpacity": 1.0,
+        "mantleOpacity": 1.0,
+        "sealEnergy": 0.0,
+        "roseEnergy": 0.0,
+        "processionHead": 0.0,
+        "riftEnergy": 0.0
+      },
+      "entranceRitualQuads": 0
+    },
+    "dimension-before": {
+      "dimension": "cobbleraids:world_boss_realm",
+      "x": 1024.5,
+      "y": 129.61999988555908,
+      "z": 1080.5,
+      "perspective": "FIRST_PERSON",
+      "cameraDetached": false,
+      "eyeDistance": 1.1920928955078125e-07,
+      "yaw": -180.0,
+      "pitch": -8.0,
+      "capturedEpochMillis": 1796429645170,
+      "notifications": {
+        "keepToasts": true,
+        "clock": 58258,
+        "visible": 1,
+        "queued": 0,
+        "beforePresent": false,
+        "duringPresent": false,
+        "fixtures": []
+      },
+      "reloadOverlay": false,
+      "screen": "",
+      "nativeBattle": false,
+      "viewerSpectator": false,
+      "playerX": 1024.5,
+      "playerY": 128.0,
+      "playerZ": 1080.5,
+      "entranceActor": {
+        "headPitch": -0.04194525327147393,
+        "wingYaw": -0.10817597375661907,
+        "restores": 2293,
+        "track": "victory",
+        "elapsed": 1825,
+        "applied": false,
+        "supported": true,
+        "draws": 2293
+      },
+      "victoryActor": {
+        "removed": true,
+        "depth": -0.0,
+        "rendered": true,
+        "height": 0.0,
+        "scale": 1.0,
+        "elapsed": 1825,
+        "failed": false,
+        "draws": 2293
+      },
+      "wingMotion": {
+        "error": 0.44555670289418364,
+        "resetReason": "pose-change",
+        "resets": 10,
+        "choreography": "23685d79-6aa6-4f0b-902e-a6b54936afe8"
+      },
+      "wingLight": {
+        "changes": 0,
+        "after": 0,
+        "elapsed": -1,
+        "before": 0
+      },
+      "cameraClearance": {
+        "travel": 0.0,
+        "radius": 0.0,
+        "checks": 0,
+        "reason": "idle",
+        "from": "",
+        "collision": "",
+        "to": ""
+      },
+      "finaleLayout": {
+        "headerTop": 8,
+        "battleDock": false
+      },
+      "entranceCamera": {
+        "presentationElapsed": -1,
+        "name": "",
+        "elapsed": -1,
+        "subtitles": false,
+        "reason": "idle",
+        "subtitlesDrawn": false,
+        "overrides": 0,
+        "overriding": false,
+        "line": ""
+      },
+      "wardPresentation": {
+        "elapsed": -1,
+        "kind": -1,
+        "serial": 0,
+        "quads": 0,
+        "rehearsal": false
+      },
+      "wardGuidance": {
+        "target": [],
+        "channel": 0,
+        "serial": 0,
+        "panelBottom": -1,
+        "remaining": 0,
+        "active": false,
+        "quads": 0,
+        "charge": 0,
+        "role": "NONE",
+        "helpers": 0
+      },
+      "wardAftermath": {
+        "second": 0,
+        "first": 0,
+        "held": false,
+        "quads": 0,
+        "opacity": 0.0
+      },
+      "finale": {
+        "detail": 2,
+        "line": "Remember this victory, little trainers.",
+        "event": "d768a3bc-67e7-498c-a695-455d2c0934df",
+        "cue": "23685d79-6aa6-4f0b-902e-a6b54936afe8",
+        "rehearsal": true,
+        "elapsed": 1835,
+        "kind": 0,
+        "caption": true,
+        "quads": 456,
+        "title": "REHEARSAL  /  Giratina I  /  CONTAINMENT RESTORED"
+      },
+      "entranceScore": {
+        "strength": 0.0,
+        "veilOpacity": 1.0,
+        "mantleOpacity": 1.0,
+        "sealEnergy": 0.0,
+        "roseEnergy": 0.0,
+        "processionHead": 0.0,
+        "riftEnergy": 0.0
+      },
+      "entranceRitualQuads": 0
+    },
+    "dimension-after": {
+      "dimension": "minecraft:overworld",
+      "x": 0.5,
+      "y": 129.61999988555908,
+      "z": 0.5,
+      "perspective": "FIRST_PERSON",
+      "cameraDetached": false,
+      "eyeDistance": 1.1920928955078125e-07,
+      "yaw": -180.0,
+      "pitch": -8.0,
+      "capturedEpochMillis": 1796429646168,
+      "notifications": {
+        "keepToasts": true,
+        "clock": 59257,
+        "visible": 1,
+        "queued": 0,
+        "beforePresent": false,
+        "duringPresent": false,
+        "fixtures": []
+      },
+      "reloadOverlay": false,
+      "screen": "",
+      "nativeBattle": false,
+      "viewerSpectator": false,
+      "playerX": 0.5,
+      "playerY": 128.0,
+      "playerZ": 0.5,
+      "entranceActor": {
+        "headPitch": -0.03825682145076867,
+        "wingYaw": -0.12352777812204863,
+        "restores": 2317,
+        "track": "native",
+        "elapsed": -1,
+        "applied": false,
+        "supported": false,
+        "draws": 2317
+      },
+      "victoryActor": {
+        "removed": false,
+        "depth": 0.0,
+        "rendered": false,
+        "height": 0.0,
+        "scale": 0.0,
+        "elapsed": -1,
+        "failed": false,
+        "draws": 2317
+      },
+      "wingMotion": {
+        "error": 0.0,
+        "resetReason": "pose-change",
+        "resets": 10,
+        "choreography": ""
+      },
+      "wingLight": {
+        "changes": 0,
+        "after": 0,
+        "elapsed": -1,
+        "before": 0
+      },
+      "cameraClearance": {
+        "travel": 0.0,
+        "radius": 0.0,
+        "checks": 0,
+        "reason": "idle",
+        "from": "",
+        "collision": "",
+        "to": ""
+      },
+      "finaleLayout": {
+        "headerTop": 8,
+        "battleDock": false
+      },
+      "entranceCamera": {
+        "presentationElapsed": -1,
+        "name": "",
+        "elapsed": -1,
+        "subtitles": false,
+        "reason": "idle",
+        "subtitlesDrawn": false,
+        "overrides": 0,
+        "overriding": false,
+        "line": ""
+      },
+      "wardPresentation": {
+        "elapsed": -1,
+        "kind": -1,
+        "serial": 0,
+        "quads": 0,
+        "rehearsal": false
+      },
+      "wardGuidance": {
+        "target": [],
+        "channel": 0,
+        "serial": 0,
+        "panelBottom": -1,
+        "remaining": 0,
+        "active": false,
+        "quads": 0,
+        "charge": 0,
+        "role": "NONE",
+        "helpers": 0
+      },
+      "wardAftermath": {
+        "second": 0,
+        "first": 0,
+        "held": false,
+        "quads": 0,
+        "opacity": 0.0
+      },
+      "finale": {
+        "detail": 2,
+        "line": "Remember this victory, little trainers.",
+        "event": "d768a3bc-67e7-498c-a695-455d2c0934df",
+        "cue": "23685d79-6aa6-4f0b-902e-a6b54936afe8",
+        "rehearsal": true,
+        "elapsed": -1,
+        "kind": 0,
+        "caption": false,
+        "quads": 0,
+        "title": "REHEARSAL  /  Giratina I  /  CONTAINMENT RESTORED"
+      },
+      "entranceScore": {
+        "strength": 0.0,
+        "veilOpacity": 1.0,
+        "mantleOpacity": 1.0,
+        "sealEnergy": 0.0,
+        "roseEnergy": 0.0,
+        "processionHead": 0.0,
+        "riftEnergy": 0.0
+      },
+      "entranceRitualQuads": 0
+    },
+    "dimension-late": {
+      "dimension": "cobbleraids:world_boss_realm",
+      "x": 1024.5,
+      "y": 129.61999988555908,
+      "z": 1080.5,
+      "perspective": "FIRST_PERSON",
+      "cameraDetached": false,
+      "eyeDistance": 1.1920928955078125e-07,
+      "yaw": -180.0,
+      "pitch": -8.0,
+      "capturedEpochMillis": 1796429647671,
+      "notifications": {
+        "keepToasts": true,
+        "clock": 60758,
+        "visible": 1,
+        "queued": 0,
+        "beforePresent": false,
+        "duringPresent": false,
+        "fixtures": []
+      },
+      "reloadOverlay": false,
+      "screen": "",
+      "nativeBattle": false,
+      "viewerSpectator": false,
+      "playerX": 1024.5,
+      "playerY": 128.0,
+      "playerZ": 1080.5,
+      "entranceActor": {
+        "headPitch": -0.03825682145076867,
+        "wingYaw": -0.12352777812204863,
+        "restores": 2317,
+        "track": "native",
+        "elapsed": -1,
+        "applied": false,
+        "supported": false,
+        "draws": 2317
+      },
+      "victoryActor": {
+        "removed": false,
+        "depth": 0.0,
+        "rendered": false,
+        "height": 0.0,
+        "scale": 0.0,
+        "elapsed": -1,
+        "failed": false,
+        "draws": 2317
+      },
+      "wingMotion": {
+        "error": 0.0,
+        "resetReason": "pose-change",
+        "resets": 10,
+        "choreography": ""
+      },
+      "wingLight": {
+        "changes": 0,
+        "after": 0,
+        "elapsed": -1,
+        "before": 0
+      },
+      "cameraClearance": {
+        "travel": 0.0,
+        "radius": 0.0,
+        "checks": 0,
+        "reason": "idle",
+        "from": "",
+        "collision": "",
+        "to": ""
+      },
+      "finaleLayout": {
+        "headerTop": 8,
+        "battleDock": false
+      },
+      "entranceCamera": {
+        "presentationElapsed": -1,
+        "name": "",
+        "elapsed": -1,
+        "subtitles": false,
+        "reason": "idle",
+        "subtitlesDrawn": false,
+        "overrides": 0,
+        "overriding": false,
+        "line": ""
+      },
+      "wardPresentation": {
+        "elapsed": -1,
+        "kind": -1,
+        "serial": 0,
+        "quads": 0,
+        "rehearsal": false
+      },
+      "wardGuidance": {
+        "target": [],
+        "channel": 0,
+        "serial": 0,
+        "panelBottom": -1,
+        "remaining": 0,
+        "active": false,
+        "quads": 0,
+        "charge": 0,
+        "role": "NONE",
+        "helpers": 0
+      },
+      "wardAftermath": {
+        "second": 0,
+        "first": 0,
+        "held": false,
+        "quads": 0,
+        "opacity": 0.0
+      },
+      "finale": {
+        "detail": 2,
+        "line": "Remember this victory, little trainers.",
+        "event": "d768a3bc-67e7-498c-a695-455d2c0934df",
+        "cue": "23685d79-6aa6-4f0b-902e-a6b54936afe8",
+        "rehearsal": true,
+        "elapsed": -1,
+        "kind": 0,
+        "caption": false,
+        "quads": 0,
+        "title": "REHEARSAL  /  Giratina I  /  CONTAINMENT RESTORED"
+      },
+      "entranceScore": {
+        "strength": 0.0,
+        "veilOpacity": 1.0,
+        "mantleOpacity": 1.0,
+        "sealEnergy": 0.0,
+        "roseEnergy": 0.0,
+        "processionHead": 0.0,
+        "riftEnergy": 0.0
+      },
+      "entranceRitualQuads": 0
+    },
+    "source-83508700": {
+      "dimension": "cobbleraids:world_boss_realm",
+      "x": 1024.5,
+      "y": 129.61999988555908,
+      "z": 1080.5,
+      "perspective": "FIRST_PERSON",
+      "cameraDetached": false,
+      "eyeDistance": 1.1920928955078125e-07,
+      "yaw": -186.45,
+      "pitch": -7.2499986,
+      "capturedEpochMillis": 1796429651169,
+      "notifications": {
+        "keepToasts": true,
+        "clock": 64257,
+        "visible": 1,
+        "queued": 0,
+        "beforePresent": false,
+        "duringPresent": false,
+        "fixtures": []
+      },
+      "reloadOverlay": false,
+      "screen": "net.minecraft.class_490",
+      "nativeBattle": false,
+      "viewerSpectator": false,
+      "playerX": 1024.5,
+      "playerY": 128.0,
+      "playerZ": 1080.5,
+      "entranceActor": {
+        "headPitch": -0.03825682145076867,
+        "wingYaw": -0.12352777812204863,
+        "restores": 2317,
+        "track": "native",
+        "elapsed": -1,
+        "applied": false,
+        "supported": true,
+        "draws": 2317
+      },
+      "victoryActor": {
+        "removed": false,
+        "depth": 0.0,
+        "rendered": false,
+        "height": 0.0,
+        "scale": 0.0,
+        "elapsed": -1,
+        "failed": false,
+        "draws": 2317
+      },
+      "wingMotion": {
+        "error": 0.3251059775430784,
+        "resetReason": "owner-model-gap",
+        "resets": 12,
+        "choreography": ""
+      },
+      "wingLight": {
+        "changes": 0,
+        "after": 0,
+        "elapsed": -1,
+        "before": 0
+      },
+      "cameraClearance": {
+        "travel": 0.0,
+        "radius": 0.0,
+        "checks": 0,
+        "reason": "idle",
+        "from": "",
+        "collision": "",
+        "to": ""
+      },
+      "finaleLayout": {
+        "headerTop": 8,
+        "battleDock": false
+      },
+      "entranceCamera": {
+        "presentationElapsed": -1,
+        "name": "",
+        "elapsed": -1,
+        "subtitles": false,
+        "reason": "idle",
+        "subtitlesDrawn": false,
+        "overrides": 0,
+        "overriding": false,
+        "line": ""
+      },
+      "wardPresentation": {
+        "elapsed": -1,
+        "kind": -1,
+        "serial": 0,
+        "quads": 0,
+        "rehearsal": false
+      },
+      "wardGuidance": {
+        "target": [],
+        "channel": 0,
+        "serial": 0,
+        "panelBottom": -1,
+        "remaining": 0,
+        "active": false,
+        "quads": 0,
+        "charge": 0,
+        "role": "NONE",
+        "helpers": 0
+      },
+      "wardAftermath": {
+        "second": 0,
+        "first": 0,
+        "held": false,
+        "quads": 0,
+        "opacity": 1.0
+      },
+      "finale": {
+        "detail": 2,
+        "line": "Remember this victory, little trainers.",
+        "event": "d768a3bc-67e7-498c-a695-455d2c0934df",
+        "cue": "23685d79-6aa6-4f0b-902e-a6b54936afe8",
+        "rehearsal": true,
+        "elapsed": -1,
+        "kind": 0,
+        "caption": false,
+        "quads": 0,
+        "title": "REHEARSAL  /  Giratina I  /  CONTAINMENT RESTORED"
+      },
+      "entranceScore": {
+        "strength": 0.0,
+        "veilOpacity": 1.0,
+        "mantleOpacity": 1.0,
+        "sealEnergy": 0.0,
+        "roseEnergy": 0.0,
+        "processionHead": 0.0,
+        "riftEnergy": 0.0
+      },
+      "entranceRitualQuads": 0
+    },
+    "new-event-before": {
+      "dimension": "cobbleraids:world_boss_realm",
+      "x": 1024.5,
+      "y": 129.61999988555908,
+      "z": 1080.5,
+      "perspective": "FIRST_PERSON",
+      "cameraDetached": false,
+      "eyeDistance": 1.1920928955078125e-07,
+      "yaw": -186.45,
+      "pitch": -7.2499986,
+      "capturedEpochMillis": 1796429653167,
+      "notifications": {
+        "keepToasts": true,
+        "clock": 66255,
+        "visible": 1,
+        "queued": 0,
+        "beforePresent": false,
+        "duringPresent": false,
+        "fixtures": []
+      },
+      "reloadOverlay": false,
+      "screen": "net.minecraft.class_490",
+      "nativeBattle": false,
+      "viewerSpectator": false,
+      "playerX": 1024.5,
+      "playerY": 128.0,
+      "playerZ": 1080.5,
+      "entranceActor": {
+        "headPitch": -0.04247249999843581,
+        "wingYaw": -0.11108932605678003,
+        "restores": 2555,
+        "track": "victory",
+        "elapsed": 1843,
+        "applied": false,
+        "supported": true,
+        "draws": 2555
+      },
+      "victoryActor": {
+        "removed": true,
+        "depth": -0.0,
+        "rendered": true,
+        "height": 0.0,
+        "scale": 1.0,
+        "elapsed": 1843,
+        "failed": false,
+        "draws": 2555
+      },
+      "wingMotion": {
+        "error": 0.4268339892200962,
+        "resetReason": "pose-change",
+        "resets": 13,
+        "choreography": "1838130e-5bcb-46ef-8883-036cbf7575b0"
+      },
+      "wingLight": {
+        "changes": 0,
+        "after": 0,
+        "elapsed": -1,
+        "before": 0
+      },
+      "cameraClearance": {
+        "travel": 0.0,
+        "radius": 0.0,
+        "checks": 0,
+        "reason": "idle",
+        "from": "",
+        "collision": "",
+        "to": ""
+      },
+      "finaleLayout": {
+        "headerTop": 8,
+        "battleDock": false
+      },
+      "entranceCamera": {
+        "presentationElapsed": -1,
+        "name": "",
+        "elapsed": -1,
+        "subtitles": false,
+        "reason": "idle",
+        "subtitlesDrawn": false,
+        "overrides": 0,
+        "overriding": false,
+        "line": ""
+      },
+      "wardPresentation": {
+        "elapsed": -1,
+        "kind": -1,
+        "serial": 0,
+        "quads": 0,
+        "rehearsal": false
+      },
+      "wardGuidance": {
+        "target": [],
+        "channel": 0,
+        "serial": 0,
+        "panelBottom": -1,
+        "remaining": 0,
+        "active": false,
+        "quads": 0,
+        "charge": 0,
+        "role": "NONE",
+        "helpers": 0
+      },
+      "wardAftermath": {
+        "second": 0,
+        "first": 0,
+        "held": false,
+        "quads": 0,
+        "opacity": 0.0
+      },
+      "finale": {
+        "detail": 2,
+        "line": "Remember this victory, little trainers.",
+        "event": "8c77cc4f-c2ca-4202-af00-52fb1e15affc",
+        "cue": "1838130e-5bcb-46ef-8883-036cbf7575b0",
+        "rehearsal": true,
+        "elapsed": 1854,
+        "kind": 0,
+        "caption": false,
+        "quads": 457,
+        "title": "REHEARSAL  /  Giratina I  /  CONTAINMENT RESTORED"
+      },
+      "entranceScore": {
+        "strength": 0.0,
+        "veilOpacity": 1.0,
+        "mantleOpacity": 1.0,
+        "sealEnergy": 0.0,
+        "roseEnergy": 0.0,
+        "processionHead": 0.0,
+        "riftEnergy": 0.0
+      },
+      "entranceRitualQuads": 0
+    },
+    "new-event-after": {
+      "dimension": "cobbleraids:world_boss_realm",
+      "x": 1024.5,
+      "y": 129.61999988555908,
+      "z": 1080.5,
+      "perspective": "FIRST_PERSON",
+      "cameraDetached": false,
+      "eyeDistance": 1.1920928955078125e-07,
+      "yaw": -186.45,
+      "pitch": -7.2499986,
+      "capturedEpochMillis": 1796429654167,
+      "notifications": {
+        "keepToasts": true,
+        "clock": 67255,
+        "visible": 1,
+        "queued": 0,
+        "beforePresent": false,
+        "duringPresent": false,
+        "fixtures": []
+      },
+      "reloadOverlay": false,
+      "screen": "net.minecraft.class_490",
+      "nativeBattle": false,
+      "viewerSpectator": false,
+      "playerX": 1024.5,
+      "playerY": 128.0,
+      "playerZ": 1080.5,
+      "entranceActor": {
+        "headPitch": -0.03803632387824795,
+        "wingYaw": -0.12351519633962012,
+        "restores": 2577,
+        "track": "native",
+        "elapsed": -1,
+        "applied": false,
+        "supported": true,
+        "draws": 2577
+      },
+      "victoryActor": {
+        "removed": false,
+        "depth": 0.0,
+        "rendered": false,
+        "height": 0.0,
+        "scale": 0.0,
+        "elapsed": -1,
+        "failed": false,
+        "draws": 2577
+      },
+      "wingMotion": {
+        "error": 0.34691476278542754,
+        "resetReason": "owner-model-gap",
+        "resets": 14,
+        "choreography": ""
+      },
+      "wingLight": {
+        "changes": 0,
+        "after": 0,
+        "elapsed": -1,
+        "before": 0
+      },
+      "cameraClearance": {
+        "travel": 0.0,
+        "radius": 0.0,
+        "checks": 0,
+        "reason": "idle",
+        "from": "",
+        "collision": "",
+        "to": ""
+      },
+      "finaleLayout": {
+        "headerTop": 8,
+        "battleDock": false
+      },
+      "entranceCamera": {
+        "presentationElapsed": -1,
+        "name": "",
+        "elapsed": -1,
+        "subtitles": false,
+        "reason": "idle",
+        "subtitlesDrawn": false,
+        "overrides": 0,
+        "overriding": false,
+        "line": ""
+      },
+      "wardPresentation": {
+        "elapsed": -1,
+        "kind": -1,
+        "serial": 0,
+        "quads": 0,
+        "rehearsal": false
+      },
+      "wardGuidance": {
+        "target": [],
+        "channel": 0,
+        "serial": 0,
+        "panelBottom": -1,
+        "remaining": 0,
+        "active": false,
+        "quads": 0,
+        "charge": 0,
+        "role": "NONE",
+        "helpers": 0
+      },
+      "wardAftermath": {
+        "second": 0,
+        "first": 0,
+        "held": false,
+        "quads": 0,
+        "opacity": 0.11655638305898493
+      },
+      "finale": {
+        "detail": 2,
+        "line": "Remember this victory, little trainers.",
+        "event": "8c77cc4f-c2ca-4202-af00-52fb1e15affc",
+        "cue": "1838130e-5bcb-46ef-8883-036cbf7575b0",
+        "rehearsal": true,
+        "elapsed": -1,
+        "kind": 0,
+        "caption": false,
+        "quads": 0,
+        "title": "REHEARSAL  /  Giratina I  /  CONTAINMENT RESTORED"
+      },
+      "entranceScore": {
+        "strength": 0.0,
+        "veilOpacity": 1.0,
+        "mantleOpacity": 1.0,
+        "sealEnergy": 0.0,
+        "roseEnergy": 0.0,
+        "processionHead": 0.0,
+        "riftEnergy": 0.0
+      },
+      "entranceRitualQuads": 0
+    },
+    "new-event-late": {
+      "dimension": "cobbleraids:world_boss_realm",
+      "x": 1024.5,
+      "y": 129.61999988555908,
+      "z": 1080.5,
+      "perspective": "FIRST_PERSON",
+      "cameraDetached": false,
+      "eyeDistance": 1.1920928955078125e-07,
+      "yaw": -186.45,
+      "pitch": -7.2499986,
+      "capturedEpochMillis": 1796429655670,
+      "notifications": {
+        "keepToasts": true,
+        "clock": 68758,
+        "visible": 1,
+        "queued": 0,
+        "beforePresent": false,
+        "duringPresent": false,
+        "fixtures": []
+      },
+      "reloadOverlay": false,
+      "screen": "net.minecraft.class_490",
+      "nativeBattle": false,
+      "viewerSpectator": false,
+      "playerX": 1024.5,
+      "playerY": 128.0,
+      "playerZ": 1080.5,
+      "entranceActor": {
+        "headPitch": -0.03803632387824795,
+        "wingYaw": -0.12351519633962012,
+        "restores": 2577,
+        "track": "native",
+        "elapsed": -1,
+        "applied": false,
+        "supported": true,
+        "draws": 2577
+      },
+      "victoryActor": {
+        "removed": false,
+        "depth": 0.0,
+        "rendered": false,
+        "height": 0.0,
+        "scale": 0.0,
+        "elapsed": -1,
+        "failed": false,
+        "draws": 2577
+      },
+      "wingMotion": {
+        "error": 0.23484713065947058,
+        "resetReason": "owner-model-gap",
+        "resets": 14,
+        "choreography": ""
+      },
+      "wingLight": {
+        "changes": 0,
+        "after": 0,
+        "elapsed": -1,
+        "before": 0
+      },
+      "cameraClearance": {
+        "travel": 0.0,
+        "radius": 0.0,
+        "checks": 0,
+        "reason": "idle",
+        "from": "",
+        "collision": "",
+        "to": ""
+      },
+      "finaleLayout": {
+        "headerTop": 8,
+        "battleDock": false
+      },
+      "entranceCamera": {
+        "presentationElapsed": -1,
+        "name": "",
+        "elapsed": -1,
+        "subtitles": false,
+        "reason": "idle",
+        "subtitlesDrawn": false,
+        "overrides": 0,
+        "overriding": false,
+        "line": ""
+      },
+      "wardPresentation": {
+        "elapsed": -1,
+        "kind": -1,
+        "serial": 0,
+        "quads": 0,
+        "rehearsal": false
+      },
+      "wardGuidance": {
+        "target": [],
+        "channel": 0,
+        "serial": 0,
+        "panelBottom": -1,
+        "remaining": 0,
+        "active": false,
+        "quads": 0,
+        "charge": 0,
+        "role": "NONE",
+        "helpers": 0
+      },
+      "wardAftermath": {
+        "second": 0,
+        "first": 0,
+        "held": false,
+        "quads": 0,
+        "opacity": 1.0
+      },
+      "finale": {
+        "detail": 2,
+        "line": "Remember this victory, little trainers.",
+        "event": "8c77cc4f-c2ca-4202-af00-52fb1e15affc",
+        "cue": "1838130e-5bcb-46ef-8883-036cbf7575b0",
+        "rehearsal": true,
+        "elapsed": -1,
+        "kind": 0,
+        "caption": false,
+        "quads": 0,
+        "title": "REHEARSAL  /  Giratina I  /  CONTAINMENT RESTORED"
+      },
+      "entranceScore": {
+        "strength": 0.0,
+        "veilOpacity": 1.0,
+        "mantleOpacity": 1.0,
+        "sealEnergy": 0.0,
+        "roseEnergy": 0.0,
+        "processionHead": 0.0,
+        "riftEnergy": 0.0
+      },
+      "entranceRitualQuads": 0
+    },
+    "source-78959600": {
+      "dimension": "cobbleraids:world_boss_realm",
+      "x": 1024.5,
+      "y": 129.61999988555908,
+      "z": 1080.5,
+      "perspective": "FIRST_PERSON",
+      "cameraDetached": false,
+      "eyeDistance": 1.1920928955078125e-07,
+      "yaw": -180.0,
+      "pitch": -8.0,
+      "capturedEpochMillis": 1796429659173,
+      "notifications": {
+        "keepToasts": true,
+        "clock": 72261,
+        "visible": 1,
+        "queued": 0,
+        "beforePresent": false,
+        "duringPresent": false,
+        "fixtures": []
+      },
+      "reloadOverlay": false,
+      "screen": "",
+      "nativeBattle": false,
+      "viewerSpectator": false,
+      "playerX": 1024.5,
+      "playerY": 128.0,
+      "playerZ": 1080.5,
+      "entranceActor": {
+        "headPitch": -0.03803632387824795,
+        "wingYaw": -0.12351519633962012,
+        "restores": 2577,
+        "track": "native",
+        "elapsed": -1,
+        "applied": false,
+        "supported": true,
+        "draws": 2577
+      },
+      "victoryActor": {
+        "removed": false,
+        "depth": 0.0,
+        "rendered": false,
+        "height": 0.0,
+        "scale": 0.0,
+        "elapsed": -1,
+        "failed": false,
+        "draws": 2577
+      },
+      "wingMotion": {
+        "error": 0.3408953246399167,
+        "resetReason": "owner-model-gap",
+        "resets": 15,
+        "choreography": ""
+      },
+      "wingLight": {
+        "changes": 0,
+        "after": 0,
+        "elapsed": -1,
+        "before": 0
+      },
+      "cameraClearance": {
+        "travel": 0.0,
+        "radius": 0.0,
+        "checks": 0,
+        "reason": "idle",
+        "from": "",
+        "collision": "",
+        "to": ""
+      },
+      "finaleLayout": {
+        "headerTop": 8,
+        "battleDock": false
+      },
+      "entranceCamera": {
+        "presentationElapsed": -1,
+        "name": "",
+        "elapsed": -1,
+        "subtitles": false,
+        "reason": "idle",
+        "subtitlesDrawn": false,
+        "overrides": 0,
+        "overriding": false,
+        "line": ""
+      },
+      "wardPresentation": {
+        "elapsed": -1,
+        "kind": -1,
+        "serial": 0,
+        "quads": 0,
+        "rehearsal": false
+      },
+      "wardGuidance": {
+        "target": [],
+        "channel": 0,
+        "serial": 0,
+        "panelBottom": -1,
+        "remaining": 0,
+        "active": false,
+        "quads": 0,
+        "charge": 0,
+        "role": "NONE",
+        "helpers": 0
+      },
+      "wardAftermath": {
+        "second": 0,
+        "first": 0,
+        "held": false,
+        "quads": 0,
+        "opacity": 1.0
+      },
+      "finale": {
+        "detail": 2,
+        "line": "Remember this victory, little trainers.",
+        "event": "8c77cc4f-c2ca-4202-af00-52fb1e15affc",
+        "cue": "1838130e-5bcb-46ef-8883-036cbf7575b0",
+        "rehearsal": true,
+        "elapsed": -1,
+        "kind": 0,
+        "caption": false,
+        "quads": 0,
+        "title": "REHEARSAL  /  Giratina I  /  CONTAINMENT RESTORED"
+      },
+      "entranceScore": {
+        "strength": 0.0,
+        "veilOpacity": 1.0,
+        "mantleOpacity": 1.0,
+        "sealEnergy": 0.0,
+        "roseEnergy": 0.0,
+        "processionHead": 0.0,
+        "riftEnergy": 0.0
+      },
+      "entranceRitualQuads": 0
+    },
+    "stop-before": {
+      "dimension": "cobbleraids:world_boss_realm",
+      "x": 1024.5,
+      "y": 129.61999988555908,
+      "z": 1080.5,
+      "perspective": "FIRST_PERSON",
+      "cameraDetached": false,
+      "eyeDistance": 1.1920928955078125e-07,
+      "yaw": -180.0,
+      "pitch": -8.0,
+      "capturedEpochMillis": 1796429661167,
+      "notifications": {
+        "keepToasts": true,
+        "clock": 74255,
+        "visible": 1,
+        "queued": 0,
+        "beforePresent": false,
+        "duringPresent": false,
+        "fixtures": []
+      },
+      "reloadOverlay": false,
+      "screen": "",
+      "nativeBattle": false,
+      "viewerSpectator": false,
+      "playerX": 1024.5,
+      "playerY": 128.0,
+      "playerZ": 1080.5,
+      "entranceActor": {
+        "headPitch": -0.042519833759749805,
+        "wingYaw": -0.11139513827586223,
+        "restores": 2815,
+        "track": "victory",
+        "elapsed": 1845,
+        "applied": false,
+        "supported": true,
+        "draws": 2815
+      },
+      "victoryActor": {
+        "removed": true,
+        "depth": -0.0,
+        "rendered": true,
+        "height": 0.0,
+        "scale": 1.0,
+        "elapsed": 1845,
+        "failed": false,
+        "draws": 2815
+      },
+      "wingMotion": {
+        "error": 0.4209903591579998,
+        "resetReason": "pose-change",
+        "resets": 16,
+        "choreography": "5bfda95a-23a5-43f4-9782-d6c070477cd7"
+      },
+      "wingLight": {
+        "changes": 0,
+        "after": 0,
+        "elapsed": -1,
+        "before": 0
+      },
+      "cameraClearance": {
+        "travel": 0.0,
+        "radius": 0.0,
+        "checks": 0,
+        "reason": "idle",
+        "from": "",
+        "collision": "",
+        "to": ""
+      },
+      "finaleLayout": {
+        "headerTop": 8,
+        "battleDock": false
+      },
+      "entranceCamera": {
+        "presentationElapsed": -1,
+        "name": "",
+        "elapsed": -1,
+        "subtitles": false,
+        "reason": "idle",
+        "subtitlesDrawn": false,
+        "overrides": 0,
+        "overriding": false,
+        "line": ""
+      },
+      "wardPresentation": {
+        "elapsed": -1,
+        "kind": -1,
+        "serial": 0,
+        "quads": 0,
+        "rehearsal": false
+      },
+      "wardGuidance": {
+        "target": [],
+        "channel": 0,
+        "serial": 0,
+        "panelBottom": -1,
+        "remaining": 0,
+        "active": false,
+        "quads": 0,
+        "charge": 0,
+        "role": "NONE",
+        "helpers": 0
+      },
+      "wardAftermath": {
+        "second": 0,
+        "first": 0,
+        "held": false,
+        "quads": 0,
+        "opacity": 0.0
+      },
+      "finale": {
+        "detail": 2,
+        "line": "Remember this victory, little trainers.",
+        "event": "d8123aa3-addd-4e77-9d36-24eef760e74e",
+        "cue": "5bfda95a-23a5-43f4-9782-d6c070477cd7",
+        "rehearsal": true,
+        "elapsed": 1857,
+        "kind": 0,
+        "caption": true,
+        "quads": 457,
+        "title": "REHEARSAL  /  Giratina I  /  CONTAINMENT RESTORED"
+      },
+      "entranceScore": {
+        "strength": 0.0,
+        "veilOpacity": 1.0,
+        "mantleOpacity": 1.0,
+        "sealEnergy": 0.0,
+        "roseEnergy": 0.0,
+        "processionHead": 0.0,
+        "riftEnergy": 0.0
+      },
+      "entranceRitualQuads": 0
+    },
+    "stop-after": {
+      "dimension": "cobbleraids:world_boss_realm",
+      "x": 1024.5,
+      "y": 129.61999988555908,
+      "z": 1080.5,
+      "perspective": "FIRST_PERSON",
+      "cameraDetached": false,
+      "eyeDistance": 1.1920928955078125e-07,
+      "yaw": -180.0,
+      "pitch": -8.0,
+      "capturedEpochMillis": 1796429662167,
+      "notifications": {
+        "keepToasts": true,
+        "clock": 75255,
+        "visible": 1,
+        "queued": 0,
+        "beforePresent": false,
+        "duringPresent": false,
+        "fixtures": []
+      },
+      "reloadOverlay": false,
+      "screen": "",
+      "nativeBattle": false,
+      "viewerSpectator": false,
+      "playerX": 1024.5,
+      "playerY": 128.0,
+      "playerZ": 1080.5,
+      "entranceActor": {
+        "headPitch": -0.03811033050762967,
+        "wingYaw": -0.12352019736192142,
+        "restores": 2836,
+        "track": "native",
+        "elapsed": -1,
+        "applied": false,
+        "supported": false,
+        "draws": 2836
+      },
+      "victoryActor": {
+        "removed": false,
+        "depth": 0.0,
+        "rendered": false,
+        "height": 0.0,
+        "scale": 0.0,
+        "elapsed": -1,
+        "failed": false,
+        "draws": 2836
+      },
+      "wingMotion": {
+        "error": 0.0,
+        "resetReason": "pose-change",
+        "resets": 16,
+        "choreography": ""
+      },
+      "wingLight": {
+        "changes": 0,
+        "after": 0,
+        "elapsed": -1,
+        "before": 0
+      },
+      "cameraClearance": {
+        "travel": 0.0,
+        "radius": 0.0,
+        "checks": 0,
+        "reason": "idle",
+        "from": "",
+        "collision": "",
+        "to": ""
+      },
+      "finaleLayout": {
+        "headerTop": 8,
+        "battleDock": false
+      },
+      "entranceCamera": {
+        "presentationElapsed": -1,
+        "name": "",
+        "elapsed": -1,
+        "subtitles": false,
+        "reason": "idle",
+        "subtitlesDrawn": false,
+        "overrides": 0,
+        "overriding": false,
+        "line": ""
+      },
+      "wardPresentation": {
+        "elapsed": -1,
+        "kind": -1,
+        "serial": 0,
+        "quads": 0,
+        "rehearsal": false
+      },
+      "wardGuidance": {
+        "target": [],
+        "channel": 0,
+        "serial": 0,
+        "panelBottom": -1,
+        "remaining": 0,
+        "active": false,
+        "quads": 0,
+        "charge": 0,
+        "role": "NONE",
+        "helpers": 0
+      },
+      "wardAftermath": {
+        "second": 0,
+        "first": 0,
+        "held": false,
+        "quads": 0,
+        "opacity": 0.0
+      },
+      "finale": {
+        "detail": 2,
+        "line": "Remember this victory, little trainers.",
+        "event": "d8123aa3-addd-4e77-9d36-24eef760e74e",
+        "cue": "5bfda95a-23a5-43f4-9782-d6c070477cd7",
+        "rehearsal": true,
+        "elapsed": -1,
+        "kind": 0,
+        "caption": false,
+        "quads": 0,
+        "title": "REHEARSAL  /  Giratina I  /  CONTAINMENT RESTORED"
+      },
+      "entranceScore": {
+        "strength": 0.0,
+        "veilOpacity": 1.0,
+        "mantleOpacity": 1.0,
+        "sealEnergy": 0.0,
+        "roseEnergy": 0.0,
+        "processionHead": 0.0,
+        "riftEnergy": 0.0
+      },
+      "entranceRitualQuads": 0
+    },
+    "stop-late": {
+      "dimension": "cobbleraids:world_boss_realm",
+      "x": 1024.5,
+      "y": 129.61999988555908,
+      "z": 1080.5,
+      "perspective": "FIRST_PERSON",
+      "cameraDetached": false,
+      "eyeDistance": 1.1920928955078125e-07,
+      "yaw": -180.0,
+      "pitch": -8.0,
+      "capturedEpochMillis": 1796429663668,
+      "notifications": {
+        "keepToasts": true,
+        "clock": 76755,
+        "visible": 1,
+        "queued": 0,
+        "beforePresent": false,
+        "duringPresent": false,
+        "fixtures": []
+      },
+      "reloadOverlay": false,
+      "screen": "",
+      "nativeBattle": false,
+      "viewerSpectator": false,
+      "playerX": 1024.5,
+      "playerY": 128.0,
+      "playerZ": 1080.5,
+      "entranceActor": {
+        "headPitch": -0.03811033050762967,
+        "wingYaw": -0.12352019736192142,
+        "restores": 2836,
+        "track": "native",
+        "elapsed": -1,
+        "applied": false,
+        "supported": false,
+        "draws": 2836
+      },
+      "victoryActor": {
+        "removed": false,
+        "depth": 0.0,
+        "rendered": false,
+        "height": 0.0,
+        "scale": 0.0,
+        "elapsed": -1,
+        "failed": false,
+        "draws": 2836
+      },
+      "wingMotion": {
+        "error": 0.0,
+        "resetReason": "pose-change",
+        "resets": 16,
+        "choreography": ""
+      },
+      "wingLight": {
+        "changes": 0,
+        "after": 0,
+        "elapsed": -1,
+        "before": 0
+      },
+      "cameraClearance": {
+        "travel": 0.0,
+        "radius": 0.0,
+        "checks": 0,
+        "reason": "idle",
+        "from": "",
+        "collision": "",
+        "to": ""
+      },
+      "finaleLayout": {
+        "headerTop": 8,
+        "battleDock": false
+      },
+      "entranceCamera": {
+        "presentationElapsed": -1,
+        "name": "",
+        "elapsed": -1,
+        "subtitles": false,
+        "reason": "idle",
+        "subtitlesDrawn": false,
+        "overrides": 0,
+        "overriding": false,
+        "line": ""
+      },
+      "wardPresentation": {
+        "elapsed": -1,
+        "kind": -1,
+        "serial": 0,
+        "quads": 0,
+        "rehearsal": false
+      },
+      "wardGuidance": {
+        "target": [],
+        "channel": 0,
+        "serial": 0,
+        "panelBottom": -1,
+        "remaining": 0,
+        "active": false,
+        "quads": 0,
+        "charge": 0,
+        "role": "NONE",
+        "helpers": 0
+      },
+      "wardAftermath": {
+        "second": 0,
+        "first": 0,
+        "held": false,
+        "quads": 0,
+        "opacity": 0.0
+      },
+      "finale": {
+        "detail": 2,
+        "line": "Remember this victory, little trainers.",
+        "event": "d8123aa3-addd-4e77-9d36-24eef760e74e",
+        "cue": "5bfda95a-23a5-43f4-9782-d6c070477cd7",
+        "rehearsal": true,
+        "elapsed": -1,
+        "kind": 0,
+        "caption": false,
+        "quads": 0,
+        "title": "REHEARSAL  /  Giratina I  /  CONTAINMENT RESTORED"
+      },
+      "entranceScore": {
+        "strength": 0.0,
+        "veilOpacity": 1.0,
+        "mantleOpacity": 1.0,
+        "sealEnergy": 0.0,
+        "roseEnergy": 0.0,
+        "processionHead": 0.0,
+        "riftEnergy": 0.0
+      },
+      "entranceRitualQuads": 0
+    }
+  },
+  "files": {
+    "source-92383200": "finale-39577600-source-92383200-992383200.png",
+    "impact": "finale-39577600-impact-541726300.png",
+    "struggle": "finale-39577600-struggle-545405500.png",
+    "bound": "finale-39577600-bound-040267700.png",
+    "vow": "finale-39577600-vow-534896600.png",
+    "withdrawal": "finale-39577600-withdrawal-044944900.png",
+    "actor-gone": "finale-39577600-actor-gone-338960400.png",
+    "ended": "finale-39577600-ended-335212500.png",
+    "no-source-fallback": "finale-39577600-no-source-fallback-468365900.png",
+    "source-91849000": "finale-39577600-source-91849000-891849000.png",
+    "minimal": "finale-39577600-minimal-327612500.png",
+    "source-58052000": "finale-39577600-source-58052000-958052000.png",
+    "off": "finale-39577600-off-294665900.png",
+    "source-23704600": "finale-39577600-source-23704600-923704600.png",
+    "skip-before": "finale-39577600-skip-before-858639000.png",
+    "skip-after": "finale-39577600-skip-after-072221300.png",
+    "skip-late": "finale-39577600-skip-late-281433000.png",
+    "source-05495900": "finale-39577600-source-05495900-905495900.png",
+    "dimension-before": "finale-39577600-dimension-before-836014500.png",
+    "dimension-after": "finale-39577600-dimension-after-149444400.png",
+    "dimension-late": "finale-39577600-dimension-late-261256700.png",
+    "source-83508700": "finale-39577600-source-83508700-883508700.png",
+    "new-event-before": "finale-39577600-new-event-before-813310400.png",
+    "new-event-after": "finale-39577600-new-event-after-126666500.png",
+    "new-event-late": "finale-39577600-new-event-late-335844800.png",
+    "source-78959600": "finale-39577600-source-78959600-978959600.png",
+    "stop-before": "finale-39577600-stop-before-810079500.png",
+    "stop-after": "finale-39577600-stop-after-124227100.png",
+    "stop-late": "finale-39577600-stop-late-335747400.png"
+  },
+  "recording": "victory-actor-388093500"
+}
