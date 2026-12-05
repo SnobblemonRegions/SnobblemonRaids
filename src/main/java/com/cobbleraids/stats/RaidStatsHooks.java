@@ -6,6 +6,7 @@ import com.cobbleraids.raid.RaidRegistry;
 import com.cobbleraids.raid.RaidSession;
 import com.cobblemon.mod.common.api.battles.model.PokemonBattle;
 import com.cobblemon.mod.common.api.battles.model.actor.BattleActor;
+import com.cobblemon.mod.common.api.Priority;
 import com.cobblemon.mod.common.api.events.CobblemonEvents;
 import com.cobblemon.mod.common.api.events.battles.BattleFaintedEvent;
 import com.cobblemon.mod.common.api.events.battles.BattleVictoryEvent;
@@ -56,7 +57,9 @@ public final class RaidStatsHooks {
                 RaidFaultBarrier.guard("dev-stats:world-boss", () -> RaidStatsLog.worldBossEnded(definitionId, false, damage, totalDamage));
             }
         });
-        CobblemonEvents.BATTLE_VICTORY.subscribe(RaidStatsHooks::onVictory);
+        // HIGHEST: the raid's own victory handler finalizes the raid at once and removes the battle from RaidRegistry, so a later
+        // handler no longer sees a raid battle and every battle's turns went unrecorded. Read it first, while the raid is still registered.
+        CobblemonEvents.BATTLE_VICTORY.subscribe(Priority.HIGHEST, RaidStatsHooks::onVictory);
         CobblemonEvents.BATTLE_FAINTED.subscribe(RaidStatsHooks::onFainted);
         CobblemonEvents.MEGA_EVOLUTION.subscribe(RaidStatsHooks::onMega);
         CobblemonEvents.TERASTALLIZATION.subscribe(RaidStatsHooks::onTera);
