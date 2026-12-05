@@ -1,0 +1,89 @@
+To honour the JVM settings for this build a single-use Daemon process will be forked. For more on this, please refer to https://docs.gradle.org/8.14.3/userguide/gradle_daemon.html#sec:disabling_the_daemon in the Gradle documentation.
+Daemon will be stopped at the end of the build
+
+> Configure project :
+Fabric Loom: 1.13.6
+
+> Configure project :radar-client
+Fabric Loom: 1.13.6
+
+> Task :radar-client:compileJava UP-TO-DATE
+> Task :radar-client:processResources UP-TO-DATE
+> Task :radar-client:classes UP-TO-DATE
+
+> Task :radar-client:compileTestJava
+C:\Users\Facel\SnobblemonRaids\build\latest-mods-2026-11-26\SnobblemonRaids\radar-client\src\test\java\com\cobbleraids\veilclient\VictoryActorMemoryTest.java:7: error: cannot find symbol
+  var memory=new VictoryActorMemory<String>();var event=UUID.randomUUID();var world=new Object();var player=new Object();var connection=new Object();
+                 ^
+  symbol:   class VictoryActorMemory
+  location: class VictoryActorMemoryTest
+C:\Users\Facel\SnobblemonRaids\build\latest-mods-2026-11-26\SnobblemonRaids\radar-client\src\test\java\com\cobbleraids\veilclient\VictoryActorMemoryTest.java:8: error: package VictoryActorMemory does not exist
+  var owner=new VictoryActorMemory.Owner(world,player,connection);memory.remember(event,owner,"showpiece",100);
+                                  ^
+C:\Users\Facel\SnobblemonRaids\build\latest-mods-2026-11-26\SnobblemonRaids\radar-client\src\test\java\com\cobbleraids\veilclient\VictoryActorMemoryTest.java:9: error: package VictoryActorMemory does not exist
+  assertEquals("showpiece",memory.read(event,new VictoryActorMemory.Owner(world,player,connection),101));
+                                                                   ^
+C:\Users\Facel\SnobblemonRaids\build\latest-mods-2026-11-26\SnobblemonRaids\radar-client\src\test\java\com\cobbleraids\veilclient\VictoryActorMemoryTest.java:11: error: package VictoryActorMemory does not exist
+  memory.remember(event,owner,"showpiece",200);assertNull(memory.read(event,new VictoryActorMemory.Owner(world,new Object(),connection),201));
+                                                                                                  ^
+C:\Users\Facel\SnobblemonRaids\build\latest-mods-2026-11-26\SnobblemonRaids\radar-client\src\test\java\com\cobbleraids\veilclient\VictoryActorMemoryTest.java:12: error: package VictoryActorMemory does not exist
+  memory.remember(event,owner,"showpiece",300);assertNull(memory.read(event,new VictoryActorMemory.Owner(new Object(),player,connection),301));
+                                                                                                  ^
+C:\Users\Facel\SnobblemonRaids\build\latest-mods-2026-11-26\SnobblemonRaids\radar-client\src\test\java\com\cobbleraids\veilclient\VictoryActorMemoryTest.java:13: error: package VictoryActorMemory does not exist
+  memory.remember(event,owner,"showpiece",400);assertNull(memory.read(event,new VictoryActorMemory.Owner(world,player,new Object()),401));
+                                                                                                  ^
+C:\Users\Facel\SnobblemonRaids\build\latest-mods-2026-11-26\SnobblemonRaids\radar-client\src\test\java\com\cobbleraids\veilclient\VictoryActorMemoryTest.java:16: error: cannot find symbol
+  var memory=new VictoryActorMemory<String>();var event=UUID.randomUUID();var owner=new VictoryActorMemory.Owner(new Object(),new Object(),new Object());
+                 ^
+  symbol:   class VictoryActorMemory
+  location: class VictoryActorMemoryTest
+C:\Users\Facel\SnobblemonRaids\build\latest-mods-2026-11-26\SnobblemonRaids\radar-client\src\test\java\com\cobbleraids\veilclient\VictoryActorMemoryTest.java:16: error: package VictoryActorMemory does not exist
+  var memory=new VictoryActorMemory<String>();var event=UUID.randomUUID();var owner=new VictoryActorMemory.Owner(new Object(),new Object(),new Object());
+                                                                                                          ^
+8 errors
+
+> Task :radar-client:compileTestJava FAILED
+
+[Incubating] Problems report is available at: file:///C:/Users/Facel/SnobblemonRaids/build/latest-mods-2026-11-26/SnobblemonRaids/build/reports/problems/problems-report.html
+
+FAILURE: Build failed with an exception.
+
+* What went wrong:
+Execution failed for task ':radar-client:compileTestJava'.
+> Compilation failed; see the compiler output below.
+  C:\Users\Facel\SnobblemonRaids\build\latest-mods-2026-11-26\SnobblemonRaids\radar-client\src\test\java\com\cobbleraids\veilclient\VictoryActorMemoryTest.java:7: error: cannot find symbol
+    var memory=new VictoryActorMemory<String>();var event=UUID.randomUUID();var world=new Object();var player=new Object();var connection=new Object();
+                   ^
+    symbol:   class VictoryActorMemory
+    location: class VictoryActorMemoryTest
+  C:\Users\Facel\SnobblemonRaids\build\latest-mods-2026-11-26\SnobblemonRaids\radar-client\src\test\java\com\cobbleraids\veilclient\VictoryActorMemoryTest.java:16: error: cannot find symbol
+    var memory=new VictoryActorMemory<String>();var event=UUID.randomUUID();var owner=new VictoryActorMemory.Owner(new Object(),new Object(),new Object());
+                   ^
+    symbol:   class VictoryActorMemory
+    location: class VictoryActorMemoryTest
+  C:\Users\Facel\SnobblemonRaids\build\latest-mods-2026-11-26\SnobblemonRaids\radar-client\src\test\java\com\cobbleraids\veilclient\VictoryActorMemoryTest.java:8: error: package VictoryActorMemory does not exist
+    var owner=new VictoryActorMemory.Owner(world,player,connection);memory.remember(event,owner,"showpiece",100);
+                                    ^
+  C:\Users\Facel\SnobblemonRaids\build\latest-mods-2026-11-26\SnobblemonRaids\radar-client\src\test\java\com\cobbleraids\veilclient\VictoryActorMemoryTest.java:9: error: package VictoryActorMemory does not exist
+    assertEquals("showpiece",memory.read(event,new VictoryActorMemory.Owner(world,player,connection),101));
+                                                                     ^
+  C:\Users\Facel\SnobblemonRaids\build\latest-mods-2026-11-26\SnobblemonRaids\radar-client\src\test\java\com\cobbleraids\veilclient\VictoryActorMemoryTest.java:11: error: package VictoryActorMemory does not exist
+    memory.remember(event,owner,"showpiece",200);assertNull(memory.read(event,new VictoryActorMemory.Owner(world,new Object(),connection),201));
+                                                                                                    ^
+  C:\Users\Facel\SnobblemonRaids\build\latest-mods-2026-11-26\SnobblemonRaids\radar-client\src\test\java\com\cobbleraids\veilclient\VictoryActorMemoryTest.java:12: error: package VictoryActorMemory does not exist
+    memory.remember(event,owner,"showpiece",300);assertNull(memory.read(event,new VictoryActorMemory.Owner(new Object(),player,connection),301));
+                                                                                                    ^
+  C:\Users\Facel\SnobblemonRaids\build\latest-mods-2026-11-26\SnobblemonRaids\radar-client\src\test\java\com\cobbleraids\veilclient\VictoryActorMemoryTest.java:13: error: package VictoryActorMemory does not exist
+    memory.remember(event,owner,"showpiece",400);assertNull(memory.read(event,new VictoryActorMemory.Owner(world,player,new Object()),401));
+                                                                                                    ^
+  C:\Users\Facel\SnobblemonRaids\build\latest-mods-2026-11-26\SnobblemonRaids\radar-client\src\test\java\com\cobbleraids\veilclient\VictoryActorMemoryTest.java:16: error: package VictoryActorMemory does not exist
+    var memory=new VictoryActorMemory<String>();var event=UUID.randomUUID();var owner=new VictoryActorMemory.Owner(new Object(),new Object(),new Object());
+                                                                                                            ^
+  8 errors
+
+* Try:
+> Check your code and dependencies to fix the compilation error(s)
+> Run with --scan to get full insights.
+
+BUILD FAILED in 15s
+3 actionable tasks: 1 executed, 2 up-to-date

@@ -1,0 +1,34 @@
+{
+  "boss": [
+    -1044299550,
+    1903315897,
+    -1302030194,
+    -510994458
+  ],
+  "active": 0,
+  "test_mode": 1,
+  "rewards_paid": 1,
+  "pool_defeated": 0,
+  "close_reason": "TIMEOUT",
+  "fixed_health": {
+    "damage_units": [],
+    "max_units": 8000000,
+    "current_units": 8000000,
+    "fractional_units": [],
+    "version": 1
+  },
+  "reward_plan": [],
+  "event_clock": {
+    "phase": "EXPIRED",
+    "reason": "NONE",
+    "remaining_ms": 0,
+    "clean_stop": 0,
+    "checkpoint_ms": 1796432584794,
+    "phase_remaining_ms": 0,
+    "version": 1,
+    "offline_ms": 0,
+    "recoveries": 0
+  },
+  "sequence": 3836,
+  "config_restored": true
+}

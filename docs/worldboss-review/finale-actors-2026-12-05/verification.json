@@ -1,0 +1,48 @@
+{
+  "tests": {
+    "core": {
+      "tests": 1459,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "companion": {
+      "tests": 124,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    }
+  },
+  "ci": "PASS",
+  "artifacts": [
+    {
+      "name": "CobbleRaids-0.8.211-worldboss-playtest.jar",
+      "sha256": "f26f33df00351e2f597fdc57df042bdc279402d06a98cd949d8d3177681b988f"
+    },
+    {
+      "name": "CobbleRaids-Radar-Client-0.4.2+1.21.1.jar",
+      "sha256": "929d01ebaeb2799539ac4d26a6c9ef1095b3622db8fdcdf8c99c21fcffe15466"
+    },
+    {
+      "name": "CobbleRaids-Radar-Probe.jar",
+      "sha256": "55a879a3fe86d356bf56b379b769e23cf22d6f8d20e50519a5784cf6ba9aaf42"
+    }
+  ],
+  "native_candidate_install": {
+    "mods": [
+      {
+        "name": "CobbleRaids-Radar-Client-0.4.2+1.21.1.jar",
+        "sha256": "500e13e11baed66605b32725cf1eeaa573290584561fad9e9f17031f9b2e9d9a"
+      },
+      {
+        "name": "CobbleRaids-Radar-Probe.jar",
+        "sha256": "55a879a3fe86d356bf56b379b769e23cf22d6f8d20e50519a5784cf6ba9aaf42"
+      }
+    ],
+    "client_pid": 36552,
+    "log": "C:\\Users\\Facel\\SnobblemonRaids\\build\\latest-mods-2026-11-26\\client\\console-polish-1796431222452827400.log",
+    "server_unchanged": true
+  },
+  "final_source_native_rerun": false,
+  "reason": "Graphical test client closed normally before the timeout recording; final local-cue null guards received full CI and deterministic extracted-method expiry harness, not a fresh graphical run."
+}
