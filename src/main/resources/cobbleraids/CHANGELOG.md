@@ -3,7 +3,7 @@
 ## 0.8.212 (2026-12-05)
 
 ### New
-- Developer player stats (Snobble Stats) are back in the release build, with raid battles recorded correctly, read with `/cobbleraids devstats`. Players never see them.
+- Behind the scenes: the server again keeps the staff-only raid stats used to tune balance. Nothing changes for players.
 
 ## 0.8.211 (2026-12-04)
 
