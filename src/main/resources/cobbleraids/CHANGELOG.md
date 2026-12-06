@@ -1,5 +1,10 @@
 # CobbleRaids changelog
 
+## 0.8.212 (2026-12-05)
+
+### New
+- Behind the scenes: the server again keeps the staff-only raid stats used to tune balance. Nothing changes for players.
+
 ## 0.8.211 (2026-12-04)
 
 ### Fixed
