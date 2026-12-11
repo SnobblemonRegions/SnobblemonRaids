@@ -1,0 +1,4 @@
+Active entrance camera-release matrix: BLOCKED / not approved.
+Multiple retries lost the required active-cue precondition. Server logs show checkpoint storage holds and multi-second tick delays; presentation correctly stopped on HELD.
+Inactive removed-source finale checks were used for six cleanup/preference cases; they do not establish active entrance camera-release behavior.
+Separate muted-slider test passed once; complete final slider matrix remains open.

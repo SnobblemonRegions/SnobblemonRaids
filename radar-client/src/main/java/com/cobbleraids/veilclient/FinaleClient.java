@@ -66,4 +66,8 @@ public final class FinaleClient {
  public static java.util.Map<String,Object> layoutDiagnostics() {return java.util.Map.of("battleDock",battleDock,"headerTop",FinaleTitle.headerTop(battleDock));}
  public static java.util.Map<String,Object> diagnostics() {return java.util.Map.of("elapsed",age(),"kind",frame==null?-1:frame.kind(),"rehearsal",frame!=null && frame.rehearsal(),"detail",frame==null?0:frame.detail(),"caption",caption,"quads",FinaleRenderer.lastQuads(),"cue",frame==null?"":frame.cue().toString(),"event",frame==null?"":frame.event().toString(),"title",frame==null?"":frame.title(),"line",frame==null?"":frame.line());}
  static void fault(RuntimeException failure) {CLOCK.dismiss();failed=true;DistortionVeilClient.reportFault("finale",failure);}
+ static boolean voiceMatches(java.util.UUID cue,java.util.UUID event,int kind) {
+  var current=frame;long elapsed=age();
+  return elapsed>=0 && current!=null && frame==current && current.cue().equals(cue) && current.event().equals(event) && current.kind()==kind;
+ }
 }

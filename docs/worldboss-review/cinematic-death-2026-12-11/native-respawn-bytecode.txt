@@ -1,0 +1,287 @@
+public void handleRespawn(net.minecraft.network.protocol.game.ClientboundRespawnPacket);
+    Code:
+       0: aload_1
+       1: aload_0
+       2: aload_0
+       3: getfield      #517                // Field minecraft:Lnet/minecraft/client/Minecraft;
+       6: invokestatic  #523                // Method net/minecraft/network/protocol/PacketUtils.ensureRunningOnSameThread:(Lnet/minecraft/network/protocol/Packet;Lnet/minecraft/network/PacketListener;Lnet/minecraft/util/thread/BlockableEventLoop;)V
+       9: aload_1
+      10: invokevirtual #2251               // Method net/minecraft/network/protocol/game/ClientboundRespawnPacket.commonPlayerSpawnInfo:()Lnet/minecraft/network/protocol/game/CommonPlayerSpawnInfo;
+      13: astore_2
+      14: aload_2
+      15: invokevirtual #567                // Method net/minecraft/network/protocol/game/CommonPlayerSpawnInfo.dimension:()Lnet/minecraft/resources/ResourceKey;
+      18: astore_3
+      19: aload_2
+      20: invokevirtual #571                // Method net/minecraft/network/protocol/game/CommonPlayerSpawnInfo.dimensionType:()Lnet/minecraft/core/Holder;
+      23: astore        4
+      25: aload_0
+      26: getfield      #517                // Field minecraft:Lnet/minecraft/client/Minecraft;
+      29: getfield      #647                // Field net/minecraft/client/Minecraft.player:Lnet/minecraft/client/player/LocalPlayer;
+      32: astore        5
+      34: aload         5
+      36: invokevirtual #2254               // Method net/minecraft/client/player/LocalPlayer.level:()Lnet/minecraft/world/level/Level;
+      39: invokevirtual #2257               // Method net/minecraft/world/level/Level.dimension:()Lnet/minecraft/resources/ResourceKey;
+      42: astore        6
+      44: aload_3
+      45: aload         6
+      47: if_acmpeq     54
+      50: iconst_1
+      51: goto          55
+      54: iconst_0
+      55: istore        7
+      57: aload_0
+      58: aload         5
+      60: invokevirtual #2264               // Method net/minecraft/client/player/LocalPlayer.isDeadOrDying:()Z
+      63: aload_3
+      64: aload         6
+      66: invokevirtual #2268               // Method determineLevelLoadingReason:(ZLnet/minecraft/resources/ResourceKey;Lnet/minecraft/resources/ResourceKey;)Lnet/minecraft/client/gui/screens/ReceivingLevelScreen$Reason;
+      69: astore        8
+      71: iload         7
+      73: ifeq          202
+      76: aload_0
+      77: getfield      #508                // Field level:Lnet/minecraft/client/multiplayer/ClientLevel;
+      80: invokevirtual #2272               // Method net/minecraft/client/multiplayer/ClientLevel.getAllMapData:()Ljava/util/Map;
+      83: astore        9
+      85: aload_2
+      86: invokevirtual #582                // Method net/minecraft/network/protocol/game/CommonPlayerSpawnInfo.isDebug:()Z
+      89: istore        10
+      91: aload_2
+      92: invokevirtual #585                // Method net/minecraft/network/protocol/game/CommonPlayerSpawnInfo.isFlat:()Z
+      95: istore        11
+      97: new           #37                 // class net/minecraft/client/multiplayer/ClientLevel$ClientLevelData
+     100: dup
+     101: aload_0
+     102: getfield      #599                // Field levelData:Lnet/minecraft/client/multiplayer/ClientLevel$ClientLevelData;
+     105: invokevirtual #2276               // Method net/minecraft/client/multiplayer/ClientLevel$ClientLevelData.getDifficulty:()Lnet/minecraft/world/Difficulty;
+     108: aload_0
+     109: getfield      #599                // Field levelData:Lnet/minecraft/client/multiplayer/ClientLevel$ClientLevelData;
+     112: invokevirtual #2279               // Method net/minecraft/client/multiplayer/ClientLevel$ClientLevelData.isHardcore:()Z
+     115: iload         11
+     117: invokespecial #597                // Method net/minecraft/client/multiplayer/ClientLevel$ClientLevelData."<init>":(Lnet/minecraft/world/Difficulty;ZZ)V
+     120: astore        12
+     122: aload_0
+     123: aload         12
+     125: putfield      #599                // Field levelData:Lnet/minecraft/client/multiplayer/ClientLevel$ClientLevelData;
+     128: aload_0
+     129: new           #39                 // class net/minecraft/client/multiplayer/ClientLevel
+     132: dup
+     133: aload_0
+     134: aload         12
+     136: aload_3
+     137: aload         4
+     139: aload_0
+     140: getfield      #335                // Field serverChunkRadius:I
+     143: aload_0
+     144: getfield      #337                // Field serverSimulationDistance:I
+     147: aload_0
+     148: getfield      #517                // Field minecraft:Lnet/minecraft/client/Minecraft;
+     151: dup
+     152: invokestatic  #605                // Method java/util/Objects.requireNonNull:(Ljava/lang/Object;)Ljava/lang/Object;
+     155: pop
+     156: invokedynamic #624,  0            // InvokeDynamic #0:get:(Lnet/minecraft/client/Minecraft;)Ljava/util/function/Supplier;
+     161: aload_0
+     162: getfield      #517                // Field minecraft:Lnet/minecraft/client/Minecraft;
+     165: getfield      #628                // Field net/minecraft/client/Minecraft.levelRenderer:Lnet/minecraft/client/renderer/LevelRenderer;
+     168: iload         10
+     170: aload_2
+     171: invokevirtual #632                // Method net/minecraft/network/protocol/game/CommonPlayerSpawnInfo.seed:()J
+     174: invokespecial #635                // Method net/minecraft/client/multiplayer/ClientLevel."<init>":(Lnet/minecraft/client/multiplayer/ClientPacketListener;Lnet/minecraft/client/multiplayer/ClientLevel$ClientLevelData;Lnet/minecraft/resources/ResourceKey;Lnet/minecraft/core/Holder;IILjava/util/function/Supplier;Lnet/minecraft/client/renderer/LevelRenderer;ZJ)V
+     177: putfield      #508                // Field level:Lnet/minecraft/client/multiplayer/ClientLevel;
+     180: aload_0
+     181: getfield      #508                // Field level:Lnet/minecraft/client/multiplayer/ClientLevel;
+     184: aload         9
+     186: invokevirtual #2283               // Method net/minecraft/client/multiplayer/ClientLevel.addMapData:(Ljava/util/Map;)V
+     189: aload_0
+     190: getfield      #517                // Field minecraft:Lnet/minecraft/client/Minecraft;
+     193: aload_0
+     194: getfield      #508                // Field level:Lnet/minecraft/client/multiplayer/ClientLevel;
+     197: aload         8
+     199: invokevirtual #643                // Method net/minecraft/client/Minecraft.setLevel:(Lnet/minecraft/client/multiplayer/ClientLevel;Lnet/minecraft/client/gui/screens/ReceivingLevelScreen$Reason;)V
+     202: aload_0
+     203: getfield      #517                // Field minecraft:Lnet/minecraft/client/Minecraft;
+     206: aconst_null
+     207: putfield      #718                // Field net/minecraft/client/Minecraft.cameraEntity:Lnet/minecraft/world/entity/Entity;
+     210: aload         5
+     212: invokevirtual #2286               // Method net/minecraft/client/player/LocalPlayer.hasContainerOpen:()Z
+     215: ifeq          223
+     218: aload         5
+     220: invokevirtual #2289               // Method net/minecraft/client/player/LocalPlayer.closeContainer:()V
+     223: aload_1
+     224: iconst_2
+     225: invokevirtual #2293               // Method net/minecraft/network/protocol/game/ClientboundRespawnPacket.shouldKeep:(B)Z
+     228: ifeq          270
+     231: aload_0
+     232: getfield      #517                // Field minecraft:Lnet/minecraft/client/Minecraft;
+     235: getfield      #532                // Field net/minecraft/client/Minecraft.gameMode:Lnet/minecraft/client/multiplayer/MultiPlayerGameMode;
+     238: aload_0
+     239: getfield      #508                // Field level:Lnet/minecraft/client/multiplayer/ClientLevel;
+     242: aload         5
+     244: invokevirtual #2297               // Method net/minecraft/client/player/LocalPlayer.getStats:()Lnet/minecraft/stats/StatsCounter;
+     247: aload         5
+     249: invokevirtual #2301               // Method net/minecraft/client/player/LocalPlayer.getRecipeBook:()Lnet/minecraft/client/ClientRecipeBook;
+     252: aload         5
+     254: invokevirtual #2304               // Method net/minecraft/client/player/LocalPlayer.isShiftKeyDown:()Z
+     257: aload         5
+     259: invokevirtual #2307               // Method net/minecraft/client/player/LocalPlayer.isSprinting:()Z
+     262: invokevirtual #2310               // Method net/minecraft/client/multiplayer/MultiPlayerGameMode.createPlayer:(Lnet/minecraft/client/multiplayer/ClientLevel;Lnet/minecraft/stats/StatsCounter;Lnet/minecraft/client/ClientRecipeBook;ZZ)Lnet/minecraft/client/player/LocalPlayer;
+     265: astore        9
+     267: goto          296
+     270: aload_0
+     271: getfield      #517                // Field minecraft:Lnet/minecraft/client/Minecraft;
+     274: getfield      #532                // Field net/minecraft/client/Minecraft.gameMode:Lnet/minecraft/client/multiplayer/MultiPlayerGameMode;
+     277: aload_0
+     278: getfield      #508                // Field level:Lnet/minecraft/client/multiplayer/ClientLevel;
+     281: aload         5
+     283: invokevirtual #2297               // Method net/minecraft/client/player/LocalPlayer.getStats:()Lnet/minecraft/stats/StatsCounter;
+     286: aload         5
+     288: invokevirtual #2301               // Method net/minecraft/client/player/LocalPlayer.getRecipeBook:()Lnet/minecraft/client/ClientRecipeBook;
+     291: invokevirtual #657                // Method net/minecraft/client/multiplayer/MultiPlayerGameMode.createPlayer:(Lnet/minecraft/client/multiplayer/ClientLevel;Lnet/minecraft/stats/StatsCounter;Lnet/minecraft/client/ClientRecipeBook;)Lnet/minecraft/client/player/LocalPlayer;
+     294: astore        9
+     296: aload_0
+     297: aload         9
+     299: aload_0
+     300: getfield      #508                // Field level:Lnet/minecraft/client/multiplayer/ClientLevel;
+     303: aload         8
+     305: invokevirtual #722                // Method startWaitingForNewLevel:(Lnet/minecraft/client/player/LocalPlayer;Lnet/minecraft/client/multiplayer/ClientLevel;Lnet/minecraft/client/gui/screens/ReceivingLevelScreen$Reason;)V
+     308: aload         9
+     310: aload         5
+     312: invokevirtual #2311               // Method net/minecraft/client/player/LocalPlayer.getId:()I
+     315: invokevirtual #693                // Method net/minecraft/client/player/LocalPlayer.setId:(I)V
+     318: aload_0
+     319: getfield      #517                // Field minecraft:Lnet/minecraft/client/Minecraft;
+     322: aload         9
+     324: putfield      #647                // Field net/minecraft/client/Minecraft.player:Lnet/minecraft/client/player/LocalPlayer;
+     327: iload         7
+     329: ifeq          342
+     332: aload_0
+     333: getfield      #517                // Field minecraft:Lnet/minecraft/client/Minecraft;
+     336: invokevirtual #2315               // Method net/minecraft/client/Minecraft.getMusicManager:()Lnet/minecraft/client/sounds/MusicManager;
+     339: invokevirtual #2320               // Method net/minecraft/client/sounds/MusicManager.stopPlaying:()V
+     342: aload_0
+     343: getfield      #517                // Field minecraft:Lnet/minecraft/client/Minecraft;
+     346: aload         9
+     348: putfield      #718                // Field net/minecraft/client/Minecraft.cameraEntity:Lnet/minecraft/world/entity/Entity;
+     351: aload_1
+     352: iconst_2
+     353: invokevirtual #2293               // Method net/minecraft/network/protocol/game/ClientboundRespawnPacket.shouldKeep:(B)Z
+     356: ifeq          384
+     359: aload         5
+     361: invokevirtual #2321               // Method net/minecraft/client/player/LocalPlayer.getEntityData:()Lnet/minecraft/network/syncher/SynchedEntityData;
+     364: invokevirtual #2324               // Method net/minecraft/network/syncher/SynchedEntityData.getNonDefaultValues:()Ljava/util/List;
+     367: astore        10
+     369: aload         10
+     371: ifnull        384
+     374: aload         9
+     376: invokevirtual #2321               // Method net/minecraft/client/player/LocalPlayer.getEntityData:()Lnet/minecraft/network/syncher/SynchedEntityData;
+     379: aload         10
+     381: invokevirtual #1054               // Method net/minecraft/network/syncher/SynchedEntityData.assignValues:(Ljava/util/List;)V
+     384: aload_1
+     385: iconst_1
+     386: invokevirtual #2293               // Method net/minecraft/network/protocol/game/ClientboundRespawnPacket.shouldKeep:(B)Z
+     389: ifeq          408
+     392: aload         9
+     394: invokevirtual #2328               // Method net/minecraft/client/player/LocalPlayer.getAttributes:()Lnet/minecraft/world/entity/ai/attributes/AttributeMap;
+     397: aload         5
+     399: invokevirtual #2328               // Method net/minecraft/client/player/LocalPlayer.getAttributes:()Lnet/minecraft/world/entity/ai/attributes/AttributeMap;
+     402: invokevirtual #2334               // Method net/minecraft/world/entity/ai/attributes/AttributeMap.assignAllValues:(Lnet/minecraft/world/entity/ai/attributes/AttributeMap;)V
+     405: goto          421
+     408: aload         9
+     410: invokevirtual #2328               // Method net/minecraft/client/player/LocalPlayer.getAttributes:()Lnet/minecraft/world/entity/ai/attributes/AttributeMap;
+     413: aload         5
+     415: invokevirtual #2328               // Method net/minecraft/client/player/LocalPlayer.getAttributes:()Lnet/minecraft/world/entity/ai/attributes/AttributeMap;
+     418: invokevirtual #2337               // Method net/minecraft/world/entity/ai/attributes/AttributeMap.assignBaseValues:(Lnet/minecraft/world/entity/ai/attributes/AttributeMap;)V
+     421: aload         9
+     423: invokevirtual #687                // Method net/minecraft/client/player/LocalPlayer.resetPos:()V
+     426: aload_0
+     427: getfield      #508                // Field level:Lnet/minecraft/client/multiplayer/ClientLevel;
+     430: aload         9
+     432: invokevirtual #697                // Method net/minecraft/client/multiplayer/ClientLevel.addEntity:(Lnet/minecraft/world/entity/Entity;)V
+     435: aload         9
+     437: ldc_w         #658                // float -180.0f
+     440: invokevirtual #664                // Method net/minecraft/client/player/LocalPlayer.setYRot:(F)V
+     443: aload         9
+     445: new           #699                // class net/minecraft/client/player/KeyboardInput
+     448: dup
+     449: aload_0
+     450: getfield      #517                // Field minecraft:Lnet/minecraft/client/Minecraft;
+     453: getfield      #703                // Field net/minecraft/client/Minecraft.options:Lnet/minecraft/client/Options;
+     456: invokespecial #706                // Method net/minecraft/client/player/KeyboardInput."<init>":(Lnet/minecraft/client/Options;)V
+     459: putfield      #710                // Field net/minecraft/client/player/LocalPlayer.input:Lnet/minecraft/client/player/Input;
+     462: aload_0
+     463: getfield      #517                // Field minecraft:Lnet/minecraft/client/Minecraft;
+     466: getfield      #532                // Field net/minecraft/client/Minecraft.gameMode:Lnet/minecraft/client/multiplayer/MultiPlayerGameMode;
+     469: aload         9
+     471: invokevirtual #714                // Method net/minecraft/client/multiplayer/MultiPlayerGameMode.adjustPlayer:(Lnet/minecraft/world/entity/player/Player;)V
+     474: aload         9
+     476: aload         5
+     478: invokevirtual #2340               // Method net/minecraft/client/player/LocalPlayer.isReducedDebugInfo:()Z
+     481: invokevirtual #729                // Method net/minecraft/client/player/LocalPlayer.setReducedDebugInfo:(Z)V
+     484: aload         9
+     486: aload         5
+     488: invokevirtual #2343               // Method net/minecraft/client/player/LocalPlayer.shouldShowDeathScreen:()Z
+     491: invokevirtual #735                // Method net/minecraft/client/player/LocalPlayer.setShowDeathScreen:(Z)V
+     494: aload         9
+     496: aload_2
+     497: invokevirtual #745                // Method net/minecraft/network/protocol/game/CommonPlayerSpawnInfo.lastDeathLocation:()Ljava/util/Optional;
+     500: invokevirtual #749                // Method net/minecraft/client/player/LocalPlayer.setLastDeathLocation:(Ljava/util/Optional;)V
+     503: aload         9
+     505: aload_2
+     506: invokevirtual #752                // Method net/minecraft/network/protocol/game/CommonPlayerSpawnInfo.portalCooldown:()I
+     509: invokevirtual #755                // Method net/minecraft/client/player/LocalPlayer.setPortalCooldown:(I)V
+     512: aload         9
+     514: aload         5
+     516: getfield      #2346               // Field net/minecraft/client/player/LocalPlayer.spinningEffectIntensity:F
+     519: putfield      #2346               // Field net/minecraft/client/player/LocalPlayer.spinningEffectIntensity:F
+     522: aload         9
+     524: aload         5
+     526: getfield      #2349               // Field net/minecraft/client/player/LocalPlayer.oSpinningEffectIntensity:F
+     529: putfield      #2349               // Field net/minecraft/client/player/LocalPlayer.oSpinningEffectIntensity:F
+     532: aload_0
+     533: getfield      #517                // Field minecraft:Lnet/minecraft/client/Minecraft;
+     536: getfield      #2352               // Field net/minecraft/client/Minecraft.screen:Lnet/minecraft/client/gui/screens/Screen;
+     539: instanceof    #83                 // class net/minecraft/client/gui/screens/DeathScreen
+     542: ifne          558
+     545: aload_0
+     546: getfield      #517                // Field minecraft:Lnet/minecraft/client/Minecraft;
+     549: getfield      #2352               // Field net/minecraft/client/Minecraft.screen:Lnet/minecraft/client/gui/screens/Screen;
+     552: instanceof    #81                 // class net/minecraft/client/gui/screens/DeathScreen$TitleConfirmScreen
+     555: ifeq          566
+     558: aload_0
+     559: getfield      #517                // Field minecraft:Lnet/minecraft/client/Minecraft;
+     562: aconst_null
+     563: invokevirtual #2355               // Method net/minecraft/client/Minecraft.setScreen:(Lnet/minecraft/client/gui/screens/Screen;)V
+     566: aload_0
+     567: getfield      #517                // Field minecraft:Lnet/minecraft/client/Minecraft;
+     570: getfield      #532                // Field net/minecraft/client/Minecraft.gameMode:Lnet/minecraft/client/multiplayer/MultiPlayerGameMode;
+     573: aload_2
+     574: invokevirtual #759                // Method net/minecraft/network/protocol/game/CommonPlayerSpawnInfo.gameType:()Lnet/minecraft/world/level/GameType;
+     577: aload_2
+     578: invokevirtual #762                // Method net/minecraft/network/protocol/game/CommonPlayerSpawnInfo.previousGameType:()Lnet/minecraft/world/level/GameType;
+     581: invokevirtual #766                // Method net/minecraft/client/multiplayer/MultiPlayerGameMode.setLocalMode:(Lnet/minecraft/world/level/GameType;Lnet/minecraft/world/level/GameType;)V
+     584: return
+
+  private net.minecraft.client.gui.screens.ReceivingLevelScreen$Reason determineLevelLoadingReason(boolean, net.minecraft.resources.ResourceKey<net.minecraft.world.level.Level>, net.minecraft.resources.ResourceKey<net.minecraft.world.level.Level>);
+    Code:
+       0: getstatic     #639                // Field net/minecraft/client/gui/screens/ReceivingLevelScreen$Reason.OTHER:Lnet/minecraft/client/gui/screens/ReceivingLevelScreen$Reason;
+       3: astore        4
+       5: iload_1
+       6: ifne          50
+       9: aload_2
+      10: getstatic     #2367               // Field net/minecraft/world/level/Level.NETHER:Lnet/minecraft/resources/ResourceKey;
+      13: if_acmpeq     23
+      16: aload_3
+      17: getstatic     #2367               // Field net/minecraft/world/level/Level.NETHER:Lnet/minecraft/resources/ResourceKey;
+      20: if_acmpne     31
+      23: getstatic     #2370               // Field net/minecraft/client/gui/screens/ReceivingLevelScreen$Reason.NETHER_PORTAL:Lnet/minecraft/client/gui/screens/ReceivingLevelScreen$Reason;
+      26: astore        4
+      28: goto          50
+      31: aload_2
+      32: getstatic     #2373               // Field net/minecraft/world/level/Level.END:Lnet/minecraft/resources/ResourceKey;
+      35: if_acmpeq     45
+      38: aload_3
+      39: getstatic     #2373               // Field net/minecraft/world/level/Level.END:Lnet/minecraft/resources/ResourceKey;
+      42: if_acmpne     50
+      45: getstatic     #2376               // Field net/minecraft/client/gui/screens/ReceivingLevelScreen$Reason.END_PORTAL:Lnet/minecraft/client/gui/screens/ReceivingLevelScreen$Reason;
+      48: astore        4
+      50: aload         4
+      52: areturn

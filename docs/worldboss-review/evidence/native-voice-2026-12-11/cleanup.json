@@ -1,0 +1,22 @@
+{
+  "worldboss_status": "Enabled: true; live launches require an activated daily season.World Boss control save: noneWorld Boss arena recovery: readyNo active season.No staged season.Daily launches: false (12:00 and 20:00 America/New_York)Archived/active seasons: 0, occurrence receipts: 0No World Boss is active.",
+  "season_status": "No active season.No staged season.Daily launches: false (12:00 and 20:00 America/New_York)Archived/active seasons: 0, occurrence receipts: 0",
+  "dimension": "cobbleraids:world_boss_realm",
+  "perspective": "FIRST_PERSON",
+  "eyeDistance": 1.1920928955078125e-07,
+  "cinematicVoice": {
+    "starts": 22,
+    "stops": 22,
+    "missing": 1,
+    "owned": false,
+    "nativeActive": false,
+    "elapsed": -1,
+    "cue": "",
+    "worldBound": false,
+    "playerBound": false,
+    "script": "distortion_victory_first_v2",
+    "reason": "server-stop-or-replacement",
+    "failed": false
+  },
+  "voicePackEnabled": true
+}

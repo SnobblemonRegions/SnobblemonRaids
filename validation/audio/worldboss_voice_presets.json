@@ -1,0 +1,18 @@
+{
+  "version": 1,
+  "direction": "Demonic feminine Giratina; user approved source-based auditions on 2026-12-11. Exact new performances still need listening review.",
+  "presets": {
+    "feminine": {
+      "filter_graph": "[0:a]aresample=48000,highpass=f=65,rubberband=pitch=1.259921:tempo=1:transients=smooth:formant=shifted:pitchq=quality,aformat=channel_layouts=stereo,asplit=4[lead][low][air][shade];[lead]equalizer=f=2600:t=q:w=0.8:g=2,acompressor=threshold=0.12:ratio=2.5:attack=12:release=140[voice];[low]rubberband=pitch=0.594604:tempo=1:transients=smooth:formant=shifted:pitchq=quality,highpass=f=70,lowpass=f=1800,volume=2.3,asoftclip=type=tanh,adelay=12|18[beast];[air]rubberband=pitch=1.33484:tempo=1:transients=smooth:formant=preserved:pitchq=quality,highpass=f=2100,lowpass=f=6500,adelay=43|71[whispers];[shade]rubberband=pitch=0.971532:tempo=1:transients=smooth:formant=preserved:pitchq=quality,highpass=f=280,lowpass=f=4200,aecho=0.8:0.75:115|235|390:0.32|0.20|0.12,adelay=35|68[ghost];[voice][beast][whispers][ghost]amix=inputs=4:weights='1 0.48 0.18 0.22':normalize=0,apad=pad_dur=0.7,loudnorm=I=-18:TP=-1.5:LRA=9,aresample=48000[out]",
+      "sample_rate": 48000,
+      "channels": 2,
+      "notes": "Signal processing only. No speech synthesis, silence removal, wording substitution or tempo change."
+    },
+    "monster": {
+      "filter_graph": "[0:a]aresample=48000,highpass=f=65,rubberband=pitch=1.259921:tempo=1:transients=smooth:formant=shifted:pitchq=quality,aformat=channel_layouts=stereo,asplit=4[lead][low][air][shade];[lead]equalizer=f=2600:t=q:w=0.8:g=2,acompressor=threshold=0.12:ratio=2.5:attack=12:release=140[voice];[low]rubberband=pitch=0.594604:tempo=1:transients=smooth:formant=shifted:pitchq=quality,highpass=f=70,lowpass=f=1800,volume=2.3,asoftclip=type=tanh,adelay=12|18[beast];[air]rubberband=pitch=1.33484:tempo=1:transients=smooth:formant=preserved:pitchq=quality,highpass=f=2100,lowpass=f=6500,adelay=43|71[whispers];[shade]rubberband=pitch=0.971532:tempo=1:transients=smooth:formant=preserved:pitchq=quality,highpass=f=280,lowpass=f=4200,aecho=0.8:0.75:115|235|390:0.32|0.20|0.12,adelay=35|68[ghost];[voice][beast][whispers][ghost]amix=inputs=4:weights='1 0.78 0.25 0.3':normalize=0,apad=pad_dur=0.7,loudnorm=I=-18:TP=-1.5:LRA=9,aresample=48000[out]",
+      "sample_rate": 48000,
+      "channels": 2,
+      "notes": "Signal processing only. No speech synthesis, silence removal, wording substitution or tempo change."
+    }
+  }
+}

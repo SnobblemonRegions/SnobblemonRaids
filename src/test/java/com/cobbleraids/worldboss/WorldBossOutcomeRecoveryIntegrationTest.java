@@ -89,7 +89,7 @@ class WorldBossOutcomeRecoveryIntegrationTest {
         assertEquals(2, state.campaign().active().awakening()); assertEquals(1, state.campaign().active().victories());
         assertEquals(1, state.scenesView().receipts().size());
         var scene = state.scenesView().receipts().values().iterator().next();
-        assertEquals("distortion_victory_first_v1", scene.script().id()); assertEquals(1, scene.awakening());
+        assertEquals("distortion_victory_first_v2", scene.script().id()); assertEquals(1, scene.awakening());
         assertFalse(state.active()); assertTrue(state.rewardsPaid()); assertTrue(journal.promise(event).paid());
         var amounts = Map.of(UNQUALIFIED, 200);
         assertThrows(IllegalStateException.class, () -> points.settle(event, amounts));

@@ -54,6 +54,7 @@ public final class WorldBossVoicePack {
                 var definition = new JsonObject(); var list = new JsonArray(); var sound = new JsonObject();
                 sound.addProperty("name", "cobbleraids_worldboss:" + recording.file().substring(0, recording.file().length() - 4)); sound.addProperty("stream", true); list.add(sound); definition.add("sounds", list);
                 sounds.add("voice/" + recording.script(), definition);
+                sounds.add("voice/" + recording.script() + "_" + recording.scriptHash(), definition);
             });
             builder.addData("assets/cobbleraids_worldboss/sounds.json", sounds.toString().getBytes(StandardCharsets.UTF_8));
         }));

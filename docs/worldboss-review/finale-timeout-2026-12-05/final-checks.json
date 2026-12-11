@@ -1,0 +1,161 @@
+{
+  "artifact_checks": [
+    {
+      "name": "CobbleRaids-Radar-Client-0.4.2+1.21.1.jar",
+      "sha256": "929d01ebaeb2799539ac4d26a6c9ef1095b3622db8fdcdf8c99c21fcffe15466",
+      "matches_build": true
+    },
+    {
+      "name": "CobbleRaids-Radar-Probe.jar",
+      "sha256": "55a879a3fe86d356bf56b379b769e23cf22d6f8d20e50519a5784cf6ba9aaf42",
+      "matches_build": true
+    }
+  ],
+  "core_sha256": "f26f33df00351e2f597fdc57df042bdc279402d06a98cd949d8d3177681b988f",
+  "config_restored": true,
+  "pins": [
+    {
+      "id": "ascensionlib",
+      "version": "1.1.1+fabric"
+    },
+    {
+      "id": "snobblemon_client",
+      "version": "2.26.0"
+    }
+  ],
+  "new_actor_fault_lines": 0,
+  "final_native": {
+    "dimension": "cobbleraids:world_boss_realm",
+    "x": 1024.5,
+    "y": 129.61999988555908,
+    "z": 1092.5,
+    "perspective": "FIRST_PERSON",
+    "cameraDetached": false,
+    "eyeDistance": 1.1920928955078125e-07,
+    "yaw": -180.0,
+    "pitch": -8.0,
+    "capturedEpochMillis": 1796516475480,
+    "notifications": {
+      "keepToasts": true,
+      "clock": 2697759,
+      "visible": 1,
+      "queued": 0,
+      "beforePresent": false,
+      "duringPresent": false,
+      "fixtures": []
+    },
+    "reloadOverlay": false,
+    "screen": "",
+    "nativeBattle": false,
+    "viewerSpectator": false,
+    "playerX": 1024.5,
+    "playerY": 128.0,
+    "playerZ": 1092.5,
+    "entranceActor": {
+      "wingYaw": 0.11126001257547719,
+      "restores": 1985,
+      "track": "native",
+      "elapsed": -1,
+      "applied": false,
+      "supported": false,
+      "draws": 1985,
+      "headPitch": -0.14834652439183071
+    },
+    "finaleActor": {
+      "elapsed": -1,
+      "rendered": false,
+      "removed": false,
+      "draws": 1985,
+      "height": 0.0,
+      "kind": -1,
+      "failed": false,
+      "scale": 0.0,
+      "depth": 0.0
+    },
+    "wingMotion": {
+      "resetReason": "pose-change",
+      "resets": 5,
+      "choreography": "",
+      "error": 0.0
+    },
+    "wingLight": {
+      "changes": 0,
+      "after": 0,
+      "elapsed": -1,
+      "before": 0
+    },
+    "cameraClearance": {
+      "radius": 0.0,
+      "checks": 0,
+      "reason": "idle",
+      "from": "",
+      "collision": "",
+      "to": "",
+      "travel": 0.0
+    },
+    "finaleLayout": {
+      "battleDock": false,
+      "headerTop": 8
+    },
+    "entranceCamera": {
+      "elapsed": -1,
+      "subtitles": false,
+      "reason": "idle",
+      "subtitlesDrawn": false,
+      "overrides": 0,
+      "overriding": false,
+      "line": "",
+      "presentationElapsed": -1,
+      "name": ""
+    },
+    "wardPresentation": {
+      "elapsed": -1,
+      "kind": -1,
+      "serial": 0,
+      "quads": 0,
+      "rehearsal": false
+    },
+    "wardGuidance": {
+      "serial": 0,
+      "panelBottom": -1,
+      "remaining": 0,
+      "active": false,
+      "quads": 0,
+      "charge": 0,
+      "role": "NONE",
+      "helpers": 0,
+      "target": [],
+      "channel": 0
+    },
+    "wardAftermath": {
+      "first": 0,
+      "held": false,
+      "quads": 0,
+      "opacity": 0.0,
+      "second": 0
+    },
+    "finale": {
+      "line": "Next time, bring more than courage.",
+      "event": "1ffee034-20a8-4352-a2db-d754b3c20f2d",
+      "cue": "54dc7c0c-8feb-48d4-ab5c-81f61bee26cc",
+      "rehearsal": false,
+      "elapsed": -1,
+      "kind": 1,
+      "caption": false,
+      "quads": 0,
+      "title": "TEST EVENT  /  Giratina I  /  WITHDRAWS",
+      "detail": 2
+    },
+    "entranceScore": {
+      "strength": 0.0,
+      "veilOpacity": 1.0,
+      "mantleOpacity": 1.0,
+      "sealEnergy": 0.0,
+      "roseEnergy": 0.0,
+      "processionHead": 0.0,
+      "riftEnergy": 0.0
+    },
+    "entranceRitualQuads": 0
+  },
+  "status": "Enabled: true; live launches require an activated daily season.World Boss control save: noneWorld Boss arena recovery: readyNo active season.No staged season.Daily launches: false (12:00 and 20:00 America/New_York)Archived/active seasons: 0, occurrence receipts: 0No World Boss is active."
+}

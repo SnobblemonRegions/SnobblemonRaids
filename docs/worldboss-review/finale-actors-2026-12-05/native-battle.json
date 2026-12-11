@@ -1,0 +1,410 @@
+{
+  "result": "PASS",
+  "scope": "native visual encore after verified showpiece removal; labelled TEST escape rehearsal, not gameplay outcome injection",
+  "cases": {
+    "battle-source": {
+      "dimension": "cobbleraids:world_boss_realm",
+      "x": 1038.5,
+      "y": 129.61999988555908,
+      "z": 1070.5,
+      "perspective": "FIRST_PERSON",
+      "cameraDetached": false,
+      "eyeDistance": 1.1920928955078125e-07,
+      "yaw": 163.0,
+      "pitch": -8.0,
+      "capturedEpochMillis": 1796431639150,
+      "notifications": {
+        "keepToasts": true,
+        "clock": 395720,
+        "visible": 1,
+        "queued": 0,
+        "beforePresent": false,
+        "duringPresent": false,
+        "fixtures": []
+      },
+      "reloadOverlay": false,
+      "screen": "com.cobblemon.mod.common.client.gui.battle.BattleGUI",
+      "nativeBattle": true,
+      "viewerSpectator": false,
+      "playerX": 1038.5,
+      "playerY": 128.0,
+      "playerZ": 1070.5,
+      "entranceActor": {
+        "wingYaw": -0.3141592653589793,
+        "restores": 3035,
+        "track": "native",
+        "elapsed": -1,
+        "applied": false,
+        "supported": true,
+        "draws": 3035,
+        "headPitch": 0.2792526803190927
+      },
+      "finaleActor": {
+        "elapsed": -1,
+        "rendered": false,
+        "removed": false,
+        "draws": 3035,
+        "height": 0.0,
+        "kind": -1,
+        "failed": false,
+        "scale": 0.0,
+        "depth": 0.0
+      },
+      "wingMotion": {
+        "resetReason": "owner-model-gap",
+        "resets": 18,
+        "choreography": "",
+        "error": 0.29274881322011326
+      },
+      "wingLight": {
+        "changes": 0,
+        "after": 0,
+        "elapsed": -1,
+        "before": 0
+      },
+      "cameraClearance": {
+        "radius": 0.0,
+        "checks": 0,
+        "reason": "idle",
+        "from": "",
+        "collision": "",
+        "to": "",
+        "travel": 0.0
+      },
+      "finaleLayout": {
+        "battleDock": false,
+        "headerTop": 8
+      },
+      "entranceCamera": {
+        "elapsed": -1,
+        "subtitles": false,
+        "reason": "idle",
+        "subtitlesDrawn": false,
+        "overrides": 0,
+        "overriding": false,
+        "line": "",
+        "presentationElapsed": -1,
+        "name": ""
+      },
+      "wardPresentation": {
+        "elapsed": -1,
+        "kind": -1,
+        "serial": 0,
+        "quads": 0,
+        "rehearsal": false
+      },
+      "wardGuidance": {
+        "serial": 0,
+        "panelBottom": -1,
+        "remaining": 0,
+        "active": false,
+        "quads": 0,
+        "charge": 0,
+        "role": "NONE",
+        "helpers": 0,
+        "target": [],
+        "channel": 0
+      },
+      "wardAftermath": {
+        "first": 0,
+        "held": false,
+        "quads": 0,
+        "opacity": 1.0,
+        "second": 0
+      },
+      "finale": {
+        "line": "I will remember every wound.",
+        "event": "79636a79-8739-4875-9b84-656e917192d8",
+        "cue": "fc0b83fa-8b1a-43f5-8a83-5e83bd6d7489",
+        "rehearsal": true,
+        "elapsed": -1,
+        "kind": 0,
+        "caption": false,
+        "quads": 0,
+        "title": "REHEARSAL  /  Giratina I  /  CONTAINMENT RESTORED",
+        "detail": 2
+      },
+      "entranceScore": {
+        "strength": 0.0,
+        "veilOpacity": 1.0,
+        "mantleOpacity": 1.0,
+        "sealEnergy": 0.0,
+        "roseEnergy": 0.0,
+        "processionHead": 0.0,
+        "riftEnergy": 0.0
+      },
+      "entranceRitualQuads": 0
+    },
+    "battle-escape": {
+      "dimension": "cobbleraids:world_boss_realm",
+      "x": 1038.5,
+      "y": 129.61999988555908,
+      "z": 1070.5,
+      "perspective": "FIRST_PERSON",
+      "cameraDetached": false,
+      "eyeDistance": 1.1920928955078125e-07,
+      "yaw": 163.0,
+      "pitch": -8.0,
+      "capturedEpochMillis": 1796431643641,
+      "notifications": {
+        "keepToasts": true,
+        "clock": 400211,
+        "visible": 1,
+        "queued": 0,
+        "beforePresent": false,
+        "duringPresent": false,
+        "fixtures": []
+      },
+      "reloadOverlay": false,
+      "screen": "com.cobblemon.mod.common.client.gui.battle.BattleGUI",
+      "nativeBattle": true,
+      "viewerSpectator": false,
+      "playerX": 1038.5,
+      "playerY": 128.0,
+      "playerZ": 1070.5,
+      "entranceActor": {
+        "wingYaw": 0.4188790204786391,
+        "restores": 3571,
+        "track": "escape",
+        "elapsed": 4169,
+        "applied": false,
+        "supported": true,
+        "draws": 3571,
+        "headPitch": -0.36644829404457374
+      },
+      "finaleActor": {
+        "elapsed": 4169,
+        "rendered": true,
+        "removed": true,
+        "draws": 3571,
+        "height": 3.0,
+        "kind": 1,
+        "failed": false,
+        "scale": 1.0,
+        "depth": -0.0
+      },
+      "wingMotion": {
+        "resetReason": "pose-change",
+        "resets": 19,
+        "choreography": "47ec9b93-04d1-439e-b0fc-bf40bceb671e",
+        "error": 3.61177769428481e-10
+      },
+      "wingLight": {
+        "changes": 0,
+        "after": 0,
+        "elapsed": -1,
+        "before": 0
+      },
+      "cameraClearance": {
+        "radius": 0.0,
+        "checks": 0,
+        "reason": "idle",
+        "from": "",
+        "collision": "",
+        "to": "",
+        "travel": 0.0
+      },
+      "finaleLayout": {
+        "battleDock": true,
+        "headerTop": 48
+      },
+      "entranceCamera": {
+        "elapsed": -1,
+        "subtitles": false,
+        "reason": "idle",
+        "subtitlesDrawn": false,
+        "overrides": 0,
+        "overriding": false,
+        "line": "",
+        "presentationElapsed": -1,
+        "name": ""
+      },
+      "wardPresentation": {
+        "elapsed": -1,
+        "kind": -1,
+        "serial": 0,
+        "quads": 0,
+        "rehearsal": false
+      },
+      "wardGuidance": {
+        "serial": 0,
+        "panelBottom": -1,
+        "remaining": 0,
+        "active": false,
+        "quads": 0,
+        "charge": 0,
+        "role": "NONE",
+        "helpers": 0,
+        "target": [],
+        "channel": 0
+      },
+      "wardAftermath": {
+        "first": 0,
+        "held": false,
+        "quads": 0,
+        "opacity": 0.0,
+        "second": 0
+      },
+      "finale": {
+        "line": "Your wards are failing.",
+        "event": "4910c23c-29df-4195-a166-2a1281499545",
+        "cue": "47ec9b93-04d1-439e-b0fc-bf40bceb671e",
+        "rehearsal": true,
+        "elapsed": 4181,
+        "kind": 1,
+        "caption": true,
+        "quads": 471,
+        "title": "REHEARSAL  /  Giratina I  /  WITHDRAWS",
+        "detail": 2
+      },
+      "entranceScore": {
+        "strength": 0.0,
+        "veilOpacity": 1.0,
+        "mantleOpacity": 1.0,
+        "sealEnergy": 0.0,
+        "roseEnergy": 0.0,
+        "processionHead": 0.0,
+        "riftEnergy": 0.0
+      },
+      "entranceRitualQuads": 0
+    },
+    "battle-finale-ended": {
+      "dimension": "cobbleraids:world_boss_realm",
+      "x": 1038.5,
+      "y": 129.61999988555908,
+      "z": 1070.5,
+      "perspective": "FIRST_PERSON",
+      "cameraDetached": false,
+      "eyeDistance": 1.1920928955078125e-07,
+      "yaw": 163.0,
+      "pitch": -8.0,
+      "capturedEpochMillis": 1796431652143,
+      "notifications": {
+        "keepToasts": true,
+        "clock": 408713,
+        "visible": 1,
+        "queued": 0,
+        "beforePresent": false,
+        "duringPresent": false,
+        "fixtures": []
+      },
+      "reloadOverlay": false,
+      "screen": "com.cobblemon.mod.common.client.gui.battle.BattleGUI",
+      "nativeBattle": true,
+      "viewerSpectator": false,
+      "playerX": 1038.5,
+      "playerY": 128.0,
+      "playerZ": 1070.5,
+      "entranceActor": {
+        "wingYaw": 0.10799165602467244,
+        "restores": 4025,
+        "track": "native",
+        "elapsed": -1,
+        "applied": false,
+        "supported": false,
+        "draws": 4025,
+        "headPitch": -0.1439888553340656
+      },
+      "finaleActor": {
+        "elapsed": -1,
+        "rendered": false,
+        "removed": false,
+        "draws": 4025,
+        "height": 0.0,
+        "kind": -1,
+        "failed": false,
+        "scale": 0.0,
+        "depth": 0.0
+      },
+      "wingMotion": {
+        "resetReason": "pose-change",
+        "resets": 19,
+        "choreography": "",
+        "error": 0.0
+      },
+      "wingLight": {
+        "changes": 0,
+        "after": 0,
+        "elapsed": -1,
+        "before": 0
+      },
+      "cameraClearance": {
+        "radius": 0.0,
+        "checks": 0,
+        "reason": "idle",
+        "from": "",
+        "collision": "",
+        "to": "",
+        "travel": 0.0
+      },
+      "finaleLayout": {
+        "battleDock": true,
+        "headerTop": 48
+      },
+      "entranceCamera": {
+        "elapsed": -1,
+        "subtitles": false,
+        "reason": "idle",
+        "subtitlesDrawn": false,
+        "overrides": 0,
+        "overriding": false,
+        "line": "",
+        "presentationElapsed": -1,
+        "name": ""
+      },
+      "wardPresentation": {
+        "elapsed": -1,
+        "kind": -1,
+        "serial": 0,
+        "quads": 0,
+        "rehearsal": false
+      },
+      "wardGuidance": {
+        "serial": 0,
+        "panelBottom": -1,
+        "remaining": 0,
+        "active": false,
+        "quads": 0,
+        "charge": 0,
+        "role": "NONE",
+        "helpers": 0,
+        "target": [],
+        "channel": 0
+      },
+      "wardAftermath": {
+        "first": 0,
+        "held": false,
+        "quads": 0,
+        "opacity": 0.0,
+        "second": 0
+      },
+      "finale": {
+        "line": "Next time, bring more than courage.",
+        "event": "4910c23c-29df-4195-a166-2a1281499545",
+        "cue": "47ec9b93-04d1-439e-b0fc-bf40bceb671e",
+        "rehearsal": true,
+        "elapsed": -1,
+        "kind": 1,
+        "caption": false,
+        "quads": 0,
+        "title": "REHEARSAL  /  Giratina I  /  WITHDRAWS",
+        "detail": 2
+      },
+      "entranceScore": {
+        "strength": 0.0,
+        "veilOpacity": 1.0,
+        "mantleOpacity": 1.0,
+        "sealEnergy": 0.0,
+        "roseEnergy": 0.0,
+        "processionHead": 0.0,
+        "riftEnergy": 0.0
+      },
+      "entranceRitualQuads": 0
+    }
+  },
+  "files": {
+    "battle-source": "finale-57216400-battle-source-701719600.png",
+    "battle-escape": "finale-57216400-battle-escape-462427100.png",
+    "battle-finale-ended": "finale-57216400-battle-finale-ended-771336100.png"
+  }
+}

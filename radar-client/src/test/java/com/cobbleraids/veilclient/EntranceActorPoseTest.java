@@ -4,6 +4,20 @@ import java.util.*;
 import net.minecraft.client.model.geom.ModelPart;
 import org.junit.jupiter.api.Test;
 class EntranceActorPoseTest {
+ @Test void escapePerformanceRestoresExactNativeBonesForTheNextEntity() {
+  var bones=skeleton();var actor=EntranceActorPose.bind(bones);
+  for(int time:new int[]{500,2500,4500,6500,7500}) {
+   assertTrue(actor.apply(EscapeActorTrack.at(time).pose()));actor.restore();assertFalse(actor.applied());
+   for(var part:bones.values()) {assertEquals(.123f,part.xRot);assertEquals(-.456f,part.yRot);assertEquals(Float.floatToRawIntBits(-0.0f),Float.floatToRawIntBits(part.zRot));}
+  }
+ }
+ @Test void victoryPerformanceRestoresExactNativeBonesForTheNextEntity() {
+  var bones=skeleton();var actor=EntranceActorPose.bind(bones);
+  for(int time:new int[]{500,5500,8300,9600,10599}) {
+   assertTrue(actor.apply(VictoryActorTrack.at(time).pose()));actor.restore();assertFalse(actor.applied());
+   for(var part:bones.values()) {assertEquals(.123f,part.xRot);assertEquals(-.456f,part.yRot);assertEquals(Float.floatToRawIntBits(-0.0f),Float.floatToRawIntBits(part.zRot));}
+  }
+ }
  private Map<String,ModelPart> skeleton() {
   Map<String,ModelPart> parts=new HashMap<>();
   for(var name:List.of("head","neck2","bone8","bone14","bone32","bone30","bone40","bone31","bone44","mouth","bone28","bone41","torso")) {

@@ -1,0 +1,84 @@
+{
+  "date": "2026-12-11",
+  "unit_tests": {
+    "core": {
+      "tests": 1459,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "radar-client": {
+      "tests": 132,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    }
+  },
+  "windows_ci_equivalent": "PASS",
+  "ffmpeg_integration": {
+    "tests": 2,
+    "failures": 0,
+    "skips": 0
+  },
+  "native_audio_playback": "NOT IMPLEMENTED OR TESTED",
+  "shipping_recordings": 0,
+  "review_fixes": [
+    "Retired invalid-age cue cannot stop its successor",
+    "WAV master/export temporary paths differ",
+    "Receipt target cannot alias source audio",
+    "Paid-generation history corrected"
+  ],
+  "review_limits": [
+    "Spec review completed; Standards reviewer supplied a source-safety finding but its final report was interrupted by a usage limit. Root manually reviewed the corrected focused diff."
+  ],
+  "scene_studies": [
+    {
+      "scene": "entrance-first-timing-study",
+      "duration_ms": 13000.0,
+      "true_peak_dbTP": "-1.46",
+      "sha256": "480ce1a6f601af6e8ae53e442584f3a86ad585ffe5b610d4a9f6fd4702b275a3",
+      "timing_status": "Proposed revision: 0/4500/8500; shipping script unchanged",
+      "production_approved": false
+    },
+    {
+      "scene": "entrance-return-timing-study",
+      "duration_ms": 13000.0,
+      "true_peak_dbTP": "-2.82",
+      "sha256": "7648904a71f8ed4e8ca89b87142896392cc9564e48a7168e66a93b0e43819246",
+      "timing_status": "Proposed revision: 0/4500/8500; shipping script unchanged",
+      "production_approved": false
+    },
+    {
+      "scene": "entrance-third-timing-study",
+      "duration_ms": 13000.0,
+      "true_peak_dbTP": "-1.41",
+      "sha256": "6b8f392b629f85856631344820ea9e0cd10b04aa4d448e4519c345a78422bda7",
+      "timing_status": "Proposed revision: 0/4500/8500; shipping script unchanged",
+      "production_approved": false
+    },
+    {
+      "scene": "victory-first-timing-study",
+      "duration_ms": 10000.0,
+      "true_peak_dbTP": "-1.71",
+      "sha256": "10e2a789a9d16df587519b9a98604821751348872345941e679a44716e06aaf8",
+      "timing_status": "Proposed revision: 0/4000/7400; shipping script unchanged",
+      "production_approved": false
+    },
+    {
+      "scene": "victory-respect-v1-study",
+      "duration_ms": 9000.0,
+      "true_peak_dbTP": "-2.40",
+      "sha256": "a01b5464c5109974533cd9351abe6c2a924916eee74543ea2f458c069c3fb152",
+      "timing_status": "Existing v1 phrase offsets",
+      "production_approved": false
+    },
+    {
+      "scene": "escape-v1-study",
+      "duration_ms": 7000.0,
+      "true_peak_dbTP": "-1.99",
+      "sha256": "c0f274a4e974d0cde89ce7cf272910619ddd3dbed5f194da4830ec3dac8c05e0",
+      "timing_status": "Existing v1 phrase offsets",
+      "production_approved": false
+    }
+  ]
+}

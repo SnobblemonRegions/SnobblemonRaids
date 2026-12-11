@@ -1,6 +1,6 @@
 # World boss recorded-scene production
 
-The scene engine is implemented with subtitles and quiet vanilla cue fallbacks. No recorded performances are supplied. The empty voice manifest is intentional; it is not a voiced-release signoff. No performer has been contacted and no commission, purchase or publication has occurred.
+The scene engine is implemented with subtitles and quiet vanilla cue fallbacks. No recorded performances are supplied in the release pack. Approved-direction auditions and timing studies are staged privately; see [native voice integration](worldboss-review/WORLD-BOSS-NATIVE-VOICE-2026-12-11.md) and [the original production progress](worldboss-review/WORLD-BOSS-SOUND-SCORE-2026-12-11.md). The empty voice manifest is intentional; it is not a voiced-release signoff. No external performer has been contacted or commissioned. Paid audio generation and voice-reference processing have occurred for private auditions; no recorded pack has been published.
 
 ## Performance brief
 
@@ -12,16 +12,20 @@ Once a recorded performance is used, its content hash is pinned in the scene rec
 
 | Script ID | Dialogue | Maximum recording |
 | --- | --- | --- |
-| `distortion_entrance_first_v1` | You built your sanctuary upon my prison. / Did you believe I would never wake? / Step forward. Let your bonds face the dark. | 13 seconds |
-| `distortion_entrance_third_v1` | Twice you have sealed this gate. / Twice you have mistaken survival for victory. / Show me what your sanctuary is worth. | 13 seconds |
-| `distortion_entrance_return_v1` | Your sanctuary endures. So do I. / Gather your courage. Stand beside one another. / Let this place remember our battle. | 13 seconds |
-| `distortion_victory_first_v1` | Remember this victory, little trainers. / I will remember every wound. / I will return stronger. | 10 seconds |
+| `distortion_entrance_first_v2` | You built your sanctuary upon my prison. / Did you believe I would never wake? / Step forward. Let your bonds face the dark. | 13 seconds |
+| `distortion_entrance_third_v2` | Twice you have sealed this gate. / Twice you have mistaken survival for victory. / Show me what your sanctuary is worth. | 13 seconds |
+| `distortion_entrance_return_v2` | Your sanctuary endures. So do I. / Gather your courage. Stand beside one another. / Let this place remember our battle. | 13 seconds |
+| `distortion_victory_first_v2` | Remember this victory, little trainers. / I will remember every wound. / I will return stronger. | 10 seconds |
 | `distortion_victory_respect_v1` | That bond... I had forgotten its strength. / Guard this sanctuary. I will return stronger. | 9 seconds |
 | `distortion_escape_v1` | Your wards are failing. / Next time, bring more than courage. | 7 seconds |
 
-The generic entrance, victory and escape scripts use the reusable return, respectful victory and escape text respectively. Their IDs are `entrance_generic_v1`, `victory_generic_v1`, and `escape_generic_v1`. They need their own explicit manifest entries if recorded. The third-awakening line is used only for awakening III; other later appearances never claim exactly two earlier seals.
+The generic entrance, victory and escape scripts use the reusable return, respectful victory and escape text respectively. Their IDs are `entrance_generic_v2`, `victory_generic_v1`, and `escape_generic_v1`. They need their own explicit manifest entries if recorded. The third-awakening line is used only for awakening III; other later appearances never claim exactly two earlier seals.
 
 Place phrases at the authored subtitle offsets. Preserve a one-second tail between the maximum recording length and the scene boundary. Leave room for a natural performance rather than speeding audio to force it into the budget. A script edit requires a deliberate new version; retain versions referenced by scene history.
+
+Current entrance subtitles begin at **0 / 4,500 / 8,500 ms**, and first-victory subtitles at **0 / 4,000 / 7,400 ms**. Respectful victory and escape retain their v1 timing. The catalogue retains all nine historical versions alongside five new v2 versions; saved receipts keep their original script and recording identity.
+
+The optional native cinematic adapter is connected for **TEST rehearsals**. It starts one exact-script stream per cue, honors the Voice slider, and stops only its owned sound instance. Late viewers, missing assets, stale presentation, and excessive clock correction fall back to captions. Chapters with a pinned recording hash use the existing verified legacy route; this adapter must not substitute another recording with the same script fingerprint. This is deliberately separate from publishing the approved release pack or enabling live visual dispatch.
 
 ## Recording and packaging
 
@@ -33,9 +37,9 @@ Place each file under `src/main/resources/worldboss_voice/worldboss/v1/`, and ad
 
 ```json
 {
-  "script": "distortion_entrance_first_v1",
+  "script": "distortion_entrance_first_v2",
   "script_sha256": "<exact value from the catalogue command>",
-  "file": "worldboss/v1/distortion_entrance_first_v1.ogg",
+  "file": "worldboss/v1/distortion_entrance_first_v2.ogg",
   "sha256": "<lowercase SHA-256 of the audio file>",
   "duration_ms": 12000,
   "performer": "<credited performer>",

@@ -12,6 +12,7 @@ with zipfile.ZipFile(server) as z:
     assert 'cobbleraids_radar' not in manifest['depends']
     assert not any(n.startswith(('com/cobbleraids/radarclient/', 'com/cobbleraids/veilclient/')) for n in names)
     assert 'com/cobbleraids/visual/protocol/VeilPayload.class' in names
+    assert 'com/cobbleraids/visual/protocol/CinematicVoicePayload.class' in names
     assert 'com/cobbleraids/visual/protocol/BossHudPayload.class' in names
     assert 'com/cobbleraids/radar/protocol/RadarHologramPayload.class' in names
 with zipfile.ZipFile(client) as z:
@@ -25,6 +26,8 @@ with zipfile.ZipFile(client) as z:
     assert not any(n.startswith('assets/minecraft/font/') for n in names), 'HUD typography must not replace other interfaces'
     assert not any(n.startswith('assets/cobbleraids_radar/font/') and not n.endswith('/') for n in names), 'HUD uses the native game font'
     assert 'assets/cobbleraids_radar/textures/white.png' in names
+    assert 'com/cobbleraids/visual/protocol/CinematicVoicePayload.class' in names
+    assert 'com/cobbleraids/veilclient/CinematicVoiceClient.class' in names
     assert 'com.cobbleraids.veilclient.DistortionVeilClient' in manifest['entrypoints']['client']
     for texture in ['veil_silk', 'umbra_wisp', 'veil_mote']:
         assert f'assets/cobbleraids_radar/textures/worldboss/{texture}.png' in names
@@ -40,3 +43,7 @@ with zipfile.ZipFile(client) as z:
     for mixin in config['client']:
         assert 'com/cobbleraids/radarclient/mixin/'+mixin+'.class' in names
 print('Hologram artifact boundary: PASS -- separate optional client, common protocol, no core shader overrides or test probe')
+
+voice_source=(ROOT/"radar-client/src/main/java/com/cobbleraids/veilclient/CinematicVoiceClient.java").read_text(encoding="utf-8")
+assert "getSoundManager().stop(sound)" in voice_source
+assert "getSoundManager().stop()" not in voice_source, "cinematic voice must not stop other sound owners"

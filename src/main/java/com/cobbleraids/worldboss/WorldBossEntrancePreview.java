@@ -19,9 +19,11 @@ final class WorldBossEntrancePreview {
                             double x, double y, double z, String dimension, WorldBossCinematicIdentity identity) {}
     private static final Map<UUID, Playback> PLAYING = new HashMap<>();
     private static long sequence;
+    private static final Map<UUID,String> sentLines=new HashMap<>();
     private WorldBossEntrancePreview() {}
 
     static void register() {
+        WorldBossCinematicVoiceBridge.register();
         VisualProtocol.once("entrance-preview-v3", () -> PayloadTypeRegistry.playS2C()
                 .register(EntranceStoryPayload.TYPE, EntranceStoryPayload.CODEC));
     }
@@ -109,7 +111,7 @@ final class WorldBossEntrancePreview {
                     && playback.viewer().level().dimension().location().toString().equals(playback.dimension());
             if (!valid || elapsed < 0 || elapsed >= 14000) { stop(playback.viewer()); continue; }
             // Camera handoff is local. Moving, mounting or battling does not end the world's score.
-            if (server.overworld().getGameTime() % 10 == 0) send(playback, (int) elapsed, true);
+            if (server.overworld().getGameTime() % 10 == 0 || !playback.identity().line((int)elapsed).equals(sentLines.get(playback.viewer().getUUID()))) send(playback, (int) elapsed, true);
         }
     }
     static void clear() {
@@ -117,6 +119,7 @@ final class WorldBossEntrancePreview {
     }
     static void stop(ServerPlayer player) {
         var playback = PLAYING.remove(player.getUUID());
+        sentLines.remove(player.getUUID());
         if (playback != null) send(playback, 14000, false);
     }
     private static void send(Playback playback, int elapsed, boolean active) {
@@ -129,9 +132,12 @@ final class WorldBossEntrancePreview {
                 ServerPlayNetworking.send(playback.viewer(), new EntranceStoryPayload(++sequence,
                         playback.scene(), playback.event(), playback.dimension(), playback.x(),
                         playback.y(), playback.z(), elapsed, active, subtitles,playback.identity().displayName(),playback.identity().line(elapsed)));
+                if(active)sentLines.put(playback.viewer().getUUID(),playback.identity().line(elapsed));
+                WorldBossCinematicVoiceBridge.send(playback.viewer(),playback.scene(),playback.event(),playback.dimension(),playback.identity(),elapsed,active,state);
             }
         } catch (RuntimeException failure) {
             PLAYING.remove(playback.viewer().getUUID());
+            sentLines.remove(playback.viewer().getUUID());
             RaidLog.warn("World Boss entrance preview unavailable: {}", failure.toString());
         }
     }
