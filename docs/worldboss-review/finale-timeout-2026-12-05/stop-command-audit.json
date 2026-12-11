@@ -1,0 +1,14 @@
+{
+  "result": "PASS",
+  "scope": "Only staff stop commands in completed fixture, before launch and after closure plus 9-second capture. Both were no-ops.",
+  "commands": [
+    {
+      "command": "cr worldboss stop",
+      "response": "No World Boss is active, and no leftover bosses stand at its last spot."
+    },
+    {
+      "command": "cr worldboss stop",
+      "response": "No World Boss is active, and no leftover bosses stand at its last spot."
+    }
+  ]
+}

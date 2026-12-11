@@ -1,0 +1,2148 @@
+{
+  "result": "FAIL",
+  "scope": "one legitimate protocol fighter and one graphical observer; synthetic TEST health, no live reward or balance approval",
+  "captures": {
+    "client-ready": {
+      "dimension": "cobbleraids:world_boss_realm",
+      "x": 8.5,
+      "y": 65.0,
+      "z": 8.5,
+      "perspective": "FIRST_PERSON",
+      "cameraDetached": false,
+      "eyeDistance": 0.47489330411673336,
+      "yaw": -180.0,
+      "pitch": 0.0,
+      "capturedEpochMillis": 1796513788020,
+      "notifications": {
+        "keepToasts": true,
+        "clock": 10351,
+        "visible": 1,
+        "queued": 0,
+        "beforePresent": false,
+        "duringPresent": false,
+        "fixtures": []
+      },
+      "reloadOverlay": false,
+      "screen": "",
+      "nativeBattle": false,
+      "viewerSpectator": false,
+      "playerX": 8.5,
+      "playerY": 63.85489329934836,
+      "playerZ": 8.5,
+      "entranceActor": {
+        "wingYaw": 0.0,
+        "restores": 0,
+        "track": "native",
+        "elapsed": -1,
+        "applied": false,
+        "supported": false,
+        "draws": 0,
+        "headPitch": 0.0
+      },
+      "finaleActor": {
+        "elapsed": -1,
+        "rendered": false,
+        "removed": false,
+        "draws": 0,
+        "height": 0.0,
+        "kind": -1,
+        "failed": false,
+        "scale": 0.0,
+        "depth": 0.0
+      },
+      "wingMotion": {
+        "resetReason": "idle",
+        "resets": 0,
+        "choreography": "",
+        "error": 0.0
+      },
+      "wingLight": {
+        "changes": 0,
+        "after": 0,
+        "elapsed": -1,
+        "before": 0
+      },
+      "cameraClearance": {
+        "radius": 0.0,
+        "checks": 0,
+        "reason": "idle",
+        "from": "",
+        "collision": "",
+        "to": "",
+        "travel": 0.0
+      },
+      "finaleLayout": {
+        "battleDock": false,
+        "headerTop": 8
+      },
+      "entranceCamera": {
+        "elapsed": -1,
+        "subtitles": false,
+        "reason": "idle",
+        "subtitlesDrawn": false,
+        "overrides": 0,
+        "overriding": false,
+        "line": "",
+        "presentationElapsed": -1,
+        "name": ""
+      },
+      "wardPresentation": {
+        "elapsed": -1,
+        "kind": -1,
+        "serial": 0,
+        "quads": 0,
+        "rehearsal": false
+      },
+      "wardGuidance": {
+        "serial": 0,
+        "panelBottom": -1,
+        "remaining": 0,
+        "active": false,
+        "quads": 0,
+        "charge": 0,
+        "role": "NONE",
+        "helpers": 0,
+        "target": [],
+        "channel": 0
+      },
+      "wardAftermath": {
+        "first": 0,
+        "held": false,
+        "quads": 0,
+        "opacity": 0.0,
+        "second": 0
+      },
+      "finale": {
+        "line": "",
+        "event": "",
+        "cue": "",
+        "rehearsal": false,
+        "elapsed": -1,
+        "kind": -1,
+        "caption": false,
+        "quads": 0,
+        "title": "",
+        "detail": 0
+      },
+      "entranceScore": {
+        "strength": 0.0,
+        "veilOpacity": 1.0,
+        "mantleOpacity": 1.0,
+        "sealEnergy": 0.0,
+        "roseEnergy": 0.0,
+        "processionHead": 0.0,
+        "riftEnergy": 0.0
+      },
+      "entranceRitualQuads": 0
+    },
+    "heartbeat-900000": {
+      "dimension": "cobbleraids:world_boss_realm",
+      "x": 1024.5,
+      "y": 129.61999988555908,
+      "z": 1088.5,
+      "perspective": "FIRST_PERSON",
+      "cameraDetached": false,
+      "eyeDistance": 1.1920928955078125e-07,
+      "yaw": -180.0,
+      "pitch": -14.0,
+      "capturedEpochMillis": 1796513809433,
+      "notifications": {
+        "keepToasts": true,
+        "clock": 31763,
+        "visible": 1,
+        "queued": 0,
+        "beforePresent": false,
+        "duringPresent": false,
+        "fixtures": []
+      },
+      "reloadOverlay": false,
+      "screen": "",
+      "nativeBattle": false,
+      "viewerSpectator": false,
+      "playerX": 1024.5,
+      "playerY": 128.0,
+      "playerZ": 1088.5,
+      "entranceActor": {
+        "wingYaw": 0.0,
+        "restores": 0,
+        "track": "native",
+        "elapsed": -1,
+        "applied": false,
+        "supported": true,
+        "draws": 0,
+        "headPitch": 0.0
+      },
+      "finaleActor": {
+        "elapsed": -1,
+        "rendered": false,
+        "removed": false,
+        "draws": 0,
+        "height": 0.0,
+        "kind": -1,
+        "failed": false,
+        "scale": 0.0,
+        "depth": 0.0
+      },
+      "wingMotion": {
+        "resetReason": "owner-model-gap",
+        "resets": 1,
+        "choreography": "",
+        "error": 0.3387100532071098
+      },
+      "wingLight": {
+        "changes": 0,
+        "after": 0,
+        "elapsed": -1,
+        "before": 0
+      },
+      "cameraClearance": {
+        "radius": 0.0,
+        "checks": 0,
+        "reason": "idle",
+        "from": "",
+        "collision": "",
+        "to": "",
+        "travel": 0.0
+      },
+      "finaleLayout": {
+        "battleDock": false,
+        "headerTop": 8
+      },
+      "entranceCamera": {
+        "elapsed": -1,
+        "subtitles": false,
+        "reason": "idle",
+        "subtitlesDrawn": false,
+        "overrides": 0,
+        "overriding": false,
+        "line": "",
+        "presentationElapsed": -1,
+        "name": ""
+      },
+      "wardPresentation": {
+        "elapsed": -1,
+        "kind": -1,
+        "serial": 0,
+        "quads": 0,
+        "rehearsal": false
+      },
+      "wardGuidance": {
+        "serial": 0,
+        "panelBottom": -1,
+        "remaining": 0,
+        "active": false,
+        "quads": 0,
+        "charge": 0,
+        "role": "NONE",
+        "helpers": 0,
+        "target": [],
+        "channel": 0
+      },
+      "wardAftermath": {
+        "first": 0,
+        "held": false,
+        "quads": 0,
+        "opacity": 1.0,
+        "second": 0
+      },
+      "finale": {
+        "line": "",
+        "event": "",
+        "cue": "",
+        "rehearsal": false,
+        "elapsed": -1,
+        "kind": -1,
+        "caption": false,
+        "quads": 0,
+        "title": "",
+        "detail": 0
+      },
+      "entranceScore": {
+        "strength": 0.0,
+        "veilOpacity": 1.0,
+        "mantleOpacity": 1.0,
+        "sealEnergy": 0.0,
+        "roseEnergy": 0.0,
+        "processionHead": 0.0,
+        "riftEnergy": 0.0
+      },
+      "entranceRitualQuads": 0
+    },
+    "heartbeat-839261": {
+      "dimension": "cobbleraids:world_boss_realm",
+      "x": 1024.5,
+      "y": 129.61999988555908,
+      "z": 1088.5,
+      "perspective": "FIRST_PERSON",
+      "cameraDetached": false,
+      "eyeDistance": 1.1920928955078125e-07,
+      "yaw": -180.0,
+      "pitch": -14.0,
+      "capturedEpochMillis": 1796513869931,
+      "notifications": {
+        "keepToasts": true,
+        "clock": 92260,
+        "visible": 1,
+        "queued": 0,
+        "beforePresent": false,
+        "duringPresent": false,
+        "fixtures": []
+      },
+      "reloadOverlay": false,
+      "screen": "",
+      "nativeBattle": false,
+      "viewerSpectator": false,
+      "playerX": 1024.5,
+      "playerY": 128.0,
+      "playerZ": 1088.5,
+      "entranceActor": {
+        "wingYaw": 0.0,
+        "restores": 0,
+        "track": "native",
+        "elapsed": -1,
+        "applied": false,
+        "supported": true,
+        "draws": 0,
+        "headPitch": 0.0
+      },
+      "finaleActor": {
+        "elapsed": -1,
+        "rendered": false,
+        "removed": false,
+        "draws": 0,
+        "height": 0.0,
+        "kind": -1,
+        "failed": false,
+        "scale": 0.0,
+        "depth": 0.0
+      },
+      "wingMotion": {
+        "resetReason": "owner-model-gap",
+        "resets": 1,
+        "choreography": "",
+        "error": 0.2935372669424201
+      },
+      "wingLight": {
+        "changes": 0,
+        "after": 0,
+        "elapsed": -1,
+        "before": 0
+      },
+      "cameraClearance": {
+        "radius": 0.0,
+        "checks": 0,
+        "reason": "idle",
+        "from": "",
+        "collision": "",
+        "to": "",
+        "travel": 0.0
+      },
+      "finaleLayout": {
+        "battleDock": false,
+        "headerTop": 8
+      },
+      "entranceCamera": {
+        "elapsed": -1,
+        "subtitles": false,
+        "reason": "idle",
+        "subtitlesDrawn": false,
+        "overrides": 0,
+        "overriding": false,
+        "line": "",
+        "presentationElapsed": -1,
+        "name": ""
+      },
+      "wardPresentation": {
+        "elapsed": -1,
+        "kind": -1,
+        "serial": 0,
+        "quads": 0,
+        "rehearsal": false
+      },
+      "wardGuidance": {
+        "serial": 0,
+        "panelBottom": -1,
+        "remaining": 0,
+        "active": false,
+        "quads": 0,
+        "charge": 0,
+        "role": "NONE",
+        "helpers": 0,
+        "target": [],
+        "channel": 0
+      },
+      "wardAftermath": {
+        "first": 0,
+        "held": false,
+        "quads": 0,
+        "opacity": 1.0,
+        "second": 0
+      },
+      "finale": {
+        "line": "",
+        "event": "",
+        "cue": "",
+        "rehearsal": false,
+        "elapsed": -1,
+        "kind": -1,
+        "caption": false,
+        "quads": 0,
+        "title": "",
+        "detail": 0
+      },
+      "entranceScore": {
+        "strength": 0.0,
+        "veilOpacity": 1.0,
+        "mantleOpacity": 1.0,
+        "sealEnergy": 0.0,
+        "roseEnergy": 0.0,
+        "processionHead": 0.0,
+        "riftEnergy": 0.0
+      },
+      "entranceRitualQuads": 0
+    },
+    "heartbeat-778311": {
+      "dimension": "cobbleraids:world_boss_realm",
+      "x": 1024.5,
+      "y": 129.61999988555908,
+      "z": 1088.5,
+      "perspective": "FIRST_PERSON",
+      "cameraDetached": false,
+      "eyeDistance": 1.1920928955078125e-07,
+      "yaw": -180.0,
+      "pitch": -14.0,
+      "capturedEpochMillis": 1796513930427,
+      "notifications": {
+        "keepToasts": true,
+        "clock": 152755,
+        "visible": 1,
+        "queued": 0,
+        "beforePresent": false,
+        "duringPresent": false,
+        "fixtures": []
+      },
+      "reloadOverlay": false,
+      "screen": "",
+      "nativeBattle": false,
+      "viewerSpectator": false,
+      "playerX": 1024.5,
+      "playerY": 128.0,
+      "playerZ": 1088.5,
+      "entranceActor": {
+        "wingYaw": 0.0,
+        "restores": 0,
+        "track": "native",
+        "elapsed": -1,
+        "applied": false,
+        "supported": true,
+        "draws": 0,
+        "headPitch": 0.0
+      },
+      "finaleActor": {
+        "elapsed": -1,
+        "rendered": false,
+        "removed": false,
+        "draws": 0,
+        "height": 0.0,
+        "kind": -1,
+        "failed": false,
+        "scale": 0.0,
+        "depth": 0.0
+      },
+      "wingMotion": {
+        "resetReason": "owner-model-gap",
+        "resets": 1,
+        "choreography": "",
+        "error": 0.09557841484800877
+      },
+      "wingLight": {
+        "changes": 0,
+        "after": 0,
+        "elapsed": -1,
+        "before": 0
+      },
+      "cameraClearance": {
+        "radius": 0.0,
+        "checks": 0,
+        "reason": "idle",
+        "from": "",
+        "collision": "",
+        "to": "",
+        "travel": 0.0
+      },
+      "finaleLayout": {
+        "battleDock": false,
+        "headerTop": 8
+      },
+      "entranceCamera": {
+        "elapsed": -1,
+        "subtitles": false,
+        "reason": "idle",
+        "subtitlesDrawn": false,
+        "overrides": 0,
+        "overriding": false,
+        "line": "",
+        "presentationElapsed": -1,
+        "name": ""
+      },
+      "wardPresentation": {
+        "elapsed": -1,
+        "kind": -1,
+        "serial": 0,
+        "quads": 0,
+        "rehearsal": false
+      },
+      "wardGuidance": {
+        "serial": 0,
+        "panelBottom": -1,
+        "remaining": 0,
+        "active": false,
+        "quads": 0,
+        "charge": 0,
+        "role": "NONE",
+        "helpers": 0,
+        "target": [],
+        "channel": 0
+      },
+      "wardAftermath": {
+        "first": 0,
+        "held": false,
+        "quads": 0,
+        "opacity": 1.0,
+        "second": 0
+      },
+      "finale": {
+        "line": "",
+        "event": "",
+        "cue": "",
+        "rehearsal": false,
+        "elapsed": -1,
+        "kind": -1,
+        "caption": false,
+        "quads": 0,
+        "title": "",
+        "detail": 0
+      },
+      "entranceScore": {
+        "strength": 0.0,
+        "veilOpacity": 1.0,
+        "mantleOpacity": 1.0,
+        "sealEnergy": 0.0,
+        "roseEnergy": 0.0,
+        "processionHead": 0.0,
+        "riftEnergy": 0.0
+      },
+      "entranceRitualQuads": 0
+    },
+    "heartbeat-717465": {
+      "dimension": "cobbleraids:world_boss_realm",
+      "x": 1024.5,
+      "y": 129.61999988555908,
+      "z": 1088.5,
+      "perspective": "FIRST_PERSON",
+      "cameraDetached": false,
+      "eyeDistance": 1.1920928955078125e-07,
+      "yaw": 177.75,
+      "pitch": -15.799996,
+      "capturedEpochMillis": 1796513990927,
+      "notifications": {
+        "keepToasts": true,
+        "clock": 213254,
+        "visible": 1,
+        "queued": 0,
+        "beforePresent": false,
+        "duringPresent": false,
+        "fixtures": []
+      },
+      "reloadOverlay": false,
+      "screen": "",
+      "nativeBattle": false,
+      "viewerSpectator": false,
+      "playerX": 1024.5,
+      "playerY": 128.0,
+      "playerZ": 1088.5,
+      "entranceActor": {
+        "wingYaw": 0.0,
+        "restores": 0,
+        "track": "native",
+        "elapsed": -1,
+        "applied": false,
+        "supported": true,
+        "draws": 0,
+        "headPitch": 0.0
+      },
+      "finaleActor": {
+        "elapsed": -1,
+        "rendered": false,
+        "removed": false,
+        "draws": 0,
+        "height": 0.0,
+        "kind": -1,
+        "failed": false,
+        "scale": 0.0,
+        "depth": 0.0
+      },
+      "wingMotion": {
+        "resetReason": "owner-model-gap",
+        "resets": 1,
+        "choreography": "",
+        "error": 0.1766349156734445
+      },
+      "wingLight": {
+        "changes": 0,
+        "after": 0,
+        "elapsed": -1,
+        "before": 0
+      },
+      "cameraClearance": {
+        "radius": 0.0,
+        "checks": 0,
+        "reason": "idle",
+        "from": "",
+        "collision": "",
+        "to": "",
+        "travel": 0.0
+      },
+      "finaleLayout": {
+        "battleDock": false,
+        "headerTop": 8
+      },
+      "entranceCamera": {
+        "elapsed": -1,
+        "subtitles": false,
+        "reason": "idle",
+        "subtitlesDrawn": false,
+        "overrides": 0,
+        "overriding": false,
+        "line": "",
+        "presentationElapsed": -1,
+        "name": ""
+      },
+      "wardPresentation": {
+        "elapsed": -1,
+        "kind": -1,
+        "serial": 0,
+        "quads": 0,
+        "rehearsal": false
+      },
+      "wardGuidance": {
+        "serial": 0,
+        "panelBottom": -1,
+        "remaining": 0,
+        "active": false,
+        "quads": 0,
+        "charge": 0,
+        "role": "NONE",
+        "helpers": 0,
+        "target": [],
+        "channel": 0
+      },
+      "wardAftermath": {
+        "first": 0,
+        "held": false,
+        "quads": 0,
+        "opacity": 1.0,
+        "second": 0
+      },
+      "finale": {
+        "line": "",
+        "event": "",
+        "cue": "",
+        "rehearsal": false,
+        "elapsed": -1,
+        "kind": -1,
+        "caption": false,
+        "quads": 0,
+        "title": "",
+        "detail": 0
+      },
+      "entranceScore": {
+        "strength": 0.0,
+        "veilOpacity": 1.0,
+        "mantleOpacity": 1.0,
+        "sealEnergy": 0.0,
+        "roseEnergy": 0.0,
+        "processionHead": 0.0,
+        "riftEnergy": 0.0
+      },
+      "entranceRitualQuads": 0
+    },
+    "heartbeat-656749": {
+      "dimension": "cobbleraids:world_boss_realm",
+      "x": 1024.5,
+      "y": 129.61999988555908,
+      "z": 1088.5,
+      "perspective": "FIRST_PERSON",
+      "cameraDetached": false,
+      "eyeDistance": 1.1920928955078125e-07,
+      "yaw": 177.75,
+      "pitch": -15.799996,
+      "capturedEpochMillis": 1796514051432,
+      "notifications": {
+        "keepToasts": true,
+        "clock": 273758,
+        "visible": 1,
+        "queued": 0,
+        "beforePresent": false,
+        "duringPresent": false,
+        "fixtures": []
+      },
+      "reloadOverlay": false,
+      "screen": "",
+      "nativeBattle": false,
+      "viewerSpectator": false,
+      "playerX": 1024.5,
+      "playerY": 128.0,
+      "playerZ": 1088.5,
+      "entranceActor": {
+        "wingYaw": 0.0,
+        "restores": 0,
+        "track": "native",
+        "elapsed": -1,
+        "applied": false,
+        "supported": true,
+        "draws": 0,
+        "headPitch": 0.0
+      },
+      "finaleActor": {
+        "elapsed": -1,
+        "rendered": false,
+        "removed": false,
+        "draws": 0,
+        "height": 0.0,
+        "kind": -1,
+        "failed": false,
+        "scale": 0.0,
+        "depth": 0.0
+      },
+      "wingMotion": {
+        "resetReason": "owner-model-gap",
+        "resets": 1,
+        "choreography": "",
+        "error": 0.3380051672320723
+      },
+      "wingLight": {
+        "changes": 0,
+        "after": 0,
+        "elapsed": -1,
+        "before": 0
+      },
+      "cameraClearance": {
+        "radius": 0.0,
+        "checks": 0,
+        "reason": "idle",
+        "from": "",
+        "collision": "",
+        "to": "",
+        "travel": 0.0
+      },
+      "finaleLayout": {
+        "battleDock": false,
+        "headerTop": 8
+      },
+      "entranceCamera": {
+        "elapsed": -1,
+        "subtitles": false,
+        "reason": "idle",
+        "subtitlesDrawn": false,
+        "overrides": 0,
+        "overriding": false,
+        "line": "",
+        "presentationElapsed": -1,
+        "name": ""
+      },
+      "wardPresentation": {
+        "elapsed": -1,
+        "kind": -1,
+        "serial": 0,
+        "quads": 0,
+        "rehearsal": false
+      },
+      "wardGuidance": {
+        "serial": 0,
+        "panelBottom": -1,
+        "remaining": 0,
+        "active": false,
+        "quads": 0,
+        "charge": 0,
+        "role": "NONE",
+        "helpers": 0,
+        "target": [],
+        "channel": 0
+      },
+      "wardAftermath": {
+        "first": 0,
+        "held": false,
+        "quads": 0,
+        "opacity": 1.0,
+        "second": 0
+      },
+      "finale": {
+        "line": "",
+        "event": "",
+        "cue": "",
+        "rehearsal": false,
+        "elapsed": -1,
+        "kind": -1,
+        "caption": false,
+        "quads": 0,
+        "title": "",
+        "detail": 0
+      },
+      "entranceScore": {
+        "strength": 0.0,
+        "veilOpacity": 1.0,
+        "mantleOpacity": 1.0,
+        "sealEnergy": 0.0,
+        "roseEnergy": 0.0,
+        "processionHead": 0.0,
+        "riftEnergy": 0.0
+      },
+      "entranceRitualQuads": 0
+    },
+    "heartbeat-596115": {
+      "dimension": "cobbleraids:world_boss_realm",
+      "x": 1024.5,
+      "y": 129.61999988555908,
+      "z": 1088.5,
+      "perspective": "FIRST_PERSON",
+      "cameraDetached": false,
+      "eyeDistance": 1.1920928955078125e-07,
+      "yaw": 177.75,
+      "pitch": -15.799996,
+      "capturedEpochMillis": 1796514111930,
+      "notifications": {
+        "keepToasts": true,
+        "clock": 334254,
+        "visible": 1,
+        "queued": 0,
+        "beforePresent": false,
+        "duringPresent": false,
+        "fixtures": []
+      },
+      "reloadOverlay": false,
+      "screen": "",
+      "nativeBattle": false,
+      "viewerSpectator": false,
+      "playerX": 1024.5,
+      "playerY": 128.0,
+      "playerZ": 1088.5,
+      "entranceActor": {
+        "wingYaw": 0.0,
+        "restores": 0,
+        "track": "native",
+        "elapsed": -1,
+        "applied": false,
+        "supported": true,
+        "draws": 0,
+        "headPitch": 0.0
+      },
+      "finaleActor": {
+        "elapsed": -1,
+        "rendered": false,
+        "removed": false,
+        "draws": 0,
+        "height": 0.0,
+        "kind": -1,
+        "failed": false,
+        "scale": 0.0,
+        "depth": 0.0
+      },
+      "wingMotion": {
+        "resetReason": "owner-model-gap",
+        "resets": 1,
+        "choreography": "",
+        "error": 0.30871112176383375
+      },
+      "wingLight": {
+        "changes": 0,
+        "after": 0,
+        "elapsed": -1,
+        "before": 0
+      },
+      "cameraClearance": {
+        "radius": 0.0,
+        "checks": 0,
+        "reason": "idle",
+        "from": "",
+        "collision": "",
+        "to": "",
+        "travel": 0.0
+      },
+      "finaleLayout": {
+        "battleDock": false,
+        "headerTop": 8
+      },
+      "entranceCamera": {
+        "elapsed": -1,
+        "subtitles": false,
+        "reason": "idle",
+        "subtitlesDrawn": false,
+        "overrides": 0,
+        "overriding": false,
+        "line": "",
+        "presentationElapsed": -1,
+        "name": ""
+      },
+      "wardPresentation": {
+        "elapsed": -1,
+        "kind": -1,
+        "serial": 0,
+        "quads": 0,
+        "rehearsal": false
+      },
+      "wardGuidance": {
+        "serial": 0,
+        "panelBottom": -1,
+        "remaining": 0,
+        "active": false,
+        "quads": 0,
+        "charge": 0,
+        "role": "NONE",
+        "helpers": 0,
+        "target": [],
+        "channel": 0
+      },
+      "wardAftermath": {
+        "first": 0,
+        "held": false,
+        "quads": 0,
+        "opacity": 1.0,
+        "second": 0
+      },
+      "finale": {
+        "line": "",
+        "event": "",
+        "cue": "",
+        "rehearsal": false,
+        "elapsed": -1,
+        "kind": -1,
+        "caption": false,
+        "quads": 0,
+        "title": "",
+        "detail": 0
+      },
+      "entranceScore": {
+        "strength": 0.0,
+        "veilOpacity": 1.0,
+        "mantleOpacity": 1.0,
+        "sealEnergy": 0.0,
+        "roseEnergy": 0.0,
+        "processionHead": 0.0,
+        "riftEnergy": 0.0
+      },
+      "entranceRitualQuads": 0
+    },
+    "heartbeat-537504": {
+      "dimension": "cobbleraids:world_boss_realm",
+      "x": 1024.5,
+      "y": 129.61999988555908,
+      "z": 1088.5,
+      "perspective": "FIRST_PERSON",
+      "cameraDetached": false,
+      "eyeDistance": 1.1920928955078125e-07,
+      "yaw": 177.75,
+      "pitch": -15.799996,
+      "capturedEpochMillis": 1796514172439,
+      "notifications": {
+        "keepToasts": true,
+        "clock": 394762,
+        "visible": 1,
+        "queued": 0,
+        "beforePresent": false,
+        "duringPresent": false,
+        "fixtures": []
+      },
+      "reloadOverlay": false,
+      "screen": "",
+      "nativeBattle": false,
+      "viewerSpectator": false,
+      "playerX": 1024.5,
+      "playerY": 128.0,
+      "playerZ": 1088.5,
+      "entranceActor": {
+        "wingYaw": 0.0,
+        "restores": 0,
+        "track": "native",
+        "elapsed": -1,
+        "applied": false,
+        "supported": true,
+        "draws": 0,
+        "headPitch": 0.0
+      },
+      "finaleActor": {
+        "elapsed": -1,
+        "rendered": false,
+        "removed": false,
+        "draws": 0,
+        "height": 0.0,
+        "kind": -1,
+        "failed": false,
+        "scale": 0.0,
+        "depth": 0.0
+      },
+      "wingMotion": {
+        "resetReason": "owner-model-gap",
+        "resets": 1,
+        "choreography": "",
+        "error": 0.08515413839557094
+      },
+      "wingLight": {
+        "changes": 0,
+        "after": 0,
+        "elapsed": -1,
+        "before": 0
+      },
+      "cameraClearance": {
+        "radius": 0.0,
+        "checks": 0,
+        "reason": "idle",
+        "from": "",
+        "collision": "",
+        "to": "",
+        "travel": 0.0
+      },
+      "finaleLayout": {
+        "battleDock": false,
+        "headerTop": 8
+      },
+      "entranceCamera": {
+        "elapsed": -1,
+        "subtitles": false,
+        "reason": "idle",
+        "subtitlesDrawn": false,
+        "overrides": 0,
+        "overriding": false,
+        "line": "",
+        "presentationElapsed": -1,
+        "name": ""
+      },
+      "wardPresentation": {
+        "elapsed": -1,
+        "kind": -1,
+        "serial": 0,
+        "quads": 0,
+        "rehearsal": false
+      },
+      "wardGuidance": {
+        "serial": 0,
+        "panelBottom": -1,
+        "remaining": 0,
+        "active": false,
+        "quads": 0,
+        "charge": 0,
+        "role": "NONE",
+        "helpers": 0,
+        "target": [],
+        "channel": 0
+      },
+      "wardAftermath": {
+        "first": 0,
+        "held": false,
+        "quads": 0,
+        "opacity": 1.0,
+        "second": 0
+      },
+      "finale": {
+        "line": "",
+        "event": "",
+        "cue": "",
+        "rehearsal": false,
+        "elapsed": -1,
+        "kind": -1,
+        "caption": false,
+        "quads": 0,
+        "title": "",
+        "detail": 0
+      },
+      "entranceScore": {
+        "strength": 0.0,
+        "veilOpacity": 1.0,
+        "mantleOpacity": 1.0,
+        "sealEnergy": 0.0,
+        "roseEnergy": 0.0,
+        "processionHead": 0.0,
+        "riftEnergy": 0.0
+      },
+      "entranceRitualQuads": 0
+    },
+    "heartbeat-476762": {
+      "dimension": "cobbleraids:world_boss_realm",
+      "x": 1024.5,
+      "y": 129.61999988555908,
+      "z": 1088.5,
+      "perspective": "FIRST_PERSON",
+      "cameraDetached": false,
+      "eyeDistance": 1.1920928955078125e-07,
+      "yaw": 177.75,
+      "pitch": -15.799996,
+      "capturedEpochMillis": 1796514232936,
+      "notifications": {
+        "keepToasts": true,
+        "clock": 455259,
+        "visible": 1,
+        "queued": 0,
+        "beforePresent": false,
+        "duringPresent": false,
+        "fixtures": []
+      },
+      "reloadOverlay": false,
+      "screen": "",
+      "nativeBattle": false,
+      "viewerSpectator": false,
+      "playerX": 1024.5,
+      "playerY": 128.0,
+      "playerZ": 1088.5,
+      "entranceActor": {
+        "wingYaw": 0.0,
+        "restores": 0,
+        "track": "native",
+        "elapsed": -1,
+        "applied": false,
+        "supported": true,
+        "draws": 0,
+        "headPitch": 0.0
+      },
+      "finaleActor": {
+        "elapsed": -1,
+        "rendered": false,
+        "removed": false,
+        "draws": 0,
+        "height": 0.0,
+        "kind": -1,
+        "failed": false,
+        "scale": 0.0,
+        "depth": 0.0
+      },
+      "wingMotion": {
+        "resetReason": "owner-model-gap",
+        "resets": 1,
+        "choreography": "",
+        "error": 0.19296821451067966
+      },
+      "wingLight": {
+        "changes": 0,
+        "after": 0,
+        "elapsed": -1,
+        "before": 0
+      },
+      "cameraClearance": {
+        "radius": 0.0,
+        "checks": 0,
+        "reason": "idle",
+        "from": "",
+        "collision": "",
+        "to": "",
+        "travel": 0.0
+      },
+      "finaleLayout": {
+        "battleDock": false,
+        "headerTop": 8
+      },
+      "entranceCamera": {
+        "elapsed": -1,
+        "subtitles": false,
+        "reason": "idle",
+        "subtitlesDrawn": false,
+        "overrides": 0,
+        "overriding": false,
+        "line": "",
+        "presentationElapsed": -1,
+        "name": ""
+      },
+      "wardPresentation": {
+        "elapsed": -1,
+        "kind": -1,
+        "serial": 0,
+        "quads": 0,
+        "rehearsal": false
+      },
+      "wardGuidance": {
+        "serial": 0,
+        "panelBottom": -1,
+        "remaining": 0,
+        "active": false,
+        "quads": 0,
+        "charge": 0,
+        "role": "NONE",
+        "helpers": 0,
+        "target": [],
+        "channel": 0
+      },
+      "wardAftermath": {
+        "first": 0,
+        "held": false,
+        "quads": 0,
+        "opacity": 1.0,
+        "second": 0
+      },
+      "finale": {
+        "line": "",
+        "event": "",
+        "cue": "",
+        "rehearsal": false,
+        "elapsed": -1,
+        "kind": -1,
+        "caption": false,
+        "quads": 0,
+        "title": "",
+        "detail": 0
+      },
+      "entranceScore": {
+        "strength": 0.0,
+        "veilOpacity": 1.0,
+        "mantleOpacity": 1.0,
+        "sealEnergy": 0.0,
+        "roseEnergy": 0.0,
+        "processionHead": 0.0,
+        "riftEnergy": 0.0
+      },
+      "entranceRitualQuads": 0
+    },
+    "heartbeat-416153": {
+      "dimension": "cobbleraids:world_boss_realm",
+      "x": 1024.5,
+      "y": 129.61999988555908,
+      "z": 1088.5,
+      "perspective": "FIRST_PERSON",
+      "cameraDetached": false,
+      "eyeDistance": 1.1920928955078125e-07,
+      "yaw": 177.75,
+      "pitch": -15.799996,
+      "capturedEpochMillis": 1796514293440,
+      "notifications": {
+        "keepToasts": true,
+        "clock": 515761,
+        "visible": 1,
+        "queued": 0,
+        "beforePresent": false,
+        "duringPresent": false,
+        "fixtures": []
+      },
+      "reloadOverlay": false,
+      "screen": "",
+      "nativeBattle": false,
+      "viewerSpectator": false,
+      "playerX": 1024.5,
+      "playerY": 128.0,
+      "playerZ": 1088.5,
+      "entranceActor": {
+        "wingYaw": 0.0,
+        "restores": 0,
+        "track": "native",
+        "elapsed": -1,
+        "applied": false,
+        "supported": true,
+        "draws": 0,
+        "headPitch": 0.0
+      },
+      "finaleActor": {
+        "elapsed": -1,
+        "rendered": false,
+        "removed": false,
+        "draws": 0,
+        "height": 0.0,
+        "kind": -1,
+        "failed": false,
+        "scale": 0.0,
+        "depth": 0.0
+      },
+      "wingMotion": {
+        "resetReason": "owner-model-gap",
+        "resets": 1,
+        "choreography": "",
+        "error": 0.3410700083800045
+      },
+      "wingLight": {
+        "changes": 0,
+        "after": 0,
+        "elapsed": -1,
+        "before": 0
+      },
+      "cameraClearance": {
+        "radius": 0.0,
+        "checks": 0,
+        "reason": "idle",
+        "from": "",
+        "collision": "",
+        "to": "",
+        "travel": 0.0
+      },
+      "finaleLayout": {
+        "battleDock": false,
+        "headerTop": 8
+      },
+      "entranceCamera": {
+        "elapsed": -1,
+        "subtitles": false,
+        "reason": "idle",
+        "subtitlesDrawn": false,
+        "overrides": 0,
+        "overriding": false,
+        "line": "",
+        "presentationElapsed": -1,
+        "name": ""
+      },
+      "wardPresentation": {
+        "elapsed": -1,
+        "kind": -1,
+        "serial": 0,
+        "quads": 0,
+        "rehearsal": false
+      },
+      "wardGuidance": {
+        "serial": 0,
+        "panelBottom": -1,
+        "remaining": 0,
+        "active": false,
+        "quads": 0,
+        "charge": 0,
+        "role": "NONE",
+        "helpers": 0,
+        "target": [],
+        "channel": 0
+      },
+      "wardAftermath": {
+        "first": 0,
+        "held": false,
+        "quads": 0,
+        "opacity": 1.0,
+        "second": 0
+      },
+      "finale": {
+        "line": "",
+        "event": "",
+        "cue": "",
+        "rehearsal": false,
+        "elapsed": -1,
+        "kind": -1,
+        "caption": false,
+        "quads": 0,
+        "title": "",
+        "detail": 0
+      },
+      "entranceScore": {
+        "strength": 0.0,
+        "veilOpacity": 1.0,
+        "mantleOpacity": 1.0,
+        "sealEnergy": 0.0,
+        "roseEnergy": 0.0,
+        "processionHead": 0.0,
+        "riftEnergy": 0.0
+      },
+      "entranceRitualQuads": 0
+    },
+    "heartbeat-355501": {
+      "dimension": "cobbleraids:world_boss_realm",
+      "x": 1024.5,
+      "y": 129.61999988555908,
+      "z": 1088.5,
+      "perspective": "FIRST_PERSON",
+      "cameraDetached": false,
+      "eyeDistance": 1.1920928955078125e-07,
+      "yaw": 177.75,
+      "pitch": -15.799996,
+      "capturedEpochMillis": 1796514353936,
+      "notifications": {
+        "keepToasts": true,
+        "clock": 576256,
+        "visible": 1,
+        "queued": 0,
+        "beforePresent": false,
+        "duringPresent": false,
+        "fixtures": []
+      },
+      "reloadOverlay": false,
+      "screen": "",
+      "nativeBattle": false,
+      "viewerSpectator": false,
+      "playerX": 1024.5,
+      "playerY": 128.0,
+      "playerZ": 1088.5,
+      "entranceActor": {
+        "wingYaw": 0.0,
+        "restores": 0,
+        "track": "native",
+        "elapsed": -1,
+        "applied": false,
+        "supported": true,
+        "draws": 0,
+        "headPitch": 0.0
+      },
+      "finaleActor": {
+        "elapsed": -1,
+        "rendered": false,
+        "removed": false,
+        "draws": 0,
+        "height": 0.0,
+        "kind": -1,
+        "failed": false,
+        "scale": 0.0,
+        "depth": 0.0
+      },
+      "wingMotion": {
+        "resetReason": "owner-model-gap",
+        "resets": 1,
+        "choreography": "",
+        "error": 0.2938881822604534
+      },
+      "wingLight": {
+        "changes": 0,
+        "after": 0,
+        "elapsed": -1,
+        "before": 0
+      },
+      "cameraClearance": {
+        "radius": 0.0,
+        "checks": 0,
+        "reason": "idle",
+        "from": "",
+        "collision": "",
+        "to": "",
+        "travel": 0.0
+      },
+      "finaleLayout": {
+        "battleDock": false,
+        "headerTop": 8
+      },
+      "entranceCamera": {
+        "elapsed": -1,
+        "subtitles": false,
+        "reason": "idle",
+        "subtitlesDrawn": false,
+        "overrides": 0,
+        "overriding": false,
+        "line": "",
+        "presentationElapsed": -1,
+        "name": ""
+      },
+      "wardPresentation": {
+        "elapsed": -1,
+        "kind": -1,
+        "serial": 0,
+        "quads": 0,
+        "rehearsal": false
+      },
+      "wardGuidance": {
+        "serial": 0,
+        "panelBottom": -1,
+        "remaining": 0,
+        "active": false,
+        "quads": 0,
+        "charge": 0,
+        "role": "NONE",
+        "helpers": 0,
+        "target": [],
+        "channel": 0
+      },
+      "wardAftermath": {
+        "first": 0,
+        "held": false,
+        "quads": 0,
+        "opacity": 1.0,
+        "second": 0
+      },
+      "finale": {
+        "line": "",
+        "event": "",
+        "cue": "",
+        "rehearsal": false,
+        "elapsed": -1,
+        "kind": -1,
+        "caption": false,
+        "quads": 0,
+        "title": "",
+        "detail": 0
+      },
+      "entranceScore": {
+        "strength": 0.0,
+        "veilOpacity": 1.0,
+        "mantleOpacity": 1.0,
+        "sealEnergy": 0.0,
+        "roseEnergy": 0.0,
+        "processionHead": 0.0,
+        "riftEnergy": 0.0
+      },
+      "entranceRitualQuads": 0
+    },
+    "heartbeat-294866": {
+      "dimension": "cobbleraids:world_boss_realm",
+      "x": 1024.5,
+      "y": 129.61999988555908,
+      "z": 1088.5,
+      "perspective": "FIRST_PERSON",
+      "cameraDetached": false,
+      "eyeDistance": 1.1920928955078125e-07,
+      "yaw": 163.8,
+      "pitch": -12.650006,
+      "capturedEpochMillis": 1796514414436,
+      "notifications": {
+        "keepToasts": true,
+        "clock": 636755,
+        "visible": 1,
+        "queued": 0,
+        "beforePresent": false,
+        "duringPresent": false,
+        "fixtures": []
+      },
+      "reloadOverlay": false,
+      "screen": "net.minecraft.class_490",
+      "nativeBattle": false,
+      "viewerSpectator": false,
+      "playerX": 1024.5,
+      "playerY": 128.0,
+      "playerZ": 1088.5,
+      "entranceActor": {
+        "wingYaw": 0.0,
+        "restores": 0,
+        "track": "native",
+        "elapsed": -1,
+        "applied": false,
+        "supported": true,
+        "draws": 0,
+        "headPitch": 0.0
+      },
+      "finaleActor": {
+        "elapsed": -1,
+        "rendered": false,
+        "removed": false,
+        "draws": 0,
+        "height": 0.0,
+        "kind": -1,
+        "failed": false,
+        "scale": 0.0,
+        "depth": 0.0
+      },
+      "wingMotion": {
+        "resetReason": "owner-model-gap",
+        "resets": 1,
+        "choreography": "",
+        "error": 0.09570088895179643
+      },
+      "wingLight": {
+        "changes": 0,
+        "after": 0,
+        "elapsed": -1,
+        "before": 0
+      },
+      "cameraClearance": {
+        "radius": 0.0,
+        "checks": 0,
+        "reason": "idle",
+        "from": "",
+        "collision": "",
+        "to": "",
+        "travel": 0.0
+      },
+      "finaleLayout": {
+        "battleDock": false,
+        "headerTop": 8
+      },
+      "entranceCamera": {
+        "elapsed": -1,
+        "subtitles": false,
+        "reason": "idle",
+        "subtitlesDrawn": false,
+        "overrides": 0,
+        "overriding": false,
+        "line": "",
+        "presentationElapsed": -1,
+        "name": ""
+      },
+      "wardPresentation": {
+        "elapsed": -1,
+        "kind": -1,
+        "serial": 0,
+        "quads": 0,
+        "rehearsal": false
+      },
+      "wardGuidance": {
+        "serial": 0,
+        "panelBottom": -1,
+        "remaining": 0,
+        "active": false,
+        "quads": 0,
+        "charge": 0,
+        "role": "NONE",
+        "helpers": 0,
+        "target": [],
+        "channel": 0
+      },
+      "wardAftermath": {
+        "first": 0,
+        "held": false,
+        "quads": 0,
+        "opacity": 1.0,
+        "second": 0
+      },
+      "finale": {
+        "line": "",
+        "event": "",
+        "cue": "",
+        "rehearsal": false,
+        "elapsed": -1,
+        "kind": -1,
+        "caption": false,
+        "quads": 0,
+        "title": "",
+        "detail": 0
+      },
+      "entranceScore": {
+        "strength": 0.0,
+        "veilOpacity": 1.0,
+        "mantleOpacity": 1.0,
+        "sealEnergy": 0.0,
+        "roseEnergy": 0.0,
+        "processionHead": 0.0,
+        "riftEnergy": 0.0
+      },
+      "entranceRitualQuads": 0
+    }
+  },
+  "files": {
+    "client-ready": "escape-actor-natural-85570400-client-ready-672690000.png",
+    "heartbeat-900000": "escape-actor-natural-85570400-heartbeat-900000-994172900.png",
+    "heartbeat-839261": "escape-actor-natural-85570400-heartbeat-839261-871123500.png",
+    "heartbeat-778311": "escape-actor-natural-85570400-heartbeat-778311-390997300.png",
+    "heartbeat-717465": "escape-actor-natural-85570400-heartbeat-717465-904607800.png",
+    "heartbeat-656749": "escape-actor-natural-85570400-heartbeat-656749-303038100.png",
+    "heartbeat-596115": "escape-actor-natural-85570400-heartbeat-596115-857529500.png",
+    "heartbeat-537504": "escape-actor-natural-85570400-heartbeat-537504-305031000.png",
+    "heartbeat-476762": "escape-actor-natural-85570400-heartbeat-476762-764170000.png",
+    "heartbeat-416153": "escape-actor-natural-85570400-heartbeat-416153-300761700.png",
+    "heartbeat-355501": "escape-actor-natural-85570400-heartbeat-355501-845471000.png",
+    "heartbeat-294866": "escape-actor-natural-85570400-heartbeat-294866-279925500.png"
+  },
+  "opening": {
+    "event": [
+      1179546091,
+      651314196,
+      -1732165852,
+      1858325080
+    ],
+    "active": true,
+    "test": true,
+    "paid": false,
+    "defeated": false,
+    "health": {
+      "damage_units": [],
+      "max_units": 8000000,
+      "current_units": 8000000,
+      "fractional_units": [],
+      "version": 1
+    },
+    "phase": "ACTIVE",
+    "reward_plan": null,
+    "sequence": 3841,
+    "remaining": 900000,
+    "close_reason": null
+  },
+  "clock_samples": [
+    {
+      "event": [
+        1179546091,
+        651314196,
+        -1732165852,
+        1858325080
+      ],
+      "active": true,
+      "test": true,
+      "paid": false,
+      "defeated": false,
+      "health": {
+        "damage_units": [],
+        "max_units": 8000000,
+        "current_units": 8000000,
+        "fractional_units": [],
+        "version": 1
+      },
+      "phase": "ACTIVE",
+      "reward_plan": null,
+      "sequence": 3841,
+      "remaining": 900000,
+      "close_reason": null
+    },
+    {
+      "event": [
+        1179546091,
+        651314196,
+        -1732165852,
+        1858325080
+      ],
+      "active": true,
+      "test": true,
+      "paid": false,
+      "defeated": false,
+      "health": {
+        "damage_units": [],
+        "max_units": 8000000,
+        "current_units": 8000000,
+        "fractional_units": [],
+        "version": 1
+      },
+      "phase": "ACTIVE",
+      "reward_plan": null,
+      "sequence": 3856,
+      "remaining": 869560,
+      "close_reason": null
+    },
+    {
+      "event": [
+        1179546091,
+        651314196,
+        -1732165852,
+        1858325080
+      ],
+      "active": true,
+      "test": true,
+      "paid": false,
+      "defeated": false,
+      "health": {
+        "damage_units": [],
+        "max_units": 8000000,
+        "current_units": 8000000,
+        "fractional_units": [],
+        "version": 1
+      },
+      "phase": "ACTIVE",
+      "reward_plan": null,
+      "sequence": 3872,
+      "remaining": 839261,
+      "close_reason": null
+    },
+    {
+      "event": [
+        1179546091,
+        651314196,
+        -1732165852,
+        1858325080
+      ],
+      "active": true,
+      "test": true,
+      "paid": false,
+      "defeated": false,
+      "health": {
+        "damage_units": [],
+        "max_units": 8000000,
+        "current_units": 8000000,
+        "fractional_units": [],
+        "version": 1
+      },
+      "phase": "ACTIVE",
+      "reward_plan": null,
+      "sequence": 3887,
+      "remaining": 808706,
+      "close_reason": null
+    },
+    {
+      "event": [
+        1179546091,
+        651314196,
+        -1732165852,
+        1858325080
+      ],
+      "active": true,
+      "test": true,
+      "paid": false,
+      "defeated": false,
+      "health": {
+        "damage_units": [],
+        "max_units": 8000000,
+        "current_units": 8000000,
+        "fractional_units": [],
+        "version": 1
+      },
+      "phase": "ACTIVE",
+      "reward_plan": null,
+      "sequence": 3902,
+      "remaining": 778311,
+      "close_reason": null
+    },
+    {
+      "event": [
+        1179546091,
+        651314196,
+        -1732165852,
+        1858325080
+      ],
+      "active": true,
+      "test": true,
+      "paid": false,
+      "defeated": false,
+      "health": {
+        "damage_units": [],
+        "max_units": 8000000,
+        "current_units": 8000000,
+        "fractional_units": [],
+        "version": 1
+      },
+      "phase": "ACTIVE",
+      "reward_plan": null,
+      "sequence": 3917,
+      "remaining": 748008,
+      "close_reason": null
+    },
+    {
+      "event": [
+        1179546091,
+        651314196,
+        -1732165852,
+        1858325080
+      ],
+      "active": true,
+      "test": true,
+      "paid": false,
+      "defeated": false,
+      "health": {
+        "damage_units": [],
+        "max_units": 8000000,
+        "current_units": 8000000,
+        "fractional_units": [],
+        "version": 1
+      },
+      "phase": "ACTIVE",
+      "reward_plan": null,
+      "sequence": 3931,
+      "remaining": 719511,
+      "close_reason": null
+    },
+    {
+      "event": [
+        1179546091,
+        651314196,
+        -1732165852,
+        1858325080
+      ],
+      "active": true,
+      "test": true,
+      "paid": false,
+      "defeated": false,
+      "health": {
+        "damage_units": [],
+        "max_units": 8000000,
+        "current_units": 8000000,
+        "fractional_units": [],
+        "version": 1
+      },
+      "phase": "ACTIVE",
+      "reward_plan": null,
+      "sequence": 3946,
+      "remaining": 689205,
+      "close_reason": null
+    },
+    {
+      "event": [
+        1179546091,
+        651314196,
+        -1732165852,
+        1858325080
+      ],
+      "active": true,
+      "test": true,
+      "paid": false,
+      "defeated": false,
+      "health": {
+        "damage_units": [],
+        "max_units": 8000000,
+        "current_units": 8000000,
+        "fractional_units": [],
+        "version": 1
+      },
+      "phase": "ACTIVE",
+      "reward_plan": null,
+      "sequence": 3961,
+      "remaining": 658765,
+      "close_reason": null
+    },
+    {
+      "event": [
+        1179546091,
+        651314196,
+        -1732165852,
+        1858325080
+      ],
+      "active": true,
+      "test": true,
+      "paid": false,
+      "defeated": false,
+      "health": {
+        "damage_units": [],
+        "max_units": 8000000,
+        "current_units": 8000000,
+        "fractional_units": [],
+        "version": 1
+      },
+      "phase": "ACTIVE",
+      "reward_plan": null,
+      "sequence": 3976,
+      "remaining": 628456,
+      "close_reason": null
+    },
+    {
+      "event": [
+        1179546091,
+        651314196,
+        -1732165852,
+        1858325080
+      ],
+      "active": true,
+      "test": true,
+      "paid": false,
+      "defeated": false,
+      "health": {
+        "damage_units": [],
+        "max_units": 8000000,
+        "current_units": 8000000,
+        "fractional_units": [],
+        "version": 1
+      },
+      "phase": "ACTIVE",
+      "reward_plan": null,
+      "sequence": 3991,
+      "remaining": 598142,
+      "close_reason": null
+    },
+    {
+      "event": [
+        1179546091,
+        651314196,
+        -1732165852,
+        1858325080
+      ],
+      "active": true,
+      "test": true,
+      "paid": false,
+      "defeated": false,
+      "health": {
+        "damage_units": [],
+        "max_units": 8000000,
+        "current_units": 8000000,
+        "fractional_units": [],
+        "version": 1
+      },
+      "phase": "ACTIVE",
+      "reward_plan": null,
+      "sequence": 4006,
+      "remaining": 567803,
+      "close_reason": null
+    },
+    {
+      "event": [
+        1179546091,
+        651314196,
+        -1732165852,
+        1858325080
+      ],
+      "active": true,
+      "test": true,
+      "paid": false,
+      "defeated": false,
+      "health": {
+        "damage_units": [],
+        "max_units": 8000000,
+        "current_units": 8000000,
+        "fractional_units": [],
+        "version": 1
+      },
+      "phase": "ACTIVE",
+      "reward_plan": null,
+      "sequence": 4022,
+      "remaining": 537504,
+      "close_reason": null
+    },
+    {
+      "event": [
+        1179546091,
+        651314196,
+        -1732165852,
+        1858325080
+      ],
+      "active": true,
+      "test": true,
+      "paid": false,
+      "defeated": false,
+      "health": {
+        "damage_units": [],
+        "max_units": 8000000,
+        "current_units": 8000000,
+        "fractional_units": [],
+        "version": 1
+      },
+      "phase": "ACTIVE",
+      "reward_plan": null,
+      "sequence": 4037,
+      "remaining": 507105,
+      "close_reason": null
+    },
+    {
+      "event": [
+        1179546091,
+        651314196,
+        -1732165852,
+        1858325080
+      ],
+      "active": true,
+      "test": true,
+      "paid": false,
+      "defeated": false,
+      "health": {
+        "damage_units": [],
+        "max_units": 8000000,
+        "current_units": 8000000,
+        "fractional_units": [],
+        "version": 1
+      },
+      "phase": "ACTIVE",
+      "reward_plan": null,
+      "sequence": 4052,
+      "remaining": 476762,
+      "close_reason": null
+    },
+    {
+      "event": [
+        1179546091,
+        651314196,
+        -1732165852,
+        1858325080
+      ],
+      "active": true,
+      "test": true,
+      "paid": false,
+      "defeated": false,
+      "health": {
+        "damage_units": [],
+        "max_units": 8000000,
+        "current_units": 8000000,
+        "fractional_units": [],
+        "version": 1
+      },
+      "phase": "ACTIVE",
+      "reward_plan": null,
+      "sequence": 4067,
+      "remaining": 446414,
+      "close_reason": null
+    },
+    {
+      "event": [
+        1179546091,
+        651314196,
+        -1732165852,
+        1858325080
+      ],
+      "active": true,
+      "test": true,
+      "paid": false,
+      "defeated": false,
+      "health": {
+        "damage_units": [],
+        "max_units": 8000000,
+        "current_units": 8000000,
+        "fractional_units": [],
+        "version": 1
+      },
+      "phase": "ACTIVE",
+      "reward_plan": null,
+      "sequence": 4082,
+      "remaining": 416153,
+      "close_reason": null
+    },
+    {
+      "event": [
+        1179546091,
+        651314196,
+        -1732165852,
+        1858325080
+      ],
+      "active": true,
+      "test": true,
+      "paid": false,
+      "defeated": false,
+      "health": {
+        "damage_units": [],
+        "max_units": 8000000,
+        "current_units": 8000000,
+        "fractional_units": [],
+        "version": 1
+      },
+      "phase": "ACTIVE",
+      "reward_plan": null,
+      "sequence": 4097,
+      "remaining": 385816,
+      "close_reason": null
+    },
+    {
+      "event": [
+        1179546091,
+        651314196,
+        -1732165852,
+        1858325080
+      ],
+      "active": true,
+      "test": true,
+      "paid": false,
+      "defeated": false,
+      "health": {
+        "damage_units": [],
+        "max_units": 8000000,
+        "current_units": 8000000,
+        "fractional_units": [],
+        "version": 1
+      },
+      "phase": "ACTIVE",
+      "reward_plan": null,
+      "sequence": 4112,
+      "remaining": 355501,
+      "close_reason": null
+    },
+    {
+      "event": [
+        1179546091,
+        651314196,
+        -1732165852,
+        1858325080
+      ],
+      "active": true,
+      "test": true,
+      "paid": false,
+      "defeated": false,
+      "health": {
+        "damage_units": [],
+        "max_units": 8000000,
+        "current_units": 8000000,
+        "fractional_units": [],
+        "version": 1
+      },
+      "phase": "ACTIVE",
+      "reward_plan": null,
+      "sequence": 4127,
+      "remaining": 325116,
+      "close_reason": null
+    },
+    {
+      "event": [
+        1179546091,
+        651314196,
+        -1732165852,
+        1858325080
+      ],
+      "active": true,
+      "test": true,
+      "paid": false,
+      "defeated": false,
+      "health": {
+        "damage_units": [],
+        "max_units": 8000000,
+        "current_units": 8000000,
+        "fractional_units": [],
+        "version": 1
+      },
+      "phase": "ACTIVE",
+      "reward_plan": null,
+      "sequence": 4142,
+      "remaining": 294866,
+      "close_reason": null
+    }
+  ],
+  "failure": "Traceback (most recent call last):\n  File \"C:\\Users\\Facel\\SnobblemonRaids\\build\\check_escape_actor_natural.py\", line 69, in <module>\n    v=shot('heartbeat-'+str(current['remaining']));assert v['screen']=='' and v['entranceActor']['supported'],v\n                                                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: {'dimension': 'cobbleraids:world_boss_realm', 'x': 1024.5, 'y': 129.61999988555908, 'z': 1088.5, 'perspective': 'FIRST_PERSON', 'cameraDetached': False, 'eyeDistance': 1.1920928955078125e-07, 'yaw': 163.8, 'pitch': -12.650006, 'capturedEpochMillis': 1796514414436, 'notifications': {'keepToasts': True, 'clock': 636755, 'visible': 1, 'queued': 0, 'beforePresent': False, 'duringPresent': False, 'fixtures': []}, 'reloadOverlay': False, 'screen': 'net.minecraft.class_490', 'nativeBattle': False, 'viewerSpectator': False, 'playerX': 1024.5, 'playerY': 128.0, 'playerZ': 1088.5, 'entranceActor': {'wingYaw': 0.0, 'restores': 0, 'track': 'native', 'elapsed': -1, 'applied': False, 'supported': True, 'draws': 0, 'headPitch': 0.0}, 'finaleActor': {'elapsed': -1, 'rendered': False, 'removed': False, 'draws': 0, 'height': 0.0, 'kind': -1, 'failed': False, 'scale': 0.0, 'depth': 0.0}, 'wingMotion': {'resetReason': 'owner-model-gap', 'resets': 1, 'choreography': '', 'error': 0.09570088895179643}, 'wingLight': {'changes': 0, 'after': 0, 'elapsed': -1, 'before': 0}, 'cameraClearance': {'radius': 0.0, 'checks': 0, 'reason': 'idle', 'from': '', 'collision': '', 'to': '', 'travel': 0.0}, 'finaleLayout': {'battleDock': False, 'headerTop': 8}, 'entranceCamera': {'elapsed': -1, 'subtitles': False, 'reason': 'idle', 'subtitlesDrawn': False, 'overrides': 0, 'overriding': False, 'line': '', 'presentationElapsed': -1, 'name': ''}, 'wardPresentation': {'elapsed': -1, 'kind': -1, 'serial': 0, 'quads': 0, 'rehearsal': False}, 'wardGuidance': {'serial': 0, 'panelBottom': -1, 'remaining': 0, 'active': False, 'quads': 0, 'charge': 0, 'role': 'NONE', 'helpers': 0, 'target': [], 'channel': 0}, 'wardAftermath': {'first': 0, 'held': False, 'quads': 0, 'opacity': 1.0, 'second': 0}, 'finale': {'line': '', 'event': '', 'cue': '', 'rehearsal': False, 'elapsed': -1, 'kind': -1, 'caption': False, 'quads': 0, 'title': '', 'detail': 0}, 'entranceScore': {'strength': 0.0, 'veilOpacity': 1.0, 'mantleOpacity': 1.0, 'sealEnergy': 0.0, 'roseEnergy': 0.0, 'processionHead': 0.0, 'riftEnergy': 0.0}, 'entranceRitualQuads': 0}\n",
+  "restored_config_sha256": "f91e086006aab6164585c75e503801727f74d5dec21009f0f5f85675d652f800"
+}

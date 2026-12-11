@@ -25,3 +25,7 @@ Standards: one P2 expiry-boundary finding identified and corrected; independent 
 ## Remaining acceptance
 
 Rerun the automatic timeout visual on the final artifact with a persistent graphical client. Native death/respawn remains unverified because the previous protected account stayed at full HP; identity replacement is unit-tested. Live cinematic dispatch, other forms/scales/resource packs, recorded voice/sound, target-GPU/30-50-player acceptance, live payouts and the optional legacy reward-adapter issue remain separate production work. No blanket error-free or release-ready claim is made.
+
+## Follow-up - 2026-12-05
+
+The final committed build now passes the real automatic-timeout visual check. [Actual recording, receipt and cleanup evidence](WORLD-BOSS-AUTOMATIC-ESCAPE-2026-12-05.md) supersede the automatic-visual limitation above. The historical failed attempts remain preserved. Artistic and broader production acceptance remain open; PR #45 stays draft.
