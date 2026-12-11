@@ -1,6 +1,6 @@
 # World boss recorded-scene production
 
-The scene engine is implemented with subtitles and quiet vanilla cue fallbacks. No recorded performances are supplied. The empty voice manifest is intentional; it is not a voiced-release signoff. No performer has been contacted and no commission, purchase or publication has occurred.
+The scene engine is implemented with subtitles and quiet vanilla cue fallbacks. No recorded performances are supplied in the release pack. Approved-direction auditions and timing studies are staged privately; see [the sound production progress](worldboss-review/WORLD-BOSS-SOUND-SCORE-2026-12-11.md). The empty voice manifest is intentional; it is not a voiced-release signoff. No external performer has been contacted or commissioned. Paid audio generation and voice-reference processing have occurred for private auditions; no recorded pack has been published.
 
 ## Performance brief
 
