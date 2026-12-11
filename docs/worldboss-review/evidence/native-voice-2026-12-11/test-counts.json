@@ -1,0 +1,14 @@
+{
+  "core": {
+    "tests": 1462,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "companion": {
+    "tests": 140,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  }
+}

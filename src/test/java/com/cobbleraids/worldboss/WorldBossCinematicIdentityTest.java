@@ -6,9 +6,9 @@ class WorldBossCinematicIdentityTest {
   var campaign=WorldBossCampaignTest.open();var event=campaign.require(WorldBossCampaignTest.KEY);
   var script=new WorldBossSceneScript("archived_v1",WorldBossSceneScript.Kind.VICTORY,11000,java.util.List.of(new WorldBossSceneScript.Beat(0,"The original recorded chapter.")));
   var key=new WorldBossSceneLedger.Key(event.eventId(),WorldBossSceneScript.Kind.VICTORY);
-  var receipt=new WorldBossSceneLedger.Receipt(key,event.characterId(),event.name(),event.awakening(),WorldBossCampaignTest.COMBAT+1,"minecraft:overworld",0,64,0,32,script);
+  var receipt=new WorldBossSceneLedger.Receipt(key,event.characterId(),event.name(),event.awakening(),WorldBossCampaignTest.COMBAT+1,"minecraft:overworld",0,64,0,32,script,"a".repeat(64));
   var identity=WorldBossCinematicIdentity.resolve(event.eventId(),event.definition(),false,campaign,new WorldBossSceneLedger(java.util.Map.of(key,receipt)),key.kind());
-  assertSame(script,identity.script());assertEquals("The original recorded chapter.",identity.line(9000));
+  assertEquals("a".repeat(64),identity.voiceHash());assertSame(script,identity.script());assertEquals("The original recorded chapter.",identity.line(9000));
  }
  @Test void untrackedLiveEventsAndMismatchedDefinitionsNeverBorrowAnotherSeason() {
   var campaign=WorldBossCampaignTest.open();var event=campaign.require(WorldBossCampaignTest.KEY);
@@ -34,6 +34,6 @@ class WorldBossCinematicIdentityTest {
   assertEquals(2,campaign.active().awakening());
   var identity=WorldBossCinematicIdentity.resolve(event.eventId(),event.definition(),false,campaign,new WorldBossSceneLedger(),WorldBossSceneScript.Kind.VICTORY);
   assertEquals("Vaelrath I",identity.displayName());assertEquals(1,identity.awakening());
-  assertEquals("distortion_victory_first_v1",identity.script().id());
+  assertEquals("distortion_victory_first_v2",identity.script().id());
  }
 }

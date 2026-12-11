@@ -157,4 +157,8 @@ public final class EntrancePreviewClient {
   return java.util.Map.of("overriding",overriding,"overrides",overrides,"reason",reason,"elapsed",cameraAge,"presentationElapsed",sharedAge,"subtitles",frame!=null && frame.subtitles(),"subtitlesDrawn",lastSubtitle,"name",frame==null?"":frame.name(),"line",frame==null?"":frame.line());
  }
  public static void fault(RuntimeException failure) {skip("fault");failed=true;DistortionVeilClient.reportFault("entrance-camera",failure);}
+ static boolean voiceMatches(java.util.UUID cue,java.util.UUID event) {
+  var current=frame;long elapsed=presentationAge();
+  return elapsed>=0 && current!=null && frame==current && current.scene().equals(cue) && current.event().equals(event);
+ }
 }

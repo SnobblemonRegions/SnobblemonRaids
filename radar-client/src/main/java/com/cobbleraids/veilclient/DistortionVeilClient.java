@@ -24,6 +24,7 @@ public final class DistortionVeilClient implements ClientModInitializer {
         WardGuidanceClient.register();
         WardAftermathClient.register();
         FinaleClient.register();
+        CinematicVoiceClient.register();
         WorldBossVoidSky.register();
         VisualProtocol.once("veil", () -> PayloadTypeRegistry.playS2C().register(VeilPayload.TYPE, VeilPayload.CODEC));
         ClientPlayNetworking.registerGlobalReceiver(VeilPayload.TYPE, (payload, context) ->

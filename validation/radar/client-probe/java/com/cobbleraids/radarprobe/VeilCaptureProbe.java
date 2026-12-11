@@ -13,6 +13,9 @@ import net.fabricmc.fabric.api.client.rendering.v1.WorldRenderEvents;
 public final class VeilCaptureProbe implements ClientModInitializer {
  private String previous = "", previousHud = "", previousCamera = ""; private int ticks; private boolean releaseCameraMove;
  private int restoreWidth, restoreHeight, restoreGuiScale;
+ private final java.util.Map<net.minecraft.sounds.SoundSource,Double> voiceRestore=new java.util.EnumMap<>(net.minecraft.sounds.SoundSource.class);
+ private net.minecraft.client.resources.sounds.SoundInstance voiceSentinel;
+ private java.util.List<String> voicePackRestore,voicePackOptionRestore;
  private Object observedPlayer, observedLevel;
  private int playerGeneration, levelGeneration, deadTicks;
  private net.minecraft.client.multiplayer.ServerData reconnectTarget;private int reconnectTicks;
@@ -42,6 +45,19 @@ public final class VeilCaptureProbe implements ClientModInitializer {
    }
   }
   result.add("fixtures",instances);return result;
+ }
+ private void voicePack(net.minecraft.client.Minecraft client,boolean enabled) {
+  var repository=client.getResourcePackRepository();
+  if(!enabled) {
+   if(voicePackRestore!=null)return;
+   voicePackRestore=new java.util.ArrayList<>(repository.getSelectedIds());voicePackOptionRestore=new java.util.ArrayList<>(client.options.resourcePacks);
+   var selected=new java.util.ArrayList<>(voicePackRestore);selected.remove("file/private-giratina-voice-test.zip");repository.setSelected(selected);
+   client.options.resourcePacks=new java.util.ArrayList<>(voicePackOptionRestore);client.options.resourcePacks.remove("file/private-giratina-voice-test.zip");
+  }else {
+   if(voicePackRestore==null)return;
+   repository.setSelected(voicePackRestore);client.options.resourcePacks=new java.util.ArrayList<>(voicePackOptionRestore);voicePackRestore=null;voicePackOptionRestore=null;
+  }
+  client.reloadResourcePacks();
  }
  public void onInitializeClient() {
   if (!Boolean.getBoolean("cobbleraids.veil.capture")) return;
@@ -124,6 +140,32 @@ public final class VeilCaptureProbe implements ClientModInitializer {
        if(command.startsWith("perspective-front:"))client.options.setCameraType(net.minecraft.client.CameraType.THIRD_PERSON_FRONT);
        if(command.startsWith("camera-off:"))System.setProperty("cobbleraids.worldboss.entranceCameraPrototype","false");
        if(command.startsWith("camera-on:"))System.setProperty("cobbleraids.worldboss.entranceCameraPrototype","true");
+       if(command.startsWith("voice-")) {
+        var target=client.getCurrentServer();if(target==null || !"127.0.0.1:25741".equals(target.ip))throw new IllegalStateException("Voice probe requires the owned loopback rig");
+        if(command.startsWith("voice-isolate:")) {
+         for(var source:net.minecraft.sounds.SoundSource.values()) {
+          voiceRestore.putIfAbsent(source,(double)client.options.getSoundSourceVolume(source));
+          client.options.getSoundSourceOptionInstance(source).set(source==net.minecraft.sounds.SoundSource.MASTER?0.5:source==net.minecraft.sounds.SoundSource.VOICE?1.0:0.0);
+         }
+        }
+        if(command.startsWith("voice-restore:")) {
+         if(voiceSentinel!=null)client.getSoundManager().stop(voiceSentinel);voiceSentinel=null;
+         voiceRestore.forEach((source,volume)->client.options.getSoundSourceOptionInstance(source).set(volume));voiceRestore.clear();voicePack(client,true);
+        }
+        if(command.startsWith("voice-pack-off:"))voicePack(client,false);
+        if(command.startsWith("voice-pack-on:"))voicePack(client,true);
+        if(command.startsWith("voice-mute:"))client.options.getSoundSourceOptionInstance(net.minecraft.sounds.SoundSource.VOICE).set(0.0);
+        if(command.startsWith("voice-unmute:"))client.options.getSoundSourceOptionInstance(net.minecraft.sounds.SoundSource.VOICE).set(1.0);
+        if(command.startsWith("voice-stop-sentinel:") && voiceSentinel!=null) {client.getSoundManager().stop(voiceSentinel);voiceSentinel=null;}
+        if(command.startsWith("voice-sentinel:")) {
+         var field=com.cobbleraids.veilclient.CinematicVoiceClient.class.getDeclaredField("owned");field.setAccessible(true);
+         var original=(net.minecraft.client.resources.sounds.SoundInstance)field.get(null);
+         if(original==null)throw new IllegalStateException("No playing voice to compare ownership");
+         if(voiceSentinel!=null)client.getSoundManager().stop(voiceSentinel);
+         voiceSentinel=new net.minecraft.client.resources.sounds.SimpleSoundInstance(original.getLocation(),net.minecraft.sounds.SoundSource.VOICE,0.15f,1f,net.minecraft.client.resources.sounds.SoundInstance.createUnseededRandom(),false,0,net.minecraft.client.resources.sounds.SoundInstance.Attenuation.NONE,0,0,0,true);
+         client.getSoundManager().play(voiceSentinel);
+        }
+       }
        if(command.startsWith("reload:"))client.reloadResourcePacks();
        if(command.startsWith("reconnect:")) {
         var target=client.getCurrentServer();
@@ -209,6 +251,10 @@ public final class VeilCaptureProbe implements ClientModInitializer {
     capture.add("playerLifecycle",new com.google.gson.Gson().toJsonTree(java.util.Map.of("playerGeneration",playerGeneration,"levelGeneration",levelGeneration,"alive",client.player.isAlive(),"deadTicks",deadTicks)));
     capture.addProperty("playerX",client.player.getX());capture.addProperty("playerY",client.player.getY());capture.addProperty("playerZ",client.player.getZ());
     capture.add("entranceActor",new com.google.gson.Gson().toJsonTree(com.cobbleraids.veilclient.WingAttachments.actorDiagnostics()));
+    capture.addProperty("voicePackEnabled",client.getResourcePackRepository().getSelectedIds().contains("file/private-giratina-voice-test.zip"));
+    capture.addProperty("voiceSentinelActive",voiceSentinel!=null && client.getSoundManager().isActive(voiceSentinel));
+    var voiceVolumes=new com.google.gson.JsonObject();for(var source:net.minecraft.sounds.SoundSource.values())voiceVolumes.addProperty(source.name(),client.options.getSoundSourceVolume(source));capture.add("voiceVolumes",voiceVolumes);
+    capture.add("cinematicVoice",new com.google.gson.Gson().toJsonTree(com.cobbleraids.veilclient.CinematicVoiceClient.diagnostics()));
     capture.add("finaleActor",new com.google.gson.Gson().toJsonTree(com.cobbleraids.veilclient.FinaleActor.diagnostics()));
     capture.add("wingMotion",new com.google.gson.Gson().toJsonTree(com.cobbleraids.veilclient.WingAttachments.motionDiagnostics()));
     capture.add("wingLight",new com.google.gson.Gson().toJsonTree(com.cobbleraids.veilclient.WingAttachments.lightDiagnostics()));

@@ -45,4 +45,15 @@ class WorldBossVoicePackTest {
         assertFalse(WorldBossVoicePack.compatible(recording, script, "a".repeat(64)));
         assertTrue(WorldBossVoicePack.compatible(recording, script, ""), "An originally text-only chapter may use a first approved matching performance");
     }
+    @Test void nativeVisualVoiceCannotSubstituteAnotherTakeForAPinnedRecording() throws Exception {
+        var script=WorldBossSceneScript.select("cobbleraids:giratina",1,WorldBossSceneScript.Kind.VICTORY);
+        var a=containerHeaderFixture();var b=containerHeaderFixture();b[31]=1;
+        var original=WorldBossVoicePack.verify(metadata(script,a),script,a);
+        var replacement=WorldBossVoicePack.verify(metadata(script,b),script,b);
+        assertEquals(original.scriptHash(),replacement.scriptHash());
+        var frozen=new WorldBossCinematicIdentity("Giratina I",1,script,original.sha256());
+        assertFalse(WorldBossVoicePack.compatible(replacement,script,frozen.voiceHash()));
+        assertFalse(frozen.visualVoiceAllowed(),"Pinned chapters retain the existing verified legacy playback/text fallback rather than borrowing an unpinned visual asset");
+        assertTrue(WorldBossCinematicIdentity.rehearsal("Giratina",1,WorldBossSceneScript.Kind.VICTORY).visualVoiceAllowed());
+    }
 }

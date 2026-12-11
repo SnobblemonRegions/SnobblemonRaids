@@ -1,5 +1,7 @@
 # World Boss sound production score - 2026-12-11
 
+Historical snapshot at `7ef38ed`: the timing/native-adapter limitations below describe that commit. See [the native voice follow-up](WORLD-BOSS-NATIVE-VOICE-2026-12-11.md) for the later versioned scripts and in-game verification.
+
 ## Direction
 
 Giratina has a demonic feminine voice: an ancient female deity with restrained, cold telepathy. Preserve a clear feminine lead, supported by a quiet spectral undertone rather than a male bass replacement. Effects support the native Minecraft/Cobblemon world: crystal, restrained metal, low portal pressure and wing movement. Keep the voice range readable. No global music-volume changes, player movement or gameplay timing changes belong to this score.

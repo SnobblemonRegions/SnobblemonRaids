@@ -44,10 +44,10 @@ final class WorldBossScenes {
     private static final Map<UUID, Long> replayAt = new HashMap<>();
     private static long ticks;
     private WorldBossScenes() {}
-    static void reset() { WorldBossFinalePresentation.reset(); WorldBossEntrancePreview.clear(); playing.clear(); replayAt.clear(); consumed.clear(); ticks = 0; }
+    static void reset() { WorldBossCinematicVoiceBridge.clear(); WorldBossFinalePresentation.reset(); WorldBossEntrancePreview.clear(); playing.clear(); replayAt.clear(); consumed.clear(); ticks = 0; }
     static void started(WorldBossState state) { playing.clear(); replayAt.clear(); consumed.clear(); consumed.addAll(state.scenes().receipts().keySet()); ticks = 0; }
-    static void stopped(MinecraftServer server) { WorldBossFinalePresentation.clear(); WorldBossEntrancePreview.clear(); for (var player : server.getPlayerList().getPlayers()) skip(player); playing.clear(); replayAt.clear(); consumed.clear(); }
-    static boolean ducksMusic(ServerPlayer player) { var current = playing.get(player.getUUID()); return current != null && current.viewer == player && current.voice != null; }
+    static void stopped(MinecraftServer server) { WorldBossCinematicVoiceBridge.clear(); WorldBossFinalePresentation.clear(); WorldBossEntrancePreview.clear(); for (var player : server.getPlayerList().getPlayers()) skip(player); playing.clear(); replayAt.clear(); consumed.clear(); }
+    static boolean ducksMusic(ServerPlayer player) { var current = playing.get(player.getUUID()); return WorldBossCinematicVoiceBridge.active(player) || current != null && current.viewer == player && current.voice != null; }
     static void dispatch(MinecraftServer server, WorldBossSceneLedger.Key key) {
         var state = WorldBossService.collectionState(); if (state == null) return;
         var receipt = state.scenesView().receipts().get(key); if (receipt == null || !consumed.add(key)) return;
@@ -87,6 +87,7 @@ final class WorldBossScenes {
         if (playback.voice != null) { playback.viewer.connection.send(new ClientboundStopSoundPacket(playback.voice, SoundSource.VOICE)); playback.voice = null; }
     }
     static void tick(MinecraftServer server) {
+        WorldBossCinematicVoiceBridge.tick();
         var state = WorldBossService.collectionState(); if (state == null) { for (var player : server.getPlayerList().getPlayers()) skip(player); return; }
         long now = System.nanoTime(); int particleBudget = 128; ticks++;
         var viewers = java.util.List.copyOf(playing.entrySet()); int first = viewers.isEmpty() ? 0 : (int) Math.floorMod(ticks, viewers.size());

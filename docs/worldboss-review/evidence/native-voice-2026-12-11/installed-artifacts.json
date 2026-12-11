@@ -1,0 +1,22 @@
+{
+  "server_pid": 12608,
+  "core_sha256": "c4df4c090aa3b0a3d3392807e30ea3c9389bdc617c015a261e884ace216b81d1",
+  "companion_sha256": "9d66bd8c6570e07d0dd2a68bd50ede6fc3a02e28602b70fae7aa866139d5e3c9",
+  "probe_sha256": "1e91189457e54ef7709052c05aac4f39efe8cdae47514dbd5ecb1e6be0e06e8c",
+  "client_pid": 12008,
+  "private_pack_sha256": "2d78da45b01a820758e3dfc09f75f84d62e6c9c3cf2abe7dbc35cd681be04555",
+  "catalogue_versions_verified": 14,
+  "master_volume_for_audio_rehearsal": 0.5,
+  "final_client_pid": 42040,
+  "final_client_mods": [
+    {
+      "name": "CobbleRaids-Radar-Client-0.4.2+1.21.1.jar",
+      "sha256": "290cccd196176105d8c79d1baa2f13ca7c8686194e02ecacc45a275d7ff5f2dc"
+    },
+    {
+      "name": "CobbleRaids-Radar-Probe.jar",
+      "sha256": "1e91189457e54ef7709052c05aac4f39efe8cdae47514dbd5ecb1e6be0e06e8c"
+    }
+  ],
+  "core_build_matches_installed_server": true
+}
