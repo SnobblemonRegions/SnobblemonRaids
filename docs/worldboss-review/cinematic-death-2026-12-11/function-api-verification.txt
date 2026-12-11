@@ -1,0 +1,3 @@
+       6: ldc_w         #506                // String function
+      28: ldc_w         #521                // String .mcfunction
+data pack format: 48

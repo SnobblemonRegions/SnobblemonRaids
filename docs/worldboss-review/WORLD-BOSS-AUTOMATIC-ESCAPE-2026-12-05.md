@@ -33,3 +33,7 @@ Publication review on 2026-12-11 found no actionable documented-standard violati
 Publication review on 2026-12-11 found no actionable gaps against the requested final-artifact automatic-timeout check. The receipts, native captures, cleanup checks and no-op stop audit support the stated result. TEST-only scope and outstanding artistic/audio/live/capacity acceptance remain explicit.
 
 Findings: Standards 0, Spec 0; no outstanding review findings in this evidence-only follow-up.
+
+## Lifecycle follow-up - 2026-12-11
+
+[Native observer death and respawn verification](WORLD-BOSS-CINEMATIC-DEATH-2026-12-11.md) now covers entrance, victory and escape during the combined same-dimension range-exit/death transition, with native third-person camera restoration. The prior historical limitation remains above; participant battle/death and death without a range exit remain unverified.

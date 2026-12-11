@@ -13,6 +13,8 @@ import net.fabricmc.fabric.api.client.rendering.v1.WorldRenderEvents;
 public final class VeilCaptureProbe implements ClientModInitializer {
  private String previous = "", previousHud = "", previousCamera = ""; private int ticks; private boolean releaseCameraMove;
  private int restoreWidth, restoreHeight, restoreGuiScale;
+ private Object observedPlayer, observedLevel;
+ private int playerGeneration, levelGeneration, deadTicks;
  private net.minecraft.client.multiplayer.ServerData reconnectTarget;private int reconnectTicks;
  private String sequence;private int sequenceFrames,sequenceTail;private long sequenceDeadline;private boolean sequenceSeen,sequenceUi;
  private boolean wardWalking;private double wardGoalX,wardGoalZ;private long wardWalkUntil;
@@ -75,6 +77,9 @@ public final class VeilCaptureProbe implements ClientModInitializer {
    }
   });
   ClientTickEvents.END_CLIENT_TICK.register(client -> {
+   if(observedPlayer!=client.player) {observedPlayer=client.player;playerGeneration++;}
+   if(observedLevel!=client.level) {observedLevel=client.level;levelGeneration++;}
+   if(client.player!=null && !client.player.isAlive())deadTicks++;
    if(reconnectTarget!=null && --reconnectTicks<=0) {
     var target=reconnectTarget;reconnectTarget=null;
     net.minecraft.client.gui.screens.ConnectScreen.startConnecting(new net.minecraft.client.gui.screens.TitleScreen(),client,net.minecraft.client.multiplayer.resolver.ServerAddress.parseString(target.ip),target,false,null);
@@ -201,6 +206,7 @@ public final class VeilCaptureProbe implements ClientModInitializer {
     var cobblemonClient=Class.forName("com.cobblemon.mod.common.client.CobblemonClient");
     capture.addProperty("nativeBattle",cobblemonClient.getMethod("getBattle").invoke(cobblemonClient.getField("INSTANCE").get(null))!=null);
     capture.addProperty("viewerSpectator",client.player.isSpectator());
+    capture.add("playerLifecycle",new com.google.gson.Gson().toJsonTree(java.util.Map.of("playerGeneration",playerGeneration,"levelGeneration",levelGeneration,"alive",client.player.isAlive(),"deadTicks",deadTicks)));
     capture.addProperty("playerX",client.player.getX());capture.addProperty("playerY",client.player.getY());capture.addProperty("playerZ",client.player.getZ());
     capture.add("entranceActor",new com.google.gson.Gson().toJsonTree(com.cobbleraids.veilclient.WingAttachments.actorDiagnostics()));
     capture.add("finaleActor",new com.google.gson.Gson().toJsonTree(com.cobbleraids.veilclient.FinaleActor.diagnostics()));
