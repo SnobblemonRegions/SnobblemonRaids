@@ -41,7 +41,11 @@ public final class WorldBossCommand {
                         .then(Commands.literal("start")
                                 .requires(source -> source.hasPermission(ADMIN_PERMISSION_LEVEL))
                                 .executes(WorldBossCommand::start)
-                                .then(Commands.literal("daily").executes(WorldBossCommand::startDaily)))
+                                .then(Commands.literal("daily").executes(WorldBossCommand::startDaily))
+                                .then(Commands.literal("meteor").executes(ctx -> startMeteor(ctx, null))
+                                        .then(Commands.literal("small").executes(ctx -> startMeteor(ctx, "small")))
+                                        .then(Commands.literal("medium").executes(ctx -> startMeteor(ctx, "medium")))
+                                        .then(Commands.literal("large").executes(ctx -> startMeteor(ctx, "large")))))
                         .then(Commands.literal("stop")
                                 .requires(source -> source.hasPermission(ADMIN_PERMISSION_LEVEL))
                                 .executes(WorldBossCommand::stop))
@@ -195,6 +199,17 @@ public final class WorldBossCommand {
             return 0;
         }
         ctx.getSource().sendSuccess(() -> Component.literal("Daily boss started (the scheduled one still comes at its time)."), true);
+        return 1;
+    }
+
+    /** Drops a meteor now, for testing; the scheduled ones still fall when their wait is over. Without a size one is drawn by weight. */
+    private static int startMeteor(CommandContext<CommandSourceStack> ctx, String size) {
+        String problem = WorldBossService.startMeteor(ctx.getSource().getServer(), ctx.getSource().getPlayer(), size);
+        if (problem != null) {
+            ctx.getSource().sendFailure(Component.literal("Could not drop a meteor: " + problem));
+            return 0;
+        }
+        ctx.getSource().sendSuccess(() -> Component.literal("Meteor dropped (the scheduled ones still fall when their wait is over)."), true);
         return 1;
     }
 
