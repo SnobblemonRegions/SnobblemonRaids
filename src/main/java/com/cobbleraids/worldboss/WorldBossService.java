@@ -1,5 +1,7 @@
 package com.cobbleraids.worldboss;
 
+import com.cobbleraids.celestialboss.CelestialBoss;
+import com.cobbleraids.celestialboss.MeteorEffects;
 import com.cobbleraids.RaidLog;
 import com.cobbleraids.worldboss.arena.ArenaMarkers;
 import com.cobbleraids.worldboss.arena.ArenaSpot;
@@ -224,6 +226,7 @@ public final class WorldBossService {
         barDirty = false;
         stateDirty = false;
         tickCounter = 0L;
+        CelestialBoss.reset();
     }
 
     /** Called every server tick; does its real work once a second. */
@@ -236,11 +239,13 @@ public final class WorldBossService {
             WorldBossState live = state;
             WorldBossConfig visual = WorldBossConfigManager.get();
             boolean running = live.active() && live.pool() != null && !live.pool().isDefeated();
-            if (running) WorldBossDome.tick(current, live, visual);
+            boolean meteor = live.kind() == WorldBossKind.METEOR;   // no dome: a meteor has a sky of its own (celestialboss)
+            if (running && !meteor) WorldBossDome.tick(current, live, visual);
             else WorldBossDome.clear(current);
-            if (running && (visual.borderParticles() || visual.dome().enabled())) drawBorder(current, live, visual);
+            if (running && (meteor || visual.borderParticles() || visual.dome().enabled())) drawBorder(current, live, visual);
             else LAST_INSIDE.clear();
         }
+        CelestialBoss.tick(current, state);
         WorldBossState sealed = state;
         if (sealed.active() && sealed.kind().pooled() && sealed.pool() != null && !sealed.pool().isDefeated()) {
             WorldBossConfig visual = WorldBossConfigManager.get();
@@ -259,7 +264,7 @@ public final class WorldBossService {
         long now = System.currentTimeMillis();
         WorldBossState s = state;
         tickDaily(current, config, s, now);
-        tickMeteor(current, config, s, now);
+        CelestialBoss.tickSchedule(current, config, s, now);
 
         // The fall is noticed inside a battle's damage callback and the state is closed in the same call, so the other players' copies
         // are cleaned up here, a second later and outside any battle: nobody keeps fighting a clone of a boss that is already dead.
@@ -323,36 +328,6 @@ public final class WorldBossService {
         }
     }
 
-    /**
-     * Meteors: draws the wait the first time the system is idle, then, once it is over, drops a meteor of a size drawn by weight. It holds off for
-     * the daily boss (its quiet time and late start), for a running boss, and for an empty server, and counts the next wait from the end of the fight.
-     */
-    private static void tickMeteor(MinecraftServer current, WorldBossConfig config, WorldBossState s, long now) {
-        if (!config.meteorsOn()) return;
-        WorldBossConfig.Meteor meteor = config.meteor();
-        if (WorldBossMeteor.needsDraw(s.meteorNextAtMillis())) {
-            if (!s.active()) s.setMeteorNextAt(WorldBossMeteor.nextArrival(now, meteor, ThreadLocalRandom.current()));
-            return;
-        }
-        boolean clash = WorldBossMeteor.clashesWithDaily(Instant.ofEpochMilli(now), meteor, config.daily(), config.dailyRenown(), s.dailyLastDay());
-        if (!WorldBossMeteor.due(now, s.meteorNextAtMillis(), s.active(), clash)) return;
-        if (!hasPlayerToPlaceAround(current, config)) return;   // waits quietly for the first player
-        WorldBossConfig.Meteor.Size size = WorldBossMeteor.pickSize(meteor, ThreadLocalRandom.current());
-        String problem = start(current, null, WorldBossKind.METEOR, null, size.id());
-        if (problem == null) {
-            lastMeteorProblem = null;
-            s.setMeteorNextAt(0L);   // drawn again, from the end of this fight
-        } else if (!problem.equals(lastMeteorProblem)) {
-            lastMeteorProblem = problem;
-            RaidLog.warn("A {} meteor could not fall yet (retrying every second): {}", size.id(), problem);
-        }
-    }
-
-    private static String lastMeteorProblem;
-
-    private static net.minecraft.network.chat.MutableComponent meteorPrefix() {
-        return Component.literal("[Meteor] ").withStyle(ChatFormatting.GOLD, ChatFormatting.BOLD);
-    }
 
     private static net.minecraft.network.chat.MutableComponent dailyPrefix() {
         return Component.literal("[Daily Boss] ").withStyle(ChatFormatting.GOLD, ChatFormatting.BOLD);
@@ -374,7 +349,7 @@ public final class WorldBossService {
      * Whether someone is in the spawn dimension to place the boss around. Without this the automatic start fails every second, all night, with a
      * warning each time; it now waits quietly for the first player instead.
      */
-    private static boolean hasPlayerToPlaceAround(MinecraftServer current, WorldBossConfig config) {
+    public static boolean hasPlayerToPlaceAround(MinecraftServer current, WorldBossConfig config) {
         ResourceLocation dimensionId = ResourceLocation.tryParse(config.spawnDimension());
         ServerLevel level = dimensionId == null ? null : current.getLevel(ResourceKey.create(Registries.DIMENSION, dimensionId));
         return level == null || randomPlayerIn(level) != null;   // a missing dimension is start()'s to report
@@ -401,35 +376,22 @@ public final class WorldBossService {
         return start(current, near, WorldBossKind.DAILY, null, null);
     }
 
-    /**
-     * Drops a meteor now, for an operator's test. It does not use up the schedule: the next one still falls when its wait is over.
-     *
-     * @param size {@code small}, {@code medium} or {@code large}; null draws one by weight
-     * @return null on success, otherwise why it did not start
-     */
-    public static String startMeteor(MinecraftServer current, ServerPlayer near, String size) {
-        WorldBossConfig config = WorldBossConfigManager.get();
-        String id = size != null ? size : WorldBossMeteor.pickSize(config.meteor(), ThreadLocalRandom.current()).id();
-        return start(current, near, WorldBossKind.METEOR, null, id);
-    }
 
     /**
      * @param dailyDay the day a scheduled daily boss is for, marked used just before it spawns; null for an event boss or an operator's start
      */
-    private static String start(MinecraftServer current, ServerPlayer near, WorldBossKind kind, String dailyDay, String meteorSize) {
+    /** Starts a boss of any kind. {@code meteorSize} is only read for a meteor. @return null on success, otherwise why it did not start */
+    public static String start(MinecraftServer current, ServerPlayer near, WorldBossKind kind, String dailyDay, String meteorSize) {
         WorldBossConfig config = WorldBossConfigManager.get();
         if (!config.enabled()) return "the World Boss system is turned off (enabled=false in "
                 + WorldBossConfigManager.path().getFileName() + ")";
         if (state == null) return "the World Boss system has not started yet";
         if (state.active()) return "a World Boss is already active";
         WorldBossConfig.Meteor.Size meteorSpec = kind == WorldBossKind.METEOR ? config.meteor().size(meteorSize) : null;
-        if (kind == WorldBossKind.METEOR && meteorSpec == null) {
-            return "no meteor size " + meteorSize + " is configured (meteor.sizes has "
-                    + config.meteor().sizes().stream().map(WorldBossConfig.Meteor.Size::id).toList() + ")";
-        }
+        if (kind == WorldBossKind.METEOR && meteorSpec == null) return CelestialBoss.unknownSize(config, meteorSize);
         List<String> candidates = switch (kind) {
             case DAILY -> dailyDefinitions(config);
-            case METEOR -> meteorDefinitions(meteorSpec);
+            case METEOR -> CelestialBoss.definitions(meteorSpec);
             default -> config.raidDefinitions();
         };
         List<String> loaded = new ArrayList<>();
@@ -486,7 +448,9 @@ public final class WorldBossService {
         LAST_DUEL_START.clear();
         flush(current);
         try {
-            spawnShowpiece(current, true);
+            // A meteor's boss appears when the meteor strikes (CelestialBoss), not while it is still in the sky.
+            if (kind == WorldBossKind.METEOR) CelestialBoss.falling();
+            else spawnShowpiece(current, true);
         } catch (RuntimeException ex) {
             // The event still runs from its saved position; the boss just has no model until a restart.
             RaidLog.error("World Boss {} started but its showpiece could not be spawned", s.bossId(), ex);
@@ -530,16 +494,6 @@ public final class WorldBossService {
             if (definition != null) out.putIfAbsent(definition.species().toString(), definition.rarityTier().serializedName());
         }
         return out;
-    }
-
-    /** The raid definitions a meteor of this size may field: every loaded one of its tiers that spawns in the wild. */
-    private static List<String> meteorDefinitions(WorldBossConfig.Meteor.Size size) {
-        List<String> ids = new ArrayList<>();
-        for (RaidDefinition definition : RaidDefinitionRegistry.all()) {
-            if (definition.spawn().enabled() && size.tiers().contains(definition.rarityTier().serializedName())) ids.add(definition.id().toString());
-        }
-        ids.sort(null);
-        return ids;
     }
 
     private static List<String> dailyDefinitions(WorldBossConfig config) {
@@ -588,10 +542,7 @@ public final class WorldBossService {
     /** The World Pool for {@code active} players, made bigger by the boss's renown (a share of 1 for none). */
     private static float targetPool(WorldBossConfig config, int active, WorldBossState s) {
         if (s.kind() == WorldBossKind.METEOR) {
-            WorldBossConfig.Meteor meteor = config.meteor();
-            WorldBossConfig.Meteor.Size size = meteor.size(s.meteorSize());
-            return WorldBossScaling.dailyPool(meteor.duelHealth(), size == null ? 3f : size.winsPerPlayer(),
-                    dailyPresent(s, config, System.currentTimeMillis()), meteor.minPlayers());
+            return CelestialBoss.pool(config.meteor(), s.meteorSize(), dailyPresent(s, config, System.currentTimeMillis()));
         }
         if (s.kind() == WorldBossKind.DAILY) {
             WorldBossConfig.Daily daily = config.daily();
@@ -650,7 +601,7 @@ public final class WorldBossService {
             broadcast(current, dailyPrefix().append(Component.literal(said + " A new renowned boss comes tomorrow.")
                     .withStyle(ChatFormatting.YELLOW)));
         } else if (meteor) {
-            broadcast(current, meteorPrefix().append(Component.literal(message.replace("The World Boss", name))
+            broadcast(current, CelestialBoss.prefix().append(Component.literal(message.replace("The World Boss", name))
                     .withStyle(ChatFormatting.YELLOW)));
         } else {
             broadcast(current, Component.literal("[World Boss] ").withStyle(ChatFormatting.GOLD, ChatFormatting.BOLD)
@@ -769,7 +720,7 @@ public final class WorldBossService {
             duelHealth = config.daily().duelHealth();
         } else if (s.kind() == WorldBossKind.METEOR) {
             RaidDefinition meteorDefinition = RaidDefinitionRegistry.get(definitionId);
-            duelLevel = WorldBossScaling.dailyDuelLevel(0, meteorDefinition == null ? duelLevel : meteorDefinition.level());
+            duelLevel = CelestialBoss.duelLevel(config.meteor(), meteorDefinition == null ? duelLevel : meteorDefinition.level());
             duelHealth = config.meteor().duelHealth();
         }
         EncounterRequest request = new EncounterRequest(OWNER, encounterId, List.of(player), definitionId,
@@ -780,7 +731,8 @@ public final class WorldBossService {
         List<UUID> self = List.of(player.getUUID());
         RaidDefinition fought = RaidDefinitionRegistry.get(definitionId);
         boolean armed = fought != null && com.cobbleraids.raid.AscensionLibArming.declare(self, encounterId,
-                fought.species().toString(), config.duelBossLevel(), com.cobbleraids.raid.AscensionLibArming.WORLD_BOSS_THREAT);
+                fought.species().toString(), s.kind() == WorldBossKind.METEOR ? duelLevel : config.duelBossLevel(),
+                com.cobbleraids.raid.AscensionLibArming.WORLD_BOSS_THREAT);
         if (armed) com.cobbleraids.raid.AscensionLibArming.arm(self, encounterId);
         StartResult result;
         // The daily boss's duel copies carry its renown and affix, so every duel fights the boss that was announced.
@@ -991,7 +943,7 @@ public final class WorldBossService {
         if (!s.rewardsPaid() && s.kind() == WorldBossKind.DAILY) {
             payDaily(current, s, damage);
         } else if (!s.rewardsPaid() && s.kind() == WorldBossKind.METEOR) {
-            payMeteor(current, s, damage);
+            CelestialBoss.pay(current, s, damage);
         } else if (!s.rewardsPaid()) {
             // Each player is marked paid and saved just before their own payment (at most once for them), and the whole step is marked done only
             // when the loop ends. A crash half way therefore costs the one player in flight, and the rerun after the restart pays the rest.
@@ -1117,43 +1069,21 @@ public final class WorldBossService {
     }
 
     /**
-     * Pays a defeated meteor boss: everyone who dealt damage gets the World Boss raid reward, and AscensionLib pays Star Cores (and now and then
-     * Voidglass) by the meteor's size and each player's share. No renown coin and no capture: a celestial boss is not renowned.
-     *
-     * <p>At most once: the paid flag is saved before anything is queued, and AscensionLib settles each player once per meteor, so a retry replays.
+     * Pays the ordinary raid reward for a boss every fighter shares (the celestial boss): marks the fight paid first, ends the open duels, then
+     * grants. @return the definition that was paid, or null when nothing could be (no fighters, or its definition is not loaded)
      */
-    private static void payMeteor(MinecraftServer current, WorldBossState s, Map<UUID, Float> damage) {
-        Map<UUID, Float> fighters = new LinkedHashMap<>();
-        damage.forEach((id, amount) -> {
-            if (amount != null && amount > 0f) fighters.put(id, amount);
-        });
+    public static RaidDefinition grantSharedReward(MinecraftServer current, WorldBossState s, Map<UUID, Float> fighters) {
         s.markRewardsPaid();
         flush(current);
         abortDuels();
         CHAIN.clear();
         ResourceLocation definitionId = ResourceLocation.tryParse(s.definitionId());
         RaidDefinition definition = definitionId == null ? null : RaidDefinitionRegistry.get(definitionId);
-        if (definition == null || fighters.isEmpty()) {
-            RaidLog.warn("Meteor boss {} defeated, but nothing was paid: {}", s.bossId(),
-                    definition == null ? "definition " + s.definitionId() + " is not loaded" : "nobody dealt damage");
-            return;
-        }
+        if (definition == null || fighters.isEmpty()) return null;
         RaidFaultBarrier.guard("worldboss:meteor-reward", () -> RaidRewardService.grant(new RaidRewardEligibility(s.bossId(), definition.id(),
                 RaidOutcome.VICTORY, fighters, new LinkedHashSet<>(fighters.keySet()), 0, "", "", WORLD_BOSS_TABLES, new LinkedHashMap<>(), false),
                 current));
-        String size = s.meteorSize();
-        Map<UUID, String> settled = new LinkedHashMap<>();
-        RaidFaultBarrier.guard("worldboss:meteor-cores", () -> settled.putAll(
-                com.cobbleraids.raid.AscensionLibArming.settleMeteor("meteor:" + s.bossId(), size, fighters)));
-        for (UUID playerId : fighters.keySet()) {
-            ServerPlayer online = current.getPlayerList().getPlayer(playerId);
-            if (online == null) continue;
-            String status = settled.get(playerId);
-            String cores = "GRANTED".equals(status) || "ALREADY_GRANTED".equals(status) ? " Your Star Cores are in your wallet." : "";
-            say(online, "Your reward for the " + size + " meteor is ready." + cores, ChatFormatting.GREEN);
-        }
-        RaidLog.info("Meteor boss {} ({}) defeated: {} player(s) given a {} reward; AscensionLib answered {}", s.bossId(), size, fighters.size(),
-                definition.id(), settled.isEmpty() ? "nothing (not installed or not paid)" : settled.values());
+        return definition;
     }
 
     /** The loot tier the Daily Boss's claims roll (validation/economy/build_tables.py REWARD_TIERS). */
@@ -1228,8 +1158,15 @@ public final class WorldBossService {
         spawnShowpiece(current, false);
     }
 
+    /** The boss standing in the world, or null while it is not there. */
+    public static Entity showpiece(MinecraftServer current, WorldBossState s) {
+        ResourceLocation id = ResourceLocation.tryParse(s.dimension());
+        ServerLevel level = id == null || showpieceId == null ? null : current.getLevel(ResourceKey.create(Registries.DIMENSION, id));
+        return level == null ? null : level.getEntity(showpieceId);
+    }
+
     /** @param first the boss's first spawn, the only one that may draw a renown; a respawn after a restart only rebuilds the saved one */
-    private static void spawnShowpiece(MinecraftServer current, boolean first) {
+    public static void spawnShowpiece(MinecraftServer current, boolean first) {
         WorldBossState s = state;
         ResourceLocation definitionId = ResourceLocation.tryParse(s.definitionId());
         RaidDefinition definition = definitionId == null ? null : RaidDefinitionRegistry.get(definitionId);
@@ -1408,7 +1345,7 @@ public final class WorldBossService {
                                       WorldBossState s) {
         var species = definition.species();
         if (s.kind() == WorldBossKind.METEOR) {
-            announceMeteor(current, definition, level, spot, arena, s);
+            CelestialBoss.announce(current, definition, level, spot, arena, s);
             return;
         }
         boolean daily = s.kind() == WorldBossKind.DAILY;
@@ -1455,37 +1392,6 @@ public final class WorldBossService {
                                     .withHoverEvent(new HoverEvent(HoverEvent.Action.SHOW_TEXT,
                                             Component.literal("Teleports you to the arena. /cobbleraids worldboss return takes you back.")))))
                     .append(Component.literal("  or type /cobbleraids worldboss warp").withStyle(ChatFormatting.GRAY));
-        }
-        broadcast(current, message);
-    }
-
-    /** The meteor's fall, told to everyone online: its size, where it landed, how many may fight and what it drops. */
-    private static void announceMeteor(MinecraftServer current, RaidDefinition definition, ServerLevel level, BlockPos spot, boolean arena,
-                                       WorldBossState s) {
-        WorldBossConfig config = WorldBossConfigManager.get();
-        var message = meteorPrefix().append(Component.literal("A " + s.meteorSize() + " meteor has fallen! A celestial "
-                + speciesName(definition.species()) + " stands in the crater").withStyle(ChatFormatting.YELLOW));
-        if (arena) {
-            message.append(Component.literal(" in the arena.").withStyle(ChatFormatting.YELLOW));
-        } else {
-            message.append(Component.literal(", near X " + WorldBossRules.coordinateHint(spot.getX()) + ", Z " + WorldBossRules.coordinateHint(spot.getZ())
-                    + " (" + level.dimension().location().getPath() + ").").withStyle(ChatFormatting.YELLOW));
-        }
-        message.append(Component.literal(" Right-click it to duel, together we bring it down. It drops Star Cores.").withStyle(ChatFormatting.YELLOW));
-        int countdown = config.joinCountdownSeconds();
-        if (countdown > 0) {
-            message.append(Component.literal(" The fight opens in " + countdown + " s: join now and everyone goes in together.")
-                    .withStyle(ChatFormatting.GREEN));
-        }
-        int cap = config.meteor().maxPlayers();
-        if (cap > 0) message.append(Component.literal(" Up to " + cap + " players.").withStyle(ChatFormatting.YELLOW));
-        if (arena) {
-            message.append(Component.literal("\n» ").withStyle(ChatFormatting.DARK_AQUA))
-                    .append(Component.literal("[Teleport to the meteor]")
-                            .withStyle(Style.EMPTY.withColor(ChatFormatting.AQUA).withBold(true)
-                                    .withClickEvent(new ClickEvent(ClickEvent.Action.RUN_COMMAND, "/cobbleraids worldboss warp"))
-                                    .withHoverEvent(new HoverEvent(HoverEvent.Action.SHOW_TEXT,
-                                            Component.literal("Teleports you to the arena. /cobbleraids worldboss return takes you back.")))));
         }
         broadcast(current, message);
     }
@@ -1582,22 +1488,22 @@ public final class WorldBossService {
         ResourceLocation id = ResourceLocation.parse(s.definitionId());
         RaidDefinition definition = RaidDefinitionRegistry.get(id);
         String species = speciesName(definition != null ? definition.species() : id);
-        if (s.kind() == WorldBossKind.METEOR) return "Celestial " + species;
+        if (s.kind() == WorldBossKind.METEOR) return CelestialBoss.name(species);
         return s.renown().map(renown -> renown.title() + " (" + species + ")").orElse(species);
     }
 
-    private static String speciesName(ResourceLocation species) {
+    public static String speciesName(ResourceLocation species) {
         String path = species.getPath();
         return path.isEmpty() ? path : Character.toUpperCase(path.charAt(0)) + path.substring(1);
     }
 
-    private static void broadcast(MinecraftServer current, Component message) {
+    public static void broadcast(MinecraftServer current, Component message) {
         for (ServerPlayer player : current.getPlayerList().getPlayers()) {
             if (!RaidSpawnAnnouncementService.isMuted(player)) player.sendSystemMessage(message);
         }
     }
 
-    private static void say(ServerPlayer player, String text, ChatFormatting color) {
+    public static void say(ServerPlayer player, String text, ChatFormatting color) {
         player.sendSystemMessage(Component.literal("[World Boss] ").withStyle(ChatFormatting.GOLD)
                 .append(Component.literal(text).withStyle(color)));
     }
@@ -1626,7 +1532,8 @@ public final class WorldBossService {
             boolean inside = WorldBossBorder.inside(s.x(), s.z(), WorldBossRules.zoneRadius(s, config), px, pz);
             Boolean was = LAST_INSIDE.put(player.getUUID(), inside);
             if (was != null && was != inside) {
-                if (config.dome().enabled()) WorldBossDome.ripple(player, inside);
+                if (s.kind() == WorldBossKind.METEOR) MeteorEffects.crossing(player, inside);
+                else if (config.dome().enabled()) WorldBossDome.ripple(player, inside);
                 boolean daily = s.kind().pooled();
                 String zone = s.kind() == WorldBossKind.METEOR ? "the meteor crater" : daily ? "the Daily Boss arena" : "the World Boss zone";
                 player.displayClientMessage(Component.literal(inside
@@ -1634,6 +1541,7 @@ public final class WorldBossService {
                         : "You left " + zone + ".")
                         .withStyle(inside ? (daily ? ChatFormatting.GOLD : ChatFormatting.LIGHT_PURPLE) : ChatFormatting.GRAY), true);
             }
+            if (s.kind() == WorldBossKind.METEOR) continue;   // its edge is stars, drawn by the celestial boss
             if (columns.isEmpty() || !config.borderParticles() || config.dome().enabled()) continue;   // the dome replaces the particle wall
             ServerLevel level = player.serverLevel();
             double y = player.getY() + 4.0;
@@ -1671,7 +1579,7 @@ public final class WorldBossService {
         barDirty = false;
         WorldBossPool pool = s.pool();
         WorldBossConfig config = WorldBossConfigManager.get();
-        BossEvent.BossBarColor colour = s.kind() == WorldBossKind.METEOR ? BossEvent.BossBarColor.YELLOW
+        BossEvent.BossBarColor colour = s.kind() == WorldBossKind.METEOR ? BossEvent.BossBarColor.PURPLE
                 : s.kind() == WorldBossKind.DAILY ? BossEvent.BossBarColor.WHITE : BossEvent.BossBarColor.PINK;
         if (event.getColor() != colour) event.setColor(colour);
         event.setProgress(pool.max() <= 0f ? 0f : Math.max(0f, Math.min(1f, pool.current() / pool.max())));
@@ -1679,7 +1587,8 @@ public final class WorldBossService {
         fighting.addAll(CHAIN.keySet());
         long minutesLeft = s.endsAtMillis() > 0L ? Math.max(0L, (s.endsAtMillis() - System.currentTimeMillis() + 59_999L) / 60_000L) : -1L;
         int gatherLeft = joinSecondsLeft(s, config);
-        WorldBossBarText.Palette palette = s.kind() == WorldBossKind.DAILY ? WorldBossBarText.Palette.RENOWN : WorldBossBarText.Palette.EVENT;
+        WorldBossBarText.Palette palette = s.kind() == WorldBossKind.METEOR ? WorldBossBarText.Palette.STARFALL
+                : s.kind() == WorldBossKind.DAILY ? WorldBossBarText.Palette.RENOWN : WorldBossBarText.Palette.EVENT;
         if (gatherLeft > 0) {
             event.setName(WorldBossBarText.gathering(bossName(s), gatherLeft, GATHERED.size(), palette));
         } else {

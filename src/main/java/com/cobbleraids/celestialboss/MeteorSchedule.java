@@ -1,5 +1,7 @@
-package com.cobbleraids.worldboss;
+package com.cobbleraids.celestialboss;
 
+import com.cobbleraids.worldboss.WorldBossConfig;
+import com.cobbleraids.worldboss.WorldBossDaily;
 import java.time.Duration;
 import java.time.Instant;
 import java.time.LocalDate;
@@ -10,8 +12,8 @@ import java.util.Random;
  * When a meteor falls and how big it is. Pure: every answer comes from the instant, the {@link WorldBossConfig.Meteor} settings, the daily boss's
  * schedule and the random source passed in, so the wait, the draw and the clash with the daily boss are tested without a server.
  */
-public final class WorldBossMeteor {
-    private WorldBossMeteor() {}
+public final class MeteorSchedule {
+    private MeteorSchedule() {}
 
     /** The instant the next meteor may fall: {@code now} plus a wait drawn evenly between the configured least and most. */
     public static long nextArrival(long nowMillis, WorldBossConfig.Meteor meteor, Random random) {

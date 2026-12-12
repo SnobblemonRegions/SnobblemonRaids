@@ -1,4 +1,4 @@
-package com.cobbleraids.worldboss;
+package com.cobbleraids.celestialboss;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
@@ -7,6 +7,11 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;
+import com.cobbleraids.worldboss.WorldBossConfig;
+import com.cobbleraids.worldboss.WorldBossKind;
+import com.cobbleraids.worldboss.WorldBossPool;
+import com.cobbleraids.worldboss.WorldBossScaling;
+import com.cobbleraids.worldboss.WorldBossState;
 import java.time.Instant;
 import java.util.HashMap;
 import java.util.List;
@@ -16,7 +21,7 @@ import java.util.UUID;
 import net.minecraft.nbt.CompoundTag;
 import org.junit.jupiter.api.Test;
 
-class WorldBossMeteorTest {
+class MeteorScheduleTest {
     private static final WorldBossConfig.Meteor METEOR = WorldBossConfig.Meteor.defaults();
     private static final WorldBossConfig.Daily DAILY = WorldBossConfig.Daily.defaults();   // 19:00 America/New_York, late start 60
 
@@ -31,60 +36,60 @@ class WorldBossMeteorTest {
     void theWaitIsDrawnBetweenTheLeastAndTheMost() {
         Random random = new Random(7);
         for (int i = 0; i < 500; i++) {
-            long wait = WorldBossMeteor.nextArrival(0L, METEOR, random);
+            long wait = MeteorSchedule.nextArrival(0L, METEOR, random);
             assertTrue(wait >= METEOR.minMinutes() * 60_000L && wait <= METEOR.maxMinutes() * 60_000L, "wait " + wait);
         }
-        WorldBossConfig.Meteor fixed = new WorldBossConfig.Meteor(true, 30, 30, 0, 25, 5_000L, 3, 180, METEOR.sizes());
-        assertEquals(1_800_000L + 5L, WorldBossMeteor.nextArrival(5L, fixed, new Random(1)), "min = max is exactly that wait");
+        WorldBossConfig.Meteor fixed = new WorldBossConfig.Meteor(true, 30, 30, 0, 25, 100, 5_000L, 3, 180, METEOR.sizes());
+        assertEquals(1_800_000L + 5L, MeteorSchedule.nextArrival(5L, fixed, new Random(1)), "min = max is exactly that wait");
     }
 
     @Test
     void sizesAreDrawnByWeightAndAZeroWeightNeverFalls() {
         Map<String, Integer> seen = new HashMap<>();
         Random random = new Random(11);
-        for (int i = 0; i < 10_000; i++) seen.merge(WorldBossMeteor.pickSize(METEOR, random).id(), 1, Integer::sum);
+        for (int i = 0; i < 10_000; i++) seen.merge(MeteorSchedule.pickSize(METEOR, random).id(), 1, Integer::sum);
         assertTrue(seen.get("small") > seen.get("medium") && seen.get("medium") > seen.get("large"), seen.toString());
         assertTrue(seen.get("large") > 600 && seen.get("large") < 1400, "about 10% large, was " + seen.get("large"));
 
-        WorldBossConfig.Meteor onlyLarge = new WorldBossConfig.Meteor(true, 30, 60, 0, 25, 5_000L, 3, 180, List.of(
+        WorldBossConfig.Meteor onlyLarge = new WorldBossConfig.Meteor(true, 30, 60, 0, 25, 100, 5_000L, 3, 180, List.of(
                 new WorldBossConfig.Meteor.Size("small", 0, 3f, 20, List.of("starter")),
                 new WorldBossConfig.Meteor.Size("large", 5, 10f, 45, List.of("mythical"))));
-        for (int i = 0; i < 200; i++) assertEquals("large", WorldBossMeteor.pickSize(onlyLarge, random).id());
+        for (int i = 0; i < 200; i++) assertEquals("large", MeteorSchedule.pickSize(onlyLarge, random).id());
     }
 
     @Test
     void aMeteorWaitsForTheDailyBossFromTheQuietTimeUntilItsLateStartCloses() {
         // The slot is 23:00 UTC in July; the quiet time is 45 minutes before it and the late start runs 60 minutes after it.
-        assertFalse(WorldBossMeteor.clashesWithDaily(Instant.parse("2026-07-01T22:14:59Z"), METEOR, DAILY, true, ""));
-        assertTrue(WorldBossMeteor.clashesWithDaily(Instant.parse("2026-07-01T22:15:00Z"), METEOR, DAILY, true, ""));
-        assertTrue(WorldBossMeteor.clashesWithDaily(Instant.parse("2026-07-01T23:30:00Z"), METEOR, DAILY, true, ""));
-        assertFalse(WorldBossMeteor.clashesWithDaily(Instant.parse("2026-07-02T00:00:00Z"), METEOR, DAILY, true, ""),
+        assertFalse(MeteorSchedule.clashesWithDaily(Instant.parse("2026-07-01T22:14:59Z"), METEOR, DAILY, true, ""));
+        assertTrue(MeteorSchedule.clashesWithDaily(Instant.parse("2026-07-01T22:15:00Z"), METEOR, DAILY, true, ""));
+        assertTrue(MeteorSchedule.clashesWithDaily(Instant.parse("2026-07-01T23:30:00Z"), METEOR, DAILY, true, ""));
+        assertFalse(MeteorSchedule.clashesWithDaily(Instant.parse("2026-07-02T00:00:00Z"), METEOR, DAILY, true, ""),
                 "the late start is over: the day is skipped and a meteor may fall");
     }
 
     @Test
     void onceTheDaysBossHasRunOrTheDailyBossIsOffNothingClashes() {
-        assertFalse(WorldBossMeteor.clashesWithDaily(Instant.parse("2026-07-01T23:30:00Z"), METEOR, DAILY, true, "2026-07-01"),
+        assertFalse(MeteorSchedule.clashesWithDaily(Instant.parse("2026-07-01T23:30:00Z"), METEOR, DAILY, true, "2026-07-01"),
                 "that day's boss already ran");
-        assertFalse(WorldBossMeteor.clashesWithDaily(Instant.parse("2026-07-01T23:30:00Z"), METEOR, DAILY, false, ""));
+        assertFalse(MeteorSchedule.clashesWithDaily(Instant.parse("2026-07-01T23:30:00Z"), METEOR, DAILY, false, ""));
     }
 
     @Test
     void theQuietTimeBeforeTomorrowsSlotCountsAcrossMidnight() {
         // 00:30 UTC on 2 July is 20:30 on 1 July in New York: today's boss is due or running, tomorrow's is far off.
-        assertFalse(WorldBossMeteor.clashesWithDaily(Instant.parse("2026-07-02T10:00:00Z"), METEOR, DAILY, true, "2026-07-01"));
-        assertTrue(WorldBossMeteor.clashesWithDaily(Instant.parse("2026-07-02T22:30:00Z"), METEOR, DAILY, true, "2026-07-01"),
+        assertFalse(MeteorSchedule.clashesWithDaily(Instant.parse("2026-07-02T10:00:00Z"), METEOR, DAILY, true, "2026-07-01"));
+        assertTrue(MeteorSchedule.clashesWithDaily(Instant.parse("2026-07-02T22:30:00Z"), METEOR, DAILY, true, "2026-07-01"),
                 "tomorrow's quiet time has begun");
     }
 
     @Test
     void aMeteorFallsOnlyOnceTheWaitIsOverWithNoBossRunningAndNoClash() {
-        assertFalse(WorldBossMeteor.due(1000L, 0L, false, false), "no wait drawn yet");
-        assertTrue(WorldBossMeteor.needsDraw(0L));
-        assertFalse(WorldBossMeteor.due(999L, 1000L, false, false));
-        assertTrue(WorldBossMeteor.due(1000L, 1000L, false, false));
-        assertFalse(WorldBossMeteor.due(1000L, 1000L, true, false), "another boss is running");
-        assertFalse(WorldBossMeteor.due(1000L, 1000L, false, true), "the daily boss is due");
+        assertFalse(MeteorSchedule.due(1000L, 0L, false, false), "no wait drawn yet");
+        assertTrue(MeteorSchedule.needsDraw(0L));
+        assertFalse(MeteorSchedule.due(999L, 1000L, false, false));
+        assertTrue(MeteorSchedule.due(1000L, 1000L, false, false));
+        assertFalse(MeteorSchedule.due(1000L, 1000L, true, false), "another boss is running");
+        assertFalse(MeteorSchedule.due(1000L, 1000L, false, true), "the daily boss is due");
     }
 
     @Test
@@ -101,6 +106,18 @@ class WorldBossMeteorTest {
 
         assertEquals(custom.meteor(), WorldBossConfig.fromJson(custom.toJson()).meteor());
         assertEquals(WorldBossConfig.Meteor.defaults(), WorldBossConfig.fromJson(new JsonObject()).meteor());
+    }
+
+    @Test
+    void meteorDuelsAreAtLevel100UnlessTheFileSaysOtherwiseAndZeroMeansTheBossesOwn() {
+        assertEquals(100, METEOR.duelLevel());
+        assertEquals(100, WorldBossConfig.fromJson(JsonParser.parseString("{\"meteor\": {\"enabled\": true}}").getAsJsonObject())
+                .meteor().duelLevel(), "a file written before the setting");
+        WorldBossConfig own = WorldBossConfig.fromJson(JsonParser.parseString("{\"meteor\": {\"duel_level\": 0}}").getAsJsonObject());
+        assertEquals(0, WorldBossConfig.fromJson(own.toJson()).meteor().duelLevel());
+        assertEquals(50, WorldBossScaling.dailyDuelLevel(own.meteor().duelLevel(), 50));
+        assertThrows(IllegalArgumentException.class, () -> WorldBossConfig.fromJson(JsonParser.parseString(
+                "{\"meteor\": {\"duel_level\": 101}}").getAsJsonObject()));
     }
 
     @Test
@@ -139,6 +156,6 @@ class WorldBossMeteorTest {
         tag.remove("meteor_next_at");
         WorldBossState loaded = WorldBossState.factory().deserializer().apply(tag, null);
         assertEquals("", loaded.meteorSize());
-        assertTrue(WorldBossMeteor.needsDraw(loaded.meteorNextAtMillis()));
+        assertTrue(MeteorSchedule.needsDraw(loaded.meteorNextAtMillis()));
     }
 }

@@ -1,5 +1,7 @@
 package com.cobbleraids.worldboss;
 
+import com.cobbleraids.celestialboss.MeteorEffects;
+import com.cobbleraids.celestialboss.MeteorSky;
 import com.cobbleraids.RaidLog;
 import com.cobbleraids.fault.RaidFaultBarrier;
 import eu.pb4.polymer.resourcepack.api.PolymerModelData;
@@ -12,7 +14,7 @@ import net.minecraft.world.item.Items;
 
 /**
  * The Daily Boss arena's art in the resource pack Polymer serves (drawn by {@code tools/daily_arena_art.py}): the Half Veil's panel model and
- * its animated texture, the seal's six flat panels (outer and inner, bronze, gold and ember), and the renowned gold boss bar, which reskins vanilla's WHITE bar (only the Daily Boss uses WHITE: AscensionLib reskins PINK, SpookySurge YELLOW and BLUE).
+ * its animated texture, the seal's six flat panels (outer and inner, bronze, gold and ember), the meteor's sprites (tools/meteor_art.py), and the renowned gold boss bar, which reskins vanilla's WHITE bar (only the Daily Boss uses WHITE: AscensionLib reskins PINK, SpookySurge YELLOW and BLUE).
  */
 public final class DailyArenaPack {
     private DailyArenaPack() {}
@@ -45,10 +47,16 @@ public final class DailyArenaPack {
                     ResourceLocation.fromNamespaceAndPath("cobbleraids", "item/daily_seal_" + key));
             WorldBossSeal.registerModel(key, panel.item(), panel.value());
         }
+        for (MeteorSky.Look look : MeteorSky.Look.values()) {
+            PolymerModelData sprite = PolymerResourcePackUtils.requestModel(WorldBossSeal.baseItem(),
+                    ResourceLocation.fromNamespaceAndPath("cobbleraids", "item/" + MeteorEffects.modelName(look)));
+            MeteorEffects.registerModel(look, sprite.item(), sprite.value());
+        }
         PolymerResourcePackUtils.RESOURCE_PACK_CREATION_EVENT.register(builder ->
                 RaidFaultBarrier.guard("resource-pack:daily-arena", () -> {
                     List<String> all = new java.util.ArrayList<>(FILES);
                     all.addAll(sealFiles());
+                    all.addAll(MeteorEffects.files());
                     for (String path : all) {
                         try (InputStream in = DailyArenaPack.class.getClassLoader().getResourceAsStream(path)) {
                             if (in == null) {

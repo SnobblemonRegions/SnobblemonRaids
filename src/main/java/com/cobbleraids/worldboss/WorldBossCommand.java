@@ -1,5 +1,6 @@
 package com.cobbleraids.worldboss;
 
+import com.cobbleraids.celestialboss.CelestialBoss;
 import com.mojang.brigadier.CommandDispatcher;
 import com.mojang.brigadier.context.CommandContext;
 import net.minecraft.ChatFormatting;
@@ -204,7 +205,7 @@ public final class WorldBossCommand {
 
     /** Drops a meteor now, for testing; the scheduled ones still fall when their wait is over. Without a size one is drawn by weight. */
     private static int startMeteor(CommandContext<CommandSourceStack> ctx, String size) {
-        String problem = WorldBossService.startMeteor(ctx.getSource().getServer(), ctx.getSource().getPlayer(), size);
+        String problem = CelestialBoss.drop(ctx.getSource().getServer(), ctx.getSource().getPlayer(), size);
         if (problem != null) {
             ctx.getSource().sendFailure(Component.literal("Could not drop a meteor: " + problem));
             return 0;

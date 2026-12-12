@@ -292,6 +292,17 @@ Not covered: real clients, real damage per player-minute (bots deal about 800 pe
 
 ## 12e. Meteors: a celestial boss in a crater (2026-12-11, wipe build)
 
+Code: `com.cobbleraids.celestialboss` (`CelestialBoss` is the entry point). It calls `WorldBossService` for the pool, duels, zone and save;
+the `meteor` config block and saved fields stay with the World Boss.
+
+**Look and level (2026-12-12, owner).** A meteor draws none of the event boss's Halloween look: no glass dome, no soul wall, no event
+music, and a purple bar with a starlight name instead of the event's. Its own effects are the meteor's sprites (`tools/meteor_art.py`, served in this mod's pack) shown as
+full-bright item displays that are never added to the world, with vanilla particles for trails, sparks and dust (`MeteorSky` places
+both, `MeteorEffects` sends them): a molten rock falls for 2.5 s and strikes with a shockwave (the boss stands up only then), a
+seven-star constellation and three comets turn over the crater, stars shimmer along the zone's edge (`border_particles` turns that
+off), and a burst marks the defeat. The gold ground seal is shared with the daily boss. Duel copies fight at `meteor.duel_level` (100; 0 for
+the boss's own raid level, which is 25 for a starter).
+
 Owner direction, 11 Dec 2026 (Season 1, "Fallen Star"): during a season, meteors fall at random times and a **celestial boss** stands in each
 crater; its cores are the season's crafting material for stars (AscensionLib `docs/STARS-DESIGN.md`). Built as a third World Boss kind,
 `WorldBossKind.METEOR`, so it reuses the spawn finder, dome, seal, shared pool, duel spots, bar and payout machinery.
@@ -300,7 +311,7 @@ crater; its cores are the season's crafting material for stars (AscensionLib `do
   `meteor.min_players`), a cap (`meteor.max_players`), the same presence grace. `WorldBossKind.pooled()` is the shared predicate.
 - **Three sizes** (`meteor.sizes`: small, medium, large), drawn by `weight`. Each has its own `wins_per_player`, `lifetime_minutes` and the rarity
   `tiers` its boss is drawn from. The boss is named "Celestial <Species>"; it is never renowned and carries no affix or capture.
-- **Schedule** (`WorldBossMeteor`, pure): off by default (`meteor.enabled`). The wait is drawn between `min_minutes` and `max_minutes`, counted
+- **Schedule** (`MeteorSchedule`, pure): off by default (`meteor.enabled`). The wait is drawn between `min_minutes` and `max_minutes`, counted
   from the end of the last boss. A meteor never starts within `quiet_before_daily_minutes` of the daily slot or while that day's daily boss is
   still due; a running boss is never interrupted. It waits quietly while nobody is online.
 - **Pay**: the World Boss raid reward to everyone who dealt damage, plus AscensionLib's `AscensionRewards.settleMeteor` (reached by reflection):

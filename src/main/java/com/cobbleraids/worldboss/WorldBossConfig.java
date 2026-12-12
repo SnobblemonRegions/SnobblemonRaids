@@ -115,13 +115,14 @@ public record WorldBossConfig(
      * @param maxMinutes              the most time between them (the wait is drawn between the two)
      * @param quietBeforeDailyMinutes no meteor starts this long before the daily slot, nor while that day's daily boss is still due
      * @param maxPlayers              the most players who may take part; 0 for no cap
+     * @param duelLevel               level of each duel copy; 0 means the boss's own raid level (a starter's 25)
      * @param duelHealth              each duel copy's health, and so the most one duel takes off the World Pool
      * @param minPlayers              the pool is never smaller than for this many players
      * @param graceSeconds            how long a player who left the zone still counts toward the pool
      * @param sizes                   the sizes that can fall, with their odds and strength
      */
-    public record Meteor(boolean enabled, int minMinutes, int maxMinutes, int quietBeforeDailyMinutes, int maxPlayers, long duelHealth,
-                         int minPlayers, int graceSeconds, List<Size> sizes) {
+    public record Meteor(boolean enabled, int minMinutes, int maxMinutes, int quietBeforeDailyMinutes, int maxPlayers, int duelLevel,
+                         long duelHealth, int minPlayers, int graceSeconds, List<Size> sizes) {
         /**
          * One meteor size. {@code id} is {@code small}, {@code medium} or {@code large} (the ids AscensionLib pays by); {@code weight} is its share of
          * the draw; {@code winsPerPlayer} sizes the pool as for the daily boss; {@code tiers} are the rarity tiers its boss is drawn from.
@@ -146,6 +147,7 @@ public record WorldBossConfig(
             require(maxMinutes >= minMinutes && maxMinutes <= 10_080, "meteor.max_minutes", "must be at least min_minutes, at most 10080");
             require(quietBeforeDailyMinutes >= 0 && quietBeforeDailyMinutes <= 180, "meteor.quiet_before_daily_minutes", "must be 0 to 180");
             require(maxPlayers >= 0 && maxPlayers <= 200, "meteor.max_players", "must be 0 (no cap) to 200");
+            require(duelLevel >= 0 && duelLevel <= 100, "meteor.duel_level", "must be 0 (the boss's own level) to 100");
             require(duelHealth >= 100 && duelHealth <= 1_000_000, "meteor.duel_health", "must be 100 to 1000000");
             require(minPlayers >= 1 && minPlayers <= 200, "meteor.min_players", "must be 1 to 200");
             require(graceSeconds >= 0 && graceSeconds <= 1800, "meteor.grace_seconds", "must be 0 to 1800");
@@ -156,7 +158,7 @@ public record WorldBossConfig(
         }
 
         public static Meteor defaults() {
-            return new Meteor(false, 90, 240, 45, 25, 5_000L, 3, 180, List.of(
+            return new Meteor(false, 90, 240, 45, 25, 100, 5_000L, 3, 180, List.of(
                     new Size("small", 60, 3f, 20, List.of("starter", "powerhouse")),
                     new Size("medium", 30, 6f, 30, List.of("powerhouse", "legendary")),
                     new Size("large", 10, 10f, 45, List.of("legendary", "mythical"))));
@@ -543,6 +545,7 @@ public record WorldBossConfig(
                         (int) num(meteorJson, "meteor.max_minutes", dm2.maxMinutes()),
                         (int) num(meteorJson, "meteor.quiet_before_daily_minutes", dm2.quietBeforeDailyMinutes()),
                         (int) num(meteorJson, "meteor.max_players", dm2.maxPlayers()),
+                        (int) num(meteorJson, "meteor.duel_level", dm2.duelLevel()),
                         (long) num(meteorJson, "meteor.duel_health", dm2.duelHealth()),
                         (int) num(meteorJson, "meteor.min_players", dm2.minPlayers()),
                         (int) num(meteorJson, "meteor.grace_seconds", dm2.graceSeconds()),
@@ -694,6 +697,7 @@ public record WorldBossConfig(
         meteorOut.addProperty("max_minutes", meteor.maxMinutes());
         meteorOut.addProperty("quiet_before_daily_minutes", meteor.quietBeforeDailyMinutes());
         meteorOut.addProperty("max_players", meteor.maxPlayers());
+        meteorOut.addProperty("duel_level", meteor.duelLevel());
         meteorOut.addProperty("duel_health", meteor.duelHealth());
         meteorOut.addProperty("min_players", meteor.minPlayers());
         meteorOut.addProperty("grace_seconds", meteor.graceSeconds());
