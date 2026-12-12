@@ -1,5 +1,7 @@
 # World Boss rehearsal storage diagnosis — 2026-12-11
 
+Subsequent verification: [eight two-viewer loopback cases passed](WORLD-BOSS-TWO-VIEWER-VOICE-2026-12-12.md), including late admission, real reconnect and independent dismissal. Remote clients and server-delivered pack acceptance remain open.
+
 Follow-up to [native voice integration at b28ebdc](WORLD-BOSS-NATIVE-VOICE-2026-12-11.md). This work investigates the storage holds that prevented a clean active-entrance camera-release matrix. No production persistence code, timeout, durability forcing or recovery policy was changed.
 
 Finalized on 2026-12-12 from measurements recorded on 2026-12-11. The saved server PID failed ownership validation during follow-up; no unverified process was touched.

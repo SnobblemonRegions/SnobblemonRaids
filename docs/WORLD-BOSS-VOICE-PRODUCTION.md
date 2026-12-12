@@ -1,5 +1,7 @@
 # World boss recorded-scene production
 
+Subsequent verification: [eight two-viewer loopback cases passed](worldboss-review/WORLD-BOSS-TWO-VIEWER-VOICE-2026-12-12.md), including late admission, real reconnect and independent dismissal. Remote clients and server-delivered pack acceptance remain open.
+
 Follow-up: [storage diagnosis and complete ten-case native acceptance](worldboss-review/WORLD-BOSS-STORAGE-ACCEPTANCE-2026-12-11.md) closes the earlier entrance-camera/slider test gap on the isolated rig. Production storage and multi-client acceptance remain open.
 
 The scene engine is implemented with subtitles and quiet vanilla cue fallbacks. No recorded performances are supplied in the release pack. Approved-direction auditions and timing studies are staged privately; see [native voice integration](worldboss-review/WORLD-BOSS-NATIVE-VOICE-2026-12-11.md) and [the original production progress](worldboss-review/WORLD-BOSS-SOUND-SCORE-2026-12-11.md). The empty voice manifest is intentional; it is not a voiced-release signoff. No external performer has been contacted or commissioned. Paid audio generation and voice-reference processing have occurred for private auditions; no recorded pack has been published.

@@ -1,0 +1,9 @@
+Paired audio/timing PASS; normalized skew 5
+Independent skip PASS
+Independent voice preference PASS
+Late entrance / reconnect PASS
+Independent resource reload PASS
+Automatic late finale audience PASS
+Shared finale reconnect PASS
+Shared skip/reconnect dismissal PASS
+TWO VIEWER VOICE MATRIX PASS

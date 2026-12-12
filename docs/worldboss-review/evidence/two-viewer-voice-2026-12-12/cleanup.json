@@ -1,0 +1,134 @@
+{
+  "snapshots": [
+    {
+      "dimension": "cobbleraids:world_boss_realm",
+      "playerLifecycle": {
+        "playerGeneration": 3,
+        "deadTicks": 0,
+        "levelGeneration": 3,
+        "alive": true
+      },
+      "perspective": "FIRST_PERSON",
+      "eyeDistance": 1.1920928955078125e-07,
+      "reloadOverlay": false,
+      "cinematicVoice": {
+        "starts": 9,
+        "stops": 9,
+        "missing": 0,
+        "owned": false,
+        "nativeActive": false,
+        "elapsed": -1,
+        "cue": "",
+        "worldBound": false,
+        "playerBound": false,
+        "script": "distortion_entrance_first_v2",
+        "reason": "owner-or-presentation-ended",
+        "failed": false
+      },
+      "entranceCamera": {
+        "overriding": false,
+        "line": "You built your sanctuary upon my prison.",
+        "presentationElapsed": -1,
+        "name": "Giratina I",
+        "elapsed": -1,
+        "subtitles": true,
+        "reason": "server-stop",
+        "subtitlesDrawn": false,
+        "overrides": 1813
+      },
+      "finale": {
+        "quads": 0,
+        "title": "",
+        "detail": 0,
+        "line": "",
+        "event": "",
+        "cue": "",
+        "rehearsal": false,
+        "elapsed": -1,
+        "kind": -1,
+        "caption": false
+      },
+      "voiceVolumes": {
+        "MASTER": 0.5,
+        "MUSIC": 1.0,
+        "RECORDS": 1.0,
+        "WEATHER": 1.0,
+        "BLOCKS": 1.0,
+        "HOSTILE": 1.0,
+        "NEUTRAL": 1.0,
+        "PLAYERS": 1.0,
+        "AMBIENT": 1.0,
+        "VOICE": 1.0
+      },
+      "voicePackEnabled": true,
+      "capturedEpochMillis": 1797102342231,
+      "proof_image": "WorldBossTester-duo-final-clean-refined-1797102341767692200.png"
+    },
+    {
+      "dimension": "cobbleraids:world_boss_realm",
+      "playerLifecycle": {
+        "deadTicks": 0,
+        "playerGeneration": 7,
+        "alive": true,
+        "levelGeneration": 7
+      },
+      "perspective": "FIRST_PERSON",
+      "eyeDistance": 1.1920928955078125e-07,
+      "reloadOverlay": false,
+      "cinematicVoice": {
+        "starts": 7,
+        "stops": 7,
+        "missing": 0,
+        "owned": false,
+        "nativeActive": false,
+        "elapsed": -1,
+        "cue": "",
+        "worldBound": false,
+        "playerBound": false,
+        "script": "distortion_entrance_first_v2",
+        "reason": "server-stop-or-replacement",
+        "failed": false
+      },
+      "entranceCamera": {
+        "subtitlesDrawn": false,
+        "reason": "server-stop",
+        "subtitles": true,
+        "elapsed": -1,
+        "name": "Giratina I",
+        "presentationElapsed": -1,
+        "line": "Step forward. Let your bonds face the dark.",
+        "overriding": false,
+        "overrides": 3439
+      },
+      "finale": {
+        "rehearsal": true,
+        "cue": "8527cd75-5335-43a9-b864-87bd6b533b53",
+        "event": "38baa20d-edd9-4456-91b1-c0738b68a258",
+        "line": "I will remember every wound.",
+        "detail": 2,
+        "title": "REHEARSAL  /  Giratina I  /  CONTAINMENT RESTORED",
+        "quads": 0,
+        "caption": false,
+        "kind": 0,
+        "elapsed": -1
+      },
+      "voiceVolumes": {
+        "MASTER": 0.5,
+        "MUSIC": 1.0,
+        "RECORDS": 1.0,
+        "WEATHER": 1.0,
+        "BLOCKS": 1.0,
+        "HOSTILE": 1.0,
+        "NEUTRAL": 1.0,
+        "PLAYERS": 1.0,
+        "AMBIENT": 1.0,
+        "VOICE": 1.0
+      },
+      "voicePackEnabled": true,
+      "capturedEpochMillis": 1797102341965,
+      "proof_image": "WorldBossWitness-duo-final-clean-refined-1797102341767692200.png"
+    }
+  ],
+  "worldboss_status": "Enabled: true; live launches require an activated daily season.World Boss control save: noneWorld Boss arena recovery: readyNo active season.No staged season.Daily launches: false (12:00 and 20:00 America/New_York)Archived/active seasons: 0, occurrence receipts: 0No World Boss is active.",
+  "season_status": "No active season.No staged season.Daily launches: false (12:00 and 20:00 America/New_York)Archived/active seasons: 0, occurrence receipts: 0"
+}
