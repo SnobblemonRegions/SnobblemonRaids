@@ -289,3 +289,23 @@ Rig: Fabric 1.21.1, Cobblemon 1.8.2, CobbleRaids 0.8.191, 4 cores shared with th
 No CobbleRaids errors in any run; the only server errors were Cobblemon's `BattleSelectActionsHandler` NPE for a bot answering after its duel ended. Server RSS about 2.9 GB.
 
 Not covered: real clients, real damage per player-minute (bots deal about 800 per minute, so `pool.damage_per_player_minute` is still a guess), multi-Pokemon parties (a forced switch stalls a bot until the duel time limit), a real arena sized for 40 duel boss copies, and a restart at 40 players.
+
+## 12e. Meteors: a celestial boss in a crater (2026-12-11, wipe build)
+
+Owner direction, 11 Dec 2026 (Season 1, "Fallen Star"): during a season, meteors fall at random times and a **celestial boss** stands in each
+crater; its cores are the season's crafting material for stars (AscensionLib `docs/STARS-DESIGN.md`). Built as a third World Boss kind,
+`WorldBossKind.METEOR`, so it reuses the spawn finder, dome, seal, shared pool, duel spots, bar and payout machinery.
+
+- **Fights like the daily boss**: shared World Pool sized by the players present (`meteor.duel_health` x `wins_per_player` x players, never under
+  `meteor.min_players`), a cap (`meteor.max_players`), the same presence grace. `WorldBossKind.pooled()` is the shared predicate.
+- **Three sizes** (`meteor.sizes`: small, medium, large), drawn by `weight`. Each has its own `wins_per_player`, `lifetime_minutes` and the rarity
+  `tiers` its boss is drawn from. The boss is named "Celestial <Species>"; it is never renowned and carries no affix or capture.
+- **Schedule** (`WorldBossMeteor`, pure): off by default (`meteor.enabled`). The wait is drawn between `min_minutes` and `max_minutes`, counted
+  from the end of the last boss. A meteor never starts within `quiet_before_daily_minutes` of the daily slot or while that day's daily boss is
+  still due; a running boss is never interrupted. It waits quietly while nobody is online.
+- **Pay**: the World Boss raid reward to everyone who dealt damage, plus AscensionLib's `AscensionRewards.settleMeteor` (reached by reflection):
+  Star Cores by size and share, and now and then Voidglass (`MeteorRewards`). With an older library, or none, only the raid reward is paid.
+- **Admin**: `/cobbleraids worldboss start meteor [small|medium|large]` drops one now without using up the schedule.
+- **State**: `meteor_size` and `meteor_next_at` saved with the World Boss state; the next wait is drawn again after each meteor.
+
+Not built: the sky streak and crater, a larger dome for large meteors, a celestial look beyond the name, per-size loot tables.

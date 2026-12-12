@@ -62,6 +62,10 @@ public final class WorldBossState extends SavedData {
     private final Set<UUID> participants = new LinkedHashSet<>();
     /** The last day (in the daily zone, {@code 2026-07-01}) a daily boss started; never cleared, so a day cannot run twice. */
     private String dailyLastDay = "";
+    /** The size of the meteor now falling ({@code small}, {@code medium}, {@code large}), or empty when the boss is not a meteor. */
+    private String meteorSize = "";
+    /** When the next meteor may fall, in epoch millis; 0 means not drawn yet (it is drawn the first time the system runs). */
+    private long meteorNextAtMillis;
 
     public static SavedData.Factory<WorldBossState> factory() {
         return new SavedData.Factory<>(WorldBossState::new, WorldBossState::load, DataFixTypes.LEVEL);
@@ -102,6 +106,10 @@ public final class WorldBossState extends SavedData {
     public float poolMultiplier() { return poolMultiplier; }
     public Set<UUID> participants() { return Collections.unmodifiableSet(participants); }
     public String dailyLastDay() { return dailyLastDay; }
+    public String meteorSize() { return meteorSize; }
+    public long meteorNextAtMillis() { return meteorNextAtMillis; }
+    public void setMeteorNextAt(long millis) { meteorNextAtMillis = millis; setDirty(); }
+    public void setMeteorSize(String size) { meteorSize = size == null ? "" : size; setDirty(); }
 
     // ---- writes (each marks the state dirty) ----
 
@@ -114,6 +122,7 @@ public final class WorldBossState extends SavedData {
                       long startedAtMillis, long endsAtMillis, WorldBossPool pool, boolean arena) {
         this.active = true;
         this.kind = kind;
+        if (kind != WorldBossKind.METEOR) this.meteorSize = "";
         this.renown = null;
         this.affix = "";
         this.poolMultiplier = 1f;
@@ -176,6 +185,8 @@ public final class WorldBossState extends SavedData {
         state.active = tag.getBoolean("active");
         state.lastEndedAtMillis = tag.getLong("last_ended");
         state.dailyLastDay = tag.getString("daily_last_day");
+        state.meteorSize = tag.getString("meteor_size");
+        state.meteorNextAtMillis = tag.getLong("meteor_next_at");
         if (!tag.contains("boss")) return state;
         state.kind = WorldBossKind.parse(tag.getString("kind"));
         if (tag.contains("renown_name")) {
@@ -229,6 +240,8 @@ public final class WorldBossState extends SavedData {
         tag.putBoolean("active", active);
         tag.putLong("last_ended", lastEndedAtMillis);
         tag.putString("daily_last_day", dailyLastDay);
+        tag.putString("meteor_size", meteorSize);
+        tag.putLong("meteor_next_at", meteorNextAtMillis);
         if (pool == null) return tag;
         tag.putString("kind", kind.serializedName());
         if (renown != null) {
