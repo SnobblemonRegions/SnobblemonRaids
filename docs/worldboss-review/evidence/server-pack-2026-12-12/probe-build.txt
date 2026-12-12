@@ -1,0 +1,7 @@
+> Task :radar-client:compilePackSmokeJava FROM-CACHE
+> Task :radar-client:processPackSmokeResources
+> Task :radar-client:packSmokeClasses
+> Task :radar-client:packSmokeJar
+> Task :radar-client:processIncludeJars UP-TO-DATE
+> Task :radar-client:remapPackSmokeJar
+BUILD SUCCESSFUL in 11s

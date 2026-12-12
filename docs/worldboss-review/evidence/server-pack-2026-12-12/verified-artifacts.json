@@ -1,0 +1,31 @@
+{
+  "server": {
+    "pid": 20068,
+    "core_sha256": "c4df4c090aa3b0a3d3392807e30ea3c9389bdc617c015a261e884ace216b81d1",
+    "throwaway": true,
+    "recovery_only": true,
+    "probe_sha256": "41e9bddaa3ff03d2ae3f7ad734cd006d29b341b0f538e31aabceba040e28b6b5"
+  },
+  "qa_server_probe_sha256": "41e9bddaa3ff03d2ae3f7ad734cd006d29b341b0f538e31aabceba040e28b6b5",
+  "qa_probe_class_and_resource_bytes_match_final_build": true,
+  "clients": [
+    {
+      "name": "WorldBossTester",
+      "pid": 5756,
+      "birth": 134415825256974306,
+      "companion_sha256": "290cccd196176105d8c79d1baa2f13ca7c8686194e02ecacc45a275d7ff5f2dc",
+      "qa_client_probe_sha256": "a521741030ca4dcd2fdf7c84f3617a32fce2c99ac421f9d31ab6ef7fbc0aaef9",
+      "private_local_zip_sha256": "2d78da45b01a820758e3dfc09f75f84d62e6c9c3cf2abe7dbc35cd681be04555"
+    },
+    {
+      "name": "WorldBossWitness",
+      "pid": 9296,
+      "birth": 134415825259916844,
+      "companion_sha256": "290cccd196176105d8c79d1baa2f13ca7c8686194e02ecacc45a275d7ff5f2dc",
+      "qa_client_probe_sha256": "a521741030ca4dcd2fdf7c84f3617a32fce2c99ac421f9d31ab6ef7fbc0aaef9",
+      "private_local_zip_sha256": "2d78da45b01a820758e3dfc09f75f84d62e6c9c3cf2abe7dbc35cd681be04555"
+    }
+  ],
+  "shipping_voice_manifest_empty": true,
+  "persistent_local_workspace_fixture": true
+}

@@ -16,6 +16,10 @@ public final class VeilCaptureProbe implements ClientModInitializer {
  private final java.util.Map<net.minecraft.sounds.SoundSource,Double> voiceRestore=new java.util.EnumMap<>(net.minecraft.sounds.SoundSource.class);
  private net.minecraft.client.resources.sounds.SoundInstance voiceSentinel;
  private java.util.List<String> voicePackRestore,voicePackOptionRestore;
+ private net.minecraft.client.multiplayer.ServerData.ServerPackStatus packPolicyRestore;
+ private java.util.UUID packWatch;
+ private java.util.concurrent.CompletableFuture<Void> packFuture;
+ private String packResult="idle",packChoice="none",packProbeFailure="";
  private Object observedPlayer, observedLevel;
  private int playerGeneration, levelGeneration, deadTicks;
  private net.minecraft.client.multiplayer.ServerData reconnectTarget;private int reconnectTicks;
@@ -59,9 +63,39 @@ public final class VeilCaptureProbe implements ClientModInitializer {
   }
   client.reloadResourcePacks();
  }
+ private static boolean packPrompt(net.minecraft.client.Minecraft client) {
+  return client.screen instanceof net.minecraft.client.gui.screens.ConfirmScreen
+   && client.screen.getNarrationMessage().getString().contains("PRIVATE WORLD BOSS VOICE TEST");
+ }
+ private void packControl(net.minecraft.client.Minecraft client,String command) {
+  var server=client.getCurrentServer();
+  if(server==null || !"127.0.0.1:25741".equals(server.ip))throw new IllegalStateException("Pack probe requires the owned loopback rig");
+  if(command.startsWith("pack-prompt:")) {
+   if(packPolicyRestore==null)packPolicyRestore=server.getResourcePackStatus();
+   server.setResourcePackStatus(net.minecraft.client.multiplayer.ServerData.ServerPackStatus.PROMPT);packChoice="none";packProbeFailure="";
+  }
+  if(command.startsWith("pack-watch:")) {
+   if(packFuture!=null && !packFuture.isDone())throw new IllegalStateException("Previous native pack feedback is pending");
+   var id=java.util.UUID.fromString(command.split(":")[1]);packWatch=id;packResult="pending";
+   packFuture=client.getDownloadedPackSource().waitForPackFeedback(id);
+   packFuture.whenComplete((unused,error)->client.execute(()->{if(id.equals(packWatch))packResult=error==null?"APPLIED":error.toString();}));
+  }
+  if(command.startsWith("pack-accept:") || command.startsWith("pack-decline:")) {
+   if(!packPrompt(client))throw new IllegalStateException("No marked native QA pack prompt");
+   boolean accept=command.startsWith("pack-accept:");
+   var label=accept?net.minecraft.network.chat.CommonComponents.GUI_YES:net.minecraft.network.chat.CommonComponents.GUI_NO;
+   var button=client.screen.children().stream().filter(child->child instanceof net.minecraft.client.gui.components.Button)
+    .map(child->(net.minecraft.client.gui.components.Button)child).filter(child->child.active && child.visible && child.getMessage().getString().equals(label.getString())).findFirst().orElseThrow();
+   packChoice=accept?"accepted-native-button":"declined-native-button";button.onPress();
+  }
+  if(command.startsWith("pack-policy-restore:") && packPolicyRestore!=null) {
+   server.setResourcePackStatus(packPolicyRestore);net.minecraft.client.multiplayer.ServerList.saveSingleServer(server);packPolicyRestore=null;
+  }
+ }
  public void onInitializeClient() {
   if (!Boolean.getBoolean("cobbleraids.veil.capture")) return;
   Path output = Path.of(System.getProperty("cobbleraids.veil.capture.output"));
+  net.fabricmc.fabric.api.client.networking.v1.ClientPlayConnectionEvents.DISCONNECT.register((handler,client)->{packWatch=null;packFuture=null;packResult="connection-ended";packChoice="none";packProbeFailure="";});
   WorldRenderEvents.START.register(context -> {
    // Explicit client-only presentation fixtures, excluded from every player/server artifact.
    // The live server pool and its opening rules are never changed by these captures.
@@ -140,6 +174,7 @@ public final class VeilCaptureProbe implements ClientModInitializer {
        if(command.startsWith("perspective-front:"))client.options.setCameraType(net.minecraft.client.CameraType.THIRD_PERSON_FRONT);
        if(command.startsWith("camera-off:"))System.setProperty("cobbleraids.worldboss.entranceCameraPrototype","false");
        if(command.startsWith("camera-on:"))System.setProperty("cobbleraids.worldboss.entranceCameraPrototype","true");
+       if(command.startsWith("pack-")) {try {packControl(client,command);}catch(RuntimeException failure) {packProbeFailure=failure.toString();}}
        if(command.startsWith("voice-")) {
         var target=client.getCurrentServer();if(target==null || !"127.0.0.1:25741".equals(target.ip))throw new IllegalStateException("Voice probe requires the owned loopback rig");
         if(command.startsWith("voice-isolate:")) {
@@ -251,6 +286,12 @@ public final class VeilCaptureProbe implements ClientModInitializer {
     capture.add("playerLifecycle",new com.google.gson.Gson().toJsonTree(java.util.Map.of("playerGeneration",playerGeneration,"levelGeneration",levelGeneration,"alive",client.player.isAlive(),"deadTicks",deadTicks)));
     capture.addProperty("playerX",client.player.getX());capture.addProperty("playerY",client.player.getY());capture.addProperty("playerZ",client.player.getZ());
     capture.add("entranceActor",new com.google.gson.Gson().toJsonTree(com.cobbleraids.veilclient.WingAttachments.actorDiagnostics()));
+    capture.addProperty("packPrompt",packPrompt(client));capture.addProperty("packChoice",packChoice);capture.addProperty("packFeedback",packResult);
+    capture.addProperty("packProbeFailure",packProbeFailure);
+    capture.addProperty("packWatch",packWatch==null?"":packWatch.toString());
+    capture.addProperty("serverPackPolicy",client.getCurrentServer()==null?"":client.getCurrentServer().getResourcePackStatus().name());
+    String voicePath=System.getProperty("cobbleraids.voicePackProbe.soundPath","");
+    capture.addProperty("observedVoiceAvailable",voicePath.matches("[a-z0-9_]+_[0-9a-f]{64}") && client.getSoundManager().getSoundEvent(net.minecraft.resources.ResourceLocation.fromNamespaceAndPath("cobbleraids_worldboss","voice/"+voicePath))!=null);
     capture.addProperty("voicePackEnabled",client.getResourcePackRepository().getSelectedIds().contains("file/private-giratina-voice-test.zip"));
     capture.addProperty("voiceSentinelActive",voiceSentinel!=null && client.getSoundManager().isActive(voiceSentinel));
     var voiceVolumes=new com.google.gson.JsonObject();for(var source:net.minecraft.sounds.SoundSource.values())voiceVolumes.addProperty(source.name(),client.options.getSoundSourceVolume(source));capture.add("voiceVolumes",voiceVolumes);

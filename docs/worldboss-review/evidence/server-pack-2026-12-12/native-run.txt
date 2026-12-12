@@ -1,0 +1,10 @@
+Interrupted prompt / native reconnect / observer reset PASS
+accepted NATIVE FEEDBACK PASS: APPLIED
+Accepted pack / native audio / scoped pop PASS
+declined NATIVE FEEDBACK PASS: java.lang.IllegalStateException: Failed to apply pack a3a01051-e598-4a43-82de-673e9f643a9a, reason: DECLINED
+declined CAPTION FALLBACK / OTHER VIEWER PASS
+http_failure NATIVE FEEDBACK PASS: java.lang.IllegalStateException: Failed to apply pack 132c8be6-c931-4190-9f17-2896bec4b6bf, reason: DOWNLOAD_FAILED
+http_failure CAPTION FALLBACK / OTHER VIEWER PASS
+hash_failure NATIVE FEEDBACK PASS: java.lang.IllegalStateException: Failed to apply pack 5b279e88-a533-4f15-b1e6-58c5687b28dd, reason: DOWNLOAD_FAILED
+hash_failure CAPTION FALLBACK / OTHER VIEWER PASS
+NATIVE SERVER PACK MATRIX PASS

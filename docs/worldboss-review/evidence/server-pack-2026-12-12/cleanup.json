@@ -1,0 +1,150 @@
+{
+  "snapshots": [
+    {
+      "dimension": "cobbleraids:world_boss_realm",
+      "playerLifecycle": {
+        "deadTicks": 0,
+        "levelGeneration": 1,
+        "alive": true,
+        "playerGeneration": 1
+      },
+      "perspective": "FIRST_PERSON",
+      "eyeDistance": 1.1920928955078125e-07,
+      "reloadOverlay": false,
+      "cinematicVoice": {
+        "starts": 4,
+        "stops": 4,
+        "missing": 0,
+        "owned": false,
+        "nativeActive": false,
+        "elapsed": -1,
+        "cue": "",
+        "worldBound": false,
+        "playerBound": false,
+        "script": "distortion_entrance_first_v2",
+        "reason": "server-stop-or-replacement",
+        "failed": false
+      },
+      "entranceCamera": {
+        "name": "Giratina I",
+        "elapsed": -1,
+        "subtitles": true,
+        "reason": "server-stop",
+        "subtitlesDrawn": false,
+        "overrides": 1322,
+        "overriding": false,
+        "line": "You built your sanctuary upon my prison.",
+        "presentationElapsed": -1
+      },
+      "finale": {
+        "line": "",
+        "event": "",
+        "cue": "",
+        "rehearsal": false,
+        "elapsed": -1,
+        "kind": -1,
+        "caption": false,
+        "quads": 0,
+        "title": "",
+        "detail": 0
+      },
+      "voiceVolumes": {
+        "MASTER": 0.5,
+        "MUSIC": 1.0,
+        "RECORDS": 1.0,
+        "WEATHER": 1.0,
+        "BLOCKS": 1.0,
+        "HOSTILE": 1.0,
+        "NEUTRAL": 1.0,
+        "PLAYERS": 1.0,
+        "AMBIENT": 1.0,
+        "VOICE": 1.0
+      },
+      "voicePackEnabled": true,
+      "capturedEpochMillis": 1797109074107,
+      "proof_image": "WorldBossTester-duo-final-clean-1797109073666661500.png",
+      "screen": "",
+      "packPrompt": false,
+      "packChoice": "none",
+      "packFeedback": "idle",
+      "packWatch": "",
+      "serverPackPolicy": "ENABLED",
+      "observedVoiceAvailable": true,
+      "packProbeFailure": ""
+    },
+    {
+      "dimension": "cobbleraids:world_boss_realm",
+      "playerLifecycle": {
+        "levelGeneration": 3,
+        "alive": true,
+        "playerGeneration": 3,
+        "deadTicks": 0
+      },
+      "perspective": "FIRST_PERSON",
+      "eyeDistance": 1.1920928955078125e-07,
+      "reloadOverlay": false,
+      "cinematicVoice": {
+        "starts": 1,
+        "stops": 1,
+        "missing": 3,
+        "owned": false,
+        "nativeActive": false,
+        "elapsed": -1,
+        "cue": "",
+        "worldBound": false,
+        "playerBound": false,
+        "script": "distortion_entrance_first_v2",
+        "reason": "recording-unavailable",
+        "failed": false
+      },
+      "entranceCamera": {
+        "subtitles": true,
+        "reason": "resource-reload",
+        "subtitlesDrawn": false,
+        "overrides": 509,
+        "overriding": false,
+        "line": "You built your sanctuary upon my prison.",
+        "presentationElapsed": -1,
+        "name": "Giratina I",
+        "elapsed": -1
+      },
+      "finale": {
+        "cue": "",
+        "rehearsal": false,
+        "elapsed": -1,
+        "kind": -1,
+        "caption": false,
+        "quads": 0,
+        "title": "",
+        "detail": 0,
+        "line": "",
+        "event": ""
+      },
+      "voiceVolumes": {
+        "MASTER": 0.5,
+        "MUSIC": 1.0,
+        "RECORDS": 1.0,
+        "WEATHER": 1.0,
+        "BLOCKS": 1.0,
+        "HOSTILE": 1.0,
+        "NEUTRAL": 1.0,
+        "PLAYERS": 1.0,
+        "AMBIENT": 1.0,
+        "VOICE": 1.0
+      },
+      "voicePackEnabled": true,
+      "capturedEpochMillis": 1797109073771,
+      "proof_image": "WorldBossWitness-duo-final-clean-1797109073666661500.png",
+      "screen": "",
+      "packPrompt": false,
+      "packChoice": "accepted-native-button",
+      "packFeedback": "java.lang.IllegalStateException: Failed to apply pack 5b279e88-a533-4f15-b1e6-58c5687b28dd, reason: DOWNLOAD_FAILED",
+      "packWatch": "5b279e88-a533-4f15-b1e6-58c5687b28dd",
+      "serverPackPolicy": "PROMPT",
+      "observedVoiceAvailable": true,
+      "packProbeFailure": ""
+    }
+  ],
+  "worldboss_status": "Enabled: true; live launches require an activated daily season.World Boss control save: noneWorld Boss arena recovery: readyNo active season.No staged season.Daily launches: false (12:00 and 20:00 America/New_York)Archived/active seasons: 0, occurrence receipts: 0No World Boss is active.",
+  "season_status": "No active season.No staged season.Daily launches: false (12:00 and 20:00 America/New_York)Archived/active seasons: 0, occurrence receipts: 0"
+}

@@ -1,5 +1,7 @@
 # World boss recorded-scene production
 
+Subsequent verification: [native optional server-pack delivery passed four outcomes and interrupted-prompt recovery](worldboss-review/WORLD-BOSS-SERVER-PACK-2026-12-12.md). Final Polymer bundle activation, remote delivery and release approval remain open.
+
 Subsequent verification: [eight two-viewer loopback cases passed](worldboss-review/WORLD-BOSS-TWO-VIEWER-VOICE-2026-12-12.md), including late admission, real reconnect and independent dismissal. Remote clients and server-delivered pack acceptance remain open.
 
 Follow-up: [storage diagnosis and complete ten-case native acceptance](worldboss-review/WORLD-BOSS-STORAGE-ACCEPTANCE-2026-12-11.md) closes the earlier entrance-camera/slider test gap on the isolated rig. Production storage and multi-client acceptance remain open.
