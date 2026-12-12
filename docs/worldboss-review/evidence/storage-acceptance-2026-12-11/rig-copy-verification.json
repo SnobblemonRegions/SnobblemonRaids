@@ -1,0 +1,16 @@
+{
+  "original_server_stopped": true,
+  "original_rig_retained": true,
+  "recovery_files_hash_verified": 377,
+  "server_pid": 40092,
+  "client_pid": 4116,
+  "jar_sha256": "c4df4c090aa3b0a3d3392807e30ea3c9389bdc617c015a261e884ace216b81d1",
+  "status": "Enabled: true; live launches require an activated daily season.World Boss control save: noneWorld Boss arena recovery: readyNo active season.No staged season.Daily launches: false (12:00 and 20:00 America/New_York)Archived/active seasons: 0, occurrence receipts: 0No World Boss is active.",
+  "recovery_set_sha256_record": "e90ef7e33656727bf504531a7ed469ff1e1382107335cf41225467fe3b9ce9d3",
+  "client_process_creation_filetime": 134415058603310461,
+  "client_mod_hashes": {
+    "CobbleRaids-0.8.211-worldboss-playtest.jar": "c4df4c090aa3b0a3d3392807e30ea3c9389bdc617c015a261e884ace216b81d1",
+    "CobbleRaids-Radar-Client-0.4.2+1.21.1.jar": "290cccd196176105d8c79d1baa2f13ca7c8686194e02ecacc45a275d7ff5f2dc",
+    "CobbleRaids-Radar-Probe.jar": "1e91189457e54ef7709052c05aac4f39efe8cdae47514dbd5ecb1e6be0e06e8c"
+  }
+}

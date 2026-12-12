@@ -1,5 +1,7 @@
 # Native Giratina voice and subtitle integration — 2026-12-11
 
+Follow-up: [storage diagnosis and complete ten-case native acceptance](WORLD-BOSS-STORAGE-ACCEPTANCE-2026-12-11.md) closes the earlier entrance-camera/slider test gap on the isolated rig. Production storage and multi-client acceptance remain open.
+
 The optional cinematic client now plays the approved-direction Giratina recordings during TEST entrance, victory and escape rehearsals. The production voice manifest remains empty: listening approval and private in-game verification do not publish a redistribution-ready pack or enable live dispatch.
 
 ## Behavior

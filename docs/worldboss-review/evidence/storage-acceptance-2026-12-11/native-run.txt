@@ -1,0 +1,34 @@
+40092:
+Started recording 1. The result will be written to:
+
+<private QA directory>/acceptance.jfr
+World Boss TEST preparation queued. Status confirms durable start. No live rewards or outcome callbacks will be issued.
+Story visual rehearsal started; campaign identity, victories and history are unchanged.
+ownership PASS
+World Boss TEST preparation queued. Status confirms durable start. No live rewards or outcome callbacks will be issued.
+preference PASS
+World Boss TEST preparation queued. Status confirms durable start. No live rewards or outcome callbacks will be issued.
+slider PASS
+World Boss TEST preparation queued. Status confirms durable start. No live rewards or outcome callbacks will be issued.
+free camera PASS
+World Boss TEST preparation queued. Status confirms durable start. No live rewards or outcome callbacks will be issued.
+detail minimal PASS
+World Boss TEST preparation queued. Status confirms durable start. No live rewards or outcome callbacks will be issued.
+Capture wait detail-off-playing 1.55
+detail off PASS
+World Boss TEST preparation queued. Status confirms durable start. No live rewards or outcome callbacks will be issued.
+Capture wait reload-settled 2.5
+reload PASS
+World Boss TEST preparation queued. Status confirms durable start. No live rewards or outcome callbacks will be issued.
+Capture wait missing-pack-ready 2.36
+Capture wait missing-pack-restored 2.14
+missing pack PASS
+World Boss TEST preparation queued. Status confirms durable start. No live rewards or outcome callbacks will be issued.
+reconnect PASS
+World Boss TEST preparation queued. Status confirms durable start. No live rewards or outcome callbacks will be issued.
+death/respawn PASS
+40092:
+Stopped recording "localStorageAcceptance", 1.2 MB written to:
+
+<private QA directory>/acceptance.jfr
+LOCAL STORAGE MATRIX PASS

@@ -1,0 +1,71 @@
+{
+  "suite_status": "PASS",
+  "finalizer_completed": true,
+  "finalizer_scope": "The completed suite runs scene skip, TEST stop, camera on, voice/effects/subtitle preference restoration and private-pack/audio-option restoration in its finally block.",
+  "followup_2026_12_12": "Live cleanup was not attempted: ownership validation rejected the saved server PID. No unknown process was touched.",
+  "last_respawn_snapshot": {
+    "dimension": "cobbleraids:world_boss_realm",
+    "playerLifecycle": {
+      "alive": true,
+      "playerGeneration": 4,
+      "deadTicks": 22,
+      "levelGeneration": 3
+    },
+    "perspective": "FIRST_PERSON",
+    "eyeDistance": 1.1920928955078125e-07,
+    "reloadOverlay": false,
+    "cinematicVoice": {
+      "starts": 11,
+      "stops": 11,
+      "missing": 1,
+      "owned": false,
+      "nativeActive": false,
+      "elapsed": -1,
+      "cue": "",
+      "worldBound": false,
+      "playerBound": false,
+      "script": "distortion_entrance_first_v2",
+      "reason": "server-stop-or-replacement",
+      "failed": false
+    },
+    "entranceCamera": {
+      "overrides": 2776,
+      "overriding": false,
+      "line": "You built your sanctuary upon my prison.",
+      "presentationElapsed": -1,
+      "name": "Giratina I",
+      "elapsed": -1,
+      "subtitles": true,
+      "reason": "presentation-ended",
+      "subtitlesDrawn": false
+    },
+    "finale": {
+      "elapsed": -1,
+      "kind": -1,
+      "caption": false,
+      "quads": 0,
+      "title": "",
+      "detail": 0,
+      "line": "",
+      "event": "",
+      "cue": "",
+      "rehearsal": false
+    },
+    "voiceSentinelActive": false,
+    "voiceVolumes": {
+      "MASTER": 0.5,
+      "MUSIC": 0.0,
+      "RECORDS": 0.0,
+      "WEATHER": 0.0,
+      "BLOCKS": 0.0,
+      "HOSTILE": 0.0,
+      "NEUTRAL": 0.0,
+      "PLAYERS": 0.0,
+      "AMBIENT": 0.0,
+      "VOICE": 1.0
+    },
+    "voicePackEnabled": true,
+    "proof_image": "voice-death-respawn-1797032441048354500.png",
+    "snapshot_wait_seconds": 0.6089999999967404
+  }
+}

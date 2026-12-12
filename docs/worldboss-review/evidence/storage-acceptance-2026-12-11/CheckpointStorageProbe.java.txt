@@ -1,0 +1,28 @@
+import java.nio.file.*;
+import java.nio.channels.FileChannel;
+import java.nio.ByteBuffer;
+import java.util.*;
+public class CheckpointStorageProbe {
+ public static void main(String[] args) throws Exception {
+  for (int root=0;root<2;root++) {
+   Path base=root==0?Path.of(args[0]):Path.of(System.getProperty("java.io.tmpdir"));
+   Path scratch=Files.createTempDirectory(base,"worldboss-storage-probe-");
+   Path journal=scratch.resolve("scratch.journal"),head=scratch.resolve("scratch.head");
+   List<Double> forces=new ArrayList<>(),pairs=new ArrayList<>();
+   try {
+    for(int i=0;i<8;i++) {
+     long began=System.nanoTime();
+     try(var channel=FileChannel.open(journal,StandardOpenOption.CREATE,StandardOpenOption.WRITE,StandardOpenOption.APPEND)) {
+      var bytes=ByteBuffer.wrap(new byte[65536]);while(bytes.hasRemaining())channel.write(bytes);
+      long start=System.nanoTime();channel.force(true);forces.add((System.nanoTime()-start)/1e6);
+     }
+     try(var channel=FileChannel.open(head,StandardOpenOption.CREATE,StandardOpenOption.WRITE,StandardOpenOption.TRUNCATE_EXISTING)) {
+      var bytes=ByteBuffer.wrap(new byte[128]);while(bytes.hasRemaining())channel.write(bytes);channel.force(true);
+     }
+     pairs.add((System.nanoTime()-began)/1e6);
+    }
+    System.out.println("{\"location\":\""+(root==0?"workspace":"local-temp")+"\",\"force_ms\":"+forces+",\"journal_and_head_ms\":"+pairs+"}");
+   }finally{Files.deleteIfExists(journal);Files.deleteIfExists(head);Files.deleteIfExists(scratch);}
+  }
+ }
+}
