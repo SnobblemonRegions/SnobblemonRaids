@@ -1,0 +1,4 @@
+Native client log excerpts from the deliberately malformed QA shader (repeated across runs):
+Caused by: net.minecraft.class_2973: Invalid shaders/core/position.json: com.google.gson.stream.MalformedJsonException: Use JsonReader.setLenient(true) to accept malformed JSON at line 1 column 4 path $.
+Caused by: net.minecraft.class_2973: Invalid shaders/core/position.json: com.google.gson.stream.MalformedJsonException: Use JsonReader.setLenient(true) to accept malformed JSON at line 1 column 4 path $.
+Caused by: net.minecraft.class_2973: Invalid shaders/core/position.json: com.google.gson.stream.MalformedJsonException: Use JsonReader.setLenient(true) to accept malformed JSON at line 1 column 4 path $.

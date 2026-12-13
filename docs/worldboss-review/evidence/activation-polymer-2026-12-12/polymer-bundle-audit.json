@@ -1,0 +1,90 @@
+{
+  "baseline_generated_by": "polymer generate-pack (Polymer 0.9.19)",
+  "auto_host_disabled": true,
+  "baseline_sha256": "72dabb71d496f72f679830246a599e46497c10f071571fc9303400c34f08a37f",
+  "baseline_entries": 1514,
+  "baseline_voice_assets_absent": true,
+  "qa_bundle_sha256": "838d914484be2346e65f818d7db4fac866ad624c5bfabeb23885b82d10125e15",
+  "qa_bundle_bytes": 8928664,
+  "qa_bundle_entries": 1524,
+  "voice_files": 9,
+  "sound_aliases": 18,
+  "voice_path_collisions": [],
+  "pack_format": 34,
+  "voice_files_audit": [
+    {
+      "script": "distortion_victory_respect_v1",
+      "script_sha256": "384557b748528bf2daa1900ff1c97936fdc319fe17e563f41c8a485766d6df8a",
+      "file": "worldboss/v1/distortion_victory_respect_v1.ogg",
+      "sha256": "a01b5464c5109974533cd9351abe6c2a924916eee74543ea2f458c069c3fb152",
+      "byte_length": 151255,
+      "source_audio_bytes_unchanged": true
+    },
+    {
+      "script": "distortion_escape_v1",
+      "script_sha256": "0bc5c0455105e1d869bc29d1b539ef79315778da867a3fdb546632427fbefb80",
+      "file": "worldboss/v1/distortion_escape_v1.ogg",
+      "sha256": "c0f274a4e974d0cde89ce7cf272910619ddd3dbed5f194da4830ec3dac8c05e0",
+      "byte_length": 97425,
+      "source_audio_bytes_unchanged": true
+    },
+    {
+      "script": "victory_generic_v1",
+      "script_sha256": "c9c7e29bfdd5d848f2da2419c2f07bb1fb9ee2355b80338acb7119d942e89128",
+      "file": "worldboss/v1/victory_generic_v1.ogg",
+      "sha256": "a01b5464c5109974533cd9351abe6c2a924916eee74543ea2f458c069c3fb152",
+      "byte_length": 151255,
+      "source_audio_bytes_unchanged": true
+    },
+    {
+      "script": "escape_generic_v1",
+      "script_sha256": "7a73aab71860d594f3c49ee8ca86af0f9a7ea71b968fef13d78b841595f4b534",
+      "file": "worldboss/v1/escape_generic_v1.ogg",
+      "sha256": "c0f274a4e974d0cde89ce7cf272910619ddd3dbed5f194da4830ec3dac8c05e0",
+      "byte_length": 97425,
+      "source_audio_bytes_unchanged": true
+    },
+    {
+      "script": "distortion_entrance_first_v2",
+      "script_sha256": "b18f755896e02044bfb969999880e0c05d33bea45150aa59611d19195b9afd61",
+      "file": "worldboss/v1/distortion_entrance_first_v2.ogg",
+      "sha256": "480ce1a6f601af6e8ae53e442584f3a86ad585ffe5b610d4a9f6fd4702b275a3",
+      "byte_length": 187551,
+      "source_audio_bytes_unchanged": true
+    },
+    {
+      "script": "distortion_entrance_return_v2",
+      "script_sha256": "d9125f745f49faaee5d3094bd0614bf52cbb26424b850fd47a96bf0b5814ee0d",
+      "file": "worldboss/v1/distortion_entrance_return_v2.ogg",
+      "sha256": "7648904a71f8ed4e8ca89b87142896392cc9564e48a7168e66a93b0e43819246",
+      "byte_length": 193297,
+      "source_audio_bytes_unchanged": true
+    },
+    {
+      "script": "distortion_entrance_third_v2",
+      "script_sha256": "852ae1623a53db151781020cdc6f2e8a0d5f805ac253efc4ff32ad78b7b7db6f",
+      "file": "worldboss/v1/distortion_entrance_third_v2.ogg",
+      "sha256": "6b8f392b629f85856631344820ea9e0cd10b04aa4d448e4519c345a78422bda7",
+      "byte_length": 172826,
+      "source_audio_bytes_unchanged": true
+    },
+    {
+      "script": "entrance_generic_v2",
+      "script_sha256": "f088addb11bfc4789f88165c24165a5f871d8948889bf7686f24f781ecf639b3",
+      "file": "worldboss/v1/entrance_generic_v2.ogg",
+      "sha256": "7648904a71f8ed4e8ca89b87142896392cc9564e48a7168e66a93b0e43819246",
+      "byte_length": 193297,
+      "source_audio_bytes_unchanged": true
+    },
+    {
+      "script": "distortion_victory_first_v2",
+      "script_sha256": "6cff7cfb93577dc47c2fc8e26aa0d9f8c4eb0882b9bacb043a6b216e0f3dc3b7",
+      "file": "worldboss/v1/distortion_victory_first_v2.ogg",
+      "sha256": "10e2a789a9d16df587519b9a98604821751348872345941e679a44716e06aaf8",
+      "byte_length": 151957,
+      "source_audio_bytes_unchanged": true
+    }
+  ],
+  "shipping_manifest_empty": true,
+  "scope": "Private post-build voice overlay mirrors core path/alias layout; approved recording registry/callback with real assets is not exercised."
+}

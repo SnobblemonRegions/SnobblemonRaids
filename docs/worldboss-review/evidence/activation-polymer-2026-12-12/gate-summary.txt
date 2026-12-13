@@ -1,0 +1,6 @@
+Command: bash validation/ci_local.sh
+ci_local: all checks passed for 0.8.211-worldboss-playtest
+JUnit XML totals (core + companion): {"tests": 1602, "failures": 0, "errors": 0, "skipped": 0}
+Test tasks used Gradle cached results for unchanged source.
+Documentation links, evidence JSON, installed artifact hashes and git diff --check: PASS
+Native runs: see activation-run.txt, midscene-run.txt, automatic-run.txt, polymer-run.txt

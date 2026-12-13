@@ -1,5 +1,7 @@
 # Native server-delivered voice pack acceptance — 2026-12-12
 
+Follow-up: [native activation/reload failures and private Polymer composition](WORLD-BOSS-ACTIVATION-POLYMER-2026-12-12.md) closes the activation-failure test gap. The final approved-registry release bundle remains open; the limitations below describe this earlier run.
+
 Two owned offline graphical clients completed four optional pack-delivery outcomes plus an interrupted-prompt recovery check over loopback HTTP. The candidate viewer's local voice zip was disabled before delivery; its sound-registry entry was absent. The other viewer kept the local pack as an independent control. This tests real vanilla packet, prompt, download, hash-check and application behavior with a private QA voice zip. It does not certify the final generated Polymer release bundle.
 
 ## Native outcomes
