@@ -1,5 +1,7 @@
 # World boss recorded-scene production
 
+[Actual registry callback and exact generated-pack delivery passed with an original synthetic QA tone](worldboss-review/WORLD-BOSS-REGISTRY-CALLBACK-2026-12-12.md). Real recorded-performance release approval remains open.
+
 Follow-up verification: [native activation/reload failures and private Polymer composition passed](worldboss-review/WORLD-BOSS-ACTIVATION-POLYMER-2026-12-12.md), including automatic updates during an active cinematic. An actual approved-registry release build and native acceptance of that exact final bundle remain open.
 
 Subsequent verification: [native optional server-pack delivery passed four outcomes and interrupted-prompt recovery](worldboss-review/WORLD-BOSS-SERVER-PACK-2026-12-12.md). Final Polymer bundle activation, remote delivery and release approval remain open.

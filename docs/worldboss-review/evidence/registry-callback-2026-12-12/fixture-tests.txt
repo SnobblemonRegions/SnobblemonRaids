@@ -1,0 +1,6 @@
+Command: VOICE_FFMPEG=<existing FFmpeg binary> python -m unittest discover -s validation/audio -p test_voice_registry_fixture.py
+...
+----------------------------------------------------------------------
+Ran 3 tests in 0.196s
+
+OK

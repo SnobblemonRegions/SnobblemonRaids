@@ -1,5 +1,7 @@
 # Native activation failures and private Polymer voice composition — 2026-12-12
 
+Follow-up: [the actual registry callback and unmodified generated ZIP passed using a synthetic QA tone](WORLD-BOSS-REGISTRY-CALLBACK-2026-12-12.md). This verifies the callback without approving real recorded performances.
+
 Two owned offline graphical clients passed native pack activation and reload-failure checks on the isolated loopback rig. This follows [transport/consent acceptance](WORLD-BOSS-SERVER-PACK-2026-12-12.md). Gameplay code, dependencies and release assets were unchanged in this follow-up.
 
 ## Observed outcomes
