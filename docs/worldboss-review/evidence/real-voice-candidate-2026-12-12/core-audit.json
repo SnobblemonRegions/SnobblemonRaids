@@ -1,0 +1,16 @@
+{
+  "scope": "Private server voice resource variant of unchanged compiled core; no source or public MIT audio publication",
+  "credit": "Facel — voice performance, with AI-assisted additional dialogue",
+  "recordings": 9,
+  "distinct_recordings": 6,
+  "baseline_core_sha256": "c4df4c090aa3b0a3d3392807e30ea3c9389bdc617c015a261e884ace216b81d1",
+  "candidate_core_sha256": "4b1b182b01c6e1bb578042cf8748a28f2ad36f6f9265503653fa5fd2048e5adb",
+  "all_nonvoice_entry_bytes_unchanged": true,
+  "nonvoice_entries_verified": 1287,
+  "source_ogg_hashes_unchanged": true,
+  "source_release_manifest_changed": false,
+  "public_mit_audio_grant": false,
+  "packaged_raw_voice": false,
+  "packaged_clone_identifiers": false,
+  "build_drive_gradle_attempt_cancelled": true
+}

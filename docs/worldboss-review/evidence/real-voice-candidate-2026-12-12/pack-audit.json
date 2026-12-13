@@ -1,0 +1,14 @@
+{
+  "scope": "Unmodified actual Polymer output from nine-entry real voice registry, plus credits included through configured include_zips",
+  "pack_sha256": "470693645704def7f29447db9d1452c5a57dbda348dfd2ef0c799153173b1999",
+  "pack_sha1": "49bace70accb210e71371f5928dba228636da9a9",
+  "pack_bytes": 8993944,
+  "files": 1525,
+  "recordings": 9,
+  "aliases": 18,
+  "credit_notice_included": true,
+  "root_notice_present": false,
+  "auto_host_disabled": true,
+  "post_build_voice_overlay": false,
+  "pack_bytes_modified_after_generation": false
+}

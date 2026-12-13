@@ -1,5 +1,7 @@
 # World boss recorded-scene production
 
+[The private real-voice candidate now passes exact generated-pack native acceptance](worldboss-review/WORLD-BOSS-REAL-VOICE-CANDIDATE-2026-12-12.md): nine entries, six recordings, selected performer credit and scoped use metadata. Real audio remains outside public Git; the public base manifest remains empty.
+
 [Exact core/generated-pack preflight is implemented and verified](worldboss-review/WORLD-BOSS-RELEASE-PREFLIGHT-2026-12-12.md). Empty or unapproved recorded releases are blocked; technical receipts do not grant release approval.
 
 [Actual registry callback and exact generated-pack delivery passed with an original synthetic QA tone](worldboss-review/WORLD-BOSS-REGISTRY-CALLBACK-2026-12-12.md). Real recorded-performance release approval remains open.
@@ -12,7 +14,7 @@ Subsequent verification: [eight two-viewer loopback cases passed](worldboss-revi
 
 Follow-up: [storage diagnosis and complete ten-case native acceptance](worldboss-review/WORLD-BOSS-STORAGE-ACCEPTANCE-2026-12-11.md) closes the earlier entrance-camera/slider test gap on the isolated rig. Production storage and multi-client acceptance remain open.
 
-The scene engine is implemented with subtitles and quiet vanilla cue fallbacks. No recorded performances are supplied in the release pack. Approved-direction auditions and timing studies are staged privately; see [native voice integration](worldboss-review/WORLD-BOSS-NATIVE-VOICE-2026-12-11.md) and [the original production progress](worldboss-review/WORLD-BOSS-SOUND-SCORE-2026-12-11.md). The empty voice manifest is intentional; it is not a voiced-release signoff. No external performer has been contacted or commissioned. Paid audio generation and voice-reference processing have occurred for private auditions; no recorded pack has been published.
+The scene engine is implemented with subtitles and quiet vanilla cue fallbacks. No recorded performances are bundled in the public base build. Approved-direction auditions and timing studies are staged privately; see [native voice integration](worldboss-review/WORLD-BOSS-NATIVE-VOICE-2026-12-11.md) and [the original production progress](worldboss-review/WORLD-BOSS-SOUND-SCORE-2026-12-11.md). The empty voice manifest is intentional; it is not a voiced-release signoff. No external performer has been contacted or commissioned. Paid audio generation and voice-reference processing have occurred for private auditions; no recorded pack has been published.
 
 ## Performance brief
 
@@ -45,7 +47,7 @@ Use recorded performances with documented permission for server/resource-pack re
 
 Deliver a single Ogg/Vorbis audio stream, mono or stereo, 22.05-48 kHz, no clipping, maximum 4 MiB/file. Human review must verify wording, timing, intelligibility, loudness and performance quality against subtitles. The technical decoder check does not replace listening.
 
-Place each file under `src/main/resources/worldboss_voice/worldboss/v1/`, and add an entry to [manifest.json](../src/main/resources/worldboss_voice/manifest.json):
+Stage approved files in a **private external** `worldboss_voice/worldboss/v1/` tree with an adjacent `worldboss_voice/manifest.json`, using the schema below. Apply these resources only to a private voiced core build or copy, following the private candidate handoff. The public [default manifest](../src/main/resources/worldboss_voice/manifest.json) stays empty; real recordings are not committed under the repository’s MIT licence. A private source-tree build uses the equivalent `src/main/resources/worldboss_voice/` classpath layout:
 
 ```json
 {
@@ -62,7 +64,7 @@ Place each file under `src/main/resources/worldboss_voice/worldboss/v1/`, and ad
 
 The example duration is illustrative; measure the actual take. Use `Get-FileHash -Algorithm SHA256 <file>` to obtain the content hash. Keep the manifest's declared duration within 100 ms of the decoded duration. The build tests verify metadata, exact script hashes, file checksums, path/size/header bounds and one-second padding. The runtime also checks those values before publishing optional audio; a rejected registry falls back to text.
 
-Run `python validation/validate_worldboss_voice.py` with ffprobe installed to verify actual Ogg/Vorbis decoding, channel/sample format and duration, then run `gradlew.bat --offline test build --console=plain`. With no files, the validator explicitly reports that recorded-performance release readiness is open. It does not manufacture a passing voice signoff.
+In a private source-tree build with the recordings staged there, run `python validation/validate_worldboss_voice.py` with ffprobe installed to verify actual Ogg/Vorbis decoding, channel/sample format and duration, then run `gradlew.bat --offline test build --console=plain`. With no files, the validator explicitly reports that recorded-performance release readiness is open. It does not manufacture a passing voice signoff. This source-root validator does not inspect an external resource variant; that path needs per-file decode/hash checks, actual registry loading, and exact-core/generated-pack acceptance as recorded in the private-candidate report.
 
 After generating a release candidate, run the [exact release-bundle preflight](../validation/audio/README.md#exact-release-bundle-preflight) against its built core jar, generated Polymer ZIP and matching runtime catalogue. It rejects an empty release registry and drift between audio/aliases, and produces a hash-bound technical receipt. Decoding, rights/listening and native release acceptance remain separate requirements.
 
