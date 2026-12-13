@@ -1,0 +1,12 @@
+[
+  {
+    "case": "actual-shipping-empty-manifest",
+    "result": "BLOCKED",
+    "reason": "Release voice registry is empty; recorded release remains blocked"
+  },
+  {
+    "case": "unapproved-synthetic-metadata",
+    "result": "BLOCKED",
+    "reason": "Recording metadata is unapproved"
+  }
+]

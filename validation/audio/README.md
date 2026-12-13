@@ -28,3 +28,16 @@ python -m unittest discover -s validation/audio -p test_voice_registry_fixture.p
 ```
 
 The decoder integration test explicitly skips without `VOICE_FFMPEG`; report that skip instead of treating it as native acceptance. The helper adds no runtime dependency.
+
+## Exact release-bundle preflight
+
+`check_voice_release_bundle.py` compares the voice resources in a built core jar with the generated Polymer ZIP and an exact-runtime script catalogue. It reads inputs only, rejects an empty voice registry, unapproved/placeholder metadata, mismatched script hashes/durations, changed audio, missing/stale aliases and unreferenced `.ogg` assets. Duplicate ZIP/JSON entries are rejected. Core/pack hashes are checked before and after validation to detect observed changes during the run; use completed, immutable artifacts.
+
+```powershell
+python validation/audio/check_voice_release_bundle.py --core BUILT-CORE.jar --pack GENERATED-POLYMER.zip --catalogue EXACT-RUNTIME-CATALOGUE.json --report NEW-PRIVATE-RECEIPT.json
+python -m unittest discover -s validation/audio -p test_voice_release_bundle.py
+```
+
+The catalogue uses the same `id`, `sha256`, and scene `duration` fields as the synthetic fixture tool. Obtain it from the exact core runtime; this offline check cannot independently prove its provenance. The receipt binds core, pack, catalogue and manifest SHA-256 values. An optional report path must be new; an existing file is never overwritten.
+
+A match is **technical archive consistency only**. The receipt always records `release_approved: false` and `audio_decoded: false`. Run the existing source audio decoder and Gradle script checks separately, review rights/credits, listen against subtitles, and verify native acceptance of this exact pack hash. A synthetic tone can pass consistency while remaining unfit for a recorded-performance release. No approval flag is changed, and no pack is installed or published.

@@ -1,5 +1,7 @@
 # World boss recorded-scene production
 
+[Exact core/generated-pack preflight is implemented and verified](worldboss-review/WORLD-BOSS-RELEASE-PREFLIGHT-2026-12-12.md). Empty or unapproved recorded releases are blocked; technical receipts do not grant release approval.
+
 [Actual registry callback and exact generated-pack delivery passed with an original synthetic QA tone](worldboss-review/WORLD-BOSS-REGISTRY-CALLBACK-2026-12-12.md). Real recorded-performance release approval remains open.
 
 Follow-up verification: [native activation/reload failures and private Polymer composition passed](worldboss-review/WORLD-BOSS-ACTIVATION-POLYMER-2026-12-12.md), including automatic updates during an active cinematic. An actual approved-registry release build and native acceptance of that exact final bundle remain open.
@@ -61,6 +63,8 @@ Place each file under `src/main/resources/worldboss_voice/worldboss/v1/`, and ad
 The example duration is illustrative; measure the actual take. Use `Get-FileHash -Algorithm SHA256 <file>` to obtain the content hash. Keep the manifest's declared duration within 100 ms of the decoded duration. The build tests verify metadata, exact script hashes, file checksums, path/size/header bounds and one-second padding. The runtime also checks those values before publishing optional audio; a rejected registry falls back to text.
 
 Run `python validation/validate_worldboss_voice.py` with ffprobe installed to verify actual Ogg/Vorbis decoding, channel/sample format and duration, then run `gradlew.bat --offline test build --console=plain`. With no files, the validator explicitly reports that recorded-performance release readiness is open. It does not manufacture a passing voice signoff.
+
+After generating a release candidate, run the [exact release-bundle preflight](../validation/audio/README.md#exact-release-bundle-preflight) against its built core jar, generated Polymer ZIP and matching runtime catalogue. It rejects an empty release registry and drift between audio/aliases, and produces a hash-bound technical receipt. Decoding, rights/listening and native release acceptance remain separate requirements.
 
 Validated recordings are included in the Polymer pack under the dedicated `cobbleraids_worldboss` namespace, avoiding other modules' sound manifests. Clients must accept the resulting pack for custom voice. Readable subtitles and vanilla cues remain available when a recording is absent. There is no verified client pack-status probe, so do not claim the server knows that a given client heard a recording.
 

@@ -1,0 +1,10 @@
+bash validation/ci_local.sh: PASS
+ci_local: all checks passed for 0.8.211-worldboss-playtest
+JUnit core + companion: {"tests": 1602, "failures": 0, "errors": 0, "skipped": 0}
+Seven dependency-free preflight tests: passed as part of local CI, no skips.
+Ten combined Python preflight/fixture tests: passed separately, no skips; includes actual Vorbis fixture encoding/decoding.
+The seven are a subset of those ten, not additional unique tests.
+Spec review: numeric-stream finding reproduced with failing tests and resolved; no remaining findings.
+Standards review: no documented violations or actionable baseline smells.
+Both reviewers independently ran seven preflight tests; native tests and full CI were not independently rerun.
+Documentation links, evidence JSON and git diff --check: PASS
