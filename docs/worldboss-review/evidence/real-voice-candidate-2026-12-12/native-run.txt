@@ -1,0 +1,9 @@
+accepted NATIVE FEEDBACK PASS: APPLIED
+REAL LEGACY SCENE PASS: entrance-first
+REAL LEGACY SCENE PASS: entrance-return
+REAL LEGACY SCENE PASS: entrance-third
+REAL LEGACY SCENE PASS: victory-first
+REAL LEGACY SCENE PASS: victory-respect
+REAL LEGACY SCENE PASS: escape
+declined NATIVE FEEDBACK PASS: java.lang.IllegalStateException: Failed to apply pack c57f9ba9-7eda-4884-aac7-a1adedf29db0, reason: DECLINED
+REAL VOICED REGISTRY / EXACT PACK / SIX SCENES / ALIASES / DECLINE MATRIX PASS

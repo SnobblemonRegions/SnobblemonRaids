@@ -90,7 +90,31 @@ class WorldBossSceneTest {
                 .transition(key, next.eventId(), WorldBossCampaign.Status.VICTORY, "", nextSlot.combatAt().toEpochMilli() + 1);
         ledger = ledger.record(next, WorldBossSceneScript.Kind.VICTORY, nextSlot.combatAt().toEpochMilli() + 1, "minecraft:overworld", 0, 64, 0, 32); ledger.validate(campaign);
         assertEquals(2, ledger.find(event.characterId(), WorldBossSceneScript.Kind.VICTORY, null).awakening());
-        assertEquals("distortion_victory_first_v1", ledger.find(event.characterId(), WorldBossSceneScript.Kind.VICTORY, 1L).script().id());
+        assertEquals("distortion_victory_first_v2", ledger.find(event.characterId(), WorldBossSceneScript.Kind.VICTORY, 1L).script().id());
         assertNull(ledger.find(event.characterId(), WorldBossSceneScript.Kind.VICTORY, 99L));
+    }
+    @Test void revisedDialogueUsesNewIdsWhileHistoricV1KeepsItsOriginalOffsets() {
+        var entrance=WorldBossSceneScript.select("cobbleraids:giratina",1,WorldBossSceneScript.Kind.ENTRANCE);
+        assertEquals("distortion_entrance_first_v2",entrance.id());
+        assertEquals(List.of(0,4500,8500),entrance.beats().stream().map(WorldBossSceneScript.Beat::atMillis).toList());
+        var victory=WorldBossSceneScript.select("cobbleraids:giratina",1,WorldBossSceneScript.Kind.VICTORY);
+        assertEquals("distortion_victory_first_v2",victory.id());
+        assertEquals(List.of(0,4000,7400),victory.beats().stream().map(WorldBossSceneScript.Beat::atMillis).toList());
+        var old=WorldBossSceneScript.catalogue().stream().filter(x->x.id().equals("distortion_entrance_first_v1")).findFirst().orElseThrow();
+        assertEquals(List.of(0,5000,10000),old.beats().stream().map(WorldBossSceneScript.Beat::atMillis).toList());
+        assertNotEquals(old.fingerprint(),entrance.fingerprint());
+        assertEquals(14,WorldBossSceneScript.catalogue().size());
+    }
+    @Test void aPersistedV1TranscriptStillDrivesReplaysAfterV2BecomesCurrent() {
+        var campaign=preparing().cue(WorldBossCampaignTest.KEY,WorldBossCampaign.ENTRANCE,WorldBossCampaignTest.COMBAT-15000);
+        var base=entrance(campaign).receipts().values().iterator().next();
+        var old=WorldBossSceneScript.catalogue().stream().filter(x->x.id().equals("distortion_entrance_first_v1")).findFirst().orElseThrow();
+        var receipt=new WorldBossSceneLedger.Receipt(base.key(),base.character(),base.name(),base.awakening(),base.atMillis(),base.dimension(),base.x(),base.y(),base.z(),base.radius(),old);
+        var restored=WorldBossSceneLedger.load(new WorldBossSceneLedger(java.util.Map.of(receipt.key(),receipt)).save());
+        restored.validate(campaign);
+        assertEquals(old,restored.receipts().get(receipt.key()).script());
+        var identity=WorldBossCinematicIdentity.resolve(base.key().event(),"cobbleraids:giratina",false,campaign,restored,WorldBossSceneScript.Kind.ENTRANCE);
+        assertEquals(old,identity.script());
+        assertEquals(old.beats().getFirst().text(),identity.line(4500));
     }
 }

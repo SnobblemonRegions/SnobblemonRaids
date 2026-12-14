@@ -1,0 +1,10 @@
+Public text-only base: bash validation/ci_local.sh PASS
+ci_local: all checks passed for 0.8.211-worldboss-playtest
+JUnit core + companion: {"tests": 1602, "failures": 0, "errors": 0, "skipped": 0}
+Seven preflight regression tests: passed in local CI, no skips. Unchanged tests reused cached results where reported by Gradle.
+This is not a claim of a fresh compilation of the private voiced variant. All 1287 nonvoice entry bytes are identical to its tested base.
+Private variant: fresh six-file decode/headroom/comment audits, nine runtime-validated registry rows, exact pack preflight, native APPLIED, normal TEST entrance, six legacy previews, three generic aliases and DECLINED fallback PASS.
+Original core, settings and inactive event/season state restored.
+Spec: stale credit-status finding resolved; no remaining findings.
+Standards: no documented violations or actionable baseline smells. Reviewers inspected metadata/source/evidence; they did not independently play media or rerun native/CI checks.
+Documentation links, JSON and git diff --check: PASS

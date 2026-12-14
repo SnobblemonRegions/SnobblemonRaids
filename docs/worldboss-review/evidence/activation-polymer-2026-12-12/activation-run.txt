@@ -1,0 +1,6 @@
+metadata_failure NATIVE FEEDBACK PASS: java.lang.IllegalStateException: Failed to apply pack feb82e3f-d88e-449b-b726-7f4f6025999a, reason: ACTIVATION_FAILED
+metadata_failure CAPTION FALLBACK / UNAFFECTED VIEWER PASS
+reload_failure NATIVE FEEDBACK PASS: java.lang.IllegalStateException: Failed to apply pack d2dd43e3-6d38-4a02-a1a0-43d63c2c5cf1, reason: ACTIVATION_FAILED
+reload_failure CAPTION FALLBACK / UNAFFECTED VIEWER PASS
+accepted NATIVE FEEDBACK PASS: APPLIED
+ACTIVATION AND RELOAD MATRIX PASS

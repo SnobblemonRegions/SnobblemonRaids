@@ -1,0 +1,53 @@
+{
+  "tests": {
+    "core": {
+      "tests": 1459,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "companion": {
+      "tests": 119,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    }
+  },
+  "ci": "PASS",
+  "native_death_respawn": "Unverified: test account remained at 20 HP after kill in arena and overworld",
+  "core_install": {
+    "mods": [
+      {
+        "side": "server",
+        "name": "CobbleRaids-0.8.211-worldboss-playtest.jar",
+        "previous_sha256": "a21d28f1ae25924fb24a21fe9943862eab7d2090c431eed8df9750ebdd3f0804",
+        "sha256": "f26f33df00351e2f597fdc57df042bdc279402d06a98cd949d8d3177681b988f"
+      },
+      {
+        "side": "client",
+        "name": "CobbleRaids-0.8.211-worldboss-playtest.jar",
+        "previous_sha256": "a21d28f1ae25924fb24a21fe9943862eab7d2090c431eed8df9750ebdd3f0804",
+        "sha256": "f26f33df00351e2f597fdc57df042bdc279402d06a98cd949d8d3177681b988f"
+      }
+    ],
+    "private_cold_backup": "private-cold-state.zip",
+    "backup_sha256": "7965d367f6469fd47167354944a97b38e1a65853df7f80f9fc657dc5bcedc5fe",
+    "actual_level_name": "rehearsal-world"
+  },
+  "client_install": {
+    "mods": [
+      {
+        "name": "CobbleRaids-Radar-Client-0.4.2+1.21.1.jar",
+        "sha256": "8883471706184b02482d16651f2bf4526f108c90f2d4863bf32bf814e9ab1a52"
+      },
+      {
+        "name": "CobbleRaids-Radar-Probe.jar",
+        "sha256": "4b0f986f388feff7b6d299f159829edbfba831da25c2bd5b84e0ca90ff4de178"
+      }
+    ],
+    "client_pid": 26136,
+    "log": "C:\\Users\\Facel\\SnobblemonRaids\\build\\latest-mods-2026-11-26\\client\\console-polish-1796429566131194700.log",
+    "server_unchanged": true
+  },
+  "api_verification": "Minecraft-dev MCP failed native Node ABI 115/147. Used pinned Mojmap javap and VineFlower; inspected Cobblemon 1.8.2 PokemonRenderer and native dispatcher. No hard Cobblemon client dependency added."
+}

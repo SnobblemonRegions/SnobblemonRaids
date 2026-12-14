@@ -1,0 +1,666 @@
+{
+  "workspace_baseline": {
+    "scope": "JFR profile events >= configured threshold; absence of short events is not zero latency",
+    "groups": {
+      "World Boss journal checkpoints / journal force": {
+        "recorded_events": 6,
+        "max_ms": 1235.9593,
+        "total_recorded_ms": 4349.7906
+      },
+      "World Boss journal checkpoints / recovery head force": {
+        "recorded_events": 6,
+        "max_ms": 297.1315,
+        "total_recorded_ms": 626.2545
+      },
+      "Server thread / journal force": {
+        "recorded_events": 4,
+        "max_ms": 1483.8636999999999,
+        "total_recorded_ms": 1624.1221999999998
+      },
+      "Server thread / recovery head force": {
+        "recorded_events": 4,
+        "max_ms": 82.65599999999999,
+        "total_recorded_ms": 215.5462
+      }
+    },
+    "events_over_250_ms": [
+      {
+        "category": "World Boss journal checkpoints / journal force",
+        "duration_ms": 684.6202999999999,
+        "frames": [
+          "sun/nio/ch/FileChannelImpl.force",
+          "com/cobbleraids/worldboss/WorldBossJournal.commit",
+          "com/cobbleraids/worldboss/WorldBossCheckpoints.lambda$submit$1",
+          "com.cobbleraids.worldboss.WorldBossCheckpoints$$Lambda/0x0000023742a7ce28.run",
+          "java/util/concurrent/ThreadPoolExecutor.runWorker",
+          "java/util/concurrent/ThreadPoolExecutor$Worker.run",
+          "java/lang/Thread.runWith",
+          "java/lang/Thread.run"
+        ]
+      },
+      {
+        "category": "World Boss journal checkpoints / journal force",
+        "duration_ms": 1219.9024,
+        "frames": [
+          "sun/nio/ch/FileChannelImpl.force",
+          "com/cobbleraids/worldboss/WorldBossJournal.commit",
+          "com/cobbleraids/worldboss/WorldBossCheckpoints.lambda$submit$1",
+          "com.cobbleraids.worldboss.WorldBossCheckpoints$$Lambda/0x0000023742a7ce28.run",
+          "java/util/concurrent/ThreadPoolExecutor.runWorker",
+          "java/util/concurrent/ThreadPoolExecutor$Worker.run",
+          "java/lang/Thread.runWith",
+          "java/lang/Thread.run"
+        ]
+      },
+      {
+        "category": "World Boss journal checkpoints / journal force",
+        "duration_ms": 1143.9333000000001,
+        "frames": [
+          "sun/nio/ch/FileChannelImpl.force",
+          "com/cobbleraids/worldboss/WorldBossJournal.commit",
+          "com/cobbleraids/worldboss/WorldBossCheckpoints.lambda$submit$1",
+          "com.cobbleraids.worldboss.WorldBossCheckpoints$$Lambda/0x0000023742a7ce28.run",
+          "java/util/concurrent/ThreadPoolExecutor.runWorker",
+          "java/util/concurrent/ThreadPoolExecutor$Worker.run",
+          "java/lang/Thread.runWith",
+          "java/lang/Thread.run"
+        ]
+      },
+      {
+        "category": "World Boss journal checkpoints / journal force",
+        "duration_ms": 1235.9593,
+        "frames": [
+          "sun/nio/ch/FileChannelImpl.force",
+          "com/cobbleraids/worldboss/WorldBossJournal.commit",
+          "com/cobbleraids/worldboss/WorldBossCheckpoints.lambda$submit$1",
+          "com.cobbleraids.worldboss.WorldBossCheckpoints$$Lambda/0x0000023742a7ce28.run",
+          "java/util/concurrent/ThreadPoolExecutor.runWorker",
+          "java/util/concurrent/ThreadPoolExecutor$Worker.run",
+          "java/lang/Thread.runWith",
+          "java/lang/Thread.run"
+        ]
+      },
+      {
+        "category": "World Boss journal checkpoints / recovery head force",
+        "duration_ms": 297.1315,
+        "frames": [
+          "sun/nio/ch/FileChannelImpl.force",
+          "com/cobbleraids/config/RecoveryWitness.force",
+          "com/cobbleraids/config/RecoveryWitness.atomicWrite",
+          "com/cobbleraids/config/RecoveryWitness.write",
+          "com.cobbleraids.worldboss.WorldBossJournal$$Lambda/0x000002374289fc30.write",
+          "com/cobbleraids/worldboss/WorldBossJournal.commit",
+          "com/cobbleraids/worldboss/WorldBossCheckpoints.lambda$submit$1",
+          "com.cobbleraids.worldboss.WorldBossCheckpoints$$Lambda/0x0000023742a7ce28.run",
+          "java/util/concurrent/ThreadPoolExecutor.runWorker",
+          "java/util/concurrent/ThreadPoolExecutor$Worker.run",
+          "java/lang/Thread.runWith",
+          "java/lang/Thread.run"
+        ]
+      },
+      {
+        "category": "Server thread / journal force",
+        "duration_ms": 1483.8636999999999,
+        "frames": [
+          "sun/nio/ch/FileChannelImpl.force",
+          "com/cobbleraids/worldboss/WorldBossJournal.commit",
+          "com/cobbleraids/worldboss/WorldBossState.commitRoot",
+          "com/cobbleraids/config/DurableSavedData.writeStrict",
+          "com/cobbleraids/config/DurableSavedData.flushStrict",
+          "com/cobbleraids/worldboss/WorldBossState.flush",
+          "com/cobbleraids/worldboss/WorldBossService.flush",
+          "com/cobbleraids/worldboss/WorldBossService.end",
+          "com/cobbleraids/worldboss/WorldBossService.stop",
+          "com/cobbleraids/worldboss/WorldBossCommand.stop",
+          "com.cobbleraids.worldboss.WorldBossCommand$$Lambda/0x00000237424a3640.run",
+          "com/mojang/brigadier/context/ContextChain.runExecutable",
+          "net/minecraft/class_8865.method_54416",
+          "net/minecraft/class_8865.execute",
+          "net/minecraft/class_8856.method_54405",
+          "net.minecraft.class_8856$$Lambda/0x000002374290a430.execute",
+          "net/minecraft/class_8847.method_54388",
+          "net/minecraft/class_8854.method_54390",
+          "net/minecraft/class_2170.method_54313",
+          "net/minecraft/class_2170.method_9249",
+          "net/minecraft/class_2170.method_44252",
+          "net/minecraft/class_3176.method_20799",
+          "net.minecraft.class_3176$$Lambda/0x0000023742891120.run",
+          "net/minecraft/class_1255.method_5386",
+          "net.minecraft.class_1255$$Lambda/0x0000023742891638.get",
+          "java/util/concurrent/CompletableFuture$AsyncSupply.run",
+          "net/minecraft/class_3738.run",
+          "net/minecraft/class_1255.method_18859",
+          "net/minecraft/class_4093.method_18859",
+          "net/minecraft/server/MinecraftServer.method_24306",
+          "net/minecraft/server/MinecraftServer.method_18859",
+          "net/minecraft/class_1255.method_16075",
+          "net/minecraft/server/MinecraftServer.method_20415",
+          "net/minecraft/server/MinecraftServer.method_16075",
+          "net/minecraft/class_1255.method_18857",
+          "net/minecraft/server/MinecraftServer.method_18857",
+          "net/minecraft/server/MinecraftServer.method_16208",
+          "net/minecraft/server/MinecraftServer.method_29741",
+          "net/minecraft/server/MinecraftServer.method_29739",
+          "net.minecraft.server.MinecraftServer$$Lambda/0x0000023742705208.run",
+          "java/lang/Thread.runWith",
+          "java/lang/Thread.run"
+        ]
+      }
+    ]
+  },
+  "workspace_camera_trials": {
+    "scope": "JFR profile events >= configured threshold; absence of short events is not zero latency",
+    "groups": {
+      "World Boss journal checkpoints / journal force": {
+        "recorded_events": 36,
+        "max_ms": 1380.5491000000002,
+        "total_recorded_ms": 21493.8675
+      },
+      "World Boss journal checkpoints / recovery head force": {
+        "recorded_events": 36,
+        "max_ms": 485.1893,
+        "total_recorded_ms": 2578.2553
+      },
+      "Server thread / journal force": {
+        "recorded_events": 16,
+        "max_ms": 1099.5668999999998,
+        "total_recorded_ms": 2845.4102999999996
+      },
+      "Server thread / recovery head force": {
+        "recorded_events": 16,
+        "max_ms": 78.1021,
+        "total_recorded_ms": 745.9404
+      },
+      "GC pause": {
+        "recorded_events": 3,
+        "max_ms": 42.937400000000004,
+        "total_recorded_ms": 78.9848
+      }
+    },
+    "events_over_250_ms": [
+      {
+        "category": "World Boss journal checkpoints / journal force",
+        "duration_ms": 806.2419,
+        "frames": [
+          "sun/nio/ch/FileChannelImpl.force",
+          "com/cobbleraids/worldboss/WorldBossJournal.commit",
+          "com/cobbleraids/worldboss/WorldBossCheckpoints.lambda$submit$1",
+          "com.cobbleraids.worldboss.WorldBossCheckpoints$$Lambda/0x0000023742a7ce28.run",
+          "java/util/concurrent/ThreadPoolExecutor.runWorker",
+          "java/util/concurrent/ThreadPoolExecutor$Worker.run",
+          "java/lang/Thread.runWith",
+          "java/lang/Thread.run"
+        ]
+      },
+      {
+        "category": "World Boss journal checkpoints / journal force",
+        "duration_ms": 665.124,
+        "frames": [
+          "sun/nio/ch/FileChannelImpl.force",
+          "com/cobbleraids/worldboss/WorldBossJournal.commit",
+          "com/cobbleraids/worldboss/WorldBossCheckpoints.lambda$submit$1",
+          "com.cobbleraids.worldboss.WorldBossCheckpoints$$Lambda/0x0000023742a7ce28.run",
+          "java/util/concurrent/ThreadPoolExecutor.runWorker",
+          "java/util/concurrent/ThreadPoolExecutor$Worker.run",
+          "java/lang/Thread.runWith",
+          "java/lang/Thread.run"
+        ]
+      },
+      {
+        "category": "World Boss journal checkpoints / journal force",
+        "duration_ms": 752.2229,
+        "frames": [
+          "sun/nio/ch/FileChannelImpl.force",
+          "com/cobbleraids/worldboss/WorldBossJournal.commit",
+          "com/cobbleraids/worldboss/WorldBossCheckpoints.lambda$submit$1",
+          "com.cobbleraids.worldboss.WorldBossCheckpoints$$Lambda/0x0000023742a7ce28.run",
+          "java/util/concurrent/ThreadPoolExecutor.runWorker",
+          "java/util/concurrent/ThreadPoolExecutor$Worker.run",
+          "java/lang/Thread.runWith",
+          "java/lang/Thread.run"
+        ]
+      },
+      {
+        "category": "World Boss journal checkpoints / journal force",
+        "duration_ms": 530.9435,
+        "frames": [
+          "sun/nio/ch/FileChannelImpl.force",
+          "com/cobbleraids/worldboss/WorldBossJournal.commit",
+          "com/cobbleraids/worldboss/WorldBossCheckpoints.lambda$submit$1",
+          "com.cobbleraids.worldboss.WorldBossCheckpoints$$Lambda/0x0000023742a7ce28.run",
+          "java/util/concurrent/ThreadPoolExecutor.runWorker",
+          "java/util/concurrent/ThreadPoolExecutor$Worker.run",
+          "java/lang/Thread.runWith",
+          "java/lang/Thread.run"
+        ]
+      },
+      {
+        "category": "World Boss journal checkpoints / journal force",
+        "duration_ms": 1321.9934,
+        "frames": [
+          "sun/nio/ch/FileChannelImpl.force",
+          "com/cobbleraids/worldboss/WorldBossJournal.commit",
+          "com/cobbleraids/worldboss/WorldBossCheckpoints.lambda$submit$1",
+          "com.cobbleraids.worldboss.WorldBossCheckpoints$$Lambda/0x0000023742a7ce28.run",
+          "java/util/concurrent/ThreadPoolExecutor.runWorker",
+          "java/util/concurrent/ThreadPoolExecutor$Worker.run",
+          "java/lang/Thread.runWith",
+          "java/lang/Thread.run"
+        ]
+      },
+      {
+        "category": "World Boss journal checkpoints / journal force",
+        "duration_ms": 1380.5491000000002,
+        "frames": [
+          "sun/nio/ch/FileChannelImpl.force",
+          "com/cobbleraids/worldboss/WorldBossJournal.commit",
+          "com/cobbleraids/worldboss/WorldBossCheckpoints.lambda$submit$1",
+          "com.cobbleraids.worldboss.WorldBossCheckpoints$$Lambda/0x0000023742a7ce28.run",
+          "java/util/concurrent/ThreadPoolExecutor.runWorker",
+          "java/util/concurrent/ThreadPoolExecutor$Worker.run",
+          "java/lang/Thread.runWith",
+          "java/lang/Thread.run"
+        ]
+      },
+      {
+        "category": "World Boss journal checkpoints / journal force",
+        "duration_ms": 767.9118000000001,
+        "frames": [
+          "sun/nio/ch/FileChannelImpl.force",
+          "com/cobbleraids/worldboss/WorldBossJournal.commit",
+          "com/cobbleraids/worldboss/WorldBossCheckpoints.lambda$submit$1",
+          "com.cobbleraids.worldboss.WorldBossCheckpoints$$Lambda/0x0000023742a7ce28.run",
+          "java/util/concurrent/ThreadPoolExecutor.runWorker",
+          "java/util/concurrent/ThreadPoolExecutor$Worker.run",
+          "java/lang/Thread.runWith",
+          "java/lang/Thread.run"
+        ]
+      },
+      {
+        "category": "World Boss journal checkpoints / journal force",
+        "duration_ms": 1192.3501,
+        "frames": [
+          "sun/nio/ch/FileChannelImpl.force",
+          "com/cobbleraids/worldboss/WorldBossJournal.commit",
+          "com/cobbleraids/worldboss/WorldBossCheckpoints.lambda$submit$1",
+          "com.cobbleraids.worldboss.WorldBossCheckpoints$$Lambda/0x0000023742a7ce28.run",
+          "java/util/concurrent/ThreadPoolExecutor.runWorker",
+          "java/util/concurrent/ThreadPoolExecutor$Worker.run",
+          "java/lang/Thread.runWith",
+          "java/lang/Thread.run"
+        ]
+      },
+      {
+        "category": "World Boss journal checkpoints / journal force",
+        "duration_ms": 867.2332,
+        "frames": [
+          "sun/nio/ch/FileChannelImpl.force",
+          "com/cobbleraids/worldboss/WorldBossJournal.commit",
+          "com/cobbleraids/worldboss/WorldBossCheckpoints.lambda$submit$1",
+          "com.cobbleraids.worldboss.WorldBossCheckpoints$$Lambda/0x0000023742a7ce28.run",
+          "java/util/concurrent/ThreadPoolExecutor.runWorker",
+          "java/util/concurrent/ThreadPoolExecutor$Worker.run",
+          "java/lang/Thread.runWith",
+          "java/lang/Thread.run"
+        ]
+      },
+      {
+        "category": "World Boss journal checkpoints / journal force",
+        "duration_ms": 975.9705,
+        "frames": [
+          "sun/nio/ch/FileChannelImpl.force",
+          "com/cobbleraids/worldboss/WorldBossJournal.commit",
+          "com/cobbleraids/worldboss/WorldBossCheckpoints.lambda$submit$1",
+          "com.cobbleraids.worldboss.WorldBossCheckpoints$$Lambda/0x0000023742a7ce28.run",
+          "java/util/concurrent/ThreadPoolExecutor.runWorker",
+          "java/util/concurrent/ThreadPoolExecutor$Worker.run",
+          "java/lang/Thread.runWith",
+          "java/lang/Thread.run"
+        ]
+      },
+      {
+        "category": "World Boss journal checkpoints / journal force",
+        "duration_ms": 688.6078,
+        "frames": [
+          "sun/nio/ch/FileChannelImpl.force",
+          "com/cobbleraids/worldboss/WorldBossJournal.commit",
+          "com/cobbleraids/worldboss/WorldBossCheckpoints.lambda$submit$1",
+          "com.cobbleraids.worldboss.WorldBossCheckpoints$$Lambda/0x0000023742a7ce28.run",
+          "java/util/concurrent/ThreadPoolExecutor.runWorker",
+          "java/util/concurrent/ThreadPoolExecutor$Worker.run",
+          "java/lang/Thread.runWith",
+          "java/lang/Thread.run"
+        ]
+      },
+      {
+        "category": "World Boss journal checkpoints / journal force",
+        "duration_ms": 1174.5612999999998,
+        "frames": [
+          "sun/nio/ch/FileChannelImpl.force",
+          "com/cobbleraids/worldboss/WorldBossJournal.commit",
+          "com/cobbleraids/worldboss/WorldBossCheckpoints.lambda$submit$1",
+          "com.cobbleraids.worldboss.WorldBossCheckpoints$$Lambda/0x0000023742a7ce28.run",
+          "java/util/concurrent/ThreadPoolExecutor.runWorker",
+          "java/util/concurrent/ThreadPoolExecutor$Worker.run",
+          "java/lang/Thread.runWith",
+          "java/lang/Thread.run"
+        ]
+      },
+      {
+        "category": "Server thread / journal force",
+        "duration_ms": 421.6093,
+        "frames": [
+          "sun/nio/ch/FileChannelImpl.force",
+          "com/cobbleraids/worldboss/WorldBossJournal.commit",
+          "com/cobbleraids/worldboss/WorldBossState.commitRoot",
+          "com/cobbleraids/config/DurableSavedData.writeStrict",
+          "com/cobbleraids/config/DurableSavedData.flushStrict",
+          "com/cobbleraids/worldboss/WorldBossState.flush",
+          "com/cobbleraids/worldboss/WorldBossService.flush",
+          "com/cobbleraids/worldboss/WorldBossService.end",
+          "com/cobbleraids/worldboss/WorldBossService.stop",
+          "com/cobbleraids/worldboss/WorldBossCommand.stop",
+          "com.cobbleraids.worldboss.WorldBossCommand$$Lambda/0x00000237424a3640.run",
+          "com/mojang/brigadier/context/ContextChain.runExecutable",
+          "net/minecraft/class_8865.method_54416",
+          "net/minecraft/class_8865.execute",
+          "net/minecraft/class_8856.method_54405",
+          "net.minecraft.class_8856$$Lambda/0x000002374290a430.execute",
+          "net/minecraft/class_8847.method_54388",
+          "net/minecraft/class_8854.method_54390",
+          "net/minecraft/class_2170.method_54313",
+          "net/minecraft/class_2170.method_9249",
+          "net/minecraft/class_2170.method_44252",
+          "net/minecraft/class_3176.method_20799",
+          "net.minecraft.class_3176$$Lambda/0x0000023742891120.run",
+          "net/minecraft/class_1255.method_5386",
+          "net.minecraft.class_1255$$Lambda/0x0000023742891638.get",
+          "java/util/concurrent/CompletableFuture$AsyncSupply.run",
+          "net/minecraft/class_3738.run",
+          "net/minecraft/class_1255.method_18859",
+          "net/minecraft/class_4093.method_18859",
+          "net/minecraft/server/MinecraftServer.method_24306",
+          "net/minecraft/server/MinecraftServer.method_18859",
+          "net/minecraft/class_1255.method_16075",
+          "net/minecraft/server/MinecraftServer.method_20415",
+          "net/minecraft/server/MinecraftServer.method_16075",
+          "net/minecraft/class_1255.method_18857",
+          "net/minecraft/server/MinecraftServer.method_18857",
+          "net/minecraft/server/MinecraftServer.method_16208",
+          "net/minecraft/server/MinecraftServer.method_29741",
+          "net/minecraft/server/MinecraftServer.method_29739",
+          "net.minecraft.server.MinecraftServer$$Lambda/0x0000023742705208.run",
+          "java/lang/Thread.runWith",
+          "java/lang/Thread.run"
+        ]
+      },
+      {
+        "category": "Server thread / journal force",
+        "duration_ms": 1099.5668999999998,
+        "frames": [
+          "sun/nio/ch/FileChannelImpl.force",
+          "com/cobbleraids/worldboss/WorldBossJournal.commit",
+          "com/cobbleraids/worldboss/WorldBossState.commitRoot",
+          "com/cobbleraids/config/DurableSavedData.writeStrict",
+          "com/cobbleraids/config/DurableSavedData.flushStrict",
+          "com/cobbleraids/worldboss/WorldBossState.flush",
+          "com/cobbleraids/worldboss/WorldBossService.flush",
+          "com/cobbleraids/worldboss/WorldBossService.leave",
+          "com/cobbleraids/worldboss/WorldBossCommand.leave",
+          "com.cobbleraids.worldboss.WorldBossCommand$$Lambda/0x000002374249a610.run",
+          "com/mojang/brigadier/context/ContextChain.runExecutable",
+          "net/minecraft/class_8865.method_54416",
+          "net/minecraft/class_8865.execute",
+          "net/minecraft/class_8856.method_54405",
+          "net.minecraft.class_8856$$Lambda/0x000002374290a430.execute",
+          "net/minecraft/class_8847.method_54388",
+          "net/minecraft/class_8854.method_54390",
+          "net/minecraft/class_2170.method_54313",
+          "net/minecraft/class_2170.method_9249",
+          "net/minecraft/class_2170.method_44252",
+          "net/minecraft/class_3176.method_20799",
+          "net.minecraft.class_3176$$Lambda/0x0000023742891120.run",
+          "net/minecraft/class_1255.method_5386",
+          "net.minecraft.class_1255$$Lambda/0x0000023742891638.get",
+          "java/util/concurrent/CompletableFuture$AsyncSupply.run",
+          "net/minecraft/class_3738.run",
+          "net/minecraft/class_1255.method_18859",
+          "net/minecraft/class_4093.method_18859",
+          "net/minecraft/server/MinecraftServer.method_24306",
+          "net/minecraft/server/MinecraftServer.method_18859",
+          "net/minecraft/class_1255.method_16075",
+          "net/minecraft/server/MinecraftServer.method_20415",
+          "net/minecraft/server/MinecraftServer.method_16075",
+          "net/minecraft/class_1255.method_18857",
+          "net/minecraft/server/MinecraftServer.method_18857",
+          "net/minecraft/server/MinecraftServer.method_16208",
+          "net/minecraft/server/MinecraftServer.method_29741",
+          "net/minecraft/server/MinecraftServer.method_29739",
+          "net.minecraft.server.MinecraftServer$$Lambda/0x0000023742705208.run",
+          "java/lang/Thread.runWith",
+          "java/lang/Thread.run"
+        ]
+      },
+      {
+        "category": "World Boss journal checkpoints / journal force",
+        "duration_ms": 1253.2484,
+        "frames": [
+          "sun/nio/ch/FileChannelImpl.force",
+          "com/cobbleraids/worldboss/WorldBossJournal.commit",
+          "com/cobbleraids/worldboss/WorldBossCheckpoints.lambda$submit$1",
+          "com.cobbleraids.worldboss.WorldBossCheckpoints$$Lambda/0x0000023742a7ce28.run",
+          "java/util/concurrent/ThreadPoolExecutor.runWorker",
+          "java/util/concurrent/ThreadPoolExecutor$Worker.run",
+          "java/lang/Thread.runWith",
+          "java/lang/Thread.run"
+        ]
+      },
+      {
+        "category": "World Boss journal checkpoints / journal force",
+        "duration_ms": 1291.045,
+        "frames": [
+          "sun/nio/ch/FileChannelImpl.force",
+          "com/cobbleraids/worldboss/WorldBossJournal.commit",
+          "com/cobbleraids/worldboss/WorldBossCheckpoints.lambda$submit$1",
+          "com.cobbleraids.worldboss.WorldBossCheckpoints$$Lambda/0x0000023742a7ce28.run",
+          "java/util/concurrent/ThreadPoolExecutor.runWorker",
+          "java/util/concurrent/ThreadPoolExecutor$Worker.run",
+          "java/lang/Thread.runWith",
+          "java/lang/Thread.run"
+        ]
+      },
+      {
+        "category": "World Boss journal checkpoints / journal force",
+        "duration_ms": 1294.9224,
+        "frames": [
+          "sun/nio/ch/FileChannelImpl.force",
+          "com/cobbleraids/worldboss/WorldBossJournal.commit",
+          "com/cobbleraids/worldboss/WorldBossCheckpoints.lambda$submit$1",
+          "com.cobbleraids.worldboss.WorldBossCheckpoints$$Lambda/0x0000023742a7ce28.run",
+          "java/util/concurrent/ThreadPoolExecutor.runWorker",
+          "java/util/concurrent/ThreadPoolExecutor$Worker.run",
+          "java/lang/Thread.runWith",
+          "java/lang/Thread.run"
+        ]
+      },
+      {
+        "category": "World Boss journal checkpoints / recovery head force",
+        "duration_ms": 287.2104,
+        "frames": [
+          "sun/nio/ch/FileChannelImpl.force",
+          "com/cobbleraids/config/RecoveryWitness.force",
+          "com/cobbleraids/config/RecoveryWitness.atomicWrite",
+          "com/cobbleraids/config/RecoveryWitness.write",
+          "com.cobbleraids.worldboss.WorldBossJournal$$Lambda/0x000002374289fc30.write",
+          "com/cobbleraids/worldboss/WorldBossJournal.commit",
+          "com/cobbleraids/worldboss/WorldBossCheckpoints.lambda$submit$1",
+          "com.cobbleraids.worldboss.WorldBossCheckpoints$$Lambda/0x0000023742a7ce28.run",
+          "java/util/concurrent/ThreadPoolExecutor.runWorker",
+          "java/util/concurrent/ThreadPoolExecutor$Worker.run",
+          "java/lang/Thread.runWith",
+          "java/lang/Thread.run"
+        ]
+      },
+      {
+        "category": "World Boss journal checkpoints / journal force",
+        "duration_ms": 1314.0859,
+        "frames": [
+          "sun/nio/ch/FileChannelImpl.force",
+          "com/cobbleraids/worldboss/WorldBossJournal.commit",
+          "com/cobbleraids/worldboss/WorldBossCheckpoints.lambda$submit$1",
+          "com.cobbleraids.worldboss.WorldBossCheckpoints$$Lambda/0x0000023742a7ce28.run",
+          "java/util/concurrent/ThreadPoolExecutor.runWorker",
+          "java/util/concurrent/ThreadPoolExecutor$Worker.run",
+          "java/lang/Thread.runWith",
+          "java/lang/Thread.run"
+        ]
+      },
+      {
+        "category": "Server thread / journal force",
+        "duration_ms": 914.3611999999999,
+        "frames": [
+          "sun/nio/ch/FileChannelImpl.force",
+          "com/cobbleraids/worldboss/WorldBossJournal.commit",
+          "com/cobbleraids/worldboss/WorldBossState.commitRoot",
+          "com/cobbleraids/config/DurableSavedData.writeStrict",
+          "com/cobbleraids/config/DurableSavedData.flushStrict",
+          "com/cobbleraids/worldboss/WorldBossState.flush",
+          "com/cobbleraids/worldboss/WorldBossService.flush",
+          "com/cobbleraids/worldboss/WorldBossService.leave",
+          "com/cobbleraids/worldboss/WorldBossCommand.leave",
+          "com.cobbleraids.worldboss.WorldBossCommand$$Lambda/0x000002374249a610.run",
+          "com/mojang/brigadier/context/ContextChain.runExecutable",
+          "net/minecraft/class_8865.method_54416",
+          "net/minecraft/class_8865.execute",
+          "net/minecraft/class_8856.method_54405",
+          "net.minecraft.class_8856$$Lambda/0x000002374290a430.execute",
+          "net/minecraft/class_8847.method_54388",
+          "net/minecraft/class_8854.method_54390",
+          "net/minecraft/class_2170.method_54313",
+          "net/minecraft/class_2170.method_9249",
+          "net/minecraft/class_2170.method_44252",
+          "net/minecraft/class_3176.method_20799",
+          "net.minecraft.class_3176$$Lambda/0x0000023742891120.run",
+          "net/minecraft/class_1255.method_5386",
+          "net.minecraft.class_1255$$Lambda/0x0000023742891638.get",
+          "java/util/concurrent/CompletableFuture$AsyncSupply.run",
+          "net/minecraft/class_3738.run",
+          "net/minecraft/class_1255.method_18859",
+          "net/minecraft/class_4093.method_18859",
+          "net/minecraft/server/MinecraftServer.method_24306",
+          "net/minecraft/server/MinecraftServer.method_18859",
+          "net/minecraft/class_1255.method_16075",
+          "net/minecraft/server/MinecraftServer.method_20415",
+          "net/minecraft/server/MinecraftServer.method_16075",
+          "net/minecraft/class_1255.method_18857",
+          "net/minecraft/server/MinecraftServer.method_18857",
+          "net/minecraft/server/MinecraftServer.method_16208",
+          "net/minecraft/server/MinecraftServer.method_29741",
+          "net/minecraft/server/MinecraftServer.method_29739",
+          "net.minecraft.server.MinecraftServer$$Lambda/0x0000023742705208.run",
+          "java/lang/Thread.runWith",
+          "java/lang/Thread.run"
+        ]
+      },
+      {
+        "category": "World Boss journal checkpoints / journal force",
+        "duration_ms": 961.9811000000001,
+        "frames": [
+          "sun/nio/ch/FileChannelImpl.force",
+          "com/cobbleraids/worldboss/WorldBossJournal.commit",
+          "com/cobbleraids/worldboss/WorldBossCheckpoints.lambda$submit$1",
+          "com.cobbleraids.worldboss.WorldBossCheckpoints$$Lambda/0x0000023742a7ce28.run",
+          "java/util/concurrent/ThreadPoolExecutor.runWorker",
+          "java/util/concurrent/ThreadPoolExecutor$Worker.run",
+          "java/lang/Thread.runWith",
+          "java/lang/Thread.run"
+        ]
+      },
+      {
+        "category": "World Boss journal checkpoints / recovery head force",
+        "duration_ms": 485.1893,
+        "frames": [
+          "sun/nio/ch/FileChannelImpl.force",
+          "com/cobbleraids/config/RecoveryWitness.force",
+          "com/cobbleraids/config/RecoveryWitness.atomicWrite",
+          "com/cobbleraids/config/RecoveryWitness.write",
+          "com.cobbleraids.worldboss.WorldBossJournal$$Lambda/0x000002374289fc30.write",
+          "com/cobbleraids/worldboss/WorldBossJournal.commit",
+          "com/cobbleraids/worldboss/WorldBossCheckpoints.lambda$submit$1",
+          "com.cobbleraids.worldboss.WorldBossCheckpoints$$Lambda/0x0000023742a7ce28.run",
+          "java/util/concurrent/ThreadPoolExecutor.runWorker",
+          "java/util/concurrent/ThreadPoolExecutor$Worker.run",
+          "java/lang/Thread.runWith",
+          "java/lang/Thread.run"
+        ]
+      },
+      {
+        "category": "World Boss journal checkpoints / journal force",
+        "duration_ms": 279.9894,
+        "frames": [
+          "sun/nio/ch/FileChannelImpl.force",
+          "com/cobbleraids/worldboss/WorldBossJournal.commit",
+          "com/cobbleraids/worldboss/WorldBossCheckpoints.lambda$submit$1",
+          "com.cobbleraids.worldboss.WorldBossCheckpoints$$Lambda/0x0000023742a7ce28.run",
+          "java/util/concurrent/ThreadPoolExecutor.runWorker",
+          "java/util/concurrent/ThreadPoolExecutor$Worker.run",
+          "java/lang/Thread.runWith",
+          "java/lang/Thread.run"
+        ]
+      },
+      {
+        "category": "World Boss journal checkpoints / journal force",
+        "duration_ms": 603.1126,
+        "frames": [
+          "sun/nio/ch/FileChannelImpl.force",
+          "com/cobbleraids/worldboss/WorldBossJournal.commit",
+          "com/cobbleraids/worldboss/WorldBossCheckpoints.lambda$submit$1",
+          "com.cobbleraids.worldboss.WorldBossCheckpoints$$Lambda/0x0000023742a7ce28.run",
+          "java/util/concurrent/ThreadPoolExecutor.runWorker",
+          "java/util/concurrent/ThreadPoolExecutor$Worker.run",
+          "java/lang/Thread.runWith",
+          "java/lang/Thread.run"
+        ]
+      },
+      {
+        "category": "World Boss journal checkpoints / journal force",
+        "duration_ms": 1236.5063,
+        "frames": [
+          "sun/nio/ch/FileChannelImpl.force",
+          "com/cobbleraids/worldboss/WorldBossJournal.commit",
+          "com/cobbleraids/worldboss/WorldBossCheckpoints.lambda$submit$1",
+          "com.cobbleraids.worldboss.WorldBossCheckpoints$$Lambda/0x0000023742a7ce28.run",
+          "java/util/concurrent/ThreadPoolExecutor.runWorker",
+          "java/util/concurrent/ThreadPoolExecutor$Worker.run",
+          "java/lang/Thread.runWith",
+          "java/lang/Thread.run"
+        ]
+      },
+      {
+        "category": "World Boss journal checkpoints / journal force",
+        "duration_ms": 535.0318,
+        "frames": [
+          "sun/nio/ch/FileChannelImpl.force",
+          "com/cobbleraids/worldboss/WorldBossJournal.commit",
+          "com/cobbleraids/worldboss/WorldBossCheckpoints.lambda$submit$1",
+          "com.cobbleraids.worldboss.WorldBossCheckpoints$$Lambda/0x0000023742a7ce28.run",
+          "java/util/concurrent/ThreadPoolExecutor.runWorker",
+          "java/util/concurrent/ThreadPoolExecutor$Worker.run",
+          "java/lang/Thread.runWith",
+          "java/lang/Thread.run"
+        ]
+      }
+    ]
+  },
+  "local_storage_matrix": {
+    "scope": "JFR profile events >= configured threshold; absence of short events is not zero latency",
+    "groups": {
+      "GC pause": {
+        "recorded_events": 3,
+        "max_ms": 29.9827,
+        "total_recorded_ms": 53.8212
+      }
+    },
+    "events_over_250_ms": []
+  }
+}

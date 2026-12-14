@@ -1,0 +1,6 @@
+Pinned scene fixture rejected: IllegalStateException
+Traceback (most recent call last):
+  File "C:\Users\Facel\SnobblemonRaids\.worldboss-native\battle-camera\test_handoff.py", line 16, in <module>
+    result['duel']=p.cmd('voicepackqa duel WorldBossTester WorldBossWitness');print(result['duel'],flush=True);assert result['duel'].startswith('PINNED_VOICE_QA_DUEL'),result['duel']
+                                                                                                               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Pinned scene fixture rejected: IllegalStateException

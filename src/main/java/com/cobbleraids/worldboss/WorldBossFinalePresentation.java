@@ -21,8 +21,9 @@ final class WorldBossFinalePresentation {
  private static Scene shared;
  private static WorldBossFinaleAudience audience;
  private static long sequence;
+ private static final Map<UUID,String> sentLines=new HashMap<>();
  private WorldBossFinalePresentation() {}
- static void register() {VisualProtocol.once("finale-v1",()->PayloadTypeRegistry.playS2C().register(FinalePayload.TYPE,FinalePayload.CODEC));}
+ static void register() {WorldBossCinematicVoiceBridge.register();VisualProtocol.once("finale-v1",()->PayloadTypeRegistry.playS2C().register(FinalePayload.TYPE,FinalePayload.CODEC));}
  private static boolean supported(WorldBossState state) {return state!=null && DistortionVeilPrototype.enabled(state) && state.arena() && !state.isQuarantined() && "cobbleraids:giratina".equals(state.definitionId());}
  static void closed(MinecraftServer server,WorldBossState state) {
   if(!supported(state) || state.pool()==null || state.clock()==null || state.bossId().equals(closed))return;
@@ -74,7 +75,7 @@ final class WorldBossFinalePresentation {
    var scene=p.scene();long age=now-scene.began();var player=p.viewer();
    if(server.getPlayerList().getPlayer(player.getUUID())!=player || player.hasDisconnected()) {detach(p);continue;}
    if(!supported(state) || state.active() || !state.bossId().equals(scene.event()) || !eligible(player,scene) || age<0 || age>=duration(scene.kind())) {stop(player);continue;}
-   if(now-sent.getOrDefault(player.getUUID(),0L)>=500) {send(p,(int)age,true,state);if(playing.get(player.getUUID())==p)sent.put(player.getUUID(),now);}
+   if(now-sent.getOrDefault(player.getUUID(),0L)>=500 || !scene.identity().line((int)age).equals(sentLines.get(player.getUUID()))) {send(p,(int)age,true,state);if(playing.get(player.getUUID())==p)sent.put(player.getUUID(),now);}
   }
   if(shared==null)return;
   if(!supported(state) || state.active() || !state.bossId().equals(shared.event()) || audience.elapsed(now)<0) {clearShared();return;}
@@ -92,7 +93,7 @@ final class WorldBossFinalePresentation {
  }
  private static void detach(Playback p) {
   if(!playing.remove(p.viewer().getUUID(),p))return;
-  sent.remove(p.viewer().getUUID());send(p,duration(p.scene().kind()),false,WorldBossService.collectionState());
+  sent.remove(p.viewer().getUUID());sentLines.remove(p.viewer().getUUID());send(p,duration(p.scene().kind()),false,WorldBossService.collectionState());
  }
  private static void clearShared() {
   var old=shared;shared=null;audience=null;
@@ -108,10 +109,12 @@ final class WorldBossFinalePresentation {
    String line=scene.identity().line(age);
    String title=(scene.rehearsal()?"REHEARSAL  /  ":"TEST EVENT  /  ")+scene.identity().displayName()+"  /  "+(scene.kind()==0?"CONTAINMENT RESTORED":"WITHDRAWS");
    ServerPlayNetworking.send(player,new FinalePayload(++sequence,scene.cue(),scene.event(),scene.dimension(),scene.x(),scene.y(),scene.z(),scene.kind(),age,active,scene.rehearsal(),detail,options.subtitles(),title,line));
+   if(active)sentLines.put(player.getUUID(),line);
+   WorldBossCinematicVoiceBridge.send(player,scene.cue(),scene.event(),scene.dimension(),scene.identity(),age,active,state);
   }catch(RuntimeException failure) {
    // Retire this viewer rather than retrying a failing optional presentation every server tick.
    if(p.scene()==shared && audience!=null)audience.dismiss(p.viewer().getUUID());
-   if(playing.remove(p.viewer().getUUID(),p))sent.remove(p.viewer().getUUID());
+   if(playing.remove(p.viewer().getUUID(),p)) {sent.remove(p.viewer().getUUID());sentLines.remove(p.viewer().getUUID());}
    RaidLog.warn("World Boss finale presentation unavailable: {}",failure.toString());
   }
  }

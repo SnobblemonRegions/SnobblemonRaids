@@ -24,6 +24,7 @@ public final class DistortionVeilClient implements ClientModInitializer {
         WardGuidanceClient.register();
         WardAftermathClient.register();
         FinaleClient.register();
+        CinematicVoiceClient.register();
         WorldBossVoidSky.register();
         VisualProtocol.once("veil", () -> PayloadTypeRegistry.playS2C().register(VeilPayload.TYPE, VeilPayload.CODEC));
         ClientPlayNetworking.registerGlobalReceiver(VeilPayload.TYPE, (payload, context) ->
@@ -43,6 +44,7 @@ public final class DistortionVeilClient implements ClientModInitializer {
             WardRitualRenderer.render(context);
             WardGuidanceRenderer.render(context);
             WardAftermathRenderer.render(context);
+            FinaleActor.render(context);
             FinaleRenderer.render(context);
         });
     }
@@ -65,5 +67,5 @@ public final class DistortionVeilClient implements ClientModInitializer {
     }
     static double opacity() { return CLOCK.opacity(millis()); }
     static double seconds() { return frame.ageTicks() / 20.0 + Math.min(6, (millis() - received) / 1000.0); }
-    private static void clear() { WingAttachments.clear(); frame = null; world = null; CLOCK.clear(); }
+    private static void clear() { WingAttachments.clear(); FinaleActor.clear(); frame = null; world = null; CLOCK.clear(); }
 }

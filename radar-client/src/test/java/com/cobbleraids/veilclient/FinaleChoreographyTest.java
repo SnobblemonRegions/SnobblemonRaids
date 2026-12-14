@@ -2,6 +2,8 @@ package com.cobbleraids.veilclient;
 import static org.junit.jupiter.api.Assertions.*;
 import org.junit.jupiter.api.Test;
 class FinaleChoreographyTest {
+ @Test void escapeRiftRemainsOpenWhileTheBossMakesItsExit() {assertTrue(FinaleChoreography.at(6500,1).rift()>.5);}
+ @Test void victoryRiftRemainsOpenForTheFinalVowAndWithdrawal() {assertTrue(FinaleChoreography.at(9000,0).rift()>.5);}
  @Test void victoryReconnectsGoldWhileEscapeNeverUsesVictoryGold() {
   assertTrue(FinaleChoreography.at(5000,0).gold()>.8);
   assertEquals(0,FinaleChoreography.at(5000,1).gold());

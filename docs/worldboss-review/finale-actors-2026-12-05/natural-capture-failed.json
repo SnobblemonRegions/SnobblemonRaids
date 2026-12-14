@@ -1,0 +1,753 @@
+{
+  "result": "FAIL",
+  "scope": "one legitimate protocol fighter and one graphical observer; synthetic TEST health, no live reward or balance approval",
+  "captures": {},
+  "opening": {
+    "event": [
+      -1044299550,
+      1903315897,
+      -1302030194,
+      -510994458
+    ],
+    "active": true,
+    "test": true,
+    "paid": false,
+    "defeated": false,
+    "health": {
+      "damage_units": [],
+      "max_units": 8000000,
+      "current_units": 8000000,
+      "fractional_units": [],
+      "version": 1
+    },
+    "phase": "ACTIVE",
+    "reward_plan": null,
+    "sequence": 3385,
+    "remaining": 900000,
+    "close_reason": null
+  },
+  "clock_samples": [
+    {
+      "event": [
+        -1044299550,
+        1903315897,
+        -1302030194,
+        -510994458
+      ],
+      "active": true,
+      "test": true,
+      "paid": false,
+      "defeated": false,
+      "health": {
+        "damage_units": [],
+        "max_units": 8000000,
+        "current_units": 8000000,
+        "fractional_units": [],
+        "version": 1
+      },
+      "phase": "ACTIVE",
+      "reward_plan": null,
+      "sequence": 3385,
+      "remaining": 900000,
+      "close_reason": null
+    },
+    {
+      "event": [
+        -1044299550,
+        1903315897,
+        -1302030194,
+        -510994458
+      ],
+      "active": true,
+      "test": true,
+      "paid": false,
+      "defeated": false,
+      "health": {
+        "damage_units": [],
+        "max_units": 8000000,
+        "current_units": 8000000,
+        "fractional_units": [],
+        "version": 1
+      },
+      "phase": "ACTIVE",
+      "reward_plan": null,
+      "sequence": 3400,
+      "remaining": 869605,
+      "close_reason": null
+    },
+    {
+      "event": [
+        -1044299550,
+        1903315897,
+        -1302030194,
+        -510994458
+      ],
+      "active": true,
+      "test": true,
+      "paid": false,
+      "defeated": false,
+      "health": {
+        "damage_units": [],
+        "max_units": 8000000,
+        "current_units": 8000000,
+        "fractional_units": [],
+        "version": 1
+      },
+      "phase": "ACTIVE",
+      "reward_plan": null,
+      "sequence": 3415,
+      "remaining": 839250,
+      "close_reason": null
+    },
+    {
+      "event": [
+        -1044299550,
+        1903315897,
+        -1302030194,
+        -510994458
+      ],
+      "active": true,
+      "test": true,
+      "paid": false,
+      "defeated": false,
+      "health": {
+        "damage_units": [],
+        "max_units": 8000000,
+        "current_units": 8000000,
+        "fractional_units": [],
+        "version": 1
+      },
+      "phase": "ACTIVE",
+      "reward_plan": null,
+      "sequence": 3430,
+      "remaining": 808842,
+      "close_reason": null
+    },
+    {
+      "event": [
+        -1044299550,
+        1903315897,
+        -1302030194,
+        -510994458
+      ],
+      "active": true,
+      "test": true,
+      "paid": false,
+      "defeated": false,
+      "health": {
+        "damage_units": [],
+        "max_units": 8000000,
+        "current_units": 8000000,
+        "fractional_units": [],
+        "version": 1
+      },
+      "phase": "ACTIVE",
+      "reward_plan": null,
+      "sequence": 3445,
+      "remaining": 778447,
+      "close_reason": null
+    },
+    {
+      "event": [
+        -1044299550,
+        1903315897,
+        -1302030194,
+        -510994458
+      ],
+      "active": true,
+      "test": true,
+      "paid": false,
+      "defeated": false,
+      "health": {
+        "damage_units": [],
+        "max_units": 8000000,
+        "current_units": 8000000,
+        "fractional_units": [],
+        "version": 1
+      },
+      "phase": "ACTIVE",
+      "reward_plan": null,
+      "sequence": 3459,
+      "remaining": 750053,
+      "close_reason": null
+    },
+    {
+      "event": [
+        -1044299550,
+        1903315897,
+        -1302030194,
+        -510994458
+      ],
+      "active": true,
+      "test": true,
+      "paid": false,
+      "defeated": false,
+      "health": {
+        "damage_units": [],
+        "max_units": 8000000,
+        "current_units": 8000000,
+        "fractional_units": [],
+        "version": 1
+      },
+      "phase": "ACTIVE",
+      "reward_plan": null,
+      "sequence": 3474,
+      "remaining": 719703,
+      "close_reason": null
+    },
+    {
+      "event": [
+        -1044299550,
+        1903315897,
+        -1302030194,
+        -510994458
+      ],
+      "active": true,
+      "test": true,
+      "paid": false,
+      "defeated": false,
+      "health": {
+        "damage_units": [],
+        "max_units": 8000000,
+        "current_units": 8000000,
+        "fractional_units": [],
+        "version": 1
+      },
+      "phase": "ACTIVE",
+      "reward_plan": null,
+      "sequence": 3489,
+      "remaining": 689192,
+      "close_reason": null
+    },
+    {
+      "event": [
+        -1044299550,
+        1903315897,
+        -1302030194,
+        -510994458
+      ],
+      "active": true,
+      "test": true,
+      "paid": false,
+      "defeated": false,
+      "health": {
+        "damage_units": [],
+        "max_units": 8000000,
+        "current_units": 8000000,
+        "fractional_units": [],
+        "version": 1
+      },
+      "phase": "ACTIVE",
+      "reward_plan": null,
+      "sequence": 3504,
+      "remaining": 658841,
+      "close_reason": null
+    },
+    {
+      "event": [
+        -1044299550,
+        1903315897,
+        -1302030194,
+        -510994458
+      ],
+      "active": true,
+      "test": true,
+      "paid": false,
+      "defeated": false,
+      "health": {
+        "damage_units": [],
+        "max_units": 8000000,
+        "current_units": 8000000,
+        "fractional_units": [],
+        "version": 1
+      },
+      "phase": "ACTIVE",
+      "reward_plan": null,
+      "sequence": 3519,
+      "remaining": 628493,
+      "close_reason": null
+    },
+    {
+      "event": [
+        -1044299550,
+        1903315897,
+        -1302030194,
+        -510994458
+      ],
+      "active": true,
+      "test": true,
+      "paid": false,
+      "defeated": false,
+      "health": {
+        "damage_units": [],
+        "max_units": 8000000,
+        "current_units": 8000000,
+        "fractional_units": [],
+        "version": 1
+      },
+      "phase": "ACTIVE",
+      "reward_plan": null,
+      "sequence": 3535,
+      "remaining": 598191,
+      "close_reason": null
+    },
+    {
+      "event": [
+        -1044299550,
+        1903315897,
+        -1302030194,
+        -510994458
+      ],
+      "active": true,
+      "test": true,
+      "paid": false,
+      "defeated": false,
+      "health": {
+        "damage_units": [],
+        "max_units": 8000000,
+        "current_units": 8000000,
+        "fractional_units": [],
+        "version": 1
+      },
+      "phase": "ACTIVE",
+      "reward_plan": null,
+      "sequence": 3550,
+      "remaining": 567698,
+      "close_reason": null
+    },
+    {
+      "event": [
+        -1044299550,
+        1903315897,
+        -1302030194,
+        -510994458
+      ],
+      "active": true,
+      "test": true,
+      "paid": false,
+      "defeated": false,
+      "health": {
+        "damage_units": [],
+        "max_units": 8000000,
+        "current_units": 8000000,
+        "fractional_units": [],
+        "version": 1
+      },
+      "phase": "ACTIVE",
+      "reward_plan": null,
+      "sequence": 3565,
+      "remaining": 537354,
+      "close_reason": null
+    },
+    {
+      "event": [
+        -1044299550,
+        1903315897,
+        -1302030194,
+        -510994458
+      ],
+      "active": true,
+      "test": true,
+      "paid": false,
+      "defeated": false,
+      "health": {
+        "damage_units": [],
+        "max_units": 8000000,
+        "current_units": 8000000,
+        "fractional_units": [],
+        "version": 1
+      },
+      "phase": "ACTIVE",
+      "reward_plan": null,
+      "sequence": 3580,
+      "remaining": 506991,
+      "close_reason": null
+    },
+    {
+      "event": [
+        -1044299550,
+        1903315897,
+        -1302030194,
+        -510994458
+      ],
+      "active": true,
+      "test": true,
+      "paid": false,
+      "defeated": false,
+      "health": {
+        "damage_units": [],
+        "max_units": 8000000,
+        "current_units": 8000000,
+        "fractional_units": [],
+        "version": 1
+      },
+      "phase": "ACTIVE",
+      "reward_plan": null,
+      "sequence": 3595,
+      "remaining": 476592,
+      "close_reason": null
+    },
+    {
+      "event": [
+        -1044299550,
+        1903315897,
+        -1302030194,
+        -510994458
+      ],
+      "active": true,
+      "test": true,
+      "paid": false,
+      "defeated": false,
+      "health": {
+        "damage_units": [],
+        "max_units": 8000000,
+        "current_units": 8000000,
+        "fractional_units": [],
+        "version": 1
+      },
+      "phase": "ACTIVE",
+      "reward_plan": null,
+      "sequence": 3610,
+      "remaining": 446306,
+      "close_reason": null
+    },
+    {
+      "event": [
+        -1044299550,
+        1903315897,
+        -1302030194,
+        -510994458
+      ],
+      "active": true,
+      "test": true,
+      "paid": false,
+      "defeated": false,
+      "health": {
+        "damage_units": [],
+        "max_units": 8000000,
+        "current_units": 8000000,
+        "fractional_units": [],
+        "version": 1
+      },
+      "phase": "ACTIVE",
+      "reward_plan": null,
+      "sequence": 3625,
+      "remaining": 416004,
+      "close_reason": null
+    },
+    {
+      "event": [
+        -1044299550,
+        1903315897,
+        -1302030194,
+        -510994458
+      ],
+      "active": true,
+      "test": true,
+      "paid": false,
+      "defeated": false,
+      "health": {
+        "damage_units": [],
+        "max_units": 8000000,
+        "current_units": 8000000,
+        "fractional_units": [],
+        "version": 1
+      },
+      "phase": "ACTIVE",
+      "reward_plan": null,
+      "sequence": 3640,
+      "remaining": 385541,
+      "close_reason": null
+    },
+    {
+      "event": [
+        -1044299550,
+        1903315897,
+        -1302030194,
+        -510994458
+      ],
+      "active": true,
+      "test": true,
+      "paid": false,
+      "defeated": false,
+      "health": {
+        "damage_units": [],
+        "max_units": 8000000,
+        "current_units": 8000000,
+        "fractional_units": [],
+        "version": 1
+      },
+      "phase": "ACTIVE",
+      "reward_plan": null,
+      "sequence": 3655,
+      "remaining": 355245,
+      "close_reason": null
+    },
+    {
+      "event": [
+        -1044299550,
+        1903315897,
+        -1302030194,
+        -510994458
+      ],
+      "active": true,
+      "test": true,
+      "paid": false,
+      "defeated": false,
+      "health": {
+        "damage_units": [],
+        "max_units": 8000000,
+        "current_units": 8000000,
+        "fractional_units": [],
+        "version": 1
+      },
+      "phase": "ACTIVE",
+      "reward_plan": null,
+      "sequence": 3671,
+      "remaining": 324791,
+      "close_reason": null
+    },
+    {
+      "event": [
+        -1044299550,
+        1903315897,
+        -1302030194,
+        -510994458
+      ],
+      "active": true,
+      "test": true,
+      "paid": false,
+      "defeated": false,
+      "health": {
+        "damage_units": [],
+        "max_units": 8000000,
+        "current_units": 8000000,
+        "fractional_units": [],
+        "version": 1
+      },
+      "phase": "ACTIVE",
+      "reward_plan": null,
+      "sequence": 3685,
+      "remaining": 296446,
+      "close_reason": null
+    },
+    {
+      "event": [
+        -1044299550,
+        1903315897,
+        -1302030194,
+        -510994458
+      ],
+      "active": true,
+      "test": true,
+      "paid": false,
+      "defeated": false,
+      "health": {
+        "damage_units": [],
+        "max_units": 8000000,
+        "current_units": 8000000,
+        "fractional_units": [],
+        "version": 1
+      },
+      "phase": "ACTIVE",
+      "reward_plan": null,
+      "sequence": 3700,
+      "remaining": 266100,
+      "close_reason": null
+    },
+    {
+      "event": [
+        -1044299550,
+        1903315897,
+        -1302030194,
+        -510994458
+      ],
+      "active": true,
+      "test": true,
+      "paid": false,
+      "defeated": false,
+      "health": {
+        "damage_units": [],
+        "max_units": 8000000,
+        "current_units": 8000000,
+        "fractional_units": [],
+        "version": 1
+      },
+      "phase": "ACTIVE",
+      "reward_plan": null,
+      "sequence": 3715,
+      "remaining": 235707,
+      "close_reason": null
+    },
+    {
+      "event": [
+        -1044299550,
+        1903315897,
+        -1302030194,
+        -510994458
+      ],
+      "active": true,
+      "test": true,
+      "paid": false,
+      "defeated": false,
+      "health": {
+        "damage_units": [],
+        "max_units": 8000000,
+        "current_units": 8000000,
+        "fractional_units": [],
+        "version": 1
+      },
+      "phase": "ACTIVE",
+      "reward_plan": null,
+      "sequence": 3730,
+      "remaining": 205356,
+      "close_reason": null
+    },
+    {
+      "event": [
+        -1044299550,
+        1903315897,
+        -1302030194,
+        -510994458
+      ],
+      "active": true,
+      "test": true,
+      "paid": false,
+      "defeated": false,
+      "health": {
+        "damage_units": [],
+        "max_units": 8000000,
+        "current_units": 8000000,
+        "fractional_units": [],
+        "version": 1
+      },
+      "phase": "ACTIVE",
+      "reward_plan": null,
+      "sequence": 3745,
+      "remaining": 175044,
+      "close_reason": null
+    },
+    {
+      "event": [
+        -1044299550,
+        1903315897,
+        -1302030194,
+        -510994458
+      ],
+      "active": true,
+      "test": true,
+      "paid": false,
+      "defeated": false,
+      "health": {
+        "damage_units": [],
+        "max_units": 8000000,
+        "current_units": 8000000,
+        "fractional_units": [],
+        "version": 1
+      },
+      "phase": "ACTIVE",
+      "reward_plan": null,
+      "sequence": 3760,
+      "remaining": 144704,
+      "close_reason": null
+    },
+    {
+      "event": [
+        -1044299550,
+        1903315897,
+        -1302030194,
+        -510994458
+      ],
+      "active": true,
+      "test": true,
+      "paid": false,
+      "defeated": false,
+      "health": {
+        "damage_units": [],
+        "max_units": 8000000,
+        "current_units": 8000000,
+        "fractional_units": [],
+        "version": 1
+      },
+      "phase": "ACTIVE",
+      "reward_plan": null,
+      "sequence": 3775,
+      "remaining": 114301,
+      "close_reason": null
+    },
+    {
+      "event": [
+        -1044299550,
+        1903315897,
+        -1302030194,
+        -510994458
+      ],
+      "active": true,
+      "test": true,
+      "paid": false,
+      "defeated": false,
+      "health": {
+        "damage_units": [],
+        "max_units": 8000000,
+        "current_units": 8000000,
+        "fractional_units": [],
+        "version": 1
+      },
+      "phase": "ACTIVE",
+      "reward_plan": null,
+      "sequence": 3790,
+      "remaining": 84043,
+      "close_reason": null
+    },
+    {
+      "event": [
+        -1044299550,
+        1903315897,
+        -1302030194,
+        -510994458
+      ],
+      "active": true,
+      "test": true,
+      "paid": false,
+      "defeated": false,
+      "health": {
+        "damage_units": [],
+        "max_units": 8000000,
+        "current_units": 8000000,
+        "fractional_units": [],
+        "version": 1
+      },
+      "phase": "ACTIVE",
+      "reward_plan": null,
+      "sequence": 3805,
+      "remaining": 53657,
+      "close_reason": null
+    },
+    {
+      "event": [
+        -1044299550,
+        1903315897,
+        -1302030194,
+        -510994458
+      ],
+      "active": true,
+      "test": true,
+      "paid": false,
+      "defeated": false,
+      "health": {
+        "damage_units": [],
+        "max_units": 8000000,
+        "current_units": 8000000,
+        "fractional_units": [],
+        "version": 1
+      },
+      "phase": "ACTIVE",
+      "reward_plan": null,
+      "sequence": 3821,
+      "remaining": 23294,
+      "close_reason": null
+    }
+  ],
+  "failure": "Traceback (most recent call last):\n  File \"C:\\Users\\Facel\\SnobblemonRaids\\build\\check_escape_actor_natural.py\", line 68, in <module>\n    (capture/'camera-control.txt').write_text('close:'+str(time.time_ns()));time.sleep(.3)\n      ^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Users\\Facel\\SnobblemonRaids\\build\\check_escape_actor_natural.py\", line 35, in shot\n    else:raise RuntimeError('Natural finale capture timed out')\n         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nRuntimeError: Natural finale capture timed out\n",
+  "restored_config_sha256": "f91e086006aab6164585c75e503801727f74d5dec21009f0f5f85675d652f800"
+}

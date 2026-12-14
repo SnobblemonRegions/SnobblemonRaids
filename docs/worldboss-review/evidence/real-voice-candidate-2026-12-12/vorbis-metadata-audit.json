@@ -1,0 +1,56 @@
+{
+  "status": "PASS",
+  "scope": "Parsed Vorbis comment packets in all six distinct final recordings; only encoder fields and expected encoder vendor metadata present",
+  "distinct_recordings": 6,
+  "recordings": [
+    {
+      "sha256": "a01b5464c5109974533cd9351abe6c2a924916eee74543ea2f458c069c3fb152",
+      "comment_keys": [
+        "ENCODER"
+      ],
+      "encoder_only_metadata": true,
+      "vendor_sha256": "2c895cd0195850de3ff3bf5d904183877797ce0ba48bfaa2664ac7f9984f5264"
+    },
+    {
+      "sha256": "c0f274a4e974d0cde89ce7cf272910619ddd3dbed5f194da4830ec3dac8c05e0",
+      "comment_keys": [
+        "ENCODER"
+      ],
+      "encoder_only_metadata": true,
+      "vendor_sha256": "2c895cd0195850de3ff3bf5d904183877797ce0ba48bfaa2664ac7f9984f5264"
+    },
+    {
+      "sha256": "480ce1a6f601af6e8ae53e442584f3a86ad585ffe5b610d4a9f6fd4702b275a3",
+      "comment_keys": [
+        "ENCODER"
+      ],
+      "encoder_only_metadata": true,
+      "vendor_sha256": "2c895cd0195850de3ff3bf5d904183877797ce0ba48bfaa2664ac7f9984f5264"
+    },
+    {
+      "sha256": "7648904a71f8ed4e8ca89b87142896392cc9564e48a7168e66a93b0e43819246",
+      "comment_keys": [
+        "ENCODER"
+      ],
+      "encoder_only_metadata": true,
+      "vendor_sha256": "2c895cd0195850de3ff3bf5d904183877797ce0ba48bfaa2664ac7f9984f5264"
+    },
+    {
+      "sha256": "6b8f392b629f85856631344820ea9e0cd10b04aa4d448e4519c345a78422bda7",
+      "comment_keys": [
+        "ENCODER"
+      ],
+      "encoder_only_metadata": true,
+      "vendor_sha256": "2c895cd0195850de3ff3bf5d904183877797ce0ba48bfaa2664ac7f9984f5264"
+    },
+    {
+      "sha256": "10e2a789a9d16df587519b9a98604821751348872345941e679a44716e06aaf8",
+      "comment_keys": [
+        "ENCODER"
+      ],
+      "encoder_only_metadata": true,
+      "vendor_sha256": "2c895cd0195850de3ff3bf5d904183877797ce0ba48bfaa2664ac7f9984f5264"
+    }
+  ],
+  "audio_bytes_modified": false
+}

@@ -1,0 +1,3672 @@
+{
+  "scope": "Two actual offline graphical clients on one host and loopback; private pack; not WAN, pack-delivery or 30-50-player approval",
+  "status": "PASS",
+  "cases": {
+    "paired_entrance": {
+      "before": [
+        {
+          "dimension": "cobbleraids:world_boss_realm",
+          "playerLifecycle": {
+            "playerGeneration": 1,
+            "deadTicks": 0,
+            "levelGeneration": 1,
+            "alive": true
+          },
+          "perspective": "FIRST_PERSON",
+          "eyeDistance": 1.1920928955078125e-07,
+          "reloadOverlay": false,
+          "cinematicVoice": {
+            "starts": 0,
+            "stops": 0,
+            "missing": 0,
+            "owned": false,
+            "nativeActive": false,
+            "elapsed": -1,
+            "cue": "",
+            "worldBound": false,
+            "playerBound": false,
+            "script": "",
+            "reason": "idle",
+            "failed": false
+          },
+          "entranceCamera": {
+            "overriding": false,
+            "line": "",
+            "presentationElapsed": -1,
+            "name": "",
+            "elapsed": -1,
+            "subtitles": false,
+            "reason": "idle",
+            "subtitlesDrawn": false,
+            "overrides": 0
+          },
+          "finale": {
+            "quads": 0,
+            "title": "",
+            "detail": 0,
+            "line": "",
+            "event": "",
+            "cue": "",
+            "rehearsal": false,
+            "elapsed": -1,
+            "kind": -1,
+            "caption": false
+          },
+          "voiceVolumes": {
+            "MASTER": 0.5,
+            "MUSIC": 0.0,
+            "RECORDS": 0.0,
+            "WEATHER": 0.0,
+            "BLOCKS": 0.0,
+            "HOSTILE": 0.0,
+            "NEUTRAL": 0.0,
+            "PLAYERS": 0.0,
+            "AMBIENT": 0.0,
+            "VOICE": 1.0
+          },
+          "voicePackEnabled": true,
+          "capturedEpochMillis": 1797102070437,
+          "proof_image": "WorldBossTester-duo-sync-before-1797102070060175800.png"
+        },
+        {
+          "dimension": "cobbleraids:world_boss_realm",
+          "playerLifecycle": {
+            "deadTicks": 0,
+            "playerGeneration": 1,
+            "alive": true,
+            "levelGeneration": 1
+          },
+          "perspective": "FIRST_PERSON",
+          "eyeDistance": 1.1920928955078125e-07,
+          "reloadOverlay": false,
+          "cinematicVoice": {
+            "starts": 0,
+            "stops": 0,
+            "missing": 0,
+            "owned": false,
+            "nativeActive": false,
+            "elapsed": -1,
+            "cue": "",
+            "worldBound": false,
+            "playerBound": false,
+            "script": "",
+            "reason": "idle",
+            "failed": false
+          },
+          "entranceCamera": {
+            "subtitlesDrawn": false,
+            "reason": "idle",
+            "subtitles": false,
+            "elapsed": -1,
+            "name": "",
+            "presentationElapsed": -1,
+            "line": "",
+            "overriding": false,
+            "overrides": 0
+          },
+          "finale": {
+            "rehearsal": false,
+            "cue": "",
+            "event": "",
+            "line": "",
+            "detail": 0,
+            "title": "",
+            "quads": 0,
+            "caption": false,
+            "kind": -1,
+            "elapsed": -1
+          },
+          "voiceVolumes": {
+            "MASTER": 0.5,
+            "MUSIC": 0.0,
+            "RECORDS": 0.0,
+            "WEATHER": 0.0,
+            "BLOCKS": 0.0,
+            "HOSTILE": 0.0,
+            "NEUTRAL": 0.0,
+            "PLAYERS": 0.0,
+            "AMBIENT": 0.0,
+            "VOICE": 1.0
+          },
+          "voicePackEnabled": true,
+          "capturedEpochMillis": 1797102070065,
+          "proof_image": "WorldBossWitness-duo-sync-before-1797102070060175800.png"
+        }
+      ],
+      "active": [
+        {
+          "dimension": "cobbleraids:world_boss_realm",
+          "playerLifecycle": {
+            "playerGeneration": 1,
+            "deadTicks": 0,
+            "levelGeneration": 1,
+            "alive": true
+          },
+          "perspective": "FIRST_PERSON",
+          "eyeDistance": 2.642563574896692,
+          "reloadOverlay": false,
+          "cinematicVoice": {
+            "starts": 1,
+            "stops": 0,
+            "missing": 0,
+            "owned": true,
+            "nativeActive": true,
+            "elapsed": 1235,
+            "cue": "d440c441-981c-49a4-8198-5aef67fe3a6c",
+            "worldBound": true,
+            "playerBound": true,
+            "script": "distortion_entrance_first_v2",
+            "reason": "playing",
+            "failed": false
+          },
+          "entranceCamera": {
+            "overriding": true,
+            "line": "You built your sanctuary upon my prison.",
+            "presentationElapsed": 1237,
+            "name": "Giratina I",
+            "elapsed": 1237,
+            "subtitles": true,
+            "reason": "playing",
+            "subtitlesDrawn": true,
+            "overrides": 108
+          },
+          "finale": {
+            "quads": 0,
+            "title": "",
+            "detail": 0,
+            "line": "",
+            "event": "",
+            "cue": "",
+            "rehearsal": false,
+            "elapsed": -1,
+            "kind": -1,
+            "caption": false
+          },
+          "voiceVolumes": {
+            "MASTER": 0.5,
+            "MUSIC": 0.0,
+            "RECORDS": 0.0,
+            "WEATHER": 0.0,
+            "BLOCKS": 0.0,
+            "HOSTILE": 0.0,
+            "NEUTRAL": 0.0,
+            "PLAYERS": 0.0,
+            "AMBIENT": 0.0,
+            "VOICE": 1.0
+          },
+          "voicePackEnabled": true,
+          "capturedEpochMillis": 1797102071788,
+          "proof_image": "WorldBossTester-duo-sync-active-1797102071373047400.png"
+        },
+        {
+          "dimension": "cobbleraids:world_boss_realm",
+          "playerLifecycle": {
+            "deadTicks": 0,
+            "playerGeneration": 1,
+            "alive": true,
+            "levelGeneration": 1
+          },
+          "perspective": "FIRST_PERSON",
+          "eyeDistance": 3.1225512198481336,
+          "reloadOverlay": false,
+          "cinematicVoice": {
+            "starts": 1,
+            "stops": 0,
+            "missing": 0,
+            "owned": true,
+            "nativeActive": true,
+            "elapsed": 1516,
+            "cue": "d440c441-981c-49a4-8198-5aef67fe3a6c",
+            "worldBound": true,
+            "playerBound": true,
+            "script": "distortion_entrance_first_v2",
+            "reason": "playing",
+            "failed": false
+          },
+          "entranceCamera": {
+            "subtitlesDrawn": true,
+            "reason": "playing",
+            "subtitles": true,
+            "elapsed": 1516,
+            "name": "Giratina I",
+            "presentationElapsed": 1516,
+            "line": "You built your sanctuary upon my prison.",
+            "overriding": true,
+            "overrides": 195
+          },
+          "finale": {
+            "rehearsal": false,
+            "cue": "",
+            "event": "",
+            "line": "",
+            "detail": 0,
+            "title": "",
+            "quads": 0,
+            "caption": false,
+            "kind": -1,
+            "elapsed": -1
+          },
+          "voiceVolumes": {
+            "MASTER": 0.5,
+            "MUSIC": 0.0,
+            "RECORDS": 0.0,
+            "WEATHER": 0.0,
+            "BLOCKS": 0.0,
+            "HOSTILE": 0.0,
+            "NEUTRAL": 0.0,
+            "PLAYERS": 0.0,
+            "AMBIENT": 0.0,
+            "VOICE": 1.0
+          },
+          "voicePackEnabled": true,
+          "capturedEpochMillis": 1797102072062,
+          "proof_image": "WorldBossWitness-duo-sync-active-1797102071373047400.png"
+        }
+      ],
+      "isolated_process_peaks": [
+        0.3675817847251892,
+        0.3675817847251892
+      ],
+      "local_normalized_skew_ms": 5
+    },
+    "independent_skip": {
+      "before": [
+        {
+          "dimension": "cobbleraids:world_boss_realm",
+          "playerLifecycle": {
+            "playerGeneration": 1,
+            "deadTicks": 0,
+            "levelGeneration": 1,
+            "alive": true
+          },
+          "perspective": "FIRST_PERSON",
+          "eyeDistance": 2.169613270575291,
+          "reloadOverlay": false,
+          "cinematicVoice": {
+            "starts": 2,
+            "stops": 1,
+            "missing": 0,
+            "owned": true,
+            "nativeActive": true,
+            "elapsed": 1087,
+            "cue": "53f5af55-4df7-4eac-bb3b-4cb39a9c696e",
+            "worldBound": true,
+            "playerBound": true,
+            "script": "distortion_entrance_first_v2",
+            "reason": "playing",
+            "failed": false
+          },
+          "entranceCamera": {
+            "overriding": true,
+            "line": "You built your sanctuary upon my prison.",
+            "presentationElapsed": 1087,
+            "name": "Giratina I",
+            "elapsed": 1087,
+            "subtitles": true,
+            "reason": "playing",
+            "subtitlesDrawn": true,
+            "overrides": 296
+          },
+          "finale": {
+            "quads": 0,
+            "title": "",
+            "detail": 0,
+            "line": "",
+            "event": "",
+            "cue": "",
+            "rehearsal": false,
+            "elapsed": -1,
+            "kind": -1,
+            "caption": false
+          },
+          "voiceVolumes": {
+            "MASTER": 0.5,
+            "MUSIC": 0.0,
+            "RECORDS": 0.0,
+            "WEATHER": 0.0,
+            "BLOCKS": 0.0,
+            "HOSTILE": 0.0,
+            "NEUTRAL": 0.0,
+            "PLAYERS": 0.0,
+            "AMBIENT": 0.0,
+            "VOICE": 1.0
+          },
+          "voicePackEnabled": true,
+          "capturedEpochMillis": 1797102079435,
+          "proof_image": "WorldBossTester-duo-skip-before-1797102079186049700.png"
+        },
+        {
+          "dimension": "cobbleraids:world_boss_realm",
+          "playerLifecycle": {
+            "deadTicks": 0,
+            "playerGeneration": 1,
+            "alive": true,
+            "levelGeneration": 1
+          },
+          "perspective": "FIRST_PERSON",
+          "eyeDistance": 2.5349457809122455,
+          "reloadOverlay": false,
+          "cinematicVoice": {
+            "starts": 2,
+            "stops": 1,
+            "missing": 0,
+            "owned": true,
+            "nativeActive": true,
+            "elapsed": 1216,
+            "cue": "53f5af55-4df7-4eac-bb3b-4cb39a9c696e",
+            "worldBound": true,
+            "playerBound": true,
+            "script": "distortion_entrance_first_v2",
+            "reason": "playing",
+            "failed": false
+          },
+          "entranceCamera": {
+            "subtitlesDrawn": true,
+            "reason": "playing",
+            "subtitles": true,
+            "elapsed": 1216,
+            "name": "Giratina I",
+            "presentationElapsed": 1216,
+            "line": "You built your sanctuary upon my prison.",
+            "overriding": true,
+            "overrides": 364
+          },
+          "finale": {
+            "rehearsal": false,
+            "cue": "",
+            "event": "",
+            "line": "",
+            "detail": 0,
+            "title": "",
+            "quads": 0,
+            "caption": false,
+            "kind": -1,
+            "elapsed": -1
+          },
+          "voiceVolumes": {
+            "MASTER": 0.5,
+            "MUSIC": 0.0,
+            "RECORDS": 0.0,
+            "WEATHER": 0.0,
+            "BLOCKS": 0.0,
+            "HOSTILE": 0.0,
+            "NEUTRAL": 0.0,
+            "PLAYERS": 0.0,
+            "AMBIENT": 0.0,
+            "VOICE": 1.0
+          },
+          "voicePackEnabled": true,
+          "capturedEpochMillis": 1797102079564,
+          "proof_image": "WorldBossWitness-duo-skip-before-1797102079186049700.png"
+        }
+      ],
+      "after": [
+        {
+          "dimension": "cobbleraids:world_boss_realm",
+          "playerLifecycle": {
+            "playerGeneration": 1,
+            "deadTicks": 0,
+            "levelGeneration": 1,
+            "alive": true
+          },
+          "perspective": "FIRST_PERSON",
+          "eyeDistance": 1.1920928955078125e-07,
+          "reloadOverlay": false,
+          "cinematicVoice": {
+            "starts": 2,
+            "stops": 2,
+            "missing": 0,
+            "owned": false,
+            "nativeActive": false,
+            "elapsed": -1,
+            "cue": "",
+            "worldBound": false,
+            "playerBound": false,
+            "script": "distortion_entrance_first_v2",
+            "reason": "server-stop-or-replacement",
+            "failed": false
+          },
+          "entranceCamera": {
+            "overriding": false,
+            "line": "You built your sanctuary upon my prison.",
+            "presentationElapsed": -1,
+            "name": "Giratina I",
+            "elapsed": -1,
+            "subtitles": true,
+            "reason": "server-stop",
+            "subtitlesDrawn": false,
+            "overrides": 325
+          },
+          "finale": {
+            "quads": 0,
+            "title": "",
+            "detail": 0,
+            "line": "",
+            "event": "",
+            "cue": "",
+            "rehearsal": false,
+            "elapsed": -1,
+            "kind": -1,
+            "caption": false
+          },
+          "voiceVolumes": {
+            "MASTER": 0.5,
+            "MUSIC": 0.0,
+            "RECORDS": 0.0,
+            "WEATHER": 0.0,
+            "BLOCKS": 0.0,
+            "HOSTILE": 0.0,
+            "NEUTRAL": 0.0,
+            "PLAYERS": 0.0,
+            "AMBIENT": 0.0,
+            "VOICE": 1.0
+          },
+          "voicePackEnabled": true,
+          "capturedEpochMillis": 1797102082034,
+          "proof_image": "WorldBossTester-duo-skip-after-1797102081695787400.png"
+        },
+        {
+          "dimension": "cobbleraids:world_boss_realm",
+          "playerLifecycle": {
+            "deadTicks": 0,
+            "playerGeneration": 1,
+            "alive": true,
+            "levelGeneration": 1
+          },
+          "perspective": "FIRST_PERSON",
+          "eyeDistance": 4.9075825361662675,
+          "reloadOverlay": false,
+          "cinematicVoice": {
+            "starts": 2,
+            "stops": 1,
+            "missing": 0,
+            "owned": true,
+            "nativeActive": true,
+            "elapsed": 3721,
+            "cue": "53f5af55-4df7-4eac-bb3b-4cb39a9c696e",
+            "worldBound": true,
+            "playerBound": true,
+            "script": "distortion_entrance_first_v2",
+            "reason": "playing",
+            "failed": false
+          },
+          "entranceCamera": {
+            "subtitlesDrawn": true,
+            "reason": "playing",
+            "subtitles": true,
+            "elapsed": 3721,
+            "name": "Giratina I",
+            "presentationElapsed": 3721,
+            "line": "You built your sanctuary upon my prison.",
+            "overriding": true,
+            "overrides": 688
+          },
+          "finale": {
+            "rehearsal": false,
+            "cue": "",
+            "event": "",
+            "line": "",
+            "detail": 0,
+            "title": "",
+            "quads": 0,
+            "caption": false,
+            "kind": -1,
+            "elapsed": -1
+          },
+          "voiceVolumes": {
+            "MASTER": 0.5,
+            "MUSIC": 0.0,
+            "RECORDS": 0.0,
+            "WEATHER": 0.0,
+            "BLOCKS": 0.0,
+            "HOSTILE": 0.0,
+            "NEUTRAL": 0.0,
+            "PLAYERS": 0.0,
+            "AMBIENT": 0.0,
+            "VOICE": 1.0
+          },
+          "voicePackEnabled": true,
+          "capturedEpochMillis": 1797102082068,
+          "proof_image": "WorldBossWitness-duo-skip-after-1797102081695787400.png"
+        }
+      ],
+      "later": [
+        {
+          "dimension": "cobbleraids:world_boss_realm",
+          "playerLifecycle": {
+            "playerGeneration": 1,
+            "deadTicks": 0,
+            "levelGeneration": 1,
+            "alive": true
+          },
+          "perspective": "FIRST_PERSON",
+          "eyeDistance": 1.1920928955078125e-07,
+          "reloadOverlay": false,
+          "cinematicVoice": {
+            "starts": 2,
+            "stops": 2,
+            "missing": 0,
+            "owned": false,
+            "nativeActive": false,
+            "elapsed": -1,
+            "cue": "",
+            "worldBound": false,
+            "playerBound": false,
+            "script": "distortion_entrance_first_v2",
+            "reason": "server-stop-or-replacement",
+            "failed": false
+          },
+          "entranceCamera": {
+            "overriding": false,
+            "line": "You built your sanctuary upon my prison.",
+            "presentationElapsed": -1,
+            "name": "Giratina I",
+            "elapsed": -1,
+            "subtitles": true,
+            "reason": "server-stop",
+            "subtitlesDrawn": false,
+            "overrides": 325
+          },
+          "finale": {
+            "quads": 0,
+            "title": "",
+            "detail": 0,
+            "line": "",
+            "event": "",
+            "cue": "",
+            "rehearsal": false,
+            "elapsed": -1,
+            "kind": -1,
+            "caption": false
+          },
+          "voiceVolumes": {
+            "MASTER": 0.5,
+            "MUSIC": 0.0,
+            "RECORDS": 0.0,
+            "WEATHER": 0.0,
+            "BLOCKS": 0.0,
+            "HOSTILE": 0.0,
+            "NEUTRAL": 0.0,
+            "PLAYERS": 0.0,
+            "AMBIENT": 0.0,
+            "VOICE": 1.0
+          },
+          "voicePackEnabled": true,
+          "capturedEpochMillis": 1797102083533,
+          "proof_image": "WorldBossTester-duo-skip-later-1797102083073322500.png"
+        },
+        {
+          "dimension": "cobbleraids:world_boss_realm",
+          "playerLifecycle": {
+            "deadTicks": 0,
+            "playerGeneration": 1,
+            "alive": true,
+            "levelGeneration": 1
+          },
+          "perspective": "FIRST_PERSON",
+          "eyeDistance": 9.622606325387395,
+          "reloadOverlay": false,
+          "cinematicVoice": {
+            "starts": 2,
+            "stops": 1,
+            "missing": 0,
+            "owned": true,
+            "nativeActive": true,
+            "elapsed": 5215,
+            "cue": "53f5af55-4df7-4eac-bb3b-4cb39a9c696e",
+            "worldBound": true,
+            "playerBound": true,
+            "script": "distortion_entrance_first_v2",
+            "reason": "playing",
+            "failed": false
+          },
+          "entranceCamera": {
+            "subtitlesDrawn": true,
+            "reason": "playing",
+            "subtitles": true,
+            "elapsed": 5215,
+            "name": "Giratina I",
+            "presentationElapsed": 5215,
+            "line": "Did you believe I would never wake?",
+            "overriding": true,
+            "overrides": 881
+          },
+          "finale": {
+            "rehearsal": false,
+            "cue": "",
+            "event": "",
+            "line": "",
+            "detail": 0,
+            "title": "",
+            "quads": 0,
+            "caption": false,
+            "kind": -1,
+            "elapsed": -1
+          },
+          "voiceVolumes": {
+            "MASTER": 0.5,
+            "MUSIC": 0.0,
+            "RECORDS": 0.0,
+            "WEATHER": 0.0,
+            "BLOCKS": 0.0,
+            "HOSTILE": 0.0,
+            "NEUTRAL": 0.0,
+            "PLAYERS": 0.0,
+            "AMBIENT": 0.0,
+            "VOICE": 1.0
+          },
+          "voicePackEnabled": true,
+          "capturedEpochMillis": 1797102083562,
+          "proof_image": "WorldBossWitness-duo-skip-later-1797102083073322500.png"
+        }
+      ]
+    },
+    "independent_voice_preference": {
+      "before": [
+        {
+          "dimension": "cobbleraids:world_boss_realm",
+          "playerLifecycle": {
+            "playerGeneration": 1,
+            "deadTicks": 0,
+            "levelGeneration": 1,
+            "alive": true
+          },
+          "perspective": "FIRST_PERSON",
+          "eyeDistance": 2.0708206008571812,
+          "reloadOverlay": false,
+          "cinematicVoice": {
+            "starts": 3,
+            "stops": 2,
+            "missing": 0,
+            "owned": true,
+            "nativeActive": true,
+            "elapsed": 1057,
+            "cue": "62ea4e25-8a35-45ee-af88-98c896b9d1cf",
+            "worldBound": true,
+            "playerBound": true,
+            "script": "distortion_entrance_first_v2",
+            "reason": "playing",
+            "failed": false
+          },
+          "entranceCamera": {
+            "overriding": true,
+            "line": "You built your sanctuary upon my prison.",
+            "presentationElapsed": 1057,
+            "name": "Giratina I",
+            "elapsed": 1057,
+            "subtitles": true,
+            "reason": "playing",
+            "subtitlesDrawn": true,
+            "overrides": 460
+          },
+          "finale": {
+            "quads": 0,
+            "title": "",
+            "detail": 0,
+            "line": "",
+            "event": "",
+            "cue": "",
+            "rehearsal": false,
+            "elapsed": -1,
+            "kind": -1,
+            "caption": false
+          },
+          "voiceVolumes": {
+            "MASTER": 0.5,
+            "MUSIC": 0.0,
+            "RECORDS": 0.0,
+            "WEATHER": 0.0,
+            "BLOCKS": 0.0,
+            "HOSTILE": 0.0,
+            "NEUTRAL": 0.0,
+            "PLAYERS": 0.0,
+            "AMBIENT": 0.0,
+            "VOICE": 1.0
+          },
+          "voicePackEnabled": true,
+          "capturedEpochMillis": 1797102091736,
+          "proof_image": "WorldBossTester-duo-mute-before-1797102091405023300.png"
+        },
+        {
+          "dimension": "cobbleraids:world_boss_realm",
+          "playerLifecycle": {
+            "deadTicks": 0,
+            "playerGeneration": 1,
+            "alive": true,
+            "levelGeneration": 1
+          },
+          "perspective": "FIRST_PERSON",
+          "eyeDistance": 1.5065417235401892,
+          "reloadOverlay": false,
+          "cinematicVoice": {
+            "starts": 3,
+            "stops": 2,
+            "missing": 0,
+            "owned": true,
+            "nativeActive": true,
+            "elapsed": 890,
+            "cue": "62ea4e25-8a35-45ee-af88-98c896b9d1cf",
+            "worldBound": true,
+            "playerBound": true,
+            "script": "distortion_entrance_first_v2",
+            "reason": "playing",
+            "failed": false
+          },
+          "entranceCamera": {
+            "subtitlesDrawn": true,
+            "reason": "playing",
+            "subtitles": true,
+            "elapsed": 890,
+            "name": "Giratina I",
+            "presentationElapsed": 890,
+            "line": "You built your sanctuary upon my prison.",
+            "overriding": true,
+            "overrides": 1016
+          },
+          "finale": {
+            "rehearsal": false,
+            "cue": "",
+            "event": "",
+            "line": "",
+            "detail": 0,
+            "title": "",
+            "quads": 0,
+            "caption": false,
+            "kind": -1,
+            "elapsed": -1
+          },
+          "voiceVolumes": {
+            "MASTER": 0.5,
+            "MUSIC": 0.0,
+            "RECORDS": 0.0,
+            "WEATHER": 0.0,
+            "BLOCKS": 0.0,
+            "HOSTILE": 0.0,
+            "NEUTRAL": 0.0,
+            "PLAYERS": 0.0,
+            "AMBIENT": 0.0,
+            "VOICE": 1.0
+          },
+          "voicePackEnabled": true,
+          "capturedEpochMillis": 1797102091568,
+          "proof_image": "WorldBossWitness-duo-mute-before-1797102091405023300.png"
+        }
+      ],
+      "muted": [
+        {
+          "dimension": "cobbleraids:world_boss_realm",
+          "playerLifecycle": {
+            "playerGeneration": 1,
+            "deadTicks": 0,
+            "levelGeneration": 1,
+            "alive": true
+          },
+          "perspective": "FIRST_PERSON",
+          "eyeDistance": 3.6497859136781394,
+          "reloadOverlay": false,
+          "cinematicVoice": {
+            "starts": 3,
+            "stops": 3,
+            "missing": 0,
+            "owned": false,
+            "nativeActive": false,
+            "elapsed": -1,
+            "cue": "",
+            "worldBound": false,
+            "playerBound": false,
+            "script": "distortion_entrance_first_v2",
+            "reason": "server-stop-or-replacement",
+            "failed": false
+          },
+          "entranceCamera": {
+            "overriding": true,
+            "line": "You built your sanctuary upon my prison.",
+            "presentationElapsed": 2054,
+            "name": "Giratina I",
+            "elapsed": 2054,
+            "subtitles": true,
+            "reason": "playing",
+            "subtitlesDrawn": true,
+            "overrides": 588
+          },
+          "finale": {
+            "quads": 0,
+            "title": "",
+            "detail": 0,
+            "line": "",
+            "event": "",
+            "cue": "",
+            "rehearsal": false,
+            "elapsed": -1,
+            "kind": -1,
+            "caption": false
+          },
+          "voiceVolumes": {
+            "MASTER": 0.5,
+            "MUSIC": 0.0,
+            "RECORDS": 0.0,
+            "WEATHER": 0.0,
+            "BLOCKS": 0.0,
+            "HOSTILE": 0.0,
+            "NEUTRAL": 0.0,
+            "PLAYERS": 0.0,
+            "AMBIENT": 0.0,
+            "VOICE": 1.0
+          },
+          "voicePackEnabled": true,
+          "capturedEpochMillis": 1797102092732,
+          "proof_image": "WorldBossTester-duo-mute-after-1797102092273678600.png"
+        },
+        {
+          "dimension": "cobbleraids:world_boss_realm",
+          "playerLifecycle": {
+            "deadTicks": 0,
+            "playerGeneration": 1,
+            "alive": true,
+            "levelGeneration": 1
+          },
+          "perspective": "FIRST_PERSON",
+          "eyeDistance": 3.315774275739905,
+          "reloadOverlay": false,
+          "cinematicVoice": {
+            "starts": 3,
+            "stops": 2,
+            "missing": 0,
+            "owned": true,
+            "nativeActive": true,
+            "elapsed": 1890,
+            "cue": "62ea4e25-8a35-45ee-af88-98c896b9d1cf",
+            "worldBound": true,
+            "playerBound": true,
+            "script": "distortion_entrance_first_v2",
+            "reason": "playing",
+            "failed": false
+          },
+          "entranceCamera": {
+            "subtitlesDrawn": true,
+            "reason": "playing",
+            "subtitles": true,
+            "elapsed": 1890,
+            "name": "Giratina I",
+            "presentationElapsed": 1890,
+            "line": "You built your sanctuary upon my prison.",
+            "overriding": true,
+            "overrides": 1145
+          },
+          "finale": {
+            "rehearsal": false,
+            "cue": "",
+            "event": "",
+            "line": "",
+            "detail": 0,
+            "title": "",
+            "quads": 0,
+            "caption": false,
+            "kind": -1,
+            "elapsed": -1
+          },
+          "voiceVolumes": {
+            "MASTER": 0.5,
+            "MUSIC": 0.0,
+            "RECORDS": 0.0,
+            "WEATHER": 0.0,
+            "BLOCKS": 0.0,
+            "HOSTILE": 0.0,
+            "NEUTRAL": 0.0,
+            "PLAYERS": 0.0,
+            "AMBIENT": 0.0,
+            "VOICE": 1.0
+          },
+          "voicePackEnabled": true,
+          "capturedEpochMillis": 1797102092568,
+          "proof_image": "WorldBossWitness-duo-mute-after-1797102092273678600.png"
+        }
+      ],
+      "after": [
+        {
+          "dimension": "cobbleraids:world_boss_realm",
+          "playerLifecycle": {
+            "playerGeneration": 1,
+            "deadTicks": 0,
+            "levelGeneration": 1,
+            "alive": true
+          },
+          "perspective": "FIRST_PERSON",
+          "eyeDistance": 4.563041250840466,
+          "reloadOverlay": false,
+          "cinematicVoice": {
+            "starts": 3,
+            "stops": 3,
+            "missing": 0,
+            "owned": false,
+            "nativeActive": false,
+            "elapsed": -1,
+            "cue": "",
+            "worldBound": false,
+            "playerBound": false,
+            "script": "distortion_entrance_first_v2",
+            "reason": "server-stop-or-replacement",
+            "failed": false
+          },
+          "entranceCamera": {
+            "overriding": true,
+            "line": "You built your sanctuary upon my prison.",
+            "presentationElapsed": 3077,
+            "name": "Giratina I",
+            "elapsed": 3077,
+            "subtitles": true,
+            "reason": "playing",
+            "subtitlesDrawn": true,
+            "overrides": 697
+          },
+          "finale": {
+            "quads": 0,
+            "title": "",
+            "detail": 0,
+            "line": "",
+            "event": "",
+            "cue": "",
+            "rehearsal": false,
+            "elapsed": -1,
+            "kind": -1,
+            "caption": false
+          },
+          "voiceVolumes": {
+            "MASTER": 0.5,
+            "MUSIC": 0.0,
+            "RECORDS": 0.0,
+            "WEATHER": 0.0,
+            "BLOCKS": 0.0,
+            "HOSTILE": 0.0,
+            "NEUTRAL": 0.0,
+            "PLAYERS": 0.0,
+            "AMBIENT": 0.0,
+            "VOICE": 1.0
+          },
+          "voicePackEnabled": true,
+          "capturedEpochMillis": 1797102093755,
+          "proof_image": "WorldBossTester-duo-unmute-after-1797102093565789700.png"
+        },
+        {
+          "dimension": "cobbleraids:world_boss_realm",
+          "playerLifecycle": {
+            "deadTicks": 0,
+            "playerGeneration": 1,
+            "alive": true,
+            "levelGeneration": 1
+          },
+          "perspective": "FIRST_PERSON",
+          "eyeDistance": 4.3722450938162964,
+          "reloadOverlay": false,
+          "cinematicVoice": {
+            "starts": 3,
+            "stops": 2,
+            "missing": 0,
+            "owned": true,
+            "nativeActive": true,
+            "elapsed": 3386,
+            "cue": "62ea4e25-8a35-45ee-af88-98c896b9d1cf",
+            "worldBound": true,
+            "playerBound": true,
+            "script": "distortion_entrance_first_v2",
+            "reason": "playing",
+            "failed": false
+          },
+          "entranceCamera": {
+            "subtitlesDrawn": true,
+            "reason": "playing",
+            "subtitles": true,
+            "elapsed": 3386,
+            "name": "Giratina I",
+            "presentationElapsed": 3386,
+            "line": "You built your sanctuary upon my prison.",
+            "overriding": true,
+            "overrides": 1337
+          },
+          "finale": {
+            "rehearsal": false,
+            "cue": "",
+            "event": "",
+            "line": "",
+            "detail": 0,
+            "title": "",
+            "quads": 0,
+            "caption": false,
+            "kind": -1,
+            "elapsed": -1
+          },
+          "voiceVolumes": {
+            "MASTER": 0.5,
+            "MUSIC": 0.0,
+            "RECORDS": 0.0,
+            "WEATHER": 0.0,
+            "BLOCKS": 0.0,
+            "HOSTILE": 0.0,
+            "NEUTRAL": 0.0,
+            "PLAYERS": 0.0,
+            "AMBIENT": 0.0,
+            "VOICE": 1.0
+          },
+          "voicePackEnabled": true,
+          "capturedEpochMillis": 1797102094064,
+          "proof_image": "WorldBossWitness-duo-unmute-after-1797102093565789700.png"
+        }
+      ]
+    },
+    "late_entrance_after_real_reconnect": {
+      "before": [
+        {
+          "dimension": "cobbleraids:world_boss_realm",
+          "playerLifecycle": {
+            "playerGeneration": 1,
+            "deadTicks": 0,
+            "levelGeneration": 1,
+            "alive": true
+          },
+          "perspective": "FIRST_PERSON",
+          "eyeDistance": 1.1920928955078125e-07,
+          "reloadOverlay": false,
+          "cinematicVoice": {
+            "starts": 3,
+            "stops": 3,
+            "missing": 0,
+            "owned": false,
+            "nativeActive": false,
+            "elapsed": -1,
+            "cue": "",
+            "worldBound": false,
+            "playerBound": false,
+            "script": "distortion_entrance_first_v2",
+            "reason": "server-stop-or-replacement",
+            "failed": false
+          },
+          "entranceCamera": {
+            "overriding": false,
+            "line": "You built your sanctuary upon my prison.",
+            "presentationElapsed": -1,
+            "name": "Giratina I",
+            "elapsed": -1,
+            "subtitles": true,
+            "reason": "server-stop",
+            "subtitlesDrawn": false,
+            "overrides": 750
+          },
+          "finale": {
+            "quads": 0,
+            "title": "",
+            "detail": 0,
+            "line": "",
+            "event": "",
+            "cue": "",
+            "rehearsal": false,
+            "elapsed": -1,
+            "kind": -1,
+            "caption": false
+          },
+          "voiceVolumes": {
+            "MASTER": 0.5,
+            "MUSIC": 0.0,
+            "RECORDS": 0.0,
+            "WEATHER": 0.0,
+            "BLOCKS": 0.0,
+            "HOSTILE": 0.0,
+            "NEUTRAL": 0.0,
+            "PLAYERS": 0.0,
+            "AMBIENT": 0.0,
+            "VOICE": 1.0
+          },
+          "voicePackEnabled": true,
+          "capturedEpochMillis": 1797102101235,
+          "proof_image": "WorldBossTester-duo-late-before-1797102101031995300.png"
+        },
+        {
+          "dimension": "cobbleraids:world_boss_realm",
+          "playerLifecycle": {
+            "deadTicks": 0,
+            "playerGeneration": 1,
+            "alive": true,
+            "levelGeneration": 1
+          },
+          "perspective": "FIRST_PERSON",
+          "eyeDistance": 1.1920928955078125e-07,
+          "reloadOverlay": false,
+          "cinematicVoice": {
+            "starts": 3,
+            "stops": 3,
+            "missing": 0,
+            "owned": false,
+            "nativeActive": false,
+            "elapsed": -1,
+            "cue": "",
+            "worldBound": false,
+            "playerBound": false,
+            "script": "distortion_entrance_first_v2",
+            "reason": "server-stop-or-replacement",
+            "failed": false
+          },
+          "entranceCamera": {
+            "subtitlesDrawn": false,
+            "reason": "server-stop",
+            "subtitles": true,
+            "elapsed": -1,
+            "name": "Giratina I",
+            "presentationElapsed": -1,
+            "line": "You built your sanctuary upon my prison.",
+            "overriding": false,
+            "overrides": 1351
+          },
+          "finale": {
+            "rehearsal": false,
+            "cue": "",
+            "event": "",
+            "line": "",
+            "detail": 0,
+            "title": "",
+            "quads": 0,
+            "caption": false,
+            "kind": -1,
+            "elapsed": -1
+          },
+          "voiceVolumes": {
+            "MASTER": 0.5,
+            "MUSIC": 0.0,
+            "RECORDS": 0.0,
+            "WEATHER": 0.0,
+            "BLOCKS": 0.0,
+            "HOSTILE": 0.0,
+            "NEUTRAL": 0.0,
+            "PLAYERS": 0.0,
+            "AMBIENT": 0.0,
+            "VOICE": 1.0
+          },
+          "voicePackEnabled": true,
+          "capturedEpochMillis": 1797102101067,
+          "proof_image": "WorldBossWitness-duo-late-before-1797102101031995300.png"
+        }
+      ],
+      "late": [
+        {
+          "dimension": "cobbleraids:world_boss_realm",
+          "playerLifecycle": {
+            "playerGeneration": 1,
+            "deadTicks": 0,
+            "levelGeneration": 1,
+            "alive": true
+          },
+          "perspective": "FIRST_PERSON",
+          "eyeDistance": 6.625659862365788,
+          "reloadOverlay": false,
+          "cinematicVoice": {
+            "starts": 4,
+            "stops": 3,
+            "missing": 0,
+            "owned": true,
+            "nativeActive": true,
+            "elapsed": 3896,
+            "cue": "989f5020-058f-4df9-81e0-5703d35b1dda",
+            "worldBound": true,
+            "playerBound": true,
+            "script": "distortion_entrance_first_v2",
+            "reason": "playing",
+            "failed": false
+          },
+          "entranceCamera": {
+            "overriding": true,
+            "line": "You built your sanctuary upon my prison.",
+            "presentationElapsed": 3896,
+            "name": "Giratina I",
+            "elapsed": 3896,
+            "subtitles": true,
+            "reason": "playing",
+            "subtitlesDrawn": true,
+            "overrides": 1248
+          },
+          "finale": {
+            "quads": 0,
+            "title": "",
+            "detail": 0,
+            "line": "",
+            "event": "",
+            "cue": "",
+            "rehearsal": false,
+            "elapsed": -1,
+            "kind": -1,
+            "caption": false
+          },
+          "voiceVolumes": {
+            "MASTER": 0.5,
+            "MUSIC": 0.0,
+            "RECORDS": 0.0,
+            "WEATHER": 0.0,
+            "BLOCKS": 0.0,
+            "HOSTILE": 0.0,
+            "NEUTRAL": 0.0,
+            "PLAYERS": 0.0,
+            "AMBIENT": 0.0,
+            "VOICE": 1.0
+          },
+          "voicePackEnabled": true,
+          "capturedEpochMillis": 1797102105234,
+          "proof_image": "WorldBossTester-duo-late-follow-1797102104770345700.png"
+        },
+        {
+          "dimension": "cobbleraids:world_boss_realm",
+          "playerLifecycle": {
+            "deadTicks": 0,
+            "playerGeneration": 3,
+            "alive": true,
+            "levelGeneration": 3
+          },
+          "perspective": "FIRST_PERSON",
+          "eyeDistance": 1.1920928955078125e-07,
+          "reloadOverlay": false,
+          "cinematicVoice": {
+            "starts": 3,
+            "stops": 3,
+            "missing": 0,
+            "owned": false,
+            "nativeActive": false,
+            "elapsed": -1,
+            "cue": "",
+            "worldBound": false,
+            "playerBound": false,
+            "script": "distortion_entrance_first_v2",
+            "reason": "connection-ended",
+            "failed": false
+          },
+          "entranceCamera": {
+            "subtitlesDrawn": true,
+            "reason": "playing",
+            "subtitles": true,
+            "elapsed": -1,
+            "name": "Giratina I",
+            "presentationElapsed": 3926,
+            "line": "You built your sanctuary upon my prison.",
+            "overriding": false,
+            "overrides": 1351
+          },
+          "finale": {
+            "rehearsal": false,
+            "cue": "",
+            "event": "",
+            "line": "",
+            "detail": 0,
+            "title": "",
+            "quads": 0,
+            "caption": false,
+            "kind": -1,
+            "elapsed": -1
+          },
+          "voiceVolumes": {
+            "MASTER": 0.5,
+            "MUSIC": 0.0,
+            "RECORDS": 0.0,
+            "WEATHER": 0.0,
+            "BLOCKS": 0.0,
+            "HOSTILE": 0.0,
+            "NEUTRAL": 0.0,
+            "PLAYERS": 0.0,
+            "AMBIENT": 0.0,
+            "VOICE": 1.0
+          },
+          "voicePackEnabled": true,
+          "capturedEpochMillis": 1797102105267,
+          "proof_image": "WorldBossWitness-duo-late-follow-1797102104770345700.png"
+        }
+      ],
+      "again": [
+        {
+          "dimension": "cobbleraids:world_boss_realm",
+          "playerLifecycle": {
+            "playerGeneration": 1,
+            "deadTicks": 0,
+            "levelGeneration": 1,
+            "alive": true
+          },
+          "perspective": "FIRST_PERSON",
+          "eyeDistance": 9.747888131449962,
+          "reloadOverlay": false,
+          "cinematicVoice": {
+            "starts": 4,
+            "stops": 3,
+            "missing": 0,
+            "owned": true,
+            "nativeActive": true,
+            "elapsed": 5003,
+            "cue": "989f5020-058f-4df9-81e0-5703d35b1dda",
+            "worldBound": true,
+            "playerBound": true,
+            "script": "distortion_entrance_first_v2",
+            "reason": "playing",
+            "failed": false
+          },
+          "entranceCamera": {
+            "overriding": true,
+            "line": "Did you believe I would never wake?",
+            "presentationElapsed": 5003,
+            "name": "Giratina I",
+            "elapsed": 5003,
+            "subtitles": true,
+            "reason": "playing",
+            "subtitlesDrawn": true,
+            "overrides": 1363
+          },
+          "finale": {
+            "quads": 0,
+            "title": "",
+            "detail": 0,
+            "line": "",
+            "event": "",
+            "cue": "",
+            "rehearsal": false,
+            "elapsed": -1,
+            "kind": -1,
+            "caption": false
+          },
+          "voiceVolumes": {
+            "MASTER": 0.5,
+            "MUSIC": 0.0,
+            "RECORDS": 0.0,
+            "WEATHER": 0.0,
+            "BLOCKS": 0.0,
+            "HOSTILE": 0.0,
+            "NEUTRAL": 0.0,
+            "PLAYERS": 0.0,
+            "AMBIENT": 0.0,
+            "VOICE": 1.0
+          },
+          "voicePackEnabled": true,
+          "capturedEpochMillis": 1797102106342,
+          "proof_image": "WorldBossTester-duo-late-follow-again-1797102106114955700.png"
+        },
+        {
+          "dimension": "cobbleraids:world_boss_realm",
+          "playerLifecycle": {
+            "deadTicks": 0,
+            "playerGeneration": 3,
+            "alive": true,
+            "levelGeneration": 3
+          },
+          "perspective": "FIRST_PERSON",
+          "eyeDistance": 1.1920928955078125e-07,
+          "reloadOverlay": false,
+          "cinematicVoice": {
+            "starts": 3,
+            "stops": 3,
+            "missing": 0,
+            "owned": false,
+            "nativeActive": false,
+            "elapsed": -1,
+            "cue": "",
+            "worldBound": false,
+            "playerBound": false,
+            "script": "distortion_entrance_first_v2",
+            "reason": "connection-ended",
+            "failed": false
+          },
+          "entranceCamera": {
+            "subtitlesDrawn": true,
+            "reason": "playing",
+            "subtitles": true,
+            "elapsed": -1,
+            "name": "Giratina I",
+            "presentationElapsed": 5429,
+            "line": "Did you believe I would never wake?",
+            "overriding": false,
+            "overrides": 1351
+          },
+          "finale": {
+            "rehearsal": false,
+            "cue": "",
+            "event": "",
+            "line": "",
+            "detail": 0,
+            "title": "",
+            "quads": 0,
+            "caption": false,
+            "kind": -1,
+            "elapsed": -1
+          },
+          "voiceVolumes": {
+            "MASTER": 0.5,
+            "MUSIC": 0.0,
+            "RECORDS": 0.0,
+            "WEATHER": 0.0,
+            "BLOCKS": 0.0,
+            "HOSTILE": 0.0,
+            "NEUTRAL": 0.0,
+            "PLAYERS": 0.0,
+            "AMBIENT": 0.0,
+            "VOICE": 1.0
+          },
+          "voicePackEnabled": true,
+          "capturedEpochMillis": 1797102106767,
+          "proof_image": "WorldBossWitness-duo-late-follow-again-1797102106114955700.png"
+        }
+      ],
+      "scope": "Explicit staff follow after real native reconnect during an active private entrance; captions catch up and late audio never restarts."
+    },
+    "independent_resource_reload": {
+      "before": [
+        {
+          "dimension": "cobbleraids:world_boss_realm",
+          "playerLifecycle": {
+            "playerGeneration": 1,
+            "deadTicks": 0,
+            "levelGeneration": 1,
+            "alive": true
+          },
+          "perspective": "FIRST_PERSON",
+          "eyeDistance": 1.1931058668391243,
+          "reloadOverlay": false,
+          "cinematicVoice": {
+            "starts": 5,
+            "stops": 4,
+            "missing": 0,
+            "owned": true,
+            "nativeActive": true,
+            "elapsed": 794,
+            "cue": "9cac7195-e042-4785-962e-6cde16fb068d",
+            "worldBound": true,
+            "playerBound": true,
+            "script": "distortion_entrance_first_v2",
+            "reason": "playing",
+            "failed": false
+          },
+          "entranceCamera": {
+            "overriding": true,
+            "line": "You built your sanctuary upon my prison.",
+            "presentationElapsed": 795,
+            "name": "Giratina I",
+            "elapsed": 795,
+            "subtitles": true,
+            "reason": "playing",
+            "subtitlesDrawn": true,
+            "overrides": 1617
+          },
+          "finale": {
+            "quads": 0,
+            "title": "",
+            "detail": 0,
+            "line": "",
+            "event": "",
+            "cue": "",
+            "rehearsal": false,
+            "elapsed": -1,
+            "kind": -1,
+            "caption": false
+          },
+          "voiceVolumes": {
+            "MASTER": 0.5,
+            "MUSIC": 0.0,
+            "RECORDS": 0.0,
+            "WEATHER": 0.0,
+            "BLOCKS": 0.0,
+            "HOSTILE": 0.0,
+            "NEUTRAL": 0.0,
+            "PLAYERS": 0.0,
+            "AMBIENT": 0.0,
+            "VOICE": 1.0
+          },
+          "voicePackEnabled": true,
+          "capturedEpochMillis": 1797102113735,
+          "proof_image": "WorldBossTester-duo-reload-before-1797102113665519600.png"
+        },
+        {
+          "dimension": "cobbleraids:world_boss_realm",
+          "playerLifecycle": {
+            "deadTicks": 0,
+            "playerGeneration": 3,
+            "alive": true,
+            "levelGeneration": 3
+          },
+          "perspective": "FIRST_PERSON",
+          "eyeDistance": 1.2796372330666628,
+          "reloadOverlay": false,
+          "cinematicVoice": {
+            "starts": 4,
+            "stops": 3,
+            "missing": 0,
+            "owned": true,
+            "nativeActive": true,
+            "elapsed": 819,
+            "cue": "9cac7195-e042-4785-962e-6cde16fb068d",
+            "worldBound": true,
+            "playerBound": true,
+            "script": "distortion_entrance_first_v2",
+            "reason": "playing",
+            "failed": false
+          },
+          "entranceCamera": {
+            "subtitlesDrawn": true,
+            "reason": "playing",
+            "subtitles": true,
+            "elapsed": 819,
+            "name": "Giratina I",
+            "presentationElapsed": 819,
+            "line": "You built your sanctuary upon my prison.",
+            "overriding": true,
+            "overrides": 1456
+          },
+          "finale": {
+            "rehearsal": false,
+            "cue": "",
+            "event": "",
+            "line": "",
+            "detail": 0,
+            "title": "",
+            "quads": 0,
+            "caption": false,
+            "kind": -1,
+            "elapsed": -1
+          },
+          "voiceVolumes": {
+            "MASTER": 0.5,
+            "MUSIC": 0.0,
+            "RECORDS": 0.0,
+            "WEATHER": 0.0,
+            "BLOCKS": 0.0,
+            "HOSTILE": 0.0,
+            "NEUTRAL": 0.0,
+            "PLAYERS": 0.0,
+            "AMBIENT": 0.0,
+            "VOICE": 1.0
+          },
+          "voicePackEnabled": true,
+          "capturedEpochMillis": 1797102113764,
+          "proof_image": "WorldBossWitness-duo-reload-before-1797102113665519600.png"
+        }
+      ],
+      "during": [
+        {
+          "dimension": "cobbleraids:world_boss_realm",
+          "playerLifecycle": {
+            "playerGeneration": 1,
+            "deadTicks": 0,
+            "levelGeneration": 1,
+            "alive": true
+          },
+          "perspective": "FIRST_PERSON",
+          "eyeDistance": 1.1920928955078125e-07,
+          "reloadOverlay": true,
+          "cinematicVoice": {
+            "starts": 5,
+            "stops": 5,
+            "missing": 0,
+            "owned": false,
+            "nativeActive": false,
+            "elapsed": -1,
+            "cue": "",
+            "worldBound": false,
+            "playerBound": false,
+            "script": "distortion_entrance_first_v2",
+            "reason": "owner-or-presentation-ended",
+            "failed": false
+          },
+          "entranceCamera": {
+            "overriding": false,
+            "line": "You built your sanctuary upon my prison.",
+            "presentationElapsed": -1,
+            "name": "Giratina I",
+            "elapsed": -1,
+            "subtitles": true,
+            "reason": "resource-reload",
+            "subtitlesDrawn": false,
+            "overrides": 1649
+          },
+          "finale": {
+            "quads": 0,
+            "title": "",
+            "detail": 0,
+            "line": "",
+            "event": "",
+            "cue": "",
+            "rehearsal": false,
+            "elapsed": -1,
+            "kind": -1,
+            "caption": false
+          },
+          "voiceVolumes": {
+            "MASTER": 0.5,
+            "MUSIC": 0.0,
+            "RECORDS": 0.0,
+            "WEATHER": 0.0,
+            "BLOCKS": 0.0,
+            "HOSTILE": 0.0,
+            "NEUTRAL": 0.0,
+            "PLAYERS": 0.0,
+            "AMBIENT": 0.0,
+            "VOICE": 1.0
+          },
+          "voicePackEnabled": true,
+          "capturedEpochMillis": 1797102115235,
+          "proof_image": "WorldBossTester-duo-reload-during-1797102114734922600.png"
+        },
+        {
+          "dimension": "cobbleraids:world_boss_realm",
+          "playerLifecycle": {
+            "deadTicks": 0,
+            "playerGeneration": 3,
+            "alive": true,
+            "levelGeneration": 3
+          },
+          "perspective": "FIRST_PERSON",
+          "eyeDistance": 3.2974586720815418,
+          "reloadOverlay": false,
+          "cinematicVoice": {
+            "starts": 4,
+            "stops": 3,
+            "missing": 0,
+            "owned": true,
+            "nativeActive": true,
+            "elapsed": 1821,
+            "cue": "9cac7195-e042-4785-962e-6cde16fb068d",
+            "worldBound": true,
+            "playerBound": true,
+            "script": "distortion_entrance_first_v2",
+            "reason": "playing",
+            "failed": false
+          },
+          "entranceCamera": {
+            "subtitlesDrawn": true,
+            "reason": "playing",
+            "subtitles": true,
+            "elapsed": 1822,
+            "name": "Giratina I",
+            "presentationElapsed": 1822,
+            "line": "You built your sanctuary upon my prison.",
+            "overriding": true,
+            "overrides": 1585
+          },
+          "finale": {
+            "rehearsal": false,
+            "cue": "",
+            "event": "",
+            "line": "",
+            "detail": 0,
+            "title": "",
+            "quads": 0,
+            "caption": false,
+            "kind": -1,
+            "elapsed": -1
+          },
+          "voiceVolumes": {
+            "MASTER": 0.5,
+            "MUSIC": 0.0,
+            "RECORDS": 0.0,
+            "WEATHER": 0.0,
+            "BLOCKS": 0.0,
+            "HOSTILE": 0.0,
+            "NEUTRAL": 0.0,
+            "PLAYERS": 0.0,
+            "AMBIENT": 0.0,
+            "VOICE": 1.0
+          },
+          "voicePackEnabled": true,
+          "capturedEpochMillis": 1797102114766,
+          "proof_image": "WorldBossWitness-duo-reload-during-1797102114734922600.png"
+        }
+      ],
+      "after": [
+        {
+          "dimension": "cobbleraids:world_boss_realm",
+          "playerLifecycle": {
+            "playerGeneration": 1,
+            "deadTicks": 0,
+            "levelGeneration": 1,
+            "alive": true
+          },
+          "perspective": "FIRST_PERSON",
+          "eyeDistance": 1.1920928955078125e-07,
+          "reloadOverlay": true,
+          "cinematicVoice": {
+            "starts": 5,
+            "stops": 5,
+            "missing": 0,
+            "owned": false,
+            "nativeActive": false,
+            "elapsed": -1,
+            "cue": "",
+            "worldBound": false,
+            "playerBound": false,
+            "script": "distortion_entrance_first_v2",
+            "reason": "owner-or-presentation-ended",
+            "failed": false
+          },
+          "entranceCamera": {
+            "overriding": false,
+            "line": "You built your sanctuary upon my prison.",
+            "presentationElapsed": -1,
+            "name": "Giratina I",
+            "elapsed": -1,
+            "subtitles": true,
+            "reason": "resource-reload",
+            "subtitlesDrawn": false,
+            "overrides": 1649
+          },
+          "finale": {
+            "quads": 0,
+            "title": "",
+            "detail": 0,
+            "line": "",
+            "event": "",
+            "cue": "",
+            "rehearsal": false,
+            "elapsed": -1,
+            "kind": -1,
+            "caption": false
+          },
+          "voiceVolumes": {
+            "MASTER": 0.5,
+            "MUSIC": 0.0,
+            "RECORDS": 0.0,
+            "WEATHER": 0.0,
+            "BLOCKS": 0.0,
+            "HOSTILE": 0.0,
+            "NEUTRAL": 0.0,
+            "PLAYERS": 0.0,
+            "AMBIENT": 0.0,
+            "VOICE": 1.0
+          },
+          "voicePackEnabled": true,
+          "capturedEpochMillis": 1797102118251,
+          "proof_image": "WorldBossTester-duo-reload-after-1797102115972061000.png"
+        },
+        {
+          "dimension": "cobbleraids:world_boss_realm",
+          "playerLifecycle": {
+            "deadTicks": 0,
+            "playerGeneration": 3,
+            "alive": true,
+            "levelGeneration": 3
+          },
+          "perspective": "FIRST_PERSON",
+          "eyeDistance": 4.284442789868333,
+          "reloadOverlay": false,
+          "cinematicVoice": {
+            "starts": 4,
+            "stops": 3,
+            "missing": 0,
+            "owned": true,
+            "nativeActive": true,
+            "elapsed": 3319,
+            "cue": "9cac7195-e042-4785-962e-6cde16fb068d",
+            "worldBound": true,
+            "playerBound": true,
+            "script": "distortion_entrance_first_v2",
+            "reason": "playing",
+            "failed": false
+          },
+          "entranceCamera": {
+            "subtitlesDrawn": true,
+            "reason": "playing",
+            "subtitles": true,
+            "elapsed": 3320,
+            "name": "Giratina I",
+            "presentationElapsed": 3320,
+            "line": "You built your sanctuary upon my prison.",
+            "overriding": true,
+            "overrides": 1772
+          },
+          "finale": {
+            "rehearsal": false,
+            "cue": "",
+            "event": "",
+            "line": "",
+            "detail": 0,
+            "title": "",
+            "quads": 0,
+            "caption": false,
+            "kind": -1,
+            "elapsed": -1
+          },
+          "voiceVolumes": {
+            "MASTER": 0.5,
+            "MUSIC": 0.0,
+            "RECORDS": 0.0,
+            "WEATHER": 0.0,
+            "BLOCKS": 0.0,
+            "HOSTILE": 0.0,
+            "NEUTRAL": 0.0,
+            "PLAYERS": 0.0,
+            "AMBIENT": 0.0,
+            "VOICE": 1.0
+          },
+          "voicePackEnabled": true,
+          "capturedEpochMillis": 1797102116262,
+          "proof_image": "WorldBossWitness-duo-reload-after-1797102115972061000.png"
+        }
+      ],
+      "settled_followup": {
+        "before": [
+          {
+            "dimension": "cobbleraids:world_boss_realm",
+            "playerLifecycle": {
+              "playerGeneration": 3,
+              "deadTicks": 0,
+              "levelGeneration": 3,
+              "alive": true
+            },
+            "perspective": "FIRST_PERSON",
+            "eyeDistance": 2.329961618435802,
+            "reloadOverlay": false,
+            "cinematicVoice": {
+              "starts": 9,
+              "stops": 8,
+              "missing": 0,
+              "owned": true,
+              "nativeActive": true,
+              "elapsed": 1136,
+              "cue": "e6f9a8de-7b55-45cb-93b6-c5bfa63fc3f3",
+              "worldBound": true,
+              "playerBound": true,
+              "script": "distortion_entrance_first_v2",
+              "reason": "playing",
+              "failed": false
+            },
+            "entranceCamera": {
+              "overriding": true,
+              "line": "You built your sanctuary upon my prison.",
+              "presentationElapsed": 1136,
+              "name": "Giratina I",
+              "elapsed": 1136,
+              "subtitles": true,
+              "reason": "playing",
+              "subtitlesDrawn": true,
+              "overrides": 1794
+            },
+            "finale": {
+              "quads": 0,
+              "title": "",
+              "detail": 0,
+              "line": "",
+              "event": "",
+              "cue": "",
+              "rehearsal": false,
+              "elapsed": -1,
+              "kind": -1,
+              "caption": false
+            },
+            "voiceVolumes": {
+              "MASTER": 0.5,
+              "MUSIC": 0.0,
+              "RECORDS": 0.0,
+              "WEATHER": 0.0,
+              "BLOCKS": 0.0,
+              "HOSTILE": 0.0,
+              "NEUTRAL": 0.0,
+              "PLAYERS": 0.0,
+              "AMBIENT": 0.0,
+              "VOICE": 1.0
+            },
+            "voicePackEnabled": true,
+            "capturedEpochMillis": 1797102329187,
+            "proof_image": "WorldBossTester-duo-reload2-before-1797102328754678300.png"
+          },
+          {
+            "dimension": "cobbleraids:world_boss_realm",
+            "playerLifecycle": {
+              "deadTicks": 0,
+              "playerGeneration": 7,
+              "alive": true,
+              "levelGeneration": 7
+            },
+            "perspective": "FIRST_PERSON",
+            "eyeDistance": 1.5930081203080353,
+            "reloadOverlay": false,
+            "cinematicVoice": {
+              "starts": 7,
+              "stops": 6,
+              "missing": 0,
+              "owned": true,
+              "nativeActive": true,
+              "elapsed": 914,
+              "cue": "e6f9a8de-7b55-45cb-93b6-c5bfa63fc3f3",
+              "worldBound": true,
+              "playerBound": true,
+              "script": "distortion_entrance_first_v2",
+              "reason": "playing",
+              "failed": false
+            },
+            "entranceCamera": {
+              "subtitlesDrawn": true,
+              "reason": "playing",
+              "subtitles": true,
+              "elapsed": 914,
+              "name": "Giratina I",
+              "presentationElapsed": 914,
+              "line": "You built your sanctuary upon my prison.",
+              "overriding": true,
+              "overrides": 2151
+            },
+            "finale": {
+              "rehearsal": true,
+              "cue": "8527cd75-5335-43a9-b864-87bd6b533b53",
+              "event": "38baa20d-edd9-4456-91b1-c0738b68a258",
+              "line": "I will remember every wound.",
+              "detail": 2,
+              "title": "REHEARSAL  /  Giratina I  /  CONTAINMENT RESTORED",
+              "quads": 0,
+              "caption": false,
+              "kind": 0,
+              "elapsed": -1
+            },
+            "voiceVolumes": {
+              "MASTER": 0.5,
+              "MUSIC": 0.0,
+              "RECORDS": 0.0,
+              "WEATHER": 0.0,
+              "BLOCKS": 0.0,
+              "HOSTILE": 0.0,
+              "NEUTRAL": 0.0,
+              "PLAYERS": 0.0,
+              "AMBIENT": 0.0,
+              "VOICE": 1.0
+            },
+            "voicePackEnabled": true,
+            "capturedEpochMillis": 1797102328966,
+            "proof_image": "WorldBossWitness-duo-reload2-before-1797102328754678300.png"
+          }
+        ],
+        "polls": [
+          [
+            {
+              "dimension": "cobbleraids:world_boss_realm",
+              "playerLifecycle": {
+                "playerGeneration": 3,
+                "deadTicks": 0,
+                "levelGeneration": 3,
+                "alive": true
+              },
+              "perspective": "FIRST_PERSON",
+              "eyeDistance": 1.1920928955078125e-07,
+              "reloadOverlay": true,
+              "cinematicVoice": {
+                "starts": 9,
+                "stops": 9,
+                "missing": 0,
+                "owned": false,
+                "nativeActive": false,
+                "elapsed": -1,
+                "cue": "",
+                "worldBound": false,
+                "playerBound": false,
+                "script": "distortion_entrance_first_v2",
+                "reason": "owner-or-presentation-ended",
+                "failed": false
+              },
+              "entranceCamera": {
+                "overriding": false,
+                "line": "You built your sanctuary upon my prison.",
+                "presentationElapsed": -1,
+                "name": "Giratina I",
+                "elapsed": -1,
+                "subtitles": true,
+                "reason": "resource-reload",
+                "subtitlesDrawn": false,
+                "overrides": 1813
+              },
+              "finale": {
+                "quads": 0,
+                "title": "",
+                "detail": 0,
+                "line": "",
+                "event": "",
+                "cue": "",
+                "rehearsal": false,
+                "elapsed": -1,
+                "kind": -1,
+                "caption": false
+              },
+              "voiceVolumes": {
+                "MASTER": 0.5,
+                "MUSIC": 0.0,
+                "RECORDS": 0.0,
+                "WEATHER": 0.0,
+                "BLOCKS": 0.0,
+                "HOSTILE": 0.0,
+                "NEUTRAL": 0.0,
+                "PLAYERS": 0.0,
+                "AMBIENT": 0.0,
+                "VOICE": 1.0
+              },
+              "voicePackEnabled": true,
+              "capturedEpochMillis": 1797102330404,
+              "proof_image": "WorldBossTester-duo-reload2-wait-1797102329569767500.png"
+            },
+            {
+              "dimension": "cobbleraids:world_boss_realm",
+              "playerLifecycle": {
+                "deadTicks": 0,
+                "playerGeneration": 7,
+                "alive": true,
+                "levelGeneration": 7
+              },
+              "perspective": "FIRST_PERSON",
+              "eyeDistance": 3.5148350007758062,
+              "reloadOverlay": false,
+              "cinematicVoice": {
+                "starts": 7,
+                "stops": 6,
+                "missing": 0,
+                "owned": true,
+                "nativeActive": true,
+                "elapsed": 2412,
+                "cue": "e6f9a8de-7b55-45cb-93b6-c5bfa63fc3f3",
+                "worldBound": true,
+                "playerBound": true,
+                "script": "distortion_entrance_first_v2",
+                "reason": "playing",
+                "failed": false
+              },
+              "entranceCamera": {
+                "subtitlesDrawn": true,
+                "reason": "playing",
+                "subtitles": true,
+                "elapsed": 2412,
+                "name": "Giratina I",
+                "presentationElapsed": 2412,
+                "line": "You built your sanctuary upon my prison.",
+                "overriding": true,
+                "overrides": 2343
+              },
+              "finale": {
+                "rehearsal": true,
+                "cue": "8527cd75-5335-43a9-b864-87bd6b533b53",
+                "event": "38baa20d-edd9-4456-91b1-c0738b68a258",
+                "line": "I will remember every wound.",
+                "detail": 2,
+                "title": "REHEARSAL  /  Giratina I  /  CONTAINMENT RESTORED",
+                "quads": 0,
+                "caption": false,
+                "kind": 0,
+                "elapsed": -1
+              },
+              "voiceVolumes": {
+                "MASTER": 0.5,
+                "MUSIC": 0.0,
+                "RECORDS": 0.0,
+                "WEATHER": 0.0,
+                "BLOCKS": 0.0,
+                "HOSTILE": 0.0,
+                "NEUTRAL": 0.0,
+                "PLAYERS": 0.0,
+                "AMBIENT": 0.0,
+                "VOICE": 1.0
+              },
+              "voicePackEnabled": true,
+              "capturedEpochMillis": 1797102330464,
+              "proof_image": "WorldBossWitness-duo-reload2-wait-1797102329569767500.png"
+            }
+          ],
+          [
+            {
+              "dimension": "cobbleraids:world_boss_realm",
+              "playerLifecycle": {
+                "playerGeneration": 3,
+                "deadTicks": 0,
+                "levelGeneration": 3,
+                "alive": true
+              },
+              "perspective": "FIRST_PERSON",
+              "eyeDistance": 1.1920928955078125e-07,
+              "reloadOverlay": true,
+              "cinematicVoice": {
+                "starts": 9,
+                "stops": 9,
+                "missing": 0,
+                "owned": false,
+                "nativeActive": false,
+                "elapsed": -1,
+                "cue": "",
+                "worldBound": false,
+                "playerBound": false,
+                "script": "distortion_entrance_first_v2",
+                "reason": "owner-or-presentation-ended",
+                "failed": false
+              },
+              "entranceCamera": {
+                "overriding": false,
+                "line": "You built your sanctuary upon my prison.",
+                "presentationElapsed": -1,
+                "name": "Giratina I",
+                "elapsed": -1,
+                "subtitles": true,
+                "reason": "resource-reload",
+                "subtitlesDrawn": false,
+                "overrides": 1813
+              },
+              "finale": {
+                "quads": 0,
+                "title": "",
+                "detail": 0,
+                "line": "",
+                "event": "",
+                "cue": "",
+                "rehearsal": false,
+                "elapsed": -1,
+                "kind": -1,
+                "caption": false
+              },
+              "voiceVolumes": {
+                "MASTER": 0.5,
+                "MUSIC": 0.0,
+                "RECORDS": 0.0,
+                "WEATHER": 0.0,
+                "BLOCKS": 0.0,
+                "HOSTILE": 0.0,
+                "NEUTRAL": 0.0,
+                "PLAYERS": 0.0,
+                "AMBIENT": 0.0,
+                "VOICE": 1.0
+              },
+              "voicePackEnabled": true,
+              "capturedEpochMillis": 1797102333580,
+              "proof_image": "WorldBossTester-duo-reload2-wait-1797102330804575100.png"
+            },
+            {
+              "dimension": "cobbleraids:world_boss_realm",
+              "playerLifecycle": {
+                "deadTicks": 0,
+                "playerGeneration": 7,
+                "alive": true,
+                "levelGeneration": 7
+              },
+              "perspective": "FIRST_PERSON",
+              "eyeDistance": 3.854233139961134,
+              "reloadOverlay": false,
+              "cinematicVoice": {
+                "starts": 7,
+                "stops": 6,
+                "missing": 0,
+                "owned": true,
+                "nativeActive": true,
+                "elapsed": 2916,
+                "cue": "e6f9a8de-7b55-45cb-93b6-c5bfa63fc3f3",
+                "worldBound": true,
+                "playerBound": true,
+                "script": "distortion_entrance_first_v2",
+                "reason": "playing",
+                "failed": false
+              },
+              "entranceCamera": {
+                "subtitlesDrawn": true,
+                "reason": "playing",
+                "subtitles": true,
+                "elapsed": 2916,
+                "name": "Giratina I",
+                "presentationElapsed": 2916,
+                "line": "You built your sanctuary upon my prison.",
+                "overriding": true,
+                "overrides": 2408
+              },
+              "finale": {
+                "rehearsal": true,
+                "cue": "8527cd75-5335-43a9-b864-87bd6b533b53",
+                "event": "38baa20d-edd9-4456-91b1-c0738b68a258",
+                "line": "I will remember every wound.",
+                "detail": 2,
+                "title": "REHEARSAL  /  Giratina I  /  CONTAINMENT RESTORED",
+                "quads": 0,
+                "caption": false,
+                "kind": 0,
+                "elapsed": -1
+              },
+              "voiceVolumes": {
+                "MASTER": 0.5,
+                "MUSIC": 0.0,
+                "RECORDS": 0.0,
+                "WEATHER": 0.0,
+                "BLOCKS": 0.0,
+                "HOSTILE": 0.0,
+                "NEUTRAL": 0.0,
+                "PLAYERS": 0.0,
+                "AMBIENT": 0.0,
+                "VOICE": 1.0
+              },
+              "voicePackEnabled": true,
+              "capturedEpochMillis": 1797102330968,
+              "proof_image": "WorldBossWitness-duo-reload2-wait-1797102330804575100.png"
+            }
+          ],
+          [
+            {
+              "dimension": "cobbleraids:world_boss_realm",
+              "playerLifecycle": {
+                "playerGeneration": 3,
+                "deadTicks": 0,
+                "levelGeneration": 3,
+                "alive": true
+              },
+              "perspective": "FIRST_PERSON",
+              "eyeDistance": 1.1920928955078125e-07,
+              "reloadOverlay": true,
+              "cinematicVoice": {
+                "starts": 9,
+                "stops": 9,
+                "missing": 0,
+                "owned": false,
+                "nativeActive": false,
+                "elapsed": -1,
+                "cue": "",
+                "worldBound": false,
+                "playerBound": false,
+                "script": "distortion_entrance_first_v2",
+                "reason": "owner-or-presentation-ended",
+                "failed": false
+              },
+              "entranceCamera": {
+                "overriding": false,
+                "line": "You built your sanctuary upon my prison.",
+                "presentationElapsed": -1,
+                "name": "Giratina I",
+                "elapsed": -1,
+                "subtitles": true,
+                "reason": "resource-reload",
+                "subtitlesDrawn": false,
+                "overrides": 1813
+              },
+              "finale": {
+                "quads": 0,
+                "title": "",
+                "detail": 0,
+                "line": "",
+                "event": "",
+                "cue": "",
+                "rehearsal": false,
+                "elapsed": -1,
+                "kind": -1,
+                "caption": false
+              },
+              "voiceVolumes": {
+                "MASTER": 0.5,
+                "MUSIC": 0.0,
+                "RECORDS": 0.0,
+                "WEATHER": 0.0,
+                "BLOCKS": 0.0,
+                "HOSTILE": 0.0,
+                "NEUTRAL": 0.0,
+                "PLAYERS": 0.0,
+                "AMBIENT": 0.0,
+                "VOICE": 1.0
+              },
+              "voicePackEnabled": true,
+              "capturedEpochMillis": 1797102334305,
+              "proof_image": "WorldBossTester-duo-reload2-wait-1797102333906657300.png"
+            },
+            {
+              "dimension": "cobbleraids:world_boss_realm",
+              "playerLifecycle": {
+                "deadTicks": 0,
+                "playerGeneration": 7,
+                "alive": true,
+                "levelGeneration": 7
+              },
+              "perspective": "FIRST_PERSON",
+              "eyeDistance": 16.278526068975605,
+              "reloadOverlay": false,
+              "cinematicVoice": {
+                "starts": 7,
+                "stops": 6,
+                "missing": 0,
+                "owned": true,
+                "nativeActive": true,
+                "elapsed": 6413,
+                "cue": "e6f9a8de-7b55-45cb-93b6-c5bfa63fc3f3",
+                "worldBound": true,
+                "playerBound": true,
+                "script": "distortion_entrance_first_v2",
+                "reason": "playing",
+                "failed": false
+              },
+              "entranceCamera": {
+                "subtitlesDrawn": true,
+                "reason": "playing",
+                "subtitles": true,
+                "elapsed": 6413,
+                "name": "Giratina I",
+                "presentationElapsed": 6413,
+                "line": "Did you believe I would never wake?",
+                "overriding": true,
+                "overrides": 2837
+              },
+              "finale": {
+                "rehearsal": true,
+                "cue": "8527cd75-5335-43a9-b864-87bd6b533b53",
+                "event": "38baa20d-edd9-4456-91b1-c0738b68a258",
+                "line": "I will remember every wound.",
+                "detail": 2,
+                "title": "REHEARSAL  /  Giratina I  /  CONTAINMENT RESTORED",
+                "quads": 0,
+                "caption": false,
+                "kind": 0,
+                "elapsed": -1
+              },
+              "voiceVolumes": {
+                "MASTER": 0.5,
+                "MUSIC": 0.0,
+                "RECORDS": 0.0,
+                "WEATHER": 0.0,
+                "BLOCKS": 0.0,
+                "HOSTILE": 0.0,
+                "NEUTRAL": 0.0,
+                "PLAYERS": 0.0,
+                "AMBIENT": 0.0,
+                "VOICE": 1.0
+              },
+              "voicePackEnabled": true,
+              "capturedEpochMillis": 1797102334465,
+              "proof_image": "WorldBossWitness-duo-reload2-wait-1797102333906657300.png"
+            }
+          ],
+          [
+            {
+              "dimension": "cobbleraids:world_boss_realm",
+              "playerLifecycle": {
+                "playerGeneration": 3,
+                "deadTicks": 0,
+                "levelGeneration": 3,
+                "alive": true
+              },
+              "perspective": "FIRST_PERSON",
+              "eyeDistance": 1.1920928955078125e-07,
+              "reloadOverlay": true,
+              "cinematicVoice": {
+                "starts": 9,
+                "stops": 9,
+                "missing": 0,
+                "owned": false,
+                "nativeActive": false,
+                "elapsed": -1,
+                "cue": "",
+                "worldBound": false,
+                "playerBound": false,
+                "script": "distortion_entrance_first_v2",
+                "reason": "owner-or-presentation-ended",
+                "failed": false
+              },
+              "entranceCamera": {
+                "overriding": false,
+                "line": "You built your sanctuary upon my prison.",
+                "presentationElapsed": -1,
+                "name": "Giratina I",
+                "elapsed": -1,
+                "subtitles": true,
+                "reason": "resource-reload",
+                "subtitlesDrawn": false,
+                "overrides": 1813
+              },
+              "finale": {
+                "quads": 0,
+                "title": "",
+                "detail": 0,
+                "line": "",
+                "event": "",
+                "cue": "",
+                "rehearsal": false,
+                "elapsed": -1,
+                "kind": -1,
+                "caption": false
+              },
+              "voiceVolumes": {
+                "MASTER": 0.5,
+                "MUSIC": 0.0,
+                "RECORDS": 0.0,
+                "WEATHER": 0.0,
+                "BLOCKS": 0.0,
+                "HOSTILE": 0.0,
+                "NEUTRAL": 0.0,
+                "PLAYERS": 0.0,
+                "AMBIENT": 0.0,
+                "VOICE": 1.0
+              },
+              "voicePackEnabled": true,
+              "capturedEpochMillis": 1797102334933,
+              "proof_image": "WorldBossTester-duo-reload2-wait-1797102334821894500.png"
+            },
+            {
+              "dimension": "cobbleraids:world_boss_realm",
+              "playerLifecycle": {
+                "deadTicks": 0,
+                "playerGeneration": 7,
+                "alive": true,
+                "levelGeneration": 7
+              },
+              "perspective": "FIRST_PERSON",
+              "eyeDistance": 19.629071929942306,
+              "reloadOverlay": false,
+              "cinematicVoice": {
+                "starts": 7,
+                "stops": 6,
+                "missing": 0,
+                "owned": true,
+                "nativeActive": true,
+                "elapsed": 6915,
+                "cue": "e6f9a8de-7b55-45cb-93b6-c5bfa63fc3f3",
+                "worldBound": true,
+                "playerBound": true,
+                "script": "distortion_entrance_first_v2",
+                "reason": "playing",
+                "failed": false
+              },
+              "entranceCamera": {
+                "subtitlesDrawn": true,
+                "reason": "playing",
+                "subtitles": true,
+                "elapsed": 6915,
+                "name": "Giratina I",
+                "presentationElapsed": 6915,
+                "line": "Did you believe I would never wake?",
+                "overriding": true,
+                "overrides": 2902
+              },
+              "finale": {
+                "rehearsal": true,
+                "cue": "8527cd75-5335-43a9-b864-87bd6b533b53",
+                "event": "38baa20d-edd9-4456-91b1-c0738b68a258",
+                "line": "I will remember every wound.",
+                "detail": 2,
+                "title": "REHEARSAL  /  Giratina I  /  CONTAINMENT RESTORED",
+                "quads": 0,
+                "caption": false,
+                "kind": 0,
+                "elapsed": -1
+              },
+              "voiceVolumes": {
+                "MASTER": 0.5,
+                "MUSIC": 0.0,
+                "RECORDS": 0.0,
+                "WEATHER": 0.0,
+                "BLOCKS": 0.0,
+                "HOSTILE": 0.0,
+                "NEUTRAL": 0.0,
+                "PLAYERS": 0.0,
+                "AMBIENT": 0.0,
+                "VOICE": 1.0
+              },
+              "voicePackEnabled": true,
+              "capturedEpochMillis": 1797102334967,
+              "proof_image": "WorldBossWitness-duo-reload2-wait-1797102334821894500.png"
+            }
+          ],
+          [
+            {
+              "dimension": "cobbleraids:world_boss_realm",
+              "playerLifecycle": {
+                "playerGeneration": 3,
+                "deadTicks": 0,
+                "levelGeneration": 3,
+                "alive": true
+              },
+              "perspective": "FIRST_PERSON",
+              "eyeDistance": 1.1920928955078125e-07,
+              "reloadOverlay": true,
+              "cinematicVoice": {
+                "starts": 9,
+                "stops": 9,
+                "missing": 0,
+                "owned": false,
+                "nativeActive": false,
+                "elapsed": -1,
+                "cue": "",
+                "worldBound": false,
+                "playerBound": false,
+                "script": "distortion_entrance_first_v2",
+                "reason": "owner-or-presentation-ended",
+                "failed": false
+              },
+              "entranceCamera": {
+                "overriding": false,
+                "line": "You built your sanctuary upon my prison.",
+                "presentationElapsed": -1,
+                "name": "Giratina I",
+                "elapsed": -1,
+                "subtitles": true,
+                "reason": "resource-reload",
+                "subtitlesDrawn": false,
+                "overrides": 1813
+              },
+              "finale": {
+                "quads": 0,
+                "title": "",
+                "detail": 0,
+                "line": "",
+                "event": "",
+                "cue": "",
+                "rehearsal": false,
+                "elapsed": -1,
+                "kind": -1,
+                "caption": false
+              },
+              "voiceVolumes": {
+                "MASTER": 0.5,
+                "MUSIC": 0.0,
+                "RECORDS": 0.0,
+                "WEATHER": 0.0,
+                "BLOCKS": 0.0,
+                "HOSTILE": 0.0,
+                "NEUTRAL": 0.0,
+                "PLAYERS": 0.0,
+                "AMBIENT": 0.0,
+                "VOICE": 1.0
+              },
+              "voicePackEnabled": true,
+              "capturedEpochMillis": 1797102335652,
+              "proof_image": "WorldBossTester-duo-reload2-wait-1797102335276768600.png"
+            },
+            {
+              "dimension": "cobbleraids:world_boss_realm",
+              "playerLifecycle": {
+                "deadTicks": 0,
+                "playerGeneration": 7,
+                "alive": true,
+                "levelGeneration": 7
+              },
+              "perspective": "FIRST_PERSON",
+              "eyeDistance": 26.167550758254553,
+              "reloadOverlay": false,
+              "cinematicVoice": {
+                "starts": 7,
+                "stops": 6,
+                "missing": 0,
+                "owned": true,
+                "nativeActive": true,
+                "elapsed": 7916,
+                "cue": "e6f9a8de-7b55-45cb-93b6-c5bfa63fc3f3",
+                "worldBound": true,
+                "playerBound": true,
+                "script": "distortion_entrance_first_v2",
+                "reason": "playing",
+                "failed": false
+              },
+              "entranceCamera": {
+                "subtitlesDrawn": true,
+                "reason": "playing",
+                "subtitles": true,
+                "elapsed": 7916,
+                "name": "Giratina I",
+                "presentationElapsed": 7916,
+                "line": "Did you believe I would never wake?",
+                "overriding": true,
+                "overrides": 3031
+              },
+              "finale": {
+                "rehearsal": true,
+                "cue": "8527cd75-5335-43a9-b864-87bd6b533b53",
+                "event": "38baa20d-edd9-4456-91b1-c0738b68a258",
+                "line": "I will remember every wound.",
+                "detail": 2,
+                "title": "REHEARSAL  /  Giratina I  /  CONTAINMENT RESTORED",
+                "quads": 0,
+                "caption": false,
+                "kind": 0,
+                "elapsed": -1
+              },
+              "voiceVolumes": {
+                "MASTER": 0.5,
+                "MUSIC": 0.0,
+                "RECORDS": 0.0,
+                "WEATHER": 0.0,
+                "BLOCKS": 0.0,
+                "HOSTILE": 0.0,
+                "NEUTRAL": 0.0,
+                "PLAYERS": 0.0,
+                "AMBIENT": 0.0,
+                "VOICE": 1.0
+              },
+              "voicePackEnabled": true,
+              "capturedEpochMillis": 1797102335967,
+              "proof_image": "WorldBossWitness-duo-reload2-wait-1797102335276768600.png"
+            }
+          ],
+          [
+            {
+              "dimension": "cobbleraids:world_boss_realm",
+              "playerLifecycle": {
+                "playerGeneration": 3,
+                "deadTicks": 0,
+                "levelGeneration": 3,
+                "alive": true
+              },
+              "perspective": "FIRST_PERSON",
+              "eyeDistance": 1.1920928955078125e-07,
+              "reloadOverlay": false,
+              "cinematicVoice": {
+                "starts": 9,
+                "stops": 9,
+                "missing": 0,
+                "owned": false,
+                "nativeActive": false,
+                "elapsed": -1,
+                "cue": "",
+                "worldBound": false,
+                "playerBound": false,
+                "script": "distortion_entrance_first_v2",
+                "reason": "owner-or-presentation-ended",
+                "failed": false
+              },
+              "entranceCamera": {
+                "overriding": false,
+                "line": "You built your sanctuary upon my prison.",
+                "presentationElapsed": -1,
+                "name": "Giratina I",
+                "elapsed": -1,
+                "subtitles": true,
+                "reason": "resource-reload",
+                "subtitlesDrawn": false,
+                "overrides": 1813
+              },
+              "finale": {
+                "quads": 0,
+                "title": "",
+                "detail": 0,
+                "line": "",
+                "event": "",
+                "cue": "",
+                "rehearsal": false,
+                "elapsed": -1,
+                "kind": -1,
+                "caption": false
+              },
+              "voiceVolumes": {
+                "MASTER": 0.5,
+                "MUSIC": 0.0,
+                "RECORDS": 0.0,
+                "WEATHER": 0.0,
+                "BLOCKS": 0.0,
+                "HOSTILE": 0.0,
+                "NEUTRAL": 0.0,
+                "PLAYERS": 0.0,
+                "AMBIENT": 0.0,
+                "VOICE": 1.0
+              },
+              "voicePackEnabled": true,
+              "capturedEpochMillis": 1797102336438,
+              "proof_image": "WorldBossTester-duo-reload2-wait-1797102336254054500.png"
+            },
+            {
+              "dimension": "cobbleraids:world_boss_realm",
+              "playerLifecycle": {
+                "deadTicks": 0,
+                "playerGeneration": 7,
+                "alive": true,
+                "levelGeneration": 7
+              },
+              "perspective": "FIRST_PERSON",
+              "eyeDistance": 28.290352683491907,
+              "reloadOverlay": false,
+              "cinematicVoice": {
+                "starts": 7,
+                "stops": 6,
+                "missing": 0,
+                "owned": true,
+                "nativeActive": true,
+                "elapsed": 8412,
+                "cue": "e6f9a8de-7b55-45cb-93b6-c5bfa63fc3f3",
+                "worldBound": true,
+                "playerBound": true,
+                "script": "distortion_entrance_first_v2",
+                "reason": "playing",
+                "failed": false
+              },
+              "entranceCamera": {
+                "subtitlesDrawn": true,
+                "reason": "playing",
+                "subtitles": true,
+                "elapsed": 8412,
+                "name": "Giratina I",
+                "presentationElapsed": 8412,
+                "line": "Did you believe I would never wake?",
+                "overriding": true,
+                "overrides": 3095
+              },
+              "finale": {
+                "rehearsal": true,
+                "cue": "8527cd75-5335-43a9-b864-87bd6b533b53",
+                "event": "38baa20d-edd9-4456-91b1-c0738b68a258",
+                "line": "I will remember every wound.",
+                "detail": 2,
+                "title": "REHEARSAL  /  Giratina I  /  CONTAINMENT RESTORED",
+                "quads": 0,
+                "caption": false,
+                "kind": 0,
+                "elapsed": -1
+              },
+              "voiceVolumes": {
+                "MASTER": 0.5,
+                "MUSIC": 0.0,
+                "RECORDS": 0.0,
+                "WEATHER": 0.0,
+                "BLOCKS": 0.0,
+                "HOSTILE": 0.0,
+                "NEUTRAL": 0.0,
+                "PLAYERS": 0.0,
+                "AMBIENT": 0.0,
+                "VOICE": 1.0
+              },
+              "voicePackEnabled": true,
+              "capturedEpochMillis": 1797102336464,
+              "proof_image": "WorldBossWitness-duo-reload2-wait-1797102336254054500.png"
+            }
+          ]
+        ],
+        "later": [
+          {
+            "dimension": "cobbleraids:world_boss_realm",
+            "playerLifecycle": {
+              "playerGeneration": 3,
+              "deadTicks": 0,
+              "levelGeneration": 3,
+              "alive": true
+            },
+            "perspective": "FIRST_PERSON",
+            "eyeDistance": 1.1920928955078125e-07,
+            "reloadOverlay": false,
+            "cinematicVoice": {
+              "starts": 9,
+              "stops": 9,
+              "missing": 0,
+              "owned": false,
+              "nativeActive": false,
+              "elapsed": -1,
+              "cue": "",
+              "worldBound": false,
+              "playerBound": false,
+              "script": "distortion_entrance_first_v2",
+              "reason": "owner-or-presentation-ended",
+              "failed": false
+            },
+            "entranceCamera": {
+              "overriding": false,
+              "line": "You built your sanctuary upon my prison.",
+              "presentationElapsed": -1,
+              "name": "Giratina I",
+              "elapsed": -1,
+              "subtitles": true,
+              "reason": "resource-reload",
+              "subtitlesDrawn": false,
+              "overrides": 1813
+            },
+            "finale": {
+              "quads": 0,
+              "title": "",
+              "detail": 0,
+              "line": "",
+              "event": "",
+              "cue": "",
+              "rehearsal": false,
+              "elapsed": -1,
+              "kind": -1,
+              "caption": false
+            },
+            "voiceVolumes": {
+              "MASTER": 0.5,
+              "MUSIC": 0.0,
+              "RECORDS": 0.0,
+              "WEATHER": 0.0,
+              "BLOCKS": 0.0,
+              "HOSTILE": 0.0,
+              "NEUTRAL": 0.0,
+              "PLAYERS": 0.0,
+              "AMBIENT": 0.0,
+              "VOICE": 1.0
+            },
+            "voicePackEnabled": true,
+            "capturedEpochMillis": 1797102338494,
+            "proof_image": "WorldBossTester-duo-reload2-settled-1797102337210690500.png"
+          },
+          {
+            "dimension": "cobbleraids:world_boss_realm",
+            "playerLifecycle": {
+              "deadTicks": 0,
+              "playerGeneration": 7,
+              "alive": true,
+              "levelGeneration": 7
+            },
+            "perspective": "FIRST_PERSON",
+            "eyeDistance": 16.761337906623414,
+            "reloadOverlay": false,
+            "cinematicVoice": {
+              "starts": 7,
+              "stops": 6,
+              "missing": 0,
+              "owned": true,
+              "nativeActive": true,
+              "elapsed": 10910,
+              "cue": "e6f9a8de-7b55-45cb-93b6-c5bfa63fc3f3",
+              "worldBound": true,
+              "playerBound": true,
+              "script": "distortion_entrance_first_v2",
+              "reason": "playing",
+              "failed": false
+            },
+            "entranceCamera": {
+              "subtitlesDrawn": true,
+              "reason": "playing",
+              "subtitles": true,
+              "elapsed": 10911,
+              "name": "Giratina I",
+              "presentationElapsed": 10911,
+              "line": "Step forward. Let your bonds face the dark.",
+              "overriding": true,
+              "overrides": 3418
+            },
+            "finale": {
+              "rehearsal": true,
+              "cue": "8527cd75-5335-43a9-b864-87bd6b533b53",
+              "event": "38baa20d-edd9-4456-91b1-c0738b68a258",
+              "line": "I will remember every wound.",
+              "detail": 2,
+              "title": "REHEARSAL  /  Giratina I  /  CONTAINMENT RESTORED",
+              "quads": 0,
+              "caption": false,
+              "kind": 0,
+              "elapsed": -1
+            },
+            "voiceVolumes": {
+              "MASTER": 0.5,
+              "MUSIC": 0.0,
+              "RECORDS": 0.0,
+              "WEATHER": 0.0,
+              "BLOCKS": 0.0,
+              "HOSTILE": 0.0,
+              "NEUTRAL": 0.0,
+              "PLAYERS": 0.0,
+              "AMBIENT": 0.0,
+              "VOICE": 1.0
+            },
+            "voicePackEnabled": true,
+            "capturedEpochMillis": 1797102338962,
+            "proof_image": "WorldBossWitness-duo-reload2-settled-1797102337210690500.png"
+          }
+        ]
+      }
+    },
+    "automatic_late_finale_audience": {
+      "initial": [
+        {
+          "dimension": "cobbleraids:world_boss_realm",
+          "playerLifecycle": {
+            "playerGeneration": 1,
+            "deadTicks": 0,
+            "levelGeneration": 1,
+            "alive": true
+          },
+          "perspective": "FIRST_PERSON",
+          "eyeDistance": 1.1920928955078125e-07,
+          "reloadOverlay": false,
+          "cinematicVoice": {
+            "starts": 6,
+            "stops": 5,
+            "missing": 0,
+            "owned": true,
+            "nativeActive": true,
+            "elapsed": 976,
+            "cue": "96896d76-4567-47b3-b2be-6ff0049e96ac",
+            "worldBound": true,
+            "playerBound": true,
+            "script": "distortion_victory_first_v2",
+            "reason": "playing",
+            "failed": false
+          },
+          "entranceCamera": {
+            "overriding": false,
+            "line": "You built your sanctuary upon my prison.",
+            "presentationElapsed": -1,
+            "name": "Giratina I",
+            "elapsed": -1,
+            "subtitles": true,
+            "reason": "resource-reload",
+            "subtitlesDrawn": false,
+            "overrides": 1649
+          },
+          "finale": {
+            "quads": 212,
+            "title": "REHEARSAL  /  Giratina I  /  CONTAINMENT RESTORED",
+            "detail": 2,
+            "line": "Remember this victory, little trainers.",
+            "event": "94d759c1-649f-49f8-b8e6-802d493635d5",
+            "cue": "96896d76-4567-47b3-b2be-6ff0049e96ac",
+            "rehearsal": true,
+            "elapsed": 977,
+            "kind": 0,
+            "caption": true
+          },
+          "voiceVolumes": {
+            "MASTER": 0.5,
+            "MUSIC": 0.0,
+            "RECORDS": 0.0,
+            "WEATHER": 0.0,
+            "BLOCKS": 0.0,
+            "HOSTILE": 0.0,
+            "NEUTRAL": 0.0,
+            "PLAYERS": 0.0,
+            "AMBIENT": 0.0,
+            "VOICE": 1.0
+          },
+          "voicePackEnabled": true,
+          "capturedEpochMillis": 1797102125635,
+          "proof_image": "WorldBossTester-duo-shared-late-initial-1797102125363545200.png"
+        },
+        {
+          "dimension": "minecraft:overworld",
+          "playerLifecycle": {
+            "deadTicks": 0,
+            "playerGeneration": 4,
+            "alive": true,
+            "levelGeneration": 4
+          },
+          "perspective": "FIRST_PERSON",
+          "eyeDistance": 1.1920928955078125e-07,
+          "reloadOverlay": false,
+          "cinematicVoice": {
+            "starts": 4,
+            "stops": 4,
+            "missing": 0,
+            "owned": false,
+            "nativeActive": false,
+            "elapsed": -1,
+            "cue": "",
+            "worldBound": false,
+            "playerBound": false,
+            "script": "distortion_entrance_first_v2",
+            "reason": "server-stop-or-replacement",
+            "failed": false
+          },
+          "entranceCamera": {
+            "subtitlesDrawn": false,
+            "reason": "presentation-ended",
+            "subtitles": true,
+            "elapsed": -1,
+            "name": "Giratina I",
+            "presentationElapsed": -1,
+            "line": "Did you believe I would never wake?",
+            "overriding": false,
+            "overrides": 2034
+          },
+          "finale": {
+            "rehearsal": false,
+            "cue": "",
+            "event": "",
+            "line": "",
+            "detail": 0,
+            "title": "",
+            "quads": 0,
+            "caption": false,
+            "kind": -1,
+            "elapsed": -1
+          },
+          "voiceVolumes": {
+            "MASTER": 0.5,
+            "MUSIC": 0.0,
+            "RECORDS": 0.0,
+            "WEATHER": 0.0,
+            "BLOCKS": 0.0,
+            "HOSTILE": 0.0,
+            "NEUTRAL": 0.0,
+            "PLAYERS": 0.0,
+            "AMBIENT": 0.0,
+            "VOICE": 1.0
+          },
+          "voicePackEnabled": true,
+          "capturedEpochMillis": 1797102125769,
+          "proof_image": "WorldBossWitness-duo-shared-late-initial-1797102125363545200.png"
+        }
+      ],
+      "late": [
+        {
+          "dimension": "cobbleraids:world_boss_realm",
+          "playerLifecycle": {
+            "playerGeneration": 1,
+            "deadTicks": 0,
+            "levelGeneration": 1,
+            "alive": true
+          },
+          "perspective": "FIRST_PERSON",
+          "eyeDistance": 1.1920928955078125e-07,
+          "reloadOverlay": false,
+          "cinematicVoice": {
+            "starts": 6,
+            "stops": 5,
+            "missing": 0,
+            "owned": true,
+            "nativeActive": true,
+            "elapsed": 4387,
+            "cue": "96896d76-4567-47b3-b2be-6ff0049e96ac",
+            "worldBound": true,
+            "playerBound": true,
+            "script": "distortion_victory_first_v2",
+            "reason": "playing",
+            "failed": false
+          },
+          "entranceCamera": {
+            "overriding": false,
+            "line": "You built your sanctuary upon my prison.",
+            "presentationElapsed": -1,
+            "name": "Giratina I",
+            "elapsed": -1,
+            "subtitles": true,
+            "reason": "resource-reload",
+            "subtitlesDrawn": false,
+            "overrides": 1649
+          },
+          "finale": {
+            "quads": 475,
+            "title": "REHEARSAL  /  Giratina I  /  CONTAINMENT RESTORED",
+            "detail": 2,
+            "line": "I will remember every wound.",
+            "event": "94d759c1-649f-49f8-b8e6-802d493635d5",
+            "cue": "96896d76-4567-47b3-b2be-6ff0049e96ac",
+            "rehearsal": true,
+            "elapsed": 4388,
+            "kind": 0,
+            "caption": true
+          },
+          "voiceVolumes": {
+            "MASTER": 0.5,
+            "MUSIC": 0.0,
+            "RECORDS": 0.0,
+            "WEATHER": 0.0,
+            "BLOCKS": 0.0,
+            "HOSTILE": 0.0,
+            "NEUTRAL": 0.0,
+            "PLAYERS": 0.0,
+            "AMBIENT": 0.0,
+            "VOICE": 1.0
+          },
+          "voicePackEnabled": true,
+          "capturedEpochMillis": 1797102129045,
+          "proof_image": "WorldBossTester-duo-shared-late-arrived-1797102128398619400.png"
+        },
+        {
+          "dimension": "cobbleraids:world_boss_realm",
+          "playerLifecycle": {
+            "deadTicks": 0,
+            "playerGeneration": 5,
+            "alive": true,
+            "levelGeneration": 5
+          },
+          "perspective": "FIRST_PERSON",
+          "eyeDistance": 1.1920928955078125e-07,
+          "reloadOverlay": false,
+          "cinematicVoice": {
+            "starts": 4,
+            "stops": 4,
+            "missing": 0,
+            "owned": false,
+            "nativeActive": false,
+            "elapsed": -1,
+            "cue": "",
+            "worldBound": false,
+            "playerBound": false,
+            "script": "distortion_entrance_first_v2",
+            "reason": "server-stop-or-replacement",
+            "failed": false
+          },
+          "entranceCamera": {
+            "subtitlesDrawn": false,
+            "reason": "presentation-ended",
+            "subtitles": true,
+            "elapsed": -1,
+            "name": "Giratina I",
+            "presentationElapsed": -1,
+            "line": "Did you believe I would never wake?",
+            "overriding": false,
+            "overrides": 2034
+          },
+          "finale": {
+            "rehearsal": true,
+            "cue": "96896d76-4567-47b3-b2be-6ff0049e96ac",
+            "event": "94d759c1-649f-49f8-b8e6-802d493635d5",
+            "line": "I will remember every wound.",
+            "detail": 2,
+            "title": "REHEARSAL  /  Giratina I  /  CONTAINMENT RESTORED",
+            "quads": 471,
+            "caption": true,
+            "kind": 0,
+            "elapsed": 4608
+          },
+          "voiceVolumes": {
+            "MASTER": 0.5,
+            "MUSIC": 0.0,
+            "RECORDS": 0.0,
+            "WEATHER": 0.0,
+            "BLOCKS": 0.0,
+            "HOSTILE": 0.0,
+            "NEUTRAL": 0.0,
+            "PLAYERS": 0.0,
+            "AMBIENT": 0.0,
+            "VOICE": 1.0
+          },
+          "voicePackEnabled": true,
+          "capturedEpochMillis": 1797102129269,
+          "proof_image": "WorldBossWitness-duo-shared-late-arrived-1797102128398619400.png"
+        }
+      ]
+    },
+    "shared_finale_real_reconnect": {
+      "before": [
+        {
+          "dimension": "cobbleraids:world_boss_realm",
+          "playerLifecycle": {
+            "playerGeneration": 1,
+            "deadTicks": 0,
+            "levelGeneration": 1,
+            "alive": true
+          },
+          "perspective": "FIRST_PERSON",
+          "eyeDistance": 1.1920928955078125e-07,
+          "reloadOverlay": false,
+          "cinematicVoice": {
+            "starts": 7,
+            "stops": 6,
+            "missing": 0,
+            "owned": true,
+            "nativeActive": true,
+            "elapsed": 1010,
+            "cue": "3477bf73-19c4-49c9-a548-5eb464a46227",
+            "worldBound": true,
+            "playerBound": true,
+            "script": "distortion_victory_first_v2",
+            "reason": "playing",
+            "failed": false
+          },
+          "entranceCamera": {
+            "overriding": false,
+            "line": "You built your sanctuary upon my prison.",
+            "presentationElapsed": -1,
+            "name": "Giratina I",
+            "elapsed": -1,
+            "subtitles": true,
+            "reason": "resource-reload",
+            "subtitlesDrawn": false,
+            "overrides": 1649
+          },
+          "finale": {
+            "quads": 212,
+            "title": "REHEARSAL  /  Giratina I  /  CONTAINMENT RESTORED",
+            "detail": 2,
+            "line": "Remember this victory, little trainers.",
+            "event": "f6301254-701c-4577-a2b5-9ba055dba8cb",
+            "cue": "3477bf73-19c4-49c9-a548-5eb464a46227",
+            "rehearsal": true,
+            "elapsed": 1010,
+            "kind": 0,
+            "caption": true
+          },
+          "voiceVolumes": {
+            "MASTER": 0.5,
+            "MUSIC": 0.0,
+            "RECORDS": 0.0,
+            "WEATHER": 0.0,
+            "BLOCKS": 0.0,
+            "HOSTILE": 0.0,
+            "NEUTRAL": 0.0,
+            "PLAYERS": 0.0,
+            "AMBIENT": 0.0,
+            "VOICE": 1.0
+          },
+          "voicePackEnabled": true,
+          "capturedEpochMillis": 1797102137287,
+          "proof_image": "WorldBossTester-duo-shared-reconnect-before-1797102136998168200.png"
+        },
+        {
+          "dimension": "cobbleraids:world_boss_realm",
+          "playerLifecycle": {
+            "deadTicks": 0,
+            "playerGeneration": 5,
+            "alive": true,
+            "levelGeneration": 5
+          },
+          "perspective": "FIRST_PERSON",
+          "eyeDistance": 1.1920928955078125e-07,
+          "reloadOverlay": false,
+          "cinematicVoice": {
+            "starts": 5,
+            "stops": 4,
+            "missing": 0,
+            "owned": true,
+            "nativeActive": true,
+            "elapsed": 991,
+            "cue": "3477bf73-19c4-49c9-a548-5eb464a46227",
+            "worldBound": true,
+            "playerBound": true,
+            "script": "distortion_victory_first_v2",
+            "reason": "playing",
+            "failed": false
+          },
+          "entranceCamera": {
+            "subtitlesDrawn": false,
+            "reason": "presentation-ended",
+            "subtitles": true,
+            "elapsed": -1,
+            "name": "Giratina I",
+            "presentationElapsed": -1,
+            "line": "Did you believe I would never wake?",
+            "overriding": false,
+            "overrides": 2034
+          },
+          "finale": {
+            "rehearsal": true,
+            "cue": "3477bf73-19c4-49c9-a548-5eb464a46227",
+            "event": "f6301254-701c-4577-a2b5-9ba055dba8cb",
+            "line": "Remember this victory, little trainers.",
+            "detail": 2,
+            "title": "REHEARSAL  /  Giratina I  /  CONTAINMENT RESTORED",
+            "quads": 212,
+            "caption": true,
+            "kind": 0,
+            "elapsed": 991
+          },
+          "voiceVolumes": {
+            "MASTER": 0.5,
+            "MUSIC": 0.0,
+            "RECORDS": 0.0,
+            "WEATHER": 0.0,
+            "BLOCKS": 0.0,
+            "HOSTILE": 0.0,
+            "NEUTRAL": 0.0,
+            "PLAYERS": 0.0,
+            "AMBIENT": 0.0,
+            "VOICE": 1.0
+          },
+          "voicePackEnabled": true,
+          "capturedEpochMillis": 1797102137265,
+          "proof_image": "WorldBossWitness-duo-shared-reconnect-before-1797102136998168200.png"
+        }
+      ],
+      "after": [
+        {
+          "dimension": "cobbleraids:world_boss_realm",
+          "playerLifecycle": {
+            "playerGeneration": 1,
+            "deadTicks": 0,
+            "levelGeneration": 1,
+            "alive": true
+          },
+          "perspective": "FIRST_PERSON",
+          "eyeDistance": 1.1920928955078125e-07,
+          "reloadOverlay": false,
+          "cinematicVoice": {
+            "starts": 7,
+            "stops": 6,
+            "missing": 0,
+            "owned": true,
+            "nativeActive": true,
+            "elapsed": 3514,
+            "cue": "3477bf73-19c4-49c9-a548-5eb464a46227",
+            "worldBound": true,
+            "playerBound": true,
+            "script": "distortion_victory_first_v2",
+            "reason": "playing",
+            "failed": false
+          },
+          "entranceCamera": {
+            "overriding": false,
+            "line": "You built your sanctuary upon my prison.",
+            "presentationElapsed": -1,
+            "name": "Giratina I",
+            "elapsed": -1,
+            "subtitles": true,
+            "reason": "resource-reload",
+            "subtitlesDrawn": false,
+            "overrides": 1649
+          },
+          "finale": {
+            "quads": 475,
+            "title": "REHEARSAL  /  Giratina I  /  CONTAINMENT RESTORED",
+            "detail": 2,
+            "line": "Remember this victory, little trainers.",
+            "event": "f6301254-701c-4577-a2b5-9ba055dba8cb",
+            "cue": "3477bf73-19c4-49c9-a548-5eb464a46227",
+            "rehearsal": true,
+            "elapsed": 3514,
+            "kind": 0,
+            "caption": true
+          },
+          "voiceVolumes": {
+            "MASTER": 0.5,
+            "MUSIC": 0.0,
+            "RECORDS": 0.0,
+            "WEATHER": 0.0,
+            "BLOCKS": 0.0,
+            "HOSTILE": 0.0,
+            "NEUTRAL": 0.0,
+            "PLAYERS": 0.0,
+            "AMBIENT": 0.0,
+            "VOICE": 1.0
+          },
+          "voicePackEnabled": true,
+          "capturedEpochMillis": 1797102139788,
+          "proof_image": "WorldBossTester-duo-shared-reconnect-after-1797102139641942700.png"
+        },
+        {
+          "dimension": "cobbleraids:world_boss_realm",
+          "playerLifecycle": {
+            "deadTicks": 0,
+            "playerGeneration": 7,
+            "alive": true,
+            "levelGeneration": 7
+          },
+          "perspective": "FIRST_PERSON",
+          "eyeDistance": 1.1920928955078125e-07,
+          "reloadOverlay": false,
+          "cinematicVoice": {
+            "starts": 5,
+            "stops": 5,
+            "missing": 0,
+            "owned": false,
+            "nativeActive": false,
+            "elapsed": -1,
+            "cue": "",
+            "worldBound": false,
+            "playerBound": false,
+            "script": "distortion_victory_first_v2",
+            "reason": "connection-ended",
+            "failed": false
+          },
+          "entranceCamera": {
+            "subtitlesDrawn": false,
+            "reason": "disconnected",
+            "subtitles": false,
+            "elapsed": -1,
+            "name": "",
+            "presentationElapsed": -1,
+            "line": "",
+            "overriding": false,
+            "overrides": 2034
+          },
+          "finale": {
+            "rehearsal": true,
+            "cue": "3477bf73-19c4-49c9-a548-5eb464a46227",
+            "event": "f6301254-701c-4577-a2b5-9ba055dba8cb",
+            "line": "Remember this victory, little trainers.",
+            "detail": 2,
+            "title": "REHEARSAL  /  Giratina I  /  CONTAINMENT RESTORED",
+            "quads": 471,
+            "caption": true,
+            "kind": 0,
+            "elapsed": 3690
+          },
+          "voiceVolumes": {
+            "MASTER": 0.5,
+            "MUSIC": 0.0,
+            "RECORDS": 0.0,
+            "WEATHER": 0.0,
+            "BLOCKS": 0.0,
+            "HOSTILE": 0.0,
+            "NEUTRAL": 0.0,
+            "PLAYERS": 0.0,
+            "AMBIENT": 0.0,
+            "VOICE": 1.0
+          },
+          "voicePackEnabled": true,
+          "capturedEpochMillis": 1797102139968,
+          "proof_image": "WorldBossWitness-duo-shared-reconnect-after-1797102139641942700.png"
+        }
+      ]
+    },
+    "shared_skip_stays_dismissed_after_reconnect": {
+      "before": [
+        {
+          "dimension": "cobbleraids:world_boss_realm",
+          "playerLifecycle": {
+            "playerGeneration": 1,
+            "deadTicks": 0,
+            "levelGeneration": 1,
+            "alive": true
+          },
+          "perspective": "FIRST_PERSON",
+          "eyeDistance": 1.1920928955078125e-07,
+          "reloadOverlay": false,
+          "cinematicVoice": {
+            "starts": 8,
+            "stops": 7,
+            "missing": 0,
+            "owned": true,
+            "nativeActive": true,
+            "elapsed": 956,
+            "cue": "8527cd75-5335-43a9-b864-87bd6b533b53",
+            "worldBound": true,
+            "playerBound": true,
+            "script": "distortion_victory_first_v2",
+            "reason": "playing",
+            "failed": false
+          },
+          "entranceCamera": {
+            "overriding": false,
+            "line": "You built your sanctuary upon my prison.",
+            "presentationElapsed": -1,
+            "name": "Giratina I",
+            "elapsed": -1,
+            "subtitles": true,
+            "reason": "resource-reload",
+            "subtitlesDrawn": false,
+            "overrides": 1649
+          },
+          "finale": {
+            "quads": 212,
+            "title": "REHEARSAL  /  Giratina I  /  CONTAINMENT RESTORED",
+            "detail": 2,
+            "line": "Remember this victory, little trainers.",
+            "event": "38baa20d-edd9-4456-91b1-c0738b68a258",
+            "cue": "8527cd75-5335-43a9-b864-87bd6b533b53",
+            "rehearsal": true,
+            "elapsed": 956,
+            "kind": 0,
+            "caption": true
+          },
+          "voiceVolumes": {
+            "MASTER": 0.5,
+            "MUSIC": 0.0,
+            "RECORDS": 0.0,
+            "WEATHER": 0.0,
+            "BLOCKS": 0.0,
+            "HOSTILE": 0.0,
+            "NEUTRAL": 0.0,
+            "PLAYERS": 0.0,
+            "AMBIENT": 0.0,
+            "VOICE": 1.0
+          },
+          "voicePackEnabled": true,
+          "capturedEpochMillis": 1797102146789,
+          "proof_image": "WorldBossTester-duo-shared-skip-before-1797102146558733800.png"
+        },
+        {
+          "dimension": "cobbleraids:world_boss_realm",
+          "playerLifecycle": {
+            "deadTicks": 0,
+            "playerGeneration": 7,
+            "alive": true,
+            "levelGeneration": 7
+          },
+          "perspective": "FIRST_PERSON",
+          "eyeDistance": 1.1920928955078125e-07,
+          "reloadOverlay": false,
+          "cinematicVoice": {
+            "starts": 6,
+            "stops": 5,
+            "missing": 0,
+            "owned": true,
+            "nativeActive": true,
+            "elapsed": 1134,
+            "cue": "8527cd75-5335-43a9-b864-87bd6b533b53",
+            "worldBound": true,
+            "playerBound": true,
+            "script": "distortion_victory_first_v2",
+            "reason": "playing",
+            "failed": false
+          },
+          "entranceCamera": {
+            "subtitlesDrawn": false,
+            "reason": "disconnected",
+            "subtitles": false,
+            "elapsed": -1,
+            "name": "",
+            "presentationElapsed": -1,
+            "line": "",
+            "overriding": false,
+            "overrides": 2034
+          },
+          "finale": {
+            "rehearsal": true,
+            "cue": "8527cd75-5335-43a9-b864-87bd6b533b53",
+            "event": "38baa20d-edd9-4456-91b1-c0738b68a258",
+            "line": "Remember this victory, little trainers.",
+            "detail": 2,
+            "title": "REHEARSAL  /  Giratina I  /  CONTAINMENT RESTORED",
+            "quads": 212,
+            "caption": true,
+            "kind": 0,
+            "elapsed": 1134
+          },
+          "voiceVolumes": {
+            "MASTER": 0.5,
+            "MUSIC": 0.0,
+            "RECORDS": 0.0,
+            "WEATHER": 0.0,
+            "BLOCKS": 0.0,
+            "HOSTILE": 0.0,
+            "NEUTRAL": 0.0,
+            "PLAYERS": 0.0,
+            "AMBIENT": 0.0,
+            "VOICE": 1.0
+          },
+          "voicePackEnabled": true,
+          "capturedEpochMillis": 1797102146965,
+          "proof_image": "WorldBossWitness-duo-shared-skip-before-1797102146558733800.png"
+        }
+      ],
+      "after": [
+        {
+          "dimension": "cobbleraids:world_boss_realm",
+          "playerLifecycle": {
+            "playerGeneration": 3,
+            "deadTicks": 0,
+            "levelGeneration": 3,
+            "alive": true
+          },
+          "perspective": "FIRST_PERSON",
+          "eyeDistance": 1.1920928955078125e-07,
+          "reloadOverlay": false,
+          "cinematicVoice": {
+            "starts": 8,
+            "stops": 8,
+            "missing": 0,
+            "owned": false,
+            "nativeActive": false,
+            "elapsed": -1,
+            "cue": "",
+            "worldBound": false,
+            "playerBound": false,
+            "script": "distortion_victory_first_v2",
+            "reason": "connection-ended",
+            "failed": false
+          },
+          "entranceCamera": {
+            "overriding": false,
+            "line": "",
+            "presentationElapsed": -1,
+            "name": "",
+            "elapsed": -1,
+            "subtitles": false,
+            "reason": "disconnected",
+            "subtitlesDrawn": false,
+            "overrides": 1649
+          },
+          "finale": {
+            "quads": 0,
+            "title": "",
+            "detail": 0,
+            "line": "",
+            "event": "",
+            "cue": "",
+            "rehearsal": false,
+            "elapsed": -1,
+            "kind": -1,
+            "caption": false
+          },
+          "voiceVolumes": {
+            "MASTER": 0.5,
+            "MUSIC": 0.0,
+            "RECORDS": 0.0,
+            "WEATHER": 0.0,
+            "BLOCKS": 0.0,
+            "HOSTILE": 0.0,
+            "NEUTRAL": 0.0,
+            "PLAYERS": 0.0,
+            "AMBIENT": 0.0,
+            "VOICE": 1.0
+          },
+          "voicePackEnabled": true,
+          "capturedEpochMillis": 1797102149689,
+          "proof_image": "WorldBossTester-duo-shared-skip-reconnect-1797102149655300700.png"
+        },
+        {
+          "dimension": "cobbleraids:world_boss_realm",
+          "playerLifecycle": {
+            "deadTicks": 0,
+            "playerGeneration": 7,
+            "alive": true,
+            "levelGeneration": 7
+          },
+          "perspective": "FIRST_PERSON",
+          "eyeDistance": 1.1920928955078125e-07,
+          "reloadOverlay": false,
+          "cinematicVoice": {
+            "starts": 6,
+            "stops": 5,
+            "missing": 0,
+            "owned": true,
+            "nativeActive": true,
+            "elapsed": 4137,
+            "cue": "8527cd75-5335-43a9-b864-87bd6b533b53",
+            "worldBound": true,
+            "playerBound": true,
+            "script": "distortion_victory_first_v2",
+            "reason": "playing",
+            "failed": false
+          },
+          "entranceCamera": {
+            "subtitlesDrawn": false,
+            "reason": "disconnected",
+            "subtitles": false,
+            "elapsed": -1,
+            "name": "",
+            "presentationElapsed": -1,
+            "line": "",
+            "overriding": false,
+            "overrides": 2034
+          },
+          "finale": {
+            "rehearsal": true,
+            "cue": "8527cd75-5335-43a9-b864-87bd6b533b53",
+            "event": "38baa20d-edd9-4456-91b1-c0738b68a258",
+            "line": "I will remember every wound.",
+            "detail": 2,
+            "title": "REHEARSAL  /  Giratina I  /  CONTAINMENT RESTORED",
+            "quads": 475,
+            "caption": true,
+            "kind": 0,
+            "elapsed": 4137
+          },
+          "voiceVolumes": {
+            "MASTER": 0.5,
+            "MUSIC": 0.0,
+            "RECORDS": 0.0,
+            "WEATHER": 0.0,
+            "BLOCKS": 0.0,
+            "HOSTILE": 0.0,
+            "NEUTRAL": 0.0,
+            "PLAYERS": 0.0,
+            "AMBIENT": 0.0,
+            "VOICE": 1.0
+          },
+          "voicePackEnabled": true,
+          "capturedEpochMillis": 1797102149967,
+          "proof_image": "WorldBossWitness-duo-shared-skip-reconnect-1797102149655300700.png"
+        }
+      ]
+    }
+  }
+}

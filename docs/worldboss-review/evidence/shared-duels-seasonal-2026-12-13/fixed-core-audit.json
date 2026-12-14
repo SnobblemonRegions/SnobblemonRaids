@@ -1,0 +1,7 @@
+{
+  "public_base_sha256": "361a08aecd36daaeeab616947c1fb7721552f52d4c27a32f120eb7c2b54789ca",
+  "private_fixed_core_sha256": "f457c45a3fa1a6dcba22247df557557ae7ea59c59ef3ce9f18f3b77e4bed0232",
+  "unchanged_private_voice_entries": 12,
+  "nonvoice_entries_identical_to_fresh_compiled_base": 1287,
+  "changed_shipping_source": "RaidBattleEventCoordinator.onEnded: STOPPED only"
+}

@@ -1,0 +1,9 @@
+bash validation/ci_local.sh: PASS
+ci_local: all checks passed for 0.8.211-worldboss-playtest
+JUnit core + companion: {"tests": 1602, "failures": 0, "errors": 0, "skipped": 0}
+Unchanged test tasks reused Gradle cached results.
+Separate real Vorbis fixture tests: 3 passed, 0 skipped; see fixture-tests.txt.
+Documentation links, evidence JSON, exact generated/native ZIP hash comparison and git diff --check: PASS
+Spec review: no findings; restoration follow-up resolved.
+Standards review: no documented violations or actionable baseline smells; restoration follow-up resolved.
+Reviewers inspected saved source/evidence and did not independently rerun native checks.

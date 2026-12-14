@@ -40,3 +40,25 @@ tasks.register('remapServerSmokeJar', tasks.named('remapJar').get().class.superc
     destinationDirectory = layout.buildDirectory.dir('smoke-libs')
     addNestedDependencies = false
 }
+
+// Optional server resource-pack delivery fixture. No gameplay code or shipping artifacts depend on it.
+sourceSets {
+    packSmoke {
+        java.srcDir(rootProject.file('validation/radar/resourcepack-server-probe/java'))
+        resources.srcDir(rootProject.file('validation/radar/resourcepack-server-probe/resources'))
+        compileClasspath += sourceSets.main.compileClasspath
+        runtimeClasspath += sourceSets.main.runtimeClasspath
+    }
+}
+def packProbeJar = tasks.register('packSmokeJar', Jar) {
+    from sourceSets.packSmoke.output
+    archiveFileName = 'CobbleRaids-Voice-Pack-Probe-dev.jar'
+    destinationDirectory = layout.buildDirectory.dir('devlibs')
+}
+tasks.register('remapPackSmokeJar', tasks.named('remapJar').get().class.superclass) {
+    dependsOn packProbeJar
+    inputFile.set(packProbeJar.flatMap { it.archiveFile })
+    archiveFileName = 'CobbleRaids-Voice-Pack-Probe.jar'
+    destinationDirectory = layout.buildDirectory.dir('smoke-libs')
+    addNestedDependencies = false
+}

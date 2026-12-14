@@ -1,0 +1,8 @@
+bash validation/ci_local.sh: exit 0
+ci_local: all checks passed for 0.8.211-worldboss-playtest
+BUILD SUCCESSFUL in 43s
+JUnit XML: core 1462, client 140; 1602 total; failures=0 errors=0 skipped=0
+Exact voice release-bundle preflight: Ran 7 tests in 0.076s; OK
+Optional server probe: :radar-client:remapPackSmokeJar BUILD SUCCESSFUL in 35s
+Native two-client pinned distant camera, muted negative, skip and mute: PASS
+Unchanged tasks reused cached outputs where reported. No gameplay/client fix added.

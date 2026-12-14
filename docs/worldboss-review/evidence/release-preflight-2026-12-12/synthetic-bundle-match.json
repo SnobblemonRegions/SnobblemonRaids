@@ -1,0 +1,28 @@
+{
+  "bundle_matches_core": true,
+  "release_approved": false,
+  "audio_decoded": false,
+  "scope": "Archive/metadata consistency only; catalogue must come from this exact core runtime",
+  "core_sha256": "56830a5401baa12106a3076bab15fcd4c04af1e1f69cb588a820be672d1a12e1",
+  "pack_sha256": "8a422f0f442f7004ec36e3294fb8a60d1abd2aa492a4b2fcd4bc03ccd6334f99",
+  "catalogue_sha256": "0d071689c6d4be55960086474df8b0b0561e43ef0cb20ddd23ee58418f385fd7",
+  "manifest_sha256": "5afb8b4cbfe0f2a8d5fd1ddfdcc5f411e4e32bb3beca8cc5a2549c9fdaadd8e7",
+  "recordings": 1,
+  "aliases": 2,
+  "voice_assets": [
+    {
+      "script": "distortion_entrance_first_v2",
+      "script_sha256": "b18f755896e02044bfb969999880e0c05d33bea45150aa59611d19195b9afd61",
+      "file": "worldboss/v1/synthetic_qa_tone.ogg",
+      "sha256": "a8550345e55ad3a6d06017bc7ffe509829b9905e673f95c97a6b85fee44b2acc",
+      "duration_ms": 3000
+    }
+  ],
+  "remaining": [
+    "source audio decoding and exact-script Gradle checks",
+    "documented rights and performer credit review",
+    "listening and subtitle timing",
+    "native acceptance of this exact pack hash",
+    "production readiness"
+  ]
+}

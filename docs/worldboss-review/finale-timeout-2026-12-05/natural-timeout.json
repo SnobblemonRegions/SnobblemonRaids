@@ -1,0 +1,3594 @@
+{
+  "result": "PASS",
+  "scope": "one legitimate protocol fighter and one graphical observer; synthetic TEST health, no live reward or balance approval",
+  "captures": {
+    "client-ready": {
+      "dimension": "cobbleraids:world_boss_realm",
+      "x": 1024.5,
+      "y": 129.61999988555908,
+      "z": 1088.5,
+      "perspective": "FIRST_PERSON",
+      "cameraDetached": false,
+      "eyeDistance": 1.1920928955078125e-07,
+      "yaw": -180.0,
+      "pitch": -14.0,
+      "capturedEpochMillis": 1796515530460,
+      "notifications": {
+        "keepToasts": true,
+        "clock": 1752758,
+        "visible": 1,
+        "queued": 0,
+        "beforePresent": false,
+        "duringPresent": false,
+        "fixtures": []
+      },
+      "reloadOverlay": false,
+      "screen": "",
+      "nativeBattle": false,
+      "viewerSpectator": false,
+      "playerX": 1024.5,
+      "playerY": 128.0,
+      "playerZ": 1088.5,
+      "entranceActor": {
+        "wingYaw": 0.10668312273602039,
+        "restores": 992,
+        "track": "native",
+        "elapsed": -1,
+        "applied": false,
+        "supported": false,
+        "draws": 992,
+        "headPitch": -0.14224415950984867
+      },
+      "finaleActor": {
+        "elapsed": -1,
+        "rendered": false,
+        "removed": false,
+        "draws": 992,
+        "height": 0.0,
+        "kind": -1,
+        "failed": false,
+        "scale": 0.0,
+        "depth": 0.0
+      },
+      "wingMotion": {
+        "resetReason": "pose-change",
+        "resets": 3,
+        "choreography": "",
+        "error": 0.0
+      },
+      "wingLight": {
+        "changes": 0,
+        "after": 0,
+        "elapsed": -1,
+        "before": 0
+      },
+      "cameraClearance": {
+        "radius": 0.0,
+        "checks": 0,
+        "reason": "idle",
+        "from": "",
+        "collision": "",
+        "to": "",
+        "travel": 0.0
+      },
+      "finaleLayout": {
+        "battleDock": false,
+        "headerTop": 8
+      },
+      "entranceCamera": {
+        "elapsed": -1,
+        "subtitles": false,
+        "reason": "idle",
+        "subtitlesDrawn": false,
+        "overrides": 0,
+        "overriding": false,
+        "line": "",
+        "presentationElapsed": -1,
+        "name": ""
+      },
+      "wardPresentation": {
+        "elapsed": -1,
+        "kind": -1,
+        "serial": 0,
+        "quads": 0,
+        "rehearsal": false
+      },
+      "wardGuidance": {
+        "serial": 0,
+        "panelBottom": -1,
+        "remaining": 0,
+        "active": false,
+        "quads": 0,
+        "charge": 0,
+        "role": "NONE",
+        "helpers": 0,
+        "target": [],
+        "channel": 0
+      },
+      "wardAftermath": {
+        "first": 0,
+        "held": false,
+        "quads": 0,
+        "opacity": 0.0,
+        "second": 0
+      },
+      "finale": {
+        "line": "Next time, bring more than courage.",
+        "event": "48964841-4218-4e87-a2ee-99f822f88c13",
+        "cue": "cdc71764-4783-4ee7-b6f4-9f575c842566",
+        "rehearsal": false,
+        "elapsed": -1,
+        "kind": 1,
+        "caption": false,
+        "quads": 0,
+        "title": "TEST EVENT  /  Giratina I  /  WITHDRAWS",
+        "detail": 2
+      },
+      "entranceScore": {
+        "strength": 0.0,
+        "veilOpacity": 1.0,
+        "mantleOpacity": 1.0,
+        "sealEnergy": 0.0,
+        "roseEnergy": 0.0,
+        "processionHead": 0.0,
+        "riftEnergy": 0.0
+      },
+      "entranceRitualQuads": 0
+    },
+    "heartbeat-900000": {
+      "dimension": "cobbleraids:world_boss_realm",
+      "x": 1024.5,
+      "y": 129.61999988555908,
+      "z": 1088.5,
+      "perspective": "FIRST_PERSON",
+      "cameraDetached": false,
+      "eyeDistance": 1.1920928955078125e-07,
+      "yaw": -180.0,
+      "pitch": -14.0,
+      "capturedEpochMillis": 1796515540458,
+      "notifications": {
+        "keepToasts": true,
+        "clock": 1762756,
+        "visible": 1,
+        "queued": 0,
+        "beforePresent": false,
+        "duringPresent": false,
+        "fixtures": []
+      },
+      "reloadOverlay": false,
+      "screen": "",
+      "nativeBattle": false,
+      "viewerSpectator": false,
+      "playerX": 1024.5,
+      "playerY": 128.0,
+      "playerZ": 1088.5,
+      "entranceActor": {
+        "wingYaw": 0.10668312273602039,
+        "restores": 992,
+        "track": "native",
+        "elapsed": -1,
+        "applied": false,
+        "supported": true,
+        "draws": 992,
+        "headPitch": -0.14224415950984867
+      },
+      "finaleActor": {
+        "elapsed": -1,
+        "rendered": false,
+        "removed": false,
+        "draws": 992,
+        "height": 0.0,
+        "kind": -1,
+        "failed": false,
+        "scale": 0.0,
+        "depth": 0.0
+      },
+      "wingMotion": {
+        "resetReason": "owner-model-gap",
+        "resets": 4,
+        "choreography": "",
+        "error": 0.09157868196586023
+      },
+      "wingLight": {
+        "changes": 0,
+        "after": 0,
+        "elapsed": -1,
+        "before": 0
+      },
+      "cameraClearance": {
+        "radius": 0.0,
+        "checks": 0,
+        "reason": "idle",
+        "from": "",
+        "collision": "",
+        "to": "",
+        "travel": 0.0
+      },
+      "finaleLayout": {
+        "battleDock": false,
+        "headerTop": 8
+      },
+      "entranceCamera": {
+        "elapsed": -1,
+        "subtitles": false,
+        "reason": "idle",
+        "subtitlesDrawn": false,
+        "overrides": 0,
+        "overriding": false,
+        "line": "",
+        "presentationElapsed": -1,
+        "name": ""
+      },
+      "wardPresentation": {
+        "elapsed": -1,
+        "kind": -1,
+        "serial": 0,
+        "quads": 0,
+        "rehearsal": false
+      },
+      "wardGuidance": {
+        "serial": 0,
+        "panelBottom": -1,
+        "remaining": 0,
+        "active": false,
+        "quads": 0,
+        "charge": 0,
+        "role": "NONE",
+        "helpers": 0,
+        "target": [],
+        "channel": 0
+      },
+      "wardAftermath": {
+        "first": 0,
+        "held": false,
+        "quads": 0,
+        "opacity": 1.0,
+        "second": 0
+      },
+      "finale": {
+        "line": "Next time, bring more than courage.",
+        "event": "48964841-4218-4e87-a2ee-99f822f88c13",
+        "cue": "cdc71764-4783-4ee7-b6f4-9f575c842566",
+        "rehearsal": false,
+        "elapsed": -1,
+        "kind": 1,
+        "caption": false,
+        "quads": 0,
+        "title": "TEST EVENT  /  Giratina I  /  WITHDRAWS",
+        "detail": 2
+      },
+      "entranceScore": {
+        "strength": 0.0,
+        "veilOpacity": 1.0,
+        "mantleOpacity": 1.0,
+        "sealEnergy": 0.0,
+        "roseEnergy": 0.0,
+        "processionHead": 0.0,
+        "riftEnergy": 0.0
+      },
+      "entranceRitualQuads": 0
+    },
+    "heartbeat-839208": {
+      "dimension": "cobbleraids:world_boss_realm",
+      "x": 1024.5,
+      "y": 129.61999988555908,
+      "z": 1088.5,
+      "perspective": "FIRST_PERSON",
+      "cameraDetached": false,
+      "eyeDistance": 1.1920928955078125e-07,
+      "yaw": -180.0,
+      "pitch": -14.0,
+      "capturedEpochMillis": 1796515600961,
+      "notifications": {
+        "keepToasts": true,
+        "clock": 1823257,
+        "visible": 1,
+        "queued": 0,
+        "beforePresent": false,
+        "duringPresent": false,
+        "fixtures": []
+      },
+      "reloadOverlay": false,
+      "screen": "",
+      "nativeBattle": false,
+      "viewerSpectator": false,
+      "playerX": 1024.5,
+      "playerY": 128.0,
+      "playerZ": 1088.5,
+      "entranceActor": {
+        "wingYaw": 0.10668312273602039,
+        "restores": 992,
+        "track": "native",
+        "elapsed": -1,
+        "applied": false,
+        "supported": true,
+        "draws": 992,
+        "headPitch": -0.14224415950984867
+      },
+      "finaleActor": {
+        "elapsed": -1,
+        "rendered": false,
+        "removed": false,
+        "draws": 992,
+        "height": 0.0,
+        "kind": -1,
+        "failed": false,
+        "scale": 0.0,
+        "depth": 0.0
+      },
+      "wingMotion": {
+        "resetReason": "owner-model-gap",
+        "resets": 4,
+        "choreography": "",
+        "error": 0.3041241145387071
+      },
+      "wingLight": {
+        "changes": 0,
+        "after": 0,
+        "elapsed": -1,
+        "before": 0
+      },
+      "cameraClearance": {
+        "radius": 0.0,
+        "checks": 0,
+        "reason": "idle",
+        "from": "",
+        "collision": "",
+        "to": "",
+        "travel": 0.0
+      },
+      "finaleLayout": {
+        "battleDock": false,
+        "headerTop": 8
+      },
+      "entranceCamera": {
+        "elapsed": -1,
+        "subtitles": false,
+        "reason": "idle",
+        "subtitlesDrawn": false,
+        "overrides": 0,
+        "overriding": false,
+        "line": "",
+        "presentationElapsed": -1,
+        "name": ""
+      },
+      "wardPresentation": {
+        "elapsed": -1,
+        "kind": -1,
+        "serial": 0,
+        "quads": 0,
+        "rehearsal": false
+      },
+      "wardGuidance": {
+        "serial": 0,
+        "panelBottom": -1,
+        "remaining": 0,
+        "active": false,
+        "quads": 0,
+        "charge": 0,
+        "role": "NONE",
+        "helpers": 0,
+        "target": [],
+        "channel": 0
+      },
+      "wardAftermath": {
+        "first": 0,
+        "held": false,
+        "quads": 0,
+        "opacity": 1.0,
+        "second": 0
+      },
+      "finale": {
+        "line": "Next time, bring more than courage.",
+        "event": "48964841-4218-4e87-a2ee-99f822f88c13",
+        "cue": "cdc71764-4783-4ee7-b6f4-9f575c842566",
+        "rehearsal": false,
+        "elapsed": -1,
+        "kind": 1,
+        "caption": false,
+        "quads": 0,
+        "title": "TEST EVENT  /  Giratina I  /  WITHDRAWS",
+        "detail": 2
+      },
+      "entranceScore": {
+        "strength": 0.0,
+        "veilOpacity": 1.0,
+        "mantleOpacity": 1.0,
+        "sealEnergy": 0.0,
+        "roseEnergy": 0.0,
+        "processionHead": 0.0,
+        "riftEnergy": 0.0
+      },
+      "entranceRitualQuads": 0
+    },
+    "heartbeat-778307": {
+      "dimension": "cobbleraids:world_boss_realm",
+      "x": 1024.5,
+      "y": 129.61999988555908,
+      "z": 1088.5,
+      "perspective": "FIRST_PERSON",
+      "cameraDetached": false,
+      "eyeDistance": 1.1920928955078125e-07,
+      "yaw": -180.0,
+      "pitch": -14.0,
+      "capturedEpochMillis": 1796515661964,
+      "notifications": {
+        "keepToasts": true,
+        "clock": 1884259,
+        "visible": 1,
+        "queued": 0,
+        "beforePresent": false,
+        "duringPresent": false,
+        "fixtures": []
+      },
+      "reloadOverlay": false,
+      "screen": "",
+      "nativeBattle": false,
+      "viewerSpectator": false,
+      "playerX": 1024.5,
+      "playerY": 128.0,
+      "playerZ": 1088.5,
+      "entranceActor": {
+        "wingYaw": 0.10668312273602039,
+        "restores": 992,
+        "track": "native",
+        "elapsed": -1,
+        "applied": false,
+        "supported": true,
+        "draws": 992,
+        "headPitch": -0.14224415950984867
+      },
+      "finaleActor": {
+        "elapsed": -1,
+        "rendered": false,
+        "removed": false,
+        "draws": 992,
+        "height": 0.0,
+        "kind": -1,
+        "failed": false,
+        "scale": 0.0,
+        "depth": 0.0
+      },
+      "wingMotion": {
+        "resetReason": "owner-model-gap",
+        "resets": 4,
+        "choreography": "",
+        "error": 0.18268059406296344
+      },
+      "wingLight": {
+        "changes": 0,
+        "after": 0,
+        "elapsed": -1,
+        "before": 0
+      },
+      "cameraClearance": {
+        "radius": 0.0,
+        "checks": 0,
+        "reason": "idle",
+        "from": "",
+        "collision": "",
+        "to": "",
+        "travel": 0.0
+      },
+      "finaleLayout": {
+        "battleDock": false,
+        "headerTop": 8
+      },
+      "entranceCamera": {
+        "elapsed": -1,
+        "subtitles": false,
+        "reason": "idle",
+        "subtitlesDrawn": false,
+        "overrides": 0,
+        "overriding": false,
+        "line": "",
+        "presentationElapsed": -1,
+        "name": ""
+      },
+      "wardPresentation": {
+        "elapsed": -1,
+        "kind": -1,
+        "serial": 0,
+        "quads": 0,
+        "rehearsal": false
+      },
+      "wardGuidance": {
+        "serial": 0,
+        "panelBottom": -1,
+        "remaining": 0,
+        "active": false,
+        "quads": 0,
+        "charge": 0,
+        "role": "NONE",
+        "helpers": 0,
+        "target": [],
+        "channel": 0
+      },
+      "wardAftermath": {
+        "first": 0,
+        "held": false,
+        "quads": 0,
+        "opacity": 1.0,
+        "second": 0
+      },
+      "finale": {
+        "line": "Next time, bring more than courage.",
+        "event": "48964841-4218-4e87-a2ee-99f822f88c13",
+        "cue": "cdc71764-4783-4ee7-b6f4-9f575c842566",
+        "rehearsal": false,
+        "elapsed": -1,
+        "kind": 1,
+        "caption": false,
+        "quads": 0,
+        "title": "TEST EVENT  /  Giratina I  /  WITHDRAWS",
+        "detail": 2
+      },
+      "entranceScore": {
+        "strength": 0.0,
+        "veilOpacity": 1.0,
+        "mantleOpacity": 1.0,
+        "sealEnergy": 0.0,
+        "roseEnergy": 0.0,
+        "processionHead": 0.0,
+        "riftEnergy": 0.0
+      },
+      "entranceRitualQuads": 0
+    },
+    "heartbeat-719448": {
+      "dimension": "cobbleraids:world_boss_realm",
+      "x": 1024.5,
+      "y": 129.61999988555908,
+      "z": 1088.5,
+      "perspective": "FIRST_PERSON",
+      "cameraDetached": false,
+      "eyeDistance": 1.1920928955078125e-07,
+      "yaw": -180.0,
+      "pitch": -14.0,
+      "capturedEpochMillis": 1796515722465,
+      "notifications": {
+        "keepToasts": true,
+        "clock": 1944759,
+        "visible": 1,
+        "queued": 0,
+        "beforePresent": false,
+        "duringPresent": false,
+        "fixtures": []
+      },
+      "reloadOverlay": false,
+      "screen": "",
+      "nativeBattle": false,
+      "viewerSpectator": false,
+      "playerX": 1024.5,
+      "playerY": 128.0,
+      "playerZ": 1088.5,
+      "entranceActor": {
+        "wingYaw": 0.10668312273602039,
+        "restores": 992,
+        "track": "native",
+        "elapsed": -1,
+        "applied": false,
+        "supported": true,
+        "draws": 992,
+        "headPitch": -0.14224415950984867
+      },
+      "finaleActor": {
+        "elapsed": -1,
+        "rendered": false,
+        "removed": false,
+        "draws": 992,
+        "height": 0.0,
+        "kind": -1,
+        "failed": false,
+        "scale": 0.0,
+        "depth": 0.0
+      },
+      "wingMotion": {
+        "resetReason": "owner-model-gap",
+        "resets": 4,
+        "choreography": "",
+        "error": 0.08502834492165803
+      },
+      "wingLight": {
+        "changes": 0,
+        "after": 0,
+        "elapsed": -1,
+        "before": 0
+      },
+      "cameraClearance": {
+        "radius": 0.0,
+        "checks": 0,
+        "reason": "idle",
+        "from": "",
+        "collision": "",
+        "to": "",
+        "travel": 0.0
+      },
+      "finaleLayout": {
+        "battleDock": false,
+        "headerTop": 8
+      },
+      "entranceCamera": {
+        "elapsed": -1,
+        "subtitles": false,
+        "reason": "idle",
+        "subtitlesDrawn": false,
+        "overrides": 0,
+        "overriding": false,
+        "line": "",
+        "presentationElapsed": -1,
+        "name": ""
+      },
+      "wardPresentation": {
+        "elapsed": -1,
+        "kind": -1,
+        "serial": 0,
+        "quads": 0,
+        "rehearsal": false
+      },
+      "wardGuidance": {
+        "serial": 0,
+        "panelBottom": -1,
+        "remaining": 0,
+        "active": false,
+        "quads": 0,
+        "charge": 0,
+        "role": "NONE",
+        "helpers": 0,
+        "target": [],
+        "channel": 0
+      },
+      "wardAftermath": {
+        "first": 0,
+        "held": false,
+        "quads": 0,
+        "opacity": 1.0,
+        "second": 0
+      },
+      "finale": {
+        "line": "Next time, bring more than courage.",
+        "event": "48964841-4218-4e87-a2ee-99f822f88c13",
+        "cue": "cdc71764-4783-4ee7-b6f4-9f575c842566",
+        "rehearsal": false,
+        "elapsed": -1,
+        "kind": 1,
+        "caption": false,
+        "quads": 0,
+        "title": "TEST EVENT  /  Giratina I  /  WITHDRAWS",
+        "detail": 2
+      },
+      "entranceScore": {
+        "strength": 0.0,
+        "veilOpacity": 1.0,
+        "mantleOpacity": 1.0,
+        "sealEnergy": 0.0,
+        "roseEnergy": 0.0,
+        "processionHead": 0.0,
+        "riftEnergy": 0.0
+      },
+      "entranceRitualQuads": 0
+    },
+    "heartbeat-658462": {
+      "dimension": "cobbleraids:world_boss_realm",
+      "x": 1024.5,
+      "y": 129.61999988555908,
+      "z": 1088.5,
+      "perspective": "FIRST_PERSON",
+      "cameraDetached": false,
+      "eyeDistance": 1.1920928955078125e-07,
+      "yaw": -180.0,
+      "pitch": -14.0,
+      "capturedEpochMillis": 1796515782966,
+      "notifications": {
+        "keepToasts": true,
+        "clock": 2005259,
+        "visible": 1,
+        "queued": 0,
+        "beforePresent": false,
+        "duringPresent": false,
+        "fixtures": []
+      },
+      "reloadOverlay": false,
+      "screen": "",
+      "nativeBattle": false,
+      "viewerSpectator": false,
+      "playerX": 1024.5,
+      "playerY": 128.0,
+      "playerZ": 1088.5,
+      "entranceActor": {
+        "wingYaw": 0.10668312273602039,
+        "restores": 992,
+        "track": "native",
+        "elapsed": -1,
+        "applied": false,
+        "supported": true,
+        "draws": 992,
+        "headPitch": -0.14224415950984867
+      },
+      "finaleActor": {
+        "elapsed": -1,
+        "rendered": false,
+        "removed": false,
+        "draws": 992,
+        "height": 0.0,
+        "kind": -1,
+        "failed": false,
+        "scale": 0.0,
+        "depth": 0.0
+      },
+      "wingMotion": {
+        "resetReason": "owner-model-gap",
+        "resets": 4,
+        "choreography": "",
+        "error": 0.29537815675945417
+      },
+      "wingLight": {
+        "changes": 0,
+        "after": 0,
+        "elapsed": -1,
+        "before": 0
+      },
+      "cameraClearance": {
+        "radius": 0.0,
+        "checks": 0,
+        "reason": "idle",
+        "from": "",
+        "collision": "",
+        "to": "",
+        "travel": 0.0
+      },
+      "finaleLayout": {
+        "battleDock": false,
+        "headerTop": 8
+      },
+      "entranceCamera": {
+        "elapsed": -1,
+        "subtitles": false,
+        "reason": "idle",
+        "subtitlesDrawn": false,
+        "overrides": 0,
+        "overriding": false,
+        "line": "",
+        "presentationElapsed": -1,
+        "name": ""
+      },
+      "wardPresentation": {
+        "elapsed": -1,
+        "kind": -1,
+        "serial": 0,
+        "quads": 0,
+        "rehearsal": false
+      },
+      "wardGuidance": {
+        "serial": 0,
+        "panelBottom": -1,
+        "remaining": 0,
+        "active": false,
+        "quads": 0,
+        "charge": 0,
+        "role": "NONE",
+        "helpers": 0,
+        "target": [],
+        "channel": 0
+      },
+      "wardAftermath": {
+        "first": 0,
+        "held": false,
+        "quads": 0,
+        "opacity": 1.0,
+        "second": 0
+      },
+      "finale": {
+        "line": "Next time, bring more than courage.",
+        "event": "48964841-4218-4e87-a2ee-99f822f88c13",
+        "cue": "cdc71764-4783-4ee7-b6f4-9f575c842566",
+        "rehearsal": false,
+        "elapsed": -1,
+        "kind": 1,
+        "caption": false,
+        "quads": 0,
+        "title": "TEST EVENT  /  Giratina I  /  WITHDRAWS",
+        "detail": 2
+      },
+      "entranceScore": {
+        "strength": 0.0,
+        "veilOpacity": 1.0,
+        "mantleOpacity": 1.0,
+        "sealEnergy": 0.0,
+        "roseEnergy": 0.0,
+        "processionHead": 0.0,
+        "riftEnergy": 0.0
+      },
+      "entranceRitualQuads": 0
+    },
+    "heartbeat-597606": {
+      "dimension": "cobbleraids:world_boss_realm",
+      "x": 1024.5,
+      "y": 129.61999988555908,
+      "z": 1088.5,
+      "perspective": "FIRST_PERSON",
+      "cameraDetached": false,
+      "eyeDistance": 1.1920928955078125e-07,
+      "yaw": -180.0,
+      "pitch": -14.0,
+      "capturedEpochMillis": 1796515843463,
+      "notifications": {
+        "keepToasts": true,
+        "clock": 2065754,
+        "visible": 1,
+        "queued": 0,
+        "beforePresent": false,
+        "duringPresent": false,
+        "fixtures": []
+      },
+      "reloadOverlay": false,
+      "screen": "",
+      "nativeBattle": false,
+      "viewerSpectator": false,
+      "playerX": 1024.5,
+      "playerY": 128.0,
+      "playerZ": 1088.5,
+      "entranceActor": {
+        "wingYaw": 0.10668312273602039,
+        "restores": 992,
+        "track": "native",
+        "elapsed": -1,
+        "applied": false,
+        "supported": true,
+        "draws": 992,
+        "headPitch": -0.14224415950984867
+      },
+      "finaleActor": {
+        "elapsed": -1,
+        "rendered": false,
+        "removed": false,
+        "draws": 992,
+        "height": 0.0,
+        "kind": -1,
+        "failed": false,
+        "scale": 0.0,
+        "depth": 0.0
+      },
+      "wingMotion": {
+        "resetReason": "owner-model-gap",
+        "resets": 4,
+        "choreography": "",
+        "error": 0.3455175698126076
+      },
+      "wingLight": {
+        "changes": 0,
+        "after": 0,
+        "elapsed": -1,
+        "before": 0
+      },
+      "cameraClearance": {
+        "radius": 0.0,
+        "checks": 0,
+        "reason": "idle",
+        "from": "",
+        "collision": "",
+        "to": "",
+        "travel": 0.0
+      },
+      "finaleLayout": {
+        "battleDock": false,
+        "headerTop": 8
+      },
+      "entranceCamera": {
+        "elapsed": -1,
+        "subtitles": false,
+        "reason": "idle",
+        "subtitlesDrawn": false,
+        "overrides": 0,
+        "overriding": false,
+        "line": "",
+        "presentationElapsed": -1,
+        "name": ""
+      },
+      "wardPresentation": {
+        "elapsed": -1,
+        "kind": -1,
+        "serial": 0,
+        "quads": 0,
+        "rehearsal": false
+      },
+      "wardGuidance": {
+        "serial": 0,
+        "panelBottom": -1,
+        "remaining": 0,
+        "active": false,
+        "quads": 0,
+        "charge": 0,
+        "role": "NONE",
+        "helpers": 0,
+        "target": [],
+        "channel": 0
+      },
+      "wardAftermath": {
+        "first": 0,
+        "held": false,
+        "quads": 0,
+        "opacity": 1.0,
+        "second": 0
+      },
+      "finale": {
+        "line": "Next time, bring more than courage.",
+        "event": "48964841-4218-4e87-a2ee-99f822f88c13",
+        "cue": "cdc71764-4783-4ee7-b6f4-9f575c842566",
+        "rehearsal": false,
+        "elapsed": -1,
+        "kind": 1,
+        "caption": false,
+        "quads": 0,
+        "title": "TEST EVENT  /  Giratina I  /  WITHDRAWS",
+        "detail": 2
+      },
+      "entranceScore": {
+        "strength": 0.0,
+        "veilOpacity": 1.0,
+        "mantleOpacity": 1.0,
+        "sealEnergy": 0.0,
+        "roseEnergy": 0.0,
+        "processionHead": 0.0,
+        "riftEnergy": 0.0
+      },
+      "entranceRitualQuads": 0
+    },
+    "heartbeat-536797": {
+      "dimension": "cobbleraids:world_boss_realm",
+      "x": 1024.5,
+      "y": 129.61999988555908,
+      "z": 1088.5,
+      "perspective": "FIRST_PERSON",
+      "cameraDetached": false,
+      "eyeDistance": 1.1920928955078125e-07,
+      "yaw": -180.0,
+      "pitch": -14.0,
+      "capturedEpochMillis": 1796515903967,
+      "notifications": {
+        "keepToasts": true,
+        "clock": 2126257,
+        "visible": 1,
+        "queued": 0,
+        "beforePresent": false,
+        "duringPresent": false,
+        "fixtures": []
+      },
+      "reloadOverlay": false,
+      "screen": "",
+      "nativeBattle": false,
+      "viewerSpectator": false,
+      "playerX": 1024.5,
+      "playerY": 128.0,
+      "playerZ": 1088.5,
+      "entranceActor": {
+        "wingYaw": 0.10668312273602039,
+        "restores": 992,
+        "track": "native",
+        "elapsed": -1,
+        "applied": false,
+        "supported": true,
+        "draws": 992,
+        "headPitch": -0.14224415950984867
+      },
+      "finaleActor": {
+        "elapsed": -1,
+        "rendered": false,
+        "removed": false,
+        "draws": 992,
+        "height": 0.0,
+        "kind": -1,
+        "failed": false,
+        "scale": 0.0,
+        "depth": 0.0
+      },
+      "wingMotion": {
+        "resetReason": "owner-model-gap",
+        "resets": 4,
+        "choreography": "",
+        "error": 0.18927452725551194
+      },
+      "wingLight": {
+        "changes": 0,
+        "after": 0,
+        "elapsed": -1,
+        "before": 0
+      },
+      "cameraClearance": {
+        "radius": 0.0,
+        "checks": 0,
+        "reason": "idle",
+        "from": "",
+        "collision": "",
+        "to": "",
+        "travel": 0.0
+      },
+      "finaleLayout": {
+        "battleDock": false,
+        "headerTop": 8
+      },
+      "entranceCamera": {
+        "elapsed": -1,
+        "subtitles": false,
+        "reason": "idle",
+        "subtitlesDrawn": false,
+        "overrides": 0,
+        "overriding": false,
+        "line": "",
+        "presentationElapsed": -1,
+        "name": ""
+      },
+      "wardPresentation": {
+        "elapsed": -1,
+        "kind": -1,
+        "serial": 0,
+        "quads": 0,
+        "rehearsal": false
+      },
+      "wardGuidance": {
+        "serial": 0,
+        "panelBottom": -1,
+        "remaining": 0,
+        "active": false,
+        "quads": 0,
+        "charge": 0,
+        "role": "NONE",
+        "helpers": 0,
+        "target": [],
+        "channel": 0
+      },
+      "wardAftermath": {
+        "first": 0,
+        "held": false,
+        "quads": 0,
+        "opacity": 1.0,
+        "second": 0
+      },
+      "finale": {
+        "line": "Next time, bring more than courage.",
+        "event": "48964841-4218-4e87-a2ee-99f822f88c13",
+        "cue": "cdc71764-4783-4ee7-b6f4-9f575c842566",
+        "rehearsal": false,
+        "elapsed": -1,
+        "kind": 1,
+        "caption": false,
+        "quads": 0,
+        "title": "TEST EVENT  /  Giratina I  /  WITHDRAWS",
+        "detail": 2
+      },
+      "entranceScore": {
+        "strength": 0.0,
+        "veilOpacity": 1.0,
+        "mantleOpacity": 1.0,
+        "sealEnergy": 0.0,
+        "roseEnergy": 0.0,
+        "processionHead": 0.0,
+        "riftEnergy": 0.0
+      },
+      "entranceRitualQuads": 0
+    },
+    "heartbeat-475949": {
+      "dimension": "cobbleraids:world_boss_realm",
+      "x": 1024.5,
+      "y": 129.61999988555908,
+      "z": 1088.5,
+      "perspective": "FIRST_PERSON",
+      "cameraDetached": false,
+      "eyeDistance": 1.1920928955078125e-07,
+      "yaw": -180.0,
+      "pitch": -14.0,
+      "capturedEpochMillis": 1796515964470,
+      "notifications": {
+        "keepToasts": true,
+        "clock": 2186761,
+        "visible": 1,
+        "queued": 0,
+        "beforePresent": false,
+        "duringPresent": false,
+        "fixtures": []
+      },
+      "reloadOverlay": false,
+      "screen": "",
+      "nativeBattle": false,
+      "viewerSpectator": false,
+      "playerX": 1024.5,
+      "playerY": 128.0,
+      "playerZ": 1088.5,
+      "entranceActor": {
+        "wingYaw": 0.10668312273602039,
+        "restores": 992,
+        "track": "native",
+        "elapsed": -1,
+        "applied": false,
+        "supported": true,
+        "draws": 992,
+        "headPitch": -0.14224415950984867
+      },
+      "finaleActor": {
+        "elapsed": -1,
+        "rendered": false,
+        "removed": false,
+        "draws": 992,
+        "height": 0.0,
+        "kind": -1,
+        "failed": false,
+        "scale": 0.0,
+        "depth": 0.0
+      },
+      "wingMotion": {
+        "resetReason": "owner-model-gap",
+        "resets": 4,
+        "choreography": "",
+        "error": 0.09411394194922042
+      },
+      "wingLight": {
+        "changes": 0,
+        "after": 0,
+        "elapsed": -1,
+        "before": 0
+      },
+      "cameraClearance": {
+        "radius": 0.0,
+        "checks": 0,
+        "reason": "idle",
+        "from": "",
+        "collision": "",
+        "to": "",
+        "travel": 0.0
+      },
+      "finaleLayout": {
+        "battleDock": false,
+        "headerTop": 8
+      },
+      "entranceCamera": {
+        "elapsed": -1,
+        "subtitles": false,
+        "reason": "idle",
+        "subtitlesDrawn": false,
+        "overrides": 0,
+        "overriding": false,
+        "line": "",
+        "presentationElapsed": -1,
+        "name": ""
+      },
+      "wardPresentation": {
+        "elapsed": -1,
+        "kind": -1,
+        "serial": 0,
+        "quads": 0,
+        "rehearsal": false
+      },
+      "wardGuidance": {
+        "serial": 0,
+        "panelBottom": -1,
+        "remaining": 0,
+        "active": false,
+        "quads": 0,
+        "charge": 0,
+        "role": "NONE",
+        "helpers": 0,
+        "target": [],
+        "channel": 0
+      },
+      "wardAftermath": {
+        "first": 0,
+        "held": false,
+        "quads": 0,
+        "opacity": 1.0,
+        "second": 0
+      },
+      "finale": {
+        "line": "Next time, bring more than courage.",
+        "event": "48964841-4218-4e87-a2ee-99f822f88c13",
+        "cue": "cdc71764-4783-4ee7-b6f4-9f575c842566",
+        "rehearsal": false,
+        "elapsed": -1,
+        "kind": 1,
+        "caption": false,
+        "quads": 0,
+        "title": "TEST EVENT  /  Giratina I  /  WITHDRAWS",
+        "detail": 2
+      },
+      "entranceScore": {
+        "strength": 0.0,
+        "veilOpacity": 1.0,
+        "mantleOpacity": 1.0,
+        "sealEnergy": 0.0,
+        "roseEnergy": 0.0,
+        "processionHead": 0.0,
+        "riftEnergy": 0.0
+      },
+      "entranceRitualQuads": 0
+    },
+    "heartbeat-415106": {
+      "dimension": "cobbleraids:world_boss_realm",
+      "x": 1024.5,
+      "y": 129.61999988555908,
+      "z": 1088.5,
+      "perspective": "FIRST_PERSON",
+      "cameraDetached": false,
+      "eyeDistance": 1.1920928955078125e-07,
+      "yaw": -180.0,
+      "pitch": -14.0,
+      "capturedEpochMillis": 1796516024969,
+      "notifications": {
+        "keepToasts": true,
+        "clock": 2247258,
+        "visible": 1,
+        "queued": 0,
+        "beforePresent": false,
+        "duringPresent": false,
+        "fixtures": []
+      },
+      "reloadOverlay": false,
+      "screen": "",
+      "nativeBattle": false,
+      "viewerSpectator": false,
+      "playerX": 1024.5,
+      "playerY": 128.0,
+      "playerZ": 1088.5,
+      "entranceActor": {
+        "wingYaw": 0.10668312273602039,
+        "restores": 992,
+        "track": "native",
+        "elapsed": -1,
+        "applied": false,
+        "supported": true,
+        "draws": 992,
+        "headPitch": -0.14224415950984867
+      },
+      "finaleActor": {
+        "elapsed": -1,
+        "rendered": false,
+        "removed": false,
+        "draws": 992,
+        "height": 0.0,
+        "kind": -1,
+        "failed": false,
+        "scale": 0.0,
+        "depth": 0.0
+      },
+      "wingMotion": {
+        "resetReason": "owner-model-gap",
+        "resets": 4,
+        "choreography": "",
+        "error": 0.30458950549875935
+      },
+      "wingLight": {
+        "changes": 0,
+        "after": 0,
+        "elapsed": -1,
+        "before": 0
+      },
+      "cameraClearance": {
+        "radius": 0.0,
+        "checks": 0,
+        "reason": "idle",
+        "from": "",
+        "collision": "",
+        "to": "",
+        "travel": 0.0
+      },
+      "finaleLayout": {
+        "battleDock": false,
+        "headerTop": 8
+      },
+      "entranceCamera": {
+        "elapsed": -1,
+        "subtitles": false,
+        "reason": "idle",
+        "subtitlesDrawn": false,
+        "overrides": 0,
+        "overriding": false,
+        "line": "",
+        "presentationElapsed": -1,
+        "name": ""
+      },
+      "wardPresentation": {
+        "elapsed": -1,
+        "kind": -1,
+        "serial": 0,
+        "quads": 0,
+        "rehearsal": false
+      },
+      "wardGuidance": {
+        "serial": 0,
+        "panelBottom": -1,
+        "remaining": 0,
+        "active": false,
+        "quads": 0,
+        "charge": 0,
+        "role": "NONE",
+        "helpers": 0,
+        "target": [],
+        "channel": 0
+      },
+      "wardAftermath": {
+        "first": 0,
+        "held": false,
+        "quads": 0,
+        "opacity": 1.0,
+        "second": 0
+      },
+      "finale": {
+        "line": "Next time, bring more than courage.",
+        "event": "48964841-4218-4e87-a2ee-99f822f88c13",
+        "cue": "cdc71764-4783-4ee7-b6f4-9f575c842566",
+        "rehearsal": false,
+        "elapsed": -1,
+        "kind": 1,
+        "caption": false,
+        "quads": 0,
+        "title": "TEST EVENT  /  Giratina I  /  WITHDRAWS",
+        "detail": 2
+      },
+      "entranceScore": {
+        "strength": 0.0,
+        "veilOpacity": 1.0,
+        "mantleOpacity": 1.0,
+        "sealEnergy": 0.0,
+        "roseEnergy": 0.0,
+        "processionHead": 0.0,
+        "riftEnergy": 0.0
+      },
+      "entranceRitualQuads": 0
+    },
+    "heartbeat-354197": {
+      "dimension": "cobbleraids:world_boss_realm",
+      "x": 1024.5,
+      "y": 129.61999988555908,
+      "z": 1088.5,
+      "perspective": "FIRST_PERSON",
+      "cameraDetached": false,
+      "eyeDistance": 1.1920928955078125e-07,
+      "yaw": -180.0,
+      "pitch": -14.0,
+      "capturedEpochMillis": 1796516085973,
+      "notifications": {
+        "keepToasts": true,
+        "clock": 2308260,
+        "visible": 1,
+        "queued": 0,
+        "beforePresent": false,
+        "duringPresent": false,
+        "fixtures": []
+      },
+      "reloadOverlay": false,
+      "screen": "",
+      "nativeBattle": false,
+      "viewerSpectator": false,
+      "playerX": 1024.5,
+      "playerY": 128.0,
+      "playerZ": 1088.5,
+      "entranceActor": {
+        "wingYaw": 0.10668312273602039,
+        "restores": 992,
+        "track": "native",
+        "elapsed": -1,
+        "applied": false,
+        "supported": true,
+        "draws": 992,
+        "headPitch": -0.14224415950984867
+      },
+      "finaleActor": {
+        "elapsed": -1,
+        "rendered": false,
+        "removed": false,
+        "draws": 992,
+        "height": 0.0,
+        "kind": -1,
+        "failed": false,
+        "scale": 0.0,
+        "depth": 0.0
+      },
+      "wingMotion": {
+        "resetReason": "owner-model-gap",
+        "resets": 4,
+        "choreography": "",
+        "error": 0.18399592178722546
+      },
+      "wingLight": {
+        "changes": 0,
+        "after": 0,
+        "elapsed": -1,
+        "before": 0
+      },
+      "cameraClearance": {
+        "radius": 0.0,
+        "checks": 0,
+        "reason": "idle",
+        "from": "",
+        "collision": "",
+        "to": "",
+        "travel": 0.0
+      },
+      "finaleLayout": {
+        "battleDock": false,
+        "headerTop": 8
+      },
+      "entranceCamera": {
+        "elapsed": -1,
+        "subtitles": false,
+        "reason": "idle",
+        "subtitlesDrawn": false,
+        "overrides": 0,
+        "overriding": false,
+        "line": "",
+        "presentationElapsed": -1,
+        "name": ""
+      },
+      "wardPresentation": {
+        "elapsed": -1,
+        "kind": -1,
+        "serial": 0,
+        "quads": 0,
+        "rehearsal": false
+      },
+      "wardGuidance": {
+        "serial": 0,
+        "panelBottom": -1,
+        "remaining": 0,
+        "active": false,
+        "quads": 0,
+        "charge": 0,
+        "role": "NONE",
+        "helpers": 0,
+        "target": [],
+        "channel": 0
+      },
+      "wardAftermath": {
+        "first": 0,
+        "held": false,
+        "quads": 0,
+        "opacity": 1.0,
+        "second": 0
+      },
+      "finale": {
+        "line": "Next time, bring more than courage.",
+        "event": "48964841-4218-4e87-a2ee-99f822f88c13",
+        "cue": "cdc71764-4783-4ee7-b6f4-9f575c842566",
+        "rehearsal": false,
+        "elapsed": -1,
+        "kind": 1,
+        "caption": false,
+        "quads": 0,
+        "title": "TEST EVENT  /  Giratina I  /  WITHDRAWS",
+        "detail": 2
+      },
+      "entranceScore": {
+        "strength": 0.0,
+        "veilOpacity": 1.0,
+        "mantleOpacity": 1.0,
+        "sealEnergy": 0.0,
+        "roseEnergy": 0.0,
+        "processionHead": 0.0,
+        "riftEnergy": 0.0
+      },
+      "entranceRitualQuads": 0
+    },
+    "heartbeat-293403": {
+      "dimension": "cobbleraids:world_boss_realm",
+      "x": 1024.5,
+      "y": 129.61999988555908,
+      "z": 1088.5,
+      "perspective": "FIRST_PERSON",
+      "cameraDetached": false,
+      "eyeDistance": 1.1920928955078125e-07,
+      "yaw": -180.0,
+      "pitch": -14.0,
+      "capturedEpochMillis": 1796516146474,
+      "notifications": {
+        "keepToasts": true,
+        "clock": 2368759,
+        "visible": 1,
+        "queued": 0,
+        "beforePresent": false,
+        "duringPresent": false,
+        "fixtures": []
+      },
+      "reloadOverlay": false,
+      "screen": "",
+      "nativeBattle": false,
+      "viewerSpectator": false,
+      "playerX": 1024.5,
+      "playerY": 128.0,
+      "playerZ": 1088.5,
+      "entranceActor": {
+        "wingYaw": 0.10668312273602039,
+        "restores": 992,
+        "track": "native",
+        "elapsed": -1,
+        "applied": false,
+        "supported": true,
+        "draws": 992,
+        "headPitch": -0.14224415950984867
+      },
+      "finaleActor": {
+        "elapsed": -1,
+        "rendered": false,
+        "removed": false,
+        "draws": 992,
+        "height": 0.0,
+        "kind": -1,
+        "failed": false,
+        "scale": 0.0,
+        "depth": 0.0
+      },
+      "wingMotion": {
+        "resetReason": "owner-model-gap",
+        "resets": 4,
+        "choreography": "",
+        "error": 0.085482600616109
+      },
+      "wingLight": {
+        "changes": 0,
+        "after": 0,
+        "elapsed": -1,
+        "before": 0
+      },
+      "cameraClearance": {
+        "radius": 0.0,
+        "checks": 0,
+        "reason": "idle",
+        "from": "",
+        "collision": "",
+        "to": "",
+        "travel": 0.0
+      },
+      "finaleLayout": {
+        "battleDock": false,
+        "headerTop": 8
+      },
+      "entranceCamera": {
+        "elapsed": -1,
+        "subtitles": false,
+        "reason": "idle",
+        "subtitlesDrawn": false,
+        "overrides": 0,
+        "overriding": false,
+        "line": "",
+        "presentationElapsed": -1,
+        "name": ""
+      },
+      "wardPresentation": {
+        "elapsed": -1,
+        "kind": -1,
+        "serial": 0,
+        "quads": 0,
+        "rehearsal": false
+      },
+      "wardGuidance": {
+        "serial": 0,
+        "panelBottom": -1,
+        "remaining": 0,
+        "active": false,
+        "quads": 0,
+        "charge": 0,
+        "role": "NONE",
+        "helpers": 0,
+        "target": [],
+        "channel": 0
+      },
+      "wardAftermath": {
+        "first": 0,
+        "held": false,
+        "quads": 0,
+        "opacity": 1.0,
+        "second": 0
+      },
+      "finale": {
+        "line": "Next time, bring more than courage.",
+        "event": "48964841-4218-4e87-a2ee-99f822f88c13",
+        "cue": "cdc71764-4783-4ee7-b6f4-9f575c842566",
+        "rehearsal": false,
+        "elapsed": -1,
+        "kind": 1,
+        "caption": false,
+        "quads": 0,
+        "title": "TEST EVENT  /  Giratina I  /  WITHDRAWS",
+        "detail": 2
+      },
+      "entranceScore": {
+        "strength": 0.0,
+        "veilOpacity": 1.0,
+        "mantleOpacity": 1.0,
+        "sealEnergy": 0.0,
+        "roseEnergy": 0.0,
+        "processionHead": 0.0,
+        "riftEnergy": 0.0
+      },
+      "entranceRitualQuads": 0
+    },
+    "heartbeat-234461": {
+      "dimension": "cobbleraids:world_boss_realm",
+      "x": 1024.5,
+      "y": 129.61999988555908,
+      "z": 1088.5,
+      "perspective": "FIRST_PERSON",
+      "cameraDetached": false,
+      "eyeDistance": 1.1920928955078125e-07,
+      "yaw": -180.0,
+      "pitch": -14.0,
+      "capturedEpochMillis": 1796516206976,
+      "notifications": {
+        "keepToasts": true,
+        "clock": 2429261,
+        "visible": 1,
+        "queued": 0,
+        "beforePresent": false,
+        "duringPresent": false,
+        "fixtures": []
+      },
+      "reloadOverlay": false,
+      "screen": "",
+      "nativeBattle": false,
+      "viewerSpectator": false,
+      "playerX": 1024.5,
+      "playerY": 128.0,
+      "playerZ": 1088.5,
+      "entranceActor": {
+        "wingYaw": 0.10668312273602039,
+        "restores": 992,
+        "track": "native",
+        "elapsed": -1,
+        "applied": false,
+        "supported": true,
+        "draws": 992,
+        "headPitch": -0.14224415950984867
+      },
+      "finaleActor": {
+        "elapsed": -1,
+        "rendered": false,
+        "removed": false,
+        "draws": 992,
+        "height": 0.0,
+        "kind": -1,
+        "failed": false,
+        "scale": 0.0,
+        "depth": 0.0
+      },
+      "wingMotion": {
+        "resetReason": "owner-model-gap",
+        "resets": 4,
+        "choreography": "",
+        "error": 0.2955353419249105
+      },
+      "wingLight": {
+        "changes": 0,
+        "after": 0,
+        "elapsed": -1,
+        "before": 0
+      },
+      "cameraClearance": {
+        "radius": 0.0,
+        "checks": 0,
+        "reason": "idle",
+        "from": "",
+        "collision": "",
+        "to": "",
+        "travel": 0.0
+      },
+      "finaleLayout": {
+        "battleDock": false,
+        "headerTop": 8
+      },
+      "entranceCamera": {
+        "elapsed": -1,
+        "subtitles": false,
+        "reason": "idle",
+        "subtitlesDrawn": false,
+        "overrides": 0,
+        "overriding": false,
+        "line": "",
+        "presentationElapsed": -1,
+        "name": ""
+      },
+      "wardPresentation": {
+        "elapsed": -1,
+        "kind": -1,
+        "serial": 0,
+        "quads": 0,
+        "rehearsal": false
+      },
+      "wardGuidance": {
+        "serial": 0,
+        "panelBottom": -1,
+        "remaining": 0,
+        "active": false,
+        "quads": 0,
+        "charge": 0,
+        "role": "NONE",
+        "helpers": 0,
+        "target": [],
+        "channel": 0
+      },
+      "wardAftermath": {
+        "first": 0,
+        "held": false,
+        "quads": 0,
+        "opacity": 1.0,
+        "second": 0
+      },
+      "finale": {
+        "line": "Next time, bring more than courage.",
+        "event": "48964841-4218-4e87-a2ee-99f822f88c13",
+        "cue": "cdc71764-4783-4ee7-b6f4-9f575c842566",
+        "rehearsal": false,
+        "elapsed": -1,
+        "kind": 1,
+        "caption": false,
+        "quads": 0,
+        "title": "TEST EVENT  /  Giratina I  /  WITHDRAWS",
+        "detail": 2
+      },
+      "entranceScore": {
+        "strength": 0.0,
+        "veilOpacity": 1.0,
+        "mantleOpacity": 1.0,
+        "sealEnergy": 0.0,
+        "roseEnergy": 0.0,
+        "processionHead": 0.0,
+        "riftEnergy": 0.0
+      },
+      "entranceRitualQuads": 0
+    },
+    "heartbeat-173500": {
+      "dimension": "cobbleraids:world_boss_realm",
+      "x": 1024.5,
+      "y": 129.61999988555908,
+      "z": 1088.5,
+      "perspective": "FIRST_PERSON",
+      "cameraDetached": false,
+      "eyeDistance": 1.1920928955078125e-07,
+      "yaw": -180.0,
+      "pitch": -14.0,
+      "capturedEpochMillis": 1796516267477,
+      "notifications": {
+        "keepToasts": true,
+        "clock": 2489760,
+        "visible": 1,
+        "queued": 0,
+        "beforePresent": false,
+        "duringPresent": false,
+        "fixtures": []
+      },
+      "reloadOverlay": false,
+      "screen": "",
+      "nativeBattle": false,
+      "viewerSpectator": false,
+      "playerX": 1024.5,
+      "playerY": 128.0,
+      "playerZ": 1088.5,
+      "entranceActor": {
+        "wingYaw": 0.10668312273602039,
+        "restores": 992,
+        "track": "native",
+        "elapsed": -1,
+        "applied": false,
+        "supported": true,
+        "draws": 992,
+        "headPitch": -0.14224415950984867
+      },
+      "finaleActor": {
+        "elapsed": -1,
+        "rendered": false,
+        "removed": false,
+        "draws": 992,
+        "height": 0.0,
+        "kind": -1,
+        "failed": false,
+        "scale": 0.0,
+        "depth": 0.0
+      },
+      "wingMotion": {
+        "resetReason": "owner-model-gap",
+        "resets": 4,
+        "choreography": "",
+        "error": 0.34820534948449444
+      },
+      "wingLight": {
+        "changes": 0,
+        "after": 0,
+        "elapsed": -1,
+        "before": 0
+      },
+      "cameraClearance": {
+        "radius": 0.0,
+        "checks": 0,
+        "reason": "idle",
+        "from": "",
+        "collision": "",
+        "to": "",
+        "travel": 0.0
+      },
+      "finaleLayout": {
+        "battleDock": false,
+        "headerTop": 8
+      },
+      "entranceCamera": {
+        "elapsed": -1,
+        "subtitles": false,
+        "reason": "idle",
+        "subtitlesDrawn": false,
+        "overrides": 0,
+        "overriding": false,
+        "line": "",
+        "presentationElapsed": -1,
+        "name": ""
+      },
+      "wardPresentation": {
+        "elapsed": -1,
+        "kind": -1,
+        "serial": 0,
+        "quads": 0,
+        "rehearsal": false
+      },
+      "wardGuidance": {
+        "serial": 0,
+        "panelBottom": -1,
+        "remaining": 0,
+        "active": false,
+        "quads": 0,
+        "charge": 0,
+        "role": "NONE",
+        "helpers": 0,
+        "target": [],
+        "channel": 0
+      },
+      "wardAftermath": {
+        "first": 0,
+        "held": false,
+        "quads": 0,
+        "opacity": 1.0,
+        "second": 0
+      },
+      "finale": {
+        "line": "Next time, bring more than courage.",
+        "event": "48964841-4218-4e87-a2ee-99f822f88c13",
+        "cue": "cdc71764-4783-4ee7-b6f4-9f575c842566",
+        "rehearsal": false,
+        "elapsed": -1,
+        "kind": 1,
+        "caption": false,
+        "quads": 0,
+        "title": "TEST EVENT  /  Giratina I  /  WITHDRAWS",
+        "detail": 2
+      },
+      "entranceScore": {
+        "strength": 0.0,
+        "veilOpacity": 1.0,
+        "mantleOpacity": 1.0,
+        "sealEnergy": 0.0,
+        "roseEnergy": 0.0,
+        "processionHead": 0.0,
+        "riftEnergy": 0.0
+      },
+      "entranceRitualQuads": 0
+    },
+    "heartbeat-112599": {
+      "dimension": "cobbleraids:world_boss_realm",
+      "x": 1024.5,
+      "y": 129.61999988555908,
+      "z": 1088.5,
+      "perspective": "FIRST_PERSON",
+      "cameraDetached": false,
+      "eyeDistance": 1.1920928955078125e-07,
+      "yaw": -180.0,
+      "pitch": -14.0,
+      "capturedEpochMillis": 1796516327975,
+      "notifications": {
+        "keepToasts": true,
+        "clock": 2550257,
+        "visible": 1,
+        "queued": 0,
+        "beforePresent": false,
+        "duringPresent": false,
+        "fixtures": []
+      },
+      "reloadOverlay": false,
+      "screen": "",
+      "nativeBattle": false,
+      "viewerSpectator": false,
+      "playerX": 1024.5,
+      "playerY": 128.0,
+      "playerZ": 1088.5,
+      "entranceActor": {
+        "wingYaw": 0.10668312273602039,
+        "restores": 992,
+        "track": "native",
+        "elapsed": -1,
+        "applied": false,
+        "supported": true,
+        "draws": 992,
+        "headPitch": -0.14224415950984867
+      },
+      "finaleActor": {
+        "elapsed": -1,
+        "rendered": false,
+        "removed": false,
+        "draws": 992,
+        "height": 0.0,
+        "kind": -1,
+        "failed": false,
+        "scale": 0.0,
+        "depth": 0.0
+      },
+      "wingMotion": {
+        "resetReason": "owner-model-gap",
+        "resets": 4,
+        "choreography": "",
+        "error": 0.19025182466593224
+      },
+      "wingLight": {
+        "changes": 0,
+        "after": 0,
+        "elapsed": -1,
+        "before": 0
+      },
+      "cameraClearance": {
+        "radius": 0.0,
+        "checks": 0,
+        "reason": "idle",
+        "from": "",
+        "collision": "",
+        "to": "",
+        "travel": 0.0
+      },
+      "finaleLayout": {
+        "battleDock": false,
+        "headerTop": 8
+      },
+      "entranceCamera": {
+        "elapsed": -1,
+        "subtitles": false,
+        "reason": "idle",
+        "subtitlesDrawn": false,
+        "overrides": 0,
+        "overriding": false,
+        "line": "",
+        "presentationElapsed": -1,
+        "name": ""
+      },
+      "wardPresentation": {
+        "elapsed": -1,
+        "kind": -1,
+        "serial": 0,
+        "quads": 0,
+        "rehearsal": false
+      },
+      "wardGuidance": {
+        "serial": 0,
+        "panelBottom": -1,
+        "remaining": 0,
+        "active": false,
+        "quads": 0,
+        "charge": 0,
+        "role": "NONE",
+        "helpers": 0,
+        "target": [],
+        "channel": 0
+      },
+      "wardAftermath": {
+        "first": 0,
+        "held": false,
+        "quads": 0,
+        "opacity": 1.0,
+        "second": 0
+      },
+      "finale": {
+        "line": "Next time, bring more than courage.",
+        "event": "48964841-4218-4e87-a2ee-99f822f88c13",
+        "cue": "cdc71764-4783-4ee7-b6f4-9f575c842566",
+        "rehearsal": false,
+        "elapsed": -1,
+        "kind": 1,
+        "caption": false,
+        "quads": 0,
+        "title": "TEST EVENT  /  Giratina I  /  WITHDRAWS",
+        "detail": 2
+      },
+      "entranceScore": {
+        "strength": 0.0,
+        "veilOpacity": 1.0,
+        "mantleOpacity": 1.0,
+        "sealEnergy": 0.0,
+        "roseEnergy": 0.0,
+        "processionHead": 0.0,
+        "riftEnergy": 0.0
+      },
+      "entranceRitualQuads": 0
+    },
+    "heartbeat-51607": {
+      "dimension": "cobbleraids:world_boss_realm",
+      "x": 1024.5,
+      "y": 129.61999988555908,
+      "z": 1088.5,
+      "perspective": "FIRST_PERSON",
+      "cameraDetached": false,
+      "eyeDistance": 1.1920928955078125e-07,
+      "yaw": -180.0,
+      "pitch": -14.0,
+      "capturedEpochMillis": 1796516388474,
+      "notifications": {
+        "keepToasts": true,
+        "clock": 2610755,
+        "visible": 1,
+        "queued": 0,
+        "beforePresent": false,
+        "duringPresent": false,
+        "fixtures": []
+      },
+      "reloadOverlay": false,
+      "screen": "",
+      "nativeBattle": false,
+      "viewerSpectator": false,
+      "playerX": 1024.5,
+      "playerY": 128.0,
+      "playerZ": 1088.5,
+      "entranceActor": {
+        "wingYaw": 0.10668312273602039,
+        "restores": 992,
+        "track": "native",
+        "elapsed": -1,
+        "applied": false,
+        "supported": true,
+        "draws": 992,
+        "headPitch": -0.14224415950984867
+      },
+      "finaleActor": {
+        "elapsed": -1,
+        "rendered": false,
+        "removed": false,
+        "draws": 992,
+        "height": 0.0,
+        "kind": -1,
+        "failed": false,
+        "scale": 0.0,
+        "depth": 0.0
+      },
+      "wingMotion": {
+        "resetReason": "owner-model-gap",
+        "resets": 4,
+        "choreography": "",
+        "error": 0.09160314474082511
+      },
+      "wingLight": {
+        "changes": 0,
+        "after": 0,
+        "elapsed": -1,
+        "before": 0
+      },
+      "cameraClearance": {
+        "radius": 0.0,
+        "checks": 0,
+        "reason": "idle",
+        "from": "",
+        "collision": "",
+        "to": "",
+        "travel": 0.0
+      },
+      "finaleLayout": {
+        "battleDock": false,
+        "headerTop": 8
+      },
+      "entranceCamera": {
+        "elapsed": -1,
+        "subtitles": false,
+        "reason": "idle",
+        "subtitlesDrawn": false,
+        "overrides": 0,
+        "overriding": false,
+        "line": "",
+        "presentationElapsed": -1,
+        "name": ""
+      },
+      "wardPresentation": {
+        "elapsed": -1,
+        "kind": -1,
+        "serial": 0,
+        "quads": 0,
+        "rehearsal": false
+      },
+      "wardGuidance": {
+        "serial": 0,
+        "panelBottom": -1,
+        "remaining": 0,
+        "active": false,
+        "quads": 0,
+        "charge": 0,
+        "role": "NONE",
+        "helpers": 0,
+        "target": [],
+        "channel": 0
+      },
+      "wardAftermath": {
+        "first": 0,
+        "held": false,
+        "quads": 0,
+        "opacity": 1.0,
+        "second": 0
+      },
+      "finale": {
+        "line": "Next time, bring more than courage.",
+        "event": "48964841-4218-4e87-a2ee-99f822f88c13",
+        "cue": "cdc71764-4783-4ee7-b6f4-9f575c842566",
+        "rehearsal": false,
+        "elapsed": -1,
+        "kind": 1,
+        "caption": false,
+        "quads": 0,
+        "title": "TEST EVENT  /  Giratina I  /  WITHDRAWS",
+        "detail": 2
+      },
+      "entranceScore": {
+        "strength": 0.0,
+        "veilOpacity": 1.0,
+        "mantleOpacity": 1.0,
+        "sealEnergy": 0.0,
+        "roseEnergy": 0.0,
+        "processionHead": 0.0,
+        "riftEnergy": 0.0
+      },
+      "entranceRitualQuads": 0
+    },
+    "before-expiry": {
+      "dimension": "cobbleraids:world_boss_realm",
+      "x": 1024.5,
+      "y": 129.61999988555908,
+      "z": 1088.5,
+      "perspective": "FIRST_PERSON",
+      "cameraDetached": false,
+      "eyeDistance": 1.1920928955078125e-07,
+      "yaw": -180.0,
+      "pitch": -14.0,
+      "capturedEpochMillis": 1796516437477,
+      "notifications": {
+        "keepToasts": true,
+        "clock": 2659757,
+        "visible": 1,
+        "queued": 0,
+        "beforePresent": false,
+        "duringPresent": false,
+        "fixtures": []
+      },
+      "reloadOverlay": false,
+      "screen": "",
+      "nativeBattle": false,
+      "viewerSpectator": false,
+      "playerX": 1024.5,
+      "playerY": 128.0,
+      "playerZ": 1088.5,
+      "entranceActor": {
+        "wingYaw": 0.10668312273602039,
+        "restores": 992,
+        "track": "native",
+        "elapsed": -1,
+        "applied": false,
+        "supported": true,
+        "draws": 992,
+        "headPitch": -0.14224415950984867
+      },
+      "finaleActor": {
+        "elapsed": -1,
+        "rendered": false,
+        "removed": false,
+        "draws": 992,
+        "height": 0.0,
+        "kind": -1,
+        "failed": false,
+        "scale": 0.0,
+        "depth": 0.0
+      },
+      "wingMotion": {
+        "resetReason": "owner-model-gap",
+        "resets": 4,
+        "choreography": "",
+        "error": 0.336747394942495
+      },
+      "wingLight": {
+        "changes": 0,
+        "after": 0,
+        "elapsed": -1,
+        "before": 0
+      },
+      "cameraClearance": {
+        "radius": 0.0,
+        "checks": 0,
+        "reason": "idle",
+        "from": "",
+        "collision": "",
+        "to": "",
+        "travel": 0.0
+      },
+      "finaleLayout": {
+        "battleDock": false,
+        "headerTop": 8
+      },
+      "entranceCamera": {
+        "elapsed": -1,
+        "subtitles": false,
+        "reason": "idle",
+        "subtitlesDrawn": false,
+        "overrides": 0,
+        "overriding": false,
+        "line": "",
+        "presentationElapsed": -1,
+        "name": ""
+      },
+      "wardPresentation": {
+        "elapsed": -1,
+        "kind": -1,
+        "serial": 0,
+        "quads": 0,
+        "rehearsal": false
+      },
+      "wardGuidance": {
+        "serial": 0,
+        "panelBottom": -1,
+        "remaining": 0,
+        "active": false,
+        "quads": 0,
+        "charge": 0,
+        "role": "NONE",
+        "helpers": 0,
+        "target": [],
+        "channel": 0
+      },
+      "wardAftermath": {
+        "first": 0,
+        "held": false,
+        "quads": 0,
+        "opacity": 1.0,
+        "second": 0
+      },
+      "finale": {
+        "line": "Next time, bring more than courage.",
+        "event": "48964841-4218-4e87-a2ee-99f822f88c13",
+        "cue": "cdc71764-4783-4ee7-b6f4-9f575c842566",
+        "rehearsal": false,
+        "elapsed": -1,
+        "kind": 1,
+        "caption": false,
+        "quads": 0,
+        "title": "TEST EVENT  /  Giratina I  /  WITHDRAWS",
+        "detail": 2
+      },
+      "entranceScore": {
+        "strength": 0.0,
+        "veilOpacity": 1.0,
+        "mantleOpacity": 1.0,
+        "sealEnergy": 0.0,
+        "roseEnergy": 0.0,
+        "processionHead": 0.0,
+        "riftEnergy": 0.0
+      },
+      "entranceRitualQuads": 0
+    },
+    "closed-1": {
+      "dimension": "cobbleraids:world_boss_realm",
+      "x": 1024.5,
+      "y": 129.61999988555908,
+      "z": 1088.5,
+      "perspective": "FIRST_PERSON",
+      "cameraDetached": false,
+      "eyeDistance": 1.1920928955078125e-07,
+      "yaw": -180.0,
+      "pitch": -14.0,
+      "capturedEpochMillis": 1796516441980,
+      "notifications": {
+        "keepToasts": true,
+        "clock": 2664261,
+        "visible": 1,
+        "queued": 0,
+        "beforePresent": false,
+        "duringPresent": false,
+        "fixtures": []
+      },
+      "reloadOverlay": false,
+      "screen": "",
+      "nativeBattle": false,
+      "viewerSpectator": false,
+      "playerX": 1024.5,
+      "playerY": 128.0,
+      "playerZ": 1088.5,
+      "entranceActor": {
+        "wingYaw": 0.13780762240199748,
+        "restores": 1179,
+        "track": "escape",
+        "elapsed": 1445,
+        "applied": false,
+        "supported": true,
+        "draws": 1179,
+        "headPitch": -0.09249113523397273
+      },
+      "finaleActor": {
+        "elapsed": 1445,
+        "rendered": true,
+        "removed": true,
+        "draws": 1179,
+        "height": 1.0535148792378932,
+        "kind": 1,
+        "failed": false,
+        "scale": 1.0,
+        "depth": -0.0
+      },
+      "wingMotion": {
+        "resetReason": "pose-change",
+        "resets": 5,
+        "choreography": "54dc7c0c-8feb-48d4-ab5c-81f61bee26cc",
+        "error": 1.158556408789236
+      },
+      "wingLight": {
+        "changes": 0,
+        "after": 0,
+        "elapsed": -1,
+        "before": 0
+      },
+      "cameraClearance": {
+        "radius": 0.0,
+        "checks": 0,
+        "reason": "idle",
+        "from": "",
+        "collision": "",
+        "to": "",
+        "travel": 0.0
+      },
+      "finaleLayout": {
+        "battleDock": false,
+        "headerTop": 8
+      },
+      "entranceCamera": {
+        "elapsed": -1,
+        "subtitles": false,
+        "reason": "idle",
+        "subtitlesDrawn": false,
+        "overrides": 0,
+        "overriding": false,
+        "line": "",
+        "presentationElapsed": -1,
+        "name": ""
+      },
+      "wardPresentation": {
+        "elapsed": -1,
+        "kind": -1,
+        "serial": 0,
+        "quads": 0,
+        "rehearsal": false
+      },
+      "wardGuidance": {
+        "serial": 0,
+        "panelBottom": -1,
+        "remaining": 0,
+        "active": false,
+        "quads": 0,
+        "charge": 0,
+        "role": "NONE",
+        "helpers": 0,
+        "target": [],
+        "channel": 0
+      },
+      "wardAftermath": {
+        "first": 0,
+        "held": false,
+        "quads": 0,
+        "opacity": 0.0,
+        "second": 0
+      },
+      "finale": {
+        "line": "Your wards are failing.",
+        "event": "1ffee034-20a8-4352-a2db-d754b3c20f2d",
+        "cue": "54dc7c0c-8feb-48d4-ab5c-81f61bee26cc",
+        "rehearsal": false,
+        "elapsed": 1456,
+        "kind": 1,
+        "caption": true,
+        "quads": 471,
+        "title": "TEST EVENT  /  Giratina I  /  WITHDRAWS",
+        "detail": 2
+      },
+      "entranceScore": {
+        "strength": 0.0,
+        "veilOpacity": 1.0,
+        "mantleOpacity": 1.0,
+        "sealEnergy": 0.0,
+        "roseEnergy": 0.0,
+        "processionHead": 0.0,
+        "riftEnergy": 0.0
+      },
+      "entranceRitualQuads": 0
+    },
+    "closed-3": {
+      "dimension": "cobbleraids:world_boss_realm",
+      "x": 1024.5,
+      "y": 129.61999988555908,
+      "z": 1088.5,
+      "perspective": "FIRST_PERSON",
+      "cameraDetached": false,
+      "eyeDistance": 1.1920928955078125e-07,
+      "yaw": -180.0,
+      "pitch": -14.0,
+      "capturedEpochMillis": 1796516443974,
+      "notifications": {
+        "keepToasts": true,
+        "clock": 2666255,
+        "visible": 1,
+        "queued": 0,
+        "beforePresent": false,
+        "duringPresent": false,
+        "fixtures": []
+      },
+      "reloadOverlay": false,
+      "screen": "",
+      "nativeBattle": false,
+      "viewerSpectator": false,
+      "playerX": 1024.5,
+      "playerY": 128.0,
+      "playerZ": 1088.5,
+      "entranceActor": {
+        "wingYaw": 0.4188790204786391,
+        "restores": 1436,
+        "track": "escape",
+        "elapsed": 3438,
+        "applied": false,
+        "supported": true,
+        "draws": 1436,
+        "headPitch": -0.2792526803190927
+      },
+      "finaleActor": {
+        "elapsed": 3438,
+        "rendered": true,
+        "removed": true,
+        "draws": 1436,
+        "height": 3.0,
+        "kind": 1,
+        "failed": false,
+        "scale": 1.0,
+        "depth": -0.0
+      },
+      "wingMotion": {
+        "resetReason": "pose-change",
+        "resets": 5,
+        "choreography": "54dc7c0c-8feb-48d4-ab5c-81f61bee26cc",
+        "error": 5.064798156160488e-07
+      },
+      "wingLight": {
+        "changes": 0,
+        "after": 0,
+        "elapsed": -1,
+        "before": 0
+      },
+      "cameraClearance": {
+        "radius": 0.0,
+        "checks": 0,
+        "reason": "idle",
+        "from": "",
+        "collision": "",
+        "to": "",
+        "travel": 0.0
+      },
+      "finaleLayout": {
+        "battleDock": false,
+        "headerTop": 8
+      },
+      "entranceCamera": {
+        "elapsed": -1,
+        "subtitles": false,
+        "reason": "idle",
+        "subtitlesDrawn": false,
+        "overrides": 0,
+        "overriding": false,
+        "line": "",
+        "presentationElapsed": -1,
+        "name": ""
+      },
+      "wardPresentation": {
+        "elapsed": -1,
+        "kind": -1,
+        "serial": 0,
+        "quads": 0,
+        "rehearsal": false
+      },
+      "wardGuidance": {
+        "serial": 0,
+        "panelBottom": -1,
+        "remaining": 0,
+        "active": false,
+        "quads": 0,
+        "charge": 0,
+        "role": "NONE",
+        "helpers": 0,
+        "target": [],
+        "channel": 0
+      },
+      "wardAftermath": {
+        "first": 0,
+        "held": false,
+        "quads": 0,
+        "opacity": 0.0,
+        "second": 0
+      },
+      "finale": {
+        "line": "Your wards are failing.",
+        "event": "1ffee034-20a8-4352-a2db-d754b3c20f2d",
+        "cue": "54dc7c0c-8feb-48d4-ab5c-81f61bee26cc",
+        "rehearsal": false,
+        "elapsed": 3449,
+        "kind": 1,
+        "caption": true,
+        "quads": 471,
+        "title": "TEST EVENT  /  Giratina I  /  WITHDRAWS",
+        "detail": 2
+      },
+      "entranceScore": {
+        "strength": 0.0,
+        "veilOpacity": 1.0,
+        "mantleOpacity": 1.0,
+        "sealEnergy": 0.0,
+        "roseEnergy": 0.0,
+        "processionHead": 0.0,
+        "riftEnergy": 0.0
+      },
+      "entranceRitualQuads": 0
+    },
+    "closed-6": {
+      "dimension": "cobbleraids:world_boss_realm",
+      "x": 1024.5,
+      "y": 129.61999988555908,
+      "z": 1088.5,
+      "perspective": "FIRST_PERSON",
+      "cameraDetached": false,
+      "eyeDistance": 1.1920928955078125e-07,
+      "yaw": -180.0,
+      "pitch": -14.0,
+      "capturedEpochMillis": 1796516446980,
+      "notifications": {
+        "keepToasts": true,
+        "clock": 2669260,
+        "visible": 1,
+        "queued": 0,
+        "beforePresent": false,
+        "duringPresent": false,
+        "fixtures": []
+      },
+      "reloadOverlay": false,
+      "screen": "",
+      "nativeBattle": false,
+      "viewerSpectator": false,
+      "playerX": 1024.5,
+      "playerY": 128.0,
+      "playerZ": 1088.5,
+      "entranceActor": {
+        "wingYaw": 0.3518769131508722,
+        "restores": 1824,
+        "track": "escape",
+        "elapsed": 6443,
+        "applied": false,
+        "supported": true,
+        "draws": 1824,
+        "headPitch": -0.2792526803190927
+      },
+      "finaleActor": {
+        "elapsed": 6443,
+        "rendered": true,
+        "removed": true,
+        "draws": 1824,
+        "height": 4.5773497254026365,
+        "kind": 1,
+        "failed": false,
+        "scale": 0.6800885026363659,
+        "depth": -5.118583957818147
+      },
+      "wingMotion": {
+        "resetReason": "pose-change",
+        "resets": 5,
+        "choreography": "54dc7c0c-8feb-48d4-ab5c-81f61bee26cc",
+        "error": 1.976627004044604
+      },
+      "wingLight": {
+        "changes": 0,
+        "after": 0,
+        "elapsed": -1,
+        "before": 0
+      },
+      "cameraClearance": {
+        "radius": 0.0,
+        "checks": 0,
+        "reason": "idle",
+        "from": "",
+        "collision": "",
+        "to": "",
+        "travel": 0.0
+      },
+      "finaleLayout": {
+        "battleDock": false,
+        "headerTop": 8
+      },
+      "entranceCamera": {
+        "elapsed": -1,
+        "subtitles": false,
+        "reason": "idle",
+        "subtitlesDrawn": false,
+        "overrides": 0,
+        "overriding": false,
+        "line": "",
+        "presentationElapsed": -1,
+        "name": ""
+      },
+      "wardPresentation": {
+        "elapsed": -1,
+        "kind": -1,
+        "serial": 0,
+        "quads": 0,
+        "rehearsal": false
+      },
+      "wardGuidance": {
+        "serial": 0,
+        "panelBottom": -1,
+        "remaining": 0,
+        "active": false,
+        "quads": 0,
+        "charge": 0,
+        "role": "NONE",
+        "helpers": 0,
+        "target": [],
+        "channel": 0
+      },
+      "wardAftermath": {
+        "first": 0,
+        "held": false,
+        "quads": 0,
+        "opacity": 0.0,
+        "second": 0
+      },
+      "finale": {
+        "line": "Next time, bring more than courage.",
+        "event": "1ffee034-20a8-4352-a2db-d754b3c20f2d",
+        "cue": "54dc7c0c-8feb-48d4-ab5c-81f61bee26cc",
+        "rehearsal": false,
+        "elapsed": 6455,
+        "kind": 1,
+        "caption": true,
+        "quads": 453,
+        "title": "TEST EVENT  /  Giratina I  /  WITHDRAWS",
+        "detail": 2
+      },
+      "entranceScore": {
+        "strength": 0.0,
+        "veilOpacity": 1.0,
+        "mantleOpacity": 1.0,
+        "sealEnergy": 0.0,
+        "roseEnergy": 0.0,
+        "processionHead": 0.0,
+        "riftEnergy": 0.0
+      },
+      "entranceRitualQuads": 0
+    },
+    "closed-9": {
+      "dimension": "cobbleraids:world_boss_realm",
+      "x": 1024.5,
+      "y": 129.61999988555908,
+      "z": 1088.5,
+      "perspective": "FIRST_PERSON",
+      "cameraDetached": false,
+      "eyeDistance": 1.1920928955078125e-07,
+      "yaw": -180.0,
+      "pitch": -14.0,
+      "capturedEpochMillis": 1796516449980,
+      "notifications": {
+        "keepToasts": true,
+        "clock": 2672261,
+        "visible": 1,
+        "queued": 0,
+        "beforePresent": false,
+        "duringPresent": false,
+        "fixtures": []
+      },
+      "reloadOverlay": false,
+      "screen": "",
+      "nativeBattle": false,
+      "viewerSpectator": false,
+      "playerX": 1024.5,
+      "playerY": 128.0,
+      "playerZ": 1088.5,
+      "entranceActor": {
+        "wingYaw": 0.11126001257547719,
+        "restores": 1985,
+        "track": "native",
+        "elapsed": -1,
+        "applied": false,
+        "supported": false,
+        "draws": 1985,
+        "headPitch": -0.14834652439183071
+      },
+      "finaleActor": {
+        "elapsed": -1,
+        "rendered": false,
+        "removed": false,
+        "draws": 1985,
+        "height": 0.0,
+        "kind": -1,
+        "failed": false,
+        "scale": 0.0,
+        "depth": 0.0
+      },
+      "wingMotion": {
+        "resetReason": "pose-change",
+        "resets": 5,
+        "choreography": "",
+        "error": 0.0
+      },
+      "wingLight": {
+        "changes": 0,
+        "after": 0,
+        "elapsed": -1,
+        "before": 0
+      },
+      "cameraClearance": {
+        "radius": 0.0,
+        "checks": 0,
+        "reason": "idle",
+        "from": "",
+        "collision": "",
+        "to": "",
+        "travel": 0.0
+      },
+      "finaleLayout": {
+        "battleDock": false,
+        "headerTop": 8
+      },
+      "entranceCamera": {
+        "elapsed": -1,
+        "subtitles": false,
+        "reason": "idle",
+        "subtitlesDrawn": false,
+        "overrides": 0,
+        "overriding": false,
+        "line": "",
+        "presentationElapsed": -1,
+        "name": ""
+      },
+      "wardPresentation": {
+        "elapsed": -1,
+        "kind": -1,
+        "serial": 0,
+        "quads": 0,
+        "rehearsal": false
+      },
+      "wardGuidance": {
+        "serial": 0,
+        "panelBottom": -1,
+        "remaining": 0,
+        "active": false,
+        "quads": 0,
+        "charge": 0,
+        "role": "NONE",
+        "helpers": 0,
+        "target": [],
+        "channel": 0
+      },
+      "wardAftermath": {
+        "first": 0,
+        "held": false,
+        "quads": 0,
+        "opacity": 0.0,
+        "second": 0
+      },
+      "finale": {
+        "line": "Next time, bring more than courage.",
+        "event": "1ffee034-20a8-4352-a2db-d754b3c20f2d",
+        "cue": "54dc7c0c-8feb-48d4-ab5c-81f61bee26cc",
+        "rehearsal": false,
+        "elapsed": -1,
+        "kind": 1,
+        "caption": false,
+        "quads": 0,
+        "title": "TEST EVENT  /  Giratina I  /  WITHDRAWS",
+        "detail": 2
+      },
+      "entranceScore": {
+        "strength": 0.0,
+        "veilOpacity": 1.0,
+        "mantleOpacity": 1.0,
+        "sealEnergy": 0.0,
+        "roseEnergy": 0.0,
+        "processionHead": 0.0,
+        "riftEnergy": 0.0
+      },
+      "entranceRitualQuads": 0
+    }
+  },
+  "files": {
+    "client-ready": "escape-actor-natural-18889500-client-ready-233078000.png",
+    "heartbeat-900000": "escape-actor-natural-18889500-heartbeat-900000-248986900.png",
+    "heartbeat-839208": "escape-actor-natural-18889500-heartbeat-839208-683745200.png",
+    "heartbeat-778307": "escape-actor-natural-18889500-heartbeat-778307-598936900.png",
+    "heartbeat-719448": "escape-actor-natural-18889500-heartbeat-719448-153819500.png",
+    "heartbeat-658462": "escape-actor-natural-18889500-heartbeat-658462-607212100.png",
+    "heartbeat-597606": "escape-actor-natural-18889500-heartbeat-597606-119679300.png",
+    "heartbeat-536797": "escape-actor-natural-18889500-heartbeat-536797-715080300.png",
+    "heartbeat-475949": "escape-actor-natural-18889500-heartbeat-475949-422787600.png",
+    "heartbeat-415106": "escape-actor-natural-18889500-heartbeat-415106-932166700.png",
+    "heartbeat-354197": "escape-actor-natural-18889500-heartbeat-354197-505260300.png",
+    "heartbeat-293403": "escape-actor-natural-18889500-heartbeat-293403-342890500.png",
+    "heartbeat-234461": "escape-actor-natural-18889500-heartbeat-234461-890469000.png",
+    "heartbeat-173500": "escape-actor-natural-18889500-heartbeat-173500-418583600.png",
+    "heartbeat-112599": "escape-actor-natural-18889500-heartbeat-112599-969312800.png",
+    "heartbeat-51607": "escape-actor-natural-18889500-heartbeat-51607-393725000.png",
+    "before-expiry": "escape-actor-natural-18889500-before-expiry-293531500.png",
+    "closed-1": "escape-actor-natural-18889500-closed-1-950633100.png",
+    "closed-3": "escape-actor-natural-18889500-closed-3-959875900.png",
+    "closed-6": "escape-actor-natural-18889500-closed-6-960102500.png",
+    "closed-9": "escape-actor-natural-18889500-closed-9-962352200.png"
+  },
+  "opening": {
+    "event": [
+      536797236,
+      547898194,
+      -1562650796,
+      -1279127763
+    ],
+    "active": true,
+    "test": true,
+    "paid": false,
+    "defeated": false,
+    "health": {
+      "damage_units": [],
+      "max_units": 8000000,
+      "current_units": 8000000,
+      "fractional_units": [],
+      "version": 1
+    },
+    "phase": "ACTIVE",
+    "reward_plan": null,
+    "sequence": 4605,
+    "remaining": 900000,
+    "close_reason": null
+  },
+  "clock_samples": [
+    {
+      "event": [
+        536797236,
+        547898194,
+        -1562650796,
+        -1279127763
+      ],
+      "active": true,
+      "test": true,
+      "paid": false,
+      "defeated": false,
+      "health": {
+        "damage_units": [],
+        "max_units": 8000000,
+        "current_units": 8000000,
+        "fractional_units": [],
+        "version": 1
+      },
+      "phase": "ACTIVE",
+      "reward_plan": null,
+      "sequence": 4605,
+      "remaining": 900000,
+      "close_reason": null
+    },
+    {
+      "event": [
+        536797236,
+        547898194,
+        -1562650796,
+        -1279127763
+      ],
+      "active": true,
+      "test": true,
+      "paid": false,
+      "defeated": false,
+      "health": {
+        "damage_units": [],
+        "max_units": 8000000,
+        "current_units": 8000000,
+        "fractional_units": [],
+        "version": 1
+      },
+      "phase": "ACTIVE",
+      "reward_plan": null,
+      "sequence": 4620,
+      "remaining": 869609,
+      "close_reason": null
+    },
+    {
+      "event": [
+        536797236,
+        547898194,
+        -1562650796,
+        -1279127763
+      ],
+      "active": true,
+      "test": true,
+      "paid": false,
+      "defeated": false,
+      "health": {
+        "damage_units": [],
+        "max_units": 8000000,
+        "current_units": 8000000,
+        "fractional_units": [],
+        "version": 1
+      },
+      "phase": "ACTIVE",
+      "reward_plan": null,
+      "sequence": 4635,
+      "remaining": 839208,
+      "close_reason": null
+    },
+    {
+      "event": [
+        536797236,
+        547898194,
+        -1562650796,
+        -1279127763
+      ],
+      "active": true,
+      "test": true,
+      "paid": false,
+      "defeated": false,
+      "health": {
+        "damage_units": [],
+        "max_units": 8000000,
+        "current_units": 8000000,
+        "fractional_units": [],
+        "version": 1
+      },
+      "phase": "ACTIVE",
+      "reward_plan": null,
+      "sequence": 4650,
+      "remaining": 808751,
+      "close_reason": null
+    },
+    {
+      "event": [
+        536797236,
+        547898194,
+        -1562650796,
+        -1279127763
+      ],
+      "active": true,
+      "test": true,
+      "paid": false,
+      "defeated": false,
+      "health": {
+        "damage_units": [],
+        "max_units": 8000000,
+        "current_units": 8000000,
+        "fractional_units": [],
+        "version": 1
+      },
+      "phase": "ACTIVE",
+      "reward_plan": null,
+      "sequence": 4666,
+      "remaining": 778307,
+      "close_reason": null
+    },
+    {
+      "event": [
+        536797236,
+        547898194,
+        -1562650796,
+        -1279127763
+      ],
+      "active": true,
+      "test": true,
+      "paid": false,
+      "defeated": false,
+      "health": {
+        "damage_units": [],
+        "max_units": 8000000,
+        "current_units": 8000000,
+        "fractional_units": [],
+        "version": 1
+      },
+      "phase": "ACTIVE",
+      "reward_plan": null,
+      "sequence": 4680,
+      "remaining": 749857,
+      "close_reason": null
+    },
+    {
+      "event": [
+        536797236,
+        547898194,
+        -1562650796,
+        -1279127763
+      ],
+      "active": true,
+      "test": true,
+      "paid": false,
+      "defeated": false,
+      "health": {
+        "damage_units": [],
+        "max_units": 8000000,
+        "current_units": 8000000,
+        "fractional_units": [],
+        "version": 1
+      },
+      "phase": "ACTIVE",
+      "reward_plan": null,
+      "sequence": 4695,
+      "remaining": 719448,
+      "close_reason": null
+    },
+    {
+      "event": [
+        536797236,
+        547898194,
+        -1562650796,
+        -1279127763
+      ],
+      "active": true,
+      "test": true,
+      "paid": false,
+      "defeated": false,
+      "health": {
+        "damage_units": [],
+        "max_units": 8000000,
+        "current_units": 8000000,
+        "fractional_units": [],
+        "version": 1
+      },
+      "phase": "ACTIVE",
+      "reward_plan": null,
+      "sequence": 4710,
+      "remaining": 688948,
+      "close_reason": null
+    },
+    {
+      "event": [
+        536797236,
+        547898194,
+        -1562650796,
+        -1279127763
+      ],
+      "active": true,
+      "test": true,
+      "paid": false,
+      "defeated": false,
+      "health": {
+        "damage_units": [],
+        "max_units": 8000000,
+        "current_units": 8000000,
+        "fractional_units": [],
+        "version": 1
+      },
+      "phase": "ACTIVE",
+      "reward_plan": null,
+      "sequence": 4725,
+      "remaining": 658462,
+      "close_reason": null
+    },
+    {
+      "event": [
+        536797236,
+        547898194,
+        -1562650796,
+        -1279127763
+      ],
+      "active": true,
+      "test": true,
+      "paid": false,
+      "defeated": false,
+      "health": {
+        "damage_units": [],
+        "max_units": 8000000,
+        "current_units": 8000000,
+        "fractional_units": [],
+        "version": 1
+      },
+      "phase": "ACTIVE",
+      "reward_plan": null,
+      "sequence": 4740,
+      "remaining": 628102,
+      "close_reason": null
+    },
+    {
+      "event": [
+        536797236,
+        547898194,
+        -1562650796,
+        -1279127763
+      ],
+      "active": true,
+      "test": true,
+      "paid": false,
+      "defeated": false,
+      "health": {
+        "damage_units": [],
+        "max_units": 8000000,
+        "current_units": 8000000,
+        "fractional_units": [],
+        "version": 1
+      },
+      "phase": "ACTIVE",
+      "reward_plan": null,
+      "sequence": 4755,
+      "remaining": 597606,
+      "close_reason": null
+    },
+    {
+      "event": [
+        536797236,
+        547898194,
+        -1562650796,
+        -1279127763
+      ],
+      "active": true,
+      "test": true,
+      "paid": false,
+      "defeated": false,
+      "health": {
+        "damage_units": [],
+        "max_units": 8000000,
+        "current_units": 8000000,
+        "fractional_units": [],
+        "version": 1
+      },
+      "phase": "ACTIVE",
+      "reward_plan": null,
+      "sequence": 4770,
+      "remaining": 567197,
+      "close_reason": null
+    },
+    {
+      "event": [
+        536797236,
+        547898194,
+        -1562650796,
+        -1279127763
+      ],
+      "active": true,
+      "test": true,
+      "paid": false,
+      "defeated": false,
+      "health": {
+        "damage_units": [],
+        "max_units": 8000000,
+        "current_units": 8000000,
+        "fractional_units": [],
+        "version": 1
+      },
+      "phase": "ACTIVE",
+      "reward_plan": null,
+      "sequence": 4785,
+      "remaining": 536797,
+      "close_reason": null
+    },
+    {
+      "event": [
+        536797236,
+        547898194,
+        -1562650796,
+        -1279127763
+      ],
+      "active": true,
+      "test": true,
+      "paid": false,
+      "defeated": false,
+      "health": {
+        "damage_units": [],
+        "max_units": 8000000,
+        "current_units": 8000000,
+        "fractional_units": [],
+        "version": 1
+      },
+      "phase": "ACTIVE",
+      "reward_plan": null,
+      "sequence": 4800,
+      "remaining": 506403,
+      "close_reason": null
+    },
+    {
+      "event": [
+        536797236,
+        547898194,
+        -1562650796,
+        -1279127763
+      ],
+      "active": true,
+      "test": true,
+      "paid": false,
+      "defeated": false,
+      "health": {
+        "damage_units": [],
+        "max_units": 8000000,
+        "current_units": 8000000,
+        "fractional_units": [],
+        "version": 1
+      },
+      "phase": "ACTIVE",
+      "reward_plan": null,
+      "sequence": 4816,
+      "remaining": 475949,
+      "close_reason": null
+    },
+    {
+      "event": [
+        536797236,
+        547898194,
+        -1562650796,
+        -1279127763
+      ],
+      "active": true,
+      "test": true,
+      "paid": false,
+      "defeated": false,
+      "health": {
+        "damage_units": [],
+        "max_units": 8000000,
+        "current_units": 8000000,
+        "fractional_units": [],
+        "version": 1
+      },
+      "phase": "ACTIVE",
+      "reward_plan": null,
+      "sequence": 4831,
+      "remaining": 445499,
+      "close_reason": null
+    },
+    {
+      "event": [
+        536797236,
+        547898194,
+        -1562650796,
+        -1279127763
+      ],
+      "active": true,
+      "test": true,
+      "paid": false,
+      "defeated": false,
+      "health": {
+        "damage_units": [],
+        "max_units": 8000000,
+        "current_units": 8000000,
+        "fractional_units": [],
+        "version": 1
+      },
+      "phase": "ACTIVE",
+      "reward_plan": null,
+      "sequence": 4846,
+      "remaining": 415106,
+      "close_reason": null
+    },
+    {
+      "event": [
+        536797236,
+        547898194,
+        -1562650796,
+        -1279127763
+      ],
+      "active": true,
+      "test": true,
+      "paid": false,
+      "defeated": false,
+      "health": {
+        "damage_units": [],
+        "max_units": 8000000,
+        "current_units": 8000000,
+        "fractional_units": [],
+        "version": 1
+      },
+      "phase": "ACTIVE",
+      "reward_plan": null,
+      "sequence": 4861,
+      "remaining": 384602,
+      "close_reason": null
+    },
+    {
+      "event": [
+        536797236,
+        547898194,
+        -1562650796,
+        -1279127763
+      ],
+      "active": true,
+      "test": true,
+      "paid": false,
+      "defeated": false,
+      "health": {
+        "damage_units": [],
+        "max_units": 8000000,
+        "current_units": 8000000,
+        "fractional_units": [],
+        "version": 1
+      },
+      "phase": "ACTIVE",
+      "reward_plan": null,
+      "sequence": 4876,
+      "remaining": 354197,
+      "close_reason": null
+    },
+    {
+      "event": [
+        536797236,
+        547898194,
+        -1562650796,
+        -1279127763
+      ],
+      "active": true,
+      "test": true,
+      "paid": false,
+      "defeated": false,
+      "health": {
+        "damage_units": [],
+        "max_units": 8000000,
+        "current_units": 8000000,
+        "fractional_units": [],
+        "version": 1
+      },
+      "phase": "ACTIVE",
+      "reward_plan": null,
+      "sequence": 4890,
+      "remaining": 325801,
+      "close_reason": null
+    },
+    {
+      "event": [
+        536797236,
+        547898194,
+        -1562650796,
+        -1279127763
+      ],
+      "active": true,
+      "test": true,
+      "paid": false,
+      "defeated": false,
+      "health": {
+        "damage_units": [],
+        "max_units": 8000000,
+        "current_units": 8000000,
+        "fractional_units": [],
+        "version": 1
+      },
+      "phase": "ACTIVE",
+      "reward_plan": null,
+      "sequence": 4905,
+      "remaining": 295411,
+      "close_reason": null
+    },
+    {
+      "event": [
+        536797236,
+        547898194,
+        -1562650796,
+        -1279127763
+      ],
+      "active": true,
+      "test": true,
+      "paid": false,
+      "defeated": false,
+      "health": {
+        "damage_units": [],
+        "max_units": 8000000,
+        "current_units": 8000000,
+        "fractional_units": [],
+        "version": 1
+      },
+      "phase": "ACTIVE",
+      "reward_plan": null,
+      "sequence": 4920,
+      "remaining": 265002,
+      "close_reason": null
+    },
+    {
+      "event": [
+        536797236,
+        547898194,
+        -1562650796,
+        -1279127763
+      ],
+      "active": true,
+      "test": true,
+      "paid": false,
+      "defeated": false,
+      "health": {
+        "damage_units": [],
+        "max_units": 8000000,
+        "current_units": 8000000,
+        "fractional_units": [],
+        "version": 1
+      },
+      "phase": "ACTIVE",
+      "reward_plan": null,
+      "sequence": 4935,
+      "remaining": 234461,
+      "close_reason": null
+    },
+    {
+      "event": [
+        536797236,
+        547898194,
+        -1562650796,
+        -1279127763
+      ],
+      "active": true,
+      "test": true,
+      "paid": false,
+      "defeated": false,
+      "health": {
+        "damage_units": [],
+        "max_units": 8000000,
+        "current_units": 8000000,
+        "fractional_units": [],
+        "version": 1
+      },
+      "phase": "ACTIVE",
+      "reward_plan": null,
+      "sequence": 4950,
+      "remaining": 204011,
+      "close_reason": null
+    },
+    {
+      "event": [
+        536797236,
+        547898194,
+        -1562650796,
+        -1279127763
+      ],
+      "active": true,
+      "test": true,
+      "paid": false,
+      "defeated": false,
+      "health": {
+        "damage_units": [],
+        "max_units": 8000000,
+        "current_units": 8000000,
+        "fractional_units": [],
+        "version": 1
+      },
+      "phase": "ACTIVE",
+      "reward_plan": null,
+      "sequence": 4966,
+      "remaining": 173500,
+      "close_reason": null
+    },
+    {
+      "event": [
+        536797236,
+        547898194,
+        -1562650796,
+        -1279127763
+      ],
+      "active": true,
+      "test": true,
+      "paid": false,
+      "defeated": false,
+      "health": {
+        "damage_units": [],
+        "max_units": 8000000,
+        "current_units": 8000000,
+        "fractional_units": [],
+        "version": 1
+      },
+      "phase": "ACTIVE",
+      "reward_plan": null,
+      "sequence": 4981,
+      "remaining": 143103,
+      "close_reason": null
+    },
+    {
+      "event": [
+        536797236,
+        547898194,
+        -1562650796,
+        -1279127763
+      ],
+      "active": true,
+      "test": true,
+      "paid": false,
+      "defeated": false,
+      "health": {
+        "damage_units": [],
+        "max_units": 8000000,
+        "current_units": 8000000,
+        "fractional_units": [],
+        "version": 1
+      },
+      "phase": "ACTIVE",
+      "reward_plan": null,
+      "sequence": 4996,
+      "remaining": 112599,
+      "close_reason": null
+    },
+    {
+      "event": [
+        536797236,
+        547898194,
+        -1562650796,
+        -1279127763
+      ],
+      "active": true,
+      "test": true,
+      "paid": false,
+      "defeated": false,
+      "health": {
+        "damage_units": [],
+        "max_units": 8000000,
+        "current_units": 8000000,
+        "fractional_units": [],
+        "version": 1
+      },
+      "phase": "ACTIVE",
+      "reward_plan": null,
+      "sequence": 5011,
+      "remaining": 82100,
+      "close_reason": null
+    },
+    {
+      "event": [
+        536797236,
+        547898194,
+        -1562650796,
+        -1279127763
+      ],
+      "active": true,
+      "test": true,
+      "paid": false,
+      "defeated": false,
+      "health": {
+        "damage_units": [],
+        "max_units": 8000000,
+        "current_units": 8000000,
+        "fractional_units": [],
+        "version": 1
+      },
+      "phase": "ACTIVE",
+      "reward_plan": null,
+      "sequence": 5025,
+      "remaining": 53647,
+      "close_reason": null
+    },
+    {
+      "event": [
+        536797236,
+        547898194,
+        -1562650796,
+        -1279127763
+      ],
+      "active": true,
+      "test": true,
+      "paid": false,
+      "defeated": false,
+      "health": {
+        "damage_units": [],
+        "max_units": 8000000,
+        "current_units": 8000000,
+        "fractional_units": [],
+        "version": 1
+      },
+      "phase": "ACTIVE",
+      "reward_plan": null,
+      "sequence": 5040,
+      "remaining": 23206,
+      "close_reason": null
+    }
+  ],
+  "recording": "natural-escape-601391800",
+  "closed": {
+    "event": [
+      536797236,
+      547898194,
+      -1562650796,
+      -1279127763
+    ],
+    "active": false,
+    "test": true,
+    "paid": true,
+    "defeated": false,
+    "health": {
+      "damage_units": [],
+      "max_units": 8000000,
+      "current_units": 8000000,
+      "fractional_units": [],
+      "version": 1
+    },
+    "phase": "EXPIRED",
+    "reward_plan": [],
+    "sequence": 5055,
+    "remaining": 0,
+    "close_reason": "TIMEOUT"
+  },
+  "restored_config_sha256": "f91e086006aab6164585c75e503801727f74d5dec21009f0f5f85675d652f800"
+}

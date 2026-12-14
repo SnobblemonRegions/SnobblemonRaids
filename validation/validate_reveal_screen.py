@@ -76,6 +76,13 @@ def validate_physical_side_boundary() -> None:
                 assert "DistortionVeilPrototype.enabled(state)" in text
                 assert "registerGlobalReceiver" not in text and "playC2S" not in text
                 assert "teleport" not in text and "setGameMode" not in text
+            elif path == JAVA / "worldboss/WorldBossCinematicVoiceBridge.java":
+                assert "ServerPlayNetworking.canSend(player,CinematicVoicePayload.TYPE)" in text
+                assert "PayloadTypeRegistry.playS2C()" in text
+                assert "state.testMode()" in text and "script.fingerprint()" in text and "identity.visualVoiceAllowed()" in text
+                assert "registerGlobalReceiver" not in text and "playC2S" not in text
+                assert "teleport" not in text and "setGameMode" not in text
+                assert "WorldBossService." not in text, "speech intent must not transition gameplay"
             elif path == JAVA / "worldboss/WorldBossWardAftermath.java":
                 assert "ServerPlayNetworking.canSend(player,WardAftermathPayload.TYPE)" in text
                 assert "PayloadTypeRegistry.playS2C()" in text

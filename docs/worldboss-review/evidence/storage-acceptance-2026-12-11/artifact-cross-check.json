@@ -1,0 +1,6 @@
+{
+  "core_companion_probe_match_b28ebdc_evidence": true,
+  "jfr_data_loss_events": 0,
+  "journal_head_force_threshold_ms": 10,
+  "recorded_journal_head_force_events_at_or_above_threshold": 0
+}

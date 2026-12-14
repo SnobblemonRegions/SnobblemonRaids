@@ -1,0 +1,40 @@
+{
+  "scope": "Actual core registry load and Polymer generation callback with one synthetic tone; no post-build overlay",
+  "registry_entry": {
+    "script": "distortion_entrance_first_v2",
+    "script_sha256": "b18f755896e02044bfb969999880e0c05d33bea45150aa59611d19195b9afd61",
+    "file": "worldboss/v1/synthetic_qa_tone.ogg",
+    "sha256": "a8550345e55ad3a6d06017bc7ffe509829b9905e673f95c97a6b85fee44b2acc",
+    "duration_ms": 3000,
+    "performer": "Synthetic mathematical tone; no voice actor",
+    "license": "Original generated sine tone for private QA only; not a dialogue performance or release approval",
+    "redistribution_approved": true
+  },
+  "auto_host_disabled": true,
+  "core_classes_unchanged": true,
+  "fixture_core_sha256": "56830a5401baa12106a3076bab15fcd4c04af1e1f69cb588a820be672d1a12e1",
+  "generated_pack_sha256": "8a422f0f442f7004ec36e3294fb8a60d1abd2aa492a4b2fcd4bc03ccd6334f99",
+  "pack_bytes": 7614090,
+  "files": 1516,
+  "sound_aliases": {
+    "voice/distortion_entrance_first_v2": {
+      "sounds": [
+        {
+          "name": "cobbleraids_worldboss:worldboss/v1/synthetic_qa_tone",
+          "stream": true
+        }
+      ]
+    },
+    "voice/distortion_entrance_first_v2_b18f755896e02044bfb969999880e0c05d33bea45150aa59611d19195b9afd61": {
+      "sounds": [
+        {
+          "name": "cobbleraids_worldboss:worldboss/v1/synthetic_qa_tone",
+          "stream": true
+        }
+      ]
+    }
+  },
+  "unmodified_generated_zip": true,
+  "release_approved": false,
+  "decoded_tone_duration_ms": 3000.0
+}

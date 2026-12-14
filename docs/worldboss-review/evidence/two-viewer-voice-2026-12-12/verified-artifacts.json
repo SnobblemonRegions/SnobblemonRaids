@@ -1,0 +1,37 @@
+{
+  "server": {
+    "pid": 33292,
+    "core_sha256": "c4df4c090aa3b0a3d3392807e30ea3c9389bdc617c015a261e884ace216b81d1",
+    "throwaway": true,
+    "recovery_only": true
+  },
+  "clients": [
+    {
+      "name": "WorldBossTester",
+      "pid": 24368,
+      "birth": 134415755641494731,
+      "mod_hashes": {
+        "CobbleRaids-0.8.211-worldboss-playtest.jar": "c4df4c090aa3b0a3d3392807e30ea3c9389bdc617c015a261e884ace216b81d1",
+        "CobbleRaids-Radar-Client-0.4.2+1.21.1.jar": "290cccd196176105d8c79d1baa2f13ca7c8686194e02ecacc45a275d7ff5f2dc",
+        "CobbleRaids-Radar-Probe.jar": "1e91189457e54ef7709052c05aac4f39efe8cdae47514dbd5ecb1e6be0e06e8c"
+      },
+      "private_pack_sha256": "2d78da45b01a820758e3dfc09f75f84d62e6c9c3cf2abe7dbc35cd681be04555"
+    },
+    {
+      "name": "WorldBossWitness",
+      "pid": 6612,
+      "birth": 134415755641604533,
+      "mod_hashes": {
+        "CobbleRaids-0.8.211-worldboss-playtest.jar": "c4df4c090aa3b0a3d3392807e30ea3c9389bdc617c015a261e884ace216b81d1",
+        "CobbleRaids-Radar-Client-0.4.2+1.21.1.jar": "290cccd196176105d8c79d1baa2f13ca7c8686194e02ecacc45a275d7ff5f2dc",
+        "CobbleRaids-Radar-Probe.jar": "1e91189457e54ef7709052c05aac4f39efe8cdae47514dbd5ecb1e6be0e06e8c"
+      },
+      "private_pack_sha256": "2d78da45b01a820758e3dfc09f75f84d62e6c9c3cf2abe7dbc35cd681be04555"
+    }
+  ],
+  "restoration": {
+    "accepted_eula_restored_from_existing_rig": true,
+    "verified_recovery_files": 377,
+    "original_retained": true
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "tests": {
+    "core": {
+      "tests": 1459,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "companion": {
+      "tests": 124,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    }
+  },
+  "ci": "PASS",
+  "source_scope": "Only lifecycle counters in excluded QA probe; game/core/companion implementation unchanged",
+  "native_respawn_api": "Pinned Minecraft 1.21.1 LocalPlayer.respawn() and ClientPacketListener.handleRespawn createPlayer/Minecraft.player assignment verified with javap. Minecraft-dev MCP unavailable due to native Node ABI115/147 mismatch."
+}

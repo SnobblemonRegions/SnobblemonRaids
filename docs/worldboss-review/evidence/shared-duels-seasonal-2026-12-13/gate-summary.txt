@@ -1,0 +1,12 @@
+Final bash validation/ci_local.sh: exit0
+ci_local: all checks passed for 0.8.211-worldboss-playtest
+BUILD SUCCESSFUL in18s
+JUnit XML: core1462+client140=1602; failures=0 errors=0 skipped=0
+Exact voice bundle preflight regressions:7 passed
+Native harness cleanup regressions:3 passed
+Optional probe build/native graph:PASS
+Native public shared-health regression: RED before fix, GREEN after
+Actual seasonal activation:BLOCKED by measured calibration; no acceptance claimed
+TEST receipt dispatch/duplicate suppression/real restart:no-replay recovery PASS
+Fixed-core private bundle consistency:9recordings18aliases; approvalfalse
+Unchanged tasks reused outputs where reported. Normal pre-push gate required without bypass.

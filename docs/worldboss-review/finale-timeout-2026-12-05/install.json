@@ -1,0 +1,15 @@
+{
+  "mods": [
+    {
+      "name": "CobbleRaids-Radar-Client-0.4.2+1.21.1.jar",
+      "sha256": "929d01ebaeb2799539ac4d26a6c9ef1095b3622db8fdcdf8c99c21fcffe15466"
+    },
+    {
+      "name": "CobbleRaids-Radar-Probe.jar",
+      "sha256": "55a879a3fe86d356bf56b379b769e23cf22d6f8d20e50519a5784cf6ba9aaf42"
+    }
+  ],
+  "client_pid": 42188,
+  "log": "C:\\Users\\Facel\\SnobblemonRaids\\build\\latest-mods-2026-11-26\\client\\console-polish-1796513750515230600.log",
+  "server_unchanged": true
+}

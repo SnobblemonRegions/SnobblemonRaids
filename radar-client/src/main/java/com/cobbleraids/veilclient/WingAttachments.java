@@ -50,7 +50,7 @@ public final class WingAttachments {
     public static void beginFrame() {
         restoreActors();actorElapsed=-1;actorTrack="native";
         active = null; STACK.clear(); pose = null; worldPass = false;
-        if (DistortionVeilClient.frame() == null) clear();
+        if (DistortionVeilClient.frame() == null && !FinaleActor.playing()) clear();
     }
     public static void openWorldPass() { worldPass = true; }
     public static void closeWorldPass() { restoreActors();worldPass = false; active = null; STACK.clear(); }
@@ -58,6 +58,7 @@ public final class WingAttachments {
         if (!worldPass) return;
         STACK.add(active); active = null;
         var scene = DistortionVeilClient.sceneFor(entity);
+        if(scene==null)scene=FinaleActor.sceneFor(entity);
         if (scene == null || scene.detail() == 0) return;
         var origin = entity.getPosition(partial);
         var next = new Capture(); next.owner = entity.getUUID(); next.entity = entity;
@@ -136,9 +137,14 @@ public final class WingAttachments {
         if (capture == null || !part.visible) return;
         if (!capture.lookedUp) resolve(capture);
         if (capture.root == null || capture.root.part() != part) return;
+        if(capture.actor!=null)FinaleActor.remember(capture.entity,DistortionVeilClient.sceneFor(capture.entity));
         if(!capture.sampled) {
+            long finale=FinaleActor.age(capture.entity);
+            var finaleCue=finale>=0?FinaleClient.frame():null;
             capture.actorTime=EntrancePreviewClient.choreographyAge();
-            if(capture.actorTime>0 && capture.actorTime<14000) {
+            if(finale>=0 && finaleCue!=null) {
+                capture.actorTime=finale;capture.movement=FinaleActorTrack.at(finale,finaleCue.kind()).pose();capture.choreography=finaleCue.cue();capture.track=finaleCue.kind()==0?"victory":"escape";
+            } else if(capture.actorTime>0 && capture.actorTime<14000) {
                 capture.movement=EntranceActorTrack.at(capture.actorTime);capture.choreography=EntrancePreviewClient.choreographyCue();capture.track="entrance";
             } else {
                 var ward=WardPresentationClient.frame();

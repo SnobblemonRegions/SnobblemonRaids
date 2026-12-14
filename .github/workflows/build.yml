@@ -71,6 +71,12 @@ jobs:
       - name: Validate the shop test catalogue
         run: python3 validation/shop/build_test_catalog.py --check
 
+      - name: Test exact voice release-bundle preflight
+        run: python3 -m unittest discover -s validation/audio -p test_voice_release_bundle.py
+
+      - name: Test native World Boss harness cleanup
+        run: python3 -m unittest discover -s validation/radar -p test_shared_health_native.py
+
       - name: Compile and remap
         run: gradle --no-daemon clean build --stacktrace --warning-mode all
 

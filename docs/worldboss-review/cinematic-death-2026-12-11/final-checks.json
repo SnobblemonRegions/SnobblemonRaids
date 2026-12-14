@@ -1,0 +1,194 @@
+{
+  "result": "PASS",
+  "stable_entrance_samples": [
+    {
+      "capturedEpochMillis": 1797010040766,
+      "x": 1024.5,
+      "y": 128.0,
+      "z": 1092.5,
+      "eyeDistance": 1.1920928955078125e-07
+    },
+    {
+      "capturedEpochMillis": 1797010041771,
+      "x": 1024.5,
+      "y": 128.0,
+      "z": 1092.5,
+      "eyeDistance": 1.1920928955078125e-07
+    }
+  ],
+  "artifacts": [
+    {
+      "name": "CobbleRaids-Radar-Client-0.4.2+1.21.1.jar",
+      "sha256": "929d01ebaeb2799539ac4d26a6c9ef1095b3622db8fdcdf8c99c21fcffe15466"
+    },
+    {
+      "name": "CobbleRaids-Radar-Probe.jar",
+      "sha256": "76e24130df11982e163045ede30ab8ac04753485031b4604cbe13993be0bb84f"
+    }
+  ],
+  "core_sha256": "f26f33df00351e2f597fdc57df042bdc279402d06a98cd949d8d3177681b988f",
+  "player_artifact_excludes_probe": true,
+  "temporary_function_removed": true,
+  "rules_restored": {
+    "keepInventory": "false",
+    "doImmediateRespawn": "false"
+  },
+  "simulator_ready_after_cold_cleanup": true,
+  "actor_fault_lines": 0,
+  "status": "Enabled: true; live launches require an activated daily season.World Boss control save: noneWorld Boss arena recovery: readyNo active season.No staged season.Daily launches: false (12:00 and 20:00 America/New_York)Archived/active seasons: 0, occurrence receipts: 0No World Boss is active.",
+  "final_native": {
+    "dimension": "cobbleraids:world_boss_realm",
+    "x": 1024.5,
+    "y": 129.61999988555908,
+    "z": 1092.5,
+    "perspective": "FIRST_PERSON",
+    "cameraDetached": false,
+    "eyeDistance": 1.1920928955078125e-07,
+    "yaw": -180.0,
+    "pitch": -8.0,
+    "capturedEpochMillis": 1797010041771,
+    "notifications": {
+      "keepToasts": true,
+      "clock": 373113,
+      "visible": 1,
+      "queued": 0,
+      "beforePresent": false,
+      "duringPresent": false,
+      "fixtures": []
+    },
+    "reloadOverlay": false,
+    "screen": "",
+    "nativeBattle": false,
+    "viewerSpectator": false,
+    "playerLifecycle": {
+      "levelGeneration": 1,
+      "alive": true,
+      "playerGeneration": 1,
+      "deadTicks": 0
+    },
+    "playerX": 1024.5,
+    "playerY": 128.0,
+    "playerZ": 1092.5,
+    "entranceActor": {
+      "track": "native",
+      "elapsed": -1,
+      "applied": false,
+      "supported": false,
+      "draws": 0,
+      "headPitch": 0.0,
+      "wingYaw": 0.0,
+      "restores": 0
+    },
+    "finaleActor": {
+      "removed": false,
+      "draws": 0,
+      "height": 0.0,
+      "kind": -1,
+      "failed": false,
+      "scale": 0.0,
+      "depth": 0.0,
+      "elapsed": -1,
+      "rendered": false
+    },
+    "wingMotion": {
+      "resets": 0,
+      "choreography": "",
+      "error": 0.0,
+      "resetReason": "idle"
+    },
+    "wingLight": {
+      "after": 0,
+      "elapsed": -1,
+      "before": 0,
+      "changes": 0
+    },
+    "cameraClearance": {
+      "reason": "idle",
+      "from": "",
+      "collision": "",
+      "to": "",
+      "travel": 0.0,
+      "radius": 0.0,
+      "checks": 0
+    },
+    "finaleLayout": {
+      "battleDock": false,
+      "headerTop": 8
+    },
+    "entranceCamera": {
+      "reason": "idle",
+      "subtitlesDrawn": false,
+      "overrides": 0,
+      "overriding": false,
+      "line": "",
+      "presentationElapsed": -1,
+      "name": "",
+      "elapsed": -1,
+      "subtitles": false
+    },
+    "wardPresentation": {
+      "serial": 0,
+      "quads": 0,
+      "rehearsal": false,
+      "elapsed": -1,
+      "kind": -1
+    },
+    "wardGuidance": {
+      "active": false,
+      "quads": 0,
+      "charge": 0,
+      "role": "NONE",
+      "helpers": 0,
+      "target": [],
+      "channel": 0,
+      "serial": 0,
+      "panelBottom": -1,
+      "remaining": 0
+    },
+    "wardAftermath": {
+      "quads": 0,
+      "opacity": 0.0,
+      "second": 0,
+      "first": 0,
+      "held": false
+    },
+    "finale": {
+      "rehearsal": false,
+      "elapsed": -1,
+      "kind": -1,
+      "caption": false,
+      "quads": 0,
+      "title": "",
+      "detail": 0,
+      "line": "",
+      "event": "",
+      "cue": ""
+    },
+    "entranceScore": {
+      "strength": 0.0,
+      "veilOpacity": 1.0,
+      "mantleOpacity": 1.0,
+      "sealEnergy": 0.0,
+      "roseEnergy": 0.0,
+      "processionHead": 0.0,
+      "riftEnergy": 0.0
+    },
+    "entranceRitualQuads": 0
+  },
+  "matrix_actor_fault_lines": 0,
+  "matrix_candidate_install": {
+    "mods": [
+      {
+        "name": "CobbleRaids-Radar-Client-0.4.2+1.21.1.jar",
+        "sha256": "929d01ebaeb2799539ac4d26a6c9ef1095b3622db8fdcdf8c99c21fcffe15466"
+      },
+      {
+        "name": "CobbleRaids-Radar-Probe.jar",
+        "sha256": "76e24130df11982e163045ede30ab8ac04753485031b4604cbe13993be0bb84f"
+      }
+    ],
+    "client_pid": 32988,
+    "log": "C:\\Users\\Facel\\SnobblemonRaids\\build\\latest-mods-2026-11-26\\client\\console-polish-1797009456472875100.log",
+    "server_unchanged": true
+  }
+}

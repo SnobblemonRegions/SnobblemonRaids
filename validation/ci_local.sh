@@ -83,6 +83,12 @@ step "Validate exact reward probabilities"
 step "Validate the shop test catalogue"
 "$py" validation/shop/build_test_catalog.py --check
 
+step "Test exact voice release-bundle preflight"
+"$py" -m unittest discover -s validation/audio -p test_voice_release_bundle.py
+
+step "Test native World Boss harness cleanup"
+"$py" -m unittest discover -s validation/radar -p test_shared_health_native.py
+
 step "Compile, test and remap"
 ./gradlew clean build --stacktrace --warning-mode all
 

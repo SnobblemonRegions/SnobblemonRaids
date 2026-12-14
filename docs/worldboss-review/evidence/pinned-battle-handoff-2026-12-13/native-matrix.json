@@ -1,0 +1,4474 @@
+[
+  {
+    "start": "PINNED_VOICE_QA_STARTED 6b94ae76-1979-48f0-83ab-1f396ba4f6ee distortion_entrance_first_v2 480ce1a6f601af6e8ae53e442584f3a86ad585ffe5b610d4a9f6fd4702b275a3 ledger=0",
+    "before": [
+      {
+        "dimension": "cobbleraids:world_boss_realm",
+        "x": 1025.0705540645827,
+        "y": 131.46947869731045,
+        "z": 1089.6878114857882,
+        "perspective": "FIRST_PERSON",
+        "cameraDetached": true,
+        "eyeDistance": 29.359098401739427,
+        "yaw": -180.50146,
+        "pitch": -7.847809,
+        "capturedEpochMillis": 1797215367515,
+        "notifications": {
+          "keepToasts": true,
+          "clock": 98556,
+          "visible": 1,
+          "queued": 0,
+          "beforePresent": false,
+          "duringPresent": false,
+          "fixtures": []
+        },
+        "reloadOverlay": false,
+        "screen": "",
+        "nativeBattle": false,
+        "viewerSpectator": false,
+        "playerLifecycle": {
+          "levelGeneration": 1,
+          "deadTicks": 0,
+          "playerGeneration": 1,
+          "alive": true
+        },
+        "playerX": 1022.5,
+        "playerY": 128.0,
+        "playerZ": 1060.5,
+        "entranceActor": {
+          "restores": 756,
+          "wingYaw": -0.3141592653589793,
+          "headPitch": 0.2792526803190927,
+          "draws": 756,
+          "supported": true,
+          "applied": false,
+          "elapsed": 2645,
+          "track": "entrance"
+        },
+        "packPrompt": false,
+        "packChoice": "none",
+        "packFeedback": "idle",
+        "packProbeFailure": "",
+        "packWatch": "",
+        "serverPackPolicy": "PROMPT",
+        "observedVoiceAvailable": true,
+        "voicePackEnabled": true,
+        "voiceSentinelActive": false,
+        "voiceVolumes": {
+          "MASTER": 0.5,
+          "MUSIC": 0.0,
+          "RECORDS": 0.0,
+          "WEATHER": 0.0,
+          "BLOCKS": 0.0,
+          "HOSTILE": 0.0,
+          "NEUTRAL": 0.0,
+          "PLAYERS": 0.0,
+          "AMBIENT": 0.0,
+          "VOICE": 1.0
+        },
+        "cinematicVoice": {
+          "starts": 0,
+          "stops": 0,
+          "missing": 0,
+          "owned": false,
+          "nativeActive": false,
+          "elapsed": -1,
+          "cue": "",
+          "worldBound": false,
+          "playerBound": false,
+          "script": "",
+          "reason": "connection-ended",
+          "failed": false
+        },
+        "finaleActor": {
+          "height": 0.0,
+          "draws": 0,
+          "removed": false,
+          "rendered": false,
+          "elapsed": -1,
+          "depth": 0.0,
+          "scale": 0.0,
+          "failed": false,
+          "kind": -1
+        },
+        "wingMotion": {
+          "resets": 6,
+          "resetReason": "pose-change",
+          "error": 0.07132536430420403,
+          "choreography": "6b94ae76-1979-48f0-83ab-1f396ba4f6ee"
+        },
+        "wingLight": {
+          "after": 112,
+          "changes": 1412,
+          "before": 0,
+          "elapsed": 2645
+        },
+        "cameraClearance": {
+          "collision": "",
+          "from": {
+            "x": 1025.0643064197836,
+            "y": 131.46503090038118,
+            "z": 1089.6957615293811
+          },
+          "reason": "clear",
+          "checks": 341,
+          "radius": 0.25,
+          "travel": 0.011046228143051607,
+          "to": {
+            "x": 1025.0705540645827,
+            "y": 131.46947869731045,
+            "z": 1089.6878114857882
+          }
+        },
+        "finaleLayout": {
+          "headerTop": 8,
+          "battleDock": false
+        },
+        "entranceCamera": {
+          "overrides": 756,
+          "subtitlesDrawn": true,
+          "reason": "playing",
+          "subtitles": true,
+          "elapsed": 2657,
+          "name": "Pinned QA Giratina I",
+          "presentationElapsed": 2657,
+          "line": "You built your sanctuary upon my prison.",
+          "overriding": true
+        },
+        "wardPresentation": {
+          "quads": 0,
+          "serial": 0,
+          "kind": -1,
+          "elapsed": -1,
+          "rehearsal": false
+        },
+        "wardGuidance": {
+          "charge": 0,
+          "quads": 0,
+          "active": false,
+          "remaining": 0,
+          "panelBottom": -1,
+          "serial": 0,
+          "channel": 0,
+          "target": [],
+          "helpers": 0,
+          "role": "NONE"
+        },
+        "wardAftermath": {
+          "quads": 0,
+          "held": false,
+          "first": 0,
+          "second": 0,
+          "opacity": 1.0
+        },
+        "finale": {
+          "kind": -1,
+          "elapsed": -1,
+          "rehearsal": false,
+          "cue": "",
+          "event": "",
+          "line": "",
+          "detail": 0,
+          "title": "",
+          "quads": 0,
+          "caption": false
+        },
+        "entranceScore": {
+          "strength": 1.0,
+          "veilOpacity": 0.21999999999999997,
+          "mantleOpacity": 0.18000000000000005,
+          "sealEnergy": 1.0,
+          "roseEnergy": 0.0,
+          "processionHead": 9.063389529363985,
+          "riftEnergy": 0.0
+        },
+        "entranceRitualQuads": 301,
+        "proof_image": "WorldBossTester-duo-battle-handoff-before-1797215367493653900.png"
+      },
+      {
+        "dimension": "cobbleraids:world_boss_realm",
+        "x": 1025.0874686487375,
+        "y": 131.48146975413076,
+        "z": 1089.666356181221,
+        "perspective": "FIRST_PERSON",
+        "cameraDetached": true,
+        "eyeDistance": 29.259812838361498,
+        "yaw": -180.51648,
+        "pitch": -7.849724,
+        "capturedEpochMillis": 1797215367539,
+        "notifications": {
+          "keepToasts": true,
+          "clock": 98560,
+          "visible": 0,
+          "queued": 0,
+          "beforePresent": false,
+          "duringPresent": false,
+          "fixtures": []
+        },
+        "reloadOverlay": false,
+        "screen": "",
+        "nativeBattle": false,
+        "viewerSpectator": false,
+        "playerLifecycle": {
+          "alive": true,
+          "levelGeneration": 1,
+          "deadTicks": 0,
+          "playerGeneration": 1
+        },
+        "playerX": 1026.5,
+        "playerY": 128.0,
+        "playerZ": 1060.5,
+        "entranceActor": {
+          "supported": true,
+          "applied": false,
+          "elapsed": 2670,
+          "track": "entrance",
+          "restores": 826,
+          "wingYaw": -0.3141592653589793,
+          "headPitch": 0.2792526803190927,
+          "draws": 826
+        },
+        "packPrompt": false,
+        "packChoice": "none",
+        "packFeedback": "idle",
+        "packProbeFailure": "",
+        "packWatch": "",
+        "serverPackPolicy": "PROMPT",
+        "observedVoiceAvailable": true,
+        "voicePackEnabled": true,
+        "voiceSentinelActive": false,
+        "voiceVolumes": {
+          "MASTER": 0.5,
+          "MUSIC": 0.0,
+          "RECORDS": 0.0,
+          "WEATHER": 0.0,
+          "BLOCKS": 0.0,
+          "HOSTILE": 0.0,
+          "NEUTRAL": 0.0,
+          "PLAYERS": 0.0,
+          "AMBIENT": 0.0,
+          "VOICE": 1.0
+        },
+        "cinematicVoice": {
+          "starts": 0,
+          "stops": 0,
+          "missing": 0,
+          "owned": false,
+          "nativeActive": false,
+          "elapsed": -1,
+          "cue": "",
+          "worldBound": false,
+          "playerBound": false,
+          "script": "",
+          "reason": "connection-ended",
+          "failed": false
+        },
+        "finaleActor": {
+          "scale": 0.0,
+          "failed": false,
+          "kind": -1,
+          "height": 0.0,
+          "draws": 0,
+          "removed": false,
+          "rendered": false,
+          "elapsed": -1,
+          "depth": 0.0
+        },
+        "wingMotion": {
+          "choreography": "6b94ae76-1979-48f0-83ab-1f396ba4f6ee",
+          "resets": 6,
+          "resetReason": "pose-change",
+          "error": 0.0705753757832448
+        },
+        "wingLight": {
+          "elapsed": 2670,
+          "after": 112,
+          "changes": 1552,
+          "before": 0
+        },
+        "cameraClearance": {
+          "to": {
+            "x": 1025.0874686487375,
+            "y": 131.48146975413076,
+            "z": 1089.666356181221
+          },
+          "collision": "",
+          "from": {
+            "x": 1025.081789151671,
+            "y": 131.47745163747527,
+            "z": 1089.673549324377
+          },
+          "reason": "clear",
+          "checks": 344,
+          "radius": 0.25,
+          "travel": 0.010007160278892115
+        },
+        "finaleLayout": {
+          "headerTop": 8,
+          "battleDock": false
+        },
+        "entranceCamera": {
+          "line": "You built your sanctuary upon my prison.",
+          "overriding": true,
+          "overrides": 826,
+          "subtitlesDrawn": true,
+          "reason": "playing",
+          "subtitles": true,
+          "elapsed": 2681,
+          "name": "Pinned QA Giratina I",
+          "presentationElapsed": 2681
+        },
+        "wardPresentation": {
+          "quads": 0,
+          "serial": 0,
+          "kind": -1,
+          "elapsed": -1,
+          "rehearsal": false
+        },
+        "wardGuidance": {
+          "helpers": 0,
+          "role": "NONE",
+          "charge": 0,
+          "quads": 0,
+          "active": false,
+          "remaining": 0,
+          "panelBottom": -1,
+          "serial": 0,
+          "channel": 0,
+          "target": []
+        },
+        "wardAftermath": {
+          "opacity": 1.0,
+          "quads": 0,
+          "held": false,
+          "first": 0,
+          "second": 0
+        },
+        "finale": {
+          "title": "",
+          "quads": 0,
+          "caption": false,
+          "kind": -1,
+          "elapsed": -1,
+          "rehearsal": false,
+          "cue": "",
+          "event": "",
+          "line": "",
+          "detail": 0
+        },
+        "entranceScore": {
+          "strength": 1.0,
+          "veilOpacity": 0.21999999999999997,
+          "mantleOpacity": 0.18000000000000005,
+          "sealEnergy": 1.0,
+          "roseEnergy": 0.0,
+          "processionHead": 8.432652880948986,
+          "riftEnergy": 0.0
+        },
+        "entranceRitualQuads": 301,
+        "proof_image": "WorldBossWitness-duo-battle-handoff-before-1797215367493653900.png"
+      }
+    ],
+    "before_peaks": [
+      0.08830051869153976,
+      0.08830051869153976
+    ],
+    "duel": "PINNED_VOICE_QA_DUEL a6247259-9491-43dd-bba6-1401beb60331",
+    "during": [
+      {
+        "dimension": "cobbleraids:world_boss_realm",
+        "x": 1022.5,
+        "y": 129.61999988555908,
+        "z": 1060.5,
+        "perspective": "FIRST_PERSON",
+        "cameraDetached": false,
+        "eyeDistance": 1.1920928955078125e-07,
+        "yaw": -180.0,
+        "pitch": -8.0,
+        "capturedEpochMillis": 1797215369017,
+        "notifications": {
+          "keepToasts": true,
+          "clock": 100058,
+          "visible": 1,
+          "queued": 0,
+          "beforePresent": false,
+          "duringPresent": false,
+          "fixtures": []
+        },
+        "reloadOverlay": false,
+        "screen": "com.cobblemon.mod.common.client.gui.battle.BattleGUI",
+        "nativeBattle": true,
+        "viewerSpectator": false,
+        "playerLifecycle": {
+          "levelGeneration": 1,
+          "deadTicks": 0,
+          "playerGeneration": 1,
+          "alive": true
+        },
+        "playerX": 1022.5,
+        "playerY": 128.0,
+        "playerZ": 1060.5,
+        "entranceActor": {
+          "restores": 945,
+          "wingYaw": -0.22557353045995554,
+          "headPitch": 0.25944072614853975,
+          "draws": 945,
+          "supported": true,
+          "applied": false,
+          "elapsed": 4148,
+          "track": "entrance"
+        },
+        "packPrompt": false,
+        "packChoice": "none",
+        "packFeedback": "idle",
+        "packProbeFailure": "",
+        "packWatch": "",
+        "serverPackPolicy": "PROMPT",
+        "observedVoiceAvailable": true,
+        "voicePackEnabled": true,
+        "voiceSentinelActive": false,
+        "voiceVolumes": {
+          "MASTER": 0.5,
+          "MUSIC": 0.0,
+          "RECORDS": 0.0,
+          "WEATHER": 0.0,
+          "BLOCKS": 0.0,
+          "HOSTILE": 0.0,
+          "NEUTRAL": 0.0,
+          "PLAYERS": 0.0,
+          "AMBIENT": 0.0,
+          "VOICE": 1.0
+        },
+        "cinematicVoice": {
+          "starts": 0,
+          "stops": 0,
+          "missing": 0,
+          "owned": false,
+          "nativeActive": false,
+          "elapsed": -1,
+          "cue": "",
+          "worldBound": false,
+          "playerBound": false,
+          "script": "",
+          "reason": "connection-ended",
+          "failed": false
+        },
+        "finaleActor": {
+          "height": 0.0,
+          "draws": 0,
+          "removed": false,
+          "rendered": false,
+          "elapsed": -1,
+          "depth": 0.0,
+          "scale": 0.0,
+          "failed": false,
+          "kind": -1
+        },
+        "wingMotion": {
+          "resets": 6,
+          "resetReason": "pose-change",
+          "error": 0.12727737135090944,
+          "choreography": "6b94ae76-1979-48f0-83ab-1f396ba4f6ee"
+        },
+        "wingLight": {
+          "after": 112,
+          "changes": 1790,
+          "before": 0,
+          "elapsed": 4148
+        },
+        "cameraClearance": {
+          "collision": "",
+          "from": {
+            "x": 1025.5815040835084,
+            "y": 131.80576645137754,
+            "z": 1089.074350227136
+          },
+          "reason": "clear",
+          "checks": 415,
+          "radius": 0.25,
+          "travel": 0.01483903276292708,
+          "to": {
+            "x": 1025.5905593969376,
+            "y": 131.8113347440081,
+            "z": 1089.0639968552591
+          }
+        },
+        "finaleLayout": {
+          "headerTop": 8,
+          "battleDock": false
+        },
+        "entranceCamera": {
+          "overrides": 830,
+          "subtitlesDrawn": false,
+          "reason": "camera-handoff",
+          "subtitles": true,
+          "elapsed": -1,
+          "name": "Pinned QA Giratina I",
+          "presentationElapsed": 4159,
+          "line": "You built your sanctuary upon my prison.",
+          "overriding": false
+        },
+        "wardPresentation": {
+          "quads": 0,
+          "serial": 0,
+          "kind": -1,
+          "elapsed": -1,
+          "rehearsal": false
+        },
+        "wardGuidance": {
+          "charge": 0,
+          "quads": 0,
+          "active": false,
+          "remaining": 0,
+          "panelBottom": -1,
+          "serial": 0,
+          "channel": 0,
+          "target": [],
+          "helpers": 0,
+          "role": "NONE"
+        },
+        "wardAftermath": {
+          "quads": 0,
+          "held": false,
+          "first": 0,
+          "second": 0,
+          "opacity": 1.0
+        },
+        "finale": {
+          "kind": -1,
+          "elapsed": -1,
+          "rehearsal": false,
+          "cue": "",
+          "event": "",
+          "line": "",
+          "detail": 0,
+          "title": "",
+          "quads": 0,
+          "caption": false
+        },
+        "entranceScore": {
+          "strength": 1.0,
+          "veilOpacity": 0.21999999999999997,
+          "mantleOpacity": 0.18000000000000005,
+          "sealEnergy": 1.0,
+          "roseEnergy": 0.2941040840519086,
+          "processionHead": 0.0,
+          "riftEnergy": 0.03439483766678105
+        },
+        "entranceRitualQuads": 506,
+        "proof_image": "WorldBossTester-duo-battle-handoff-during-1797215368717208100.png"
+      },
+      {
+        "dimension": "cobbleraids:world_boss_realm",
+        "x": 1026.5,
+        "y": 129.61999988555908,
+        "z": 1060.5,
+        "perspective": "FIRST_PERSON",
+        "cameraDetached": false,
+        "eyeDistance": 1.1920928955078125e-07,
+        "yaw": -180.0,
+        "pitch": -8.0,
+        "capturedEpochMillis": 1797215369034,
+        "notifications": {
+          "keepToasts": true,
+          "clock": 100055,
+          "visible": 0,
+          "queued": 0,
+          "beforePresent": false,
+          "duringPresent": false,
+          "fixtures": []
+        },
+        "reloadOverlay": false,
+        "screen": "com.cobblemon.mod.common.client.gui.battle.BattleGUI",
+        "nativeBattle": true,
+        "viewerSpectator": false,
+        "playerLifecycle": {
+          "alive": true,
+          "levelGeneration": 1,
+          "deadTicks": 0,
+          "playerGeneration": 1
+        },
+        "playerX": 1026.5,
+        "playerY": 128.0,
+        "playerZ": 1060.5,
+        "entranceActor": {
+          "supported": true,
+          "applied": false,
+          "elapsed": 4165,
+          "track": "entrance",
+          "restores": 1016,
+          "wingYaw": -0.22223193726741222,
+          "headPitch": 0.2580534605761981,
+          "draws": 1016
+        },
+        "packPrompt": false,
+        "packChoice": "none",
+        "packFeedback": "idle",
+        "packProbeFailure": "",
+        "packWatch": "",
+        "serverPackPolicy": "PROMPT",
+        "observedVoiceAvailable": true,
+        "voicePackEnabled": true,
+        "voiceSentinelActive": false,
+        "voiceVolumes": {
+          "MASTER": 0.5,
+          "MUSIC": 0.0,
+          "RECORDS": 0.0,
+          "WEATHER": 0.0,
+          "BLOCKS": 0.0,
+          "HOSTILE": 0.0,
+          "NEUTRAL": 0.0,
+          "PLAYERS": 0.0,
+          "AMBIENT": 0.0,
+          "VOICE": 1.0
+        },
+        "cinematicVoice": {
+          "starts": 0,
+          "stops": 0,
+          "missing": 0,
+          "owned": false,
+          "nativeActive": false,
+          "elapsed": -1,
+          "cue": "",
+          "worldBound": false,
+          "playerBound": false,
+          "script": "",
+          "reason": "connection-ended",
+          "failed": false
+        },
+        "finaleActor": {
+          "scale": 0.0,
+          "failed": false,
+          "kind": -1,
+          "height": 0.0,
+          "draws": 0,
+          "removed": false,
+          "rendered": false,
+          "elapsed": -1,
+          "depth": 0.0
+        },
+        "wingMotion": {
+          "choreography": "6b94ae76-1979-48f0-83ab-1f396ba4f6ee",
+          "resets": 6,
+          "resetReason": "pose-change",
+          "error": 0.1299097713374868
+        },
+        "wingLight": {
+          "elapsed": 4165,
+          "after": 112,
+          "changes": 1932,
+          "before": 0
+        },
+        "cameraClearance": {
+          "to": {
+            "x": 1025.5916952998496,
+            "y": 131.812032451912,
+            "z": 1089.0626991476583
+          },
+          "collision": "",
+          "from": {
+            "x": 1025.582632899405,
+            "y": 131.80646118862978,
+            "z": 1089.0730588036806
+          },
+          "reason": "clear",
+          "checks": 415,
+          "radius": 0.25,
+          "travel": 0.01484885683395572
+        },
+        "finaleLayout": {
+          "headerTop": 8,
+          "battleDock": false
+        },
+        "entranceCamera": {
+          "line": "You built your sanctuary upon my prison.",
+          "overriding": false,
+          "overrides": 897,
+          "subtitlesDrawn": false,
+          "reason": "camera-handoff",
+          "subtitles": true,
+          "elapsed": -1,
+          "name": "Pinned QA Giratina I",
+          "presentationElapsed": 4176
+        },
+        "wardPresentation": {
+          "quads": 0,
+          "serial": 0,
+          "kind": -1,
+          "elapsed": -1,
+          "rehearsal": false
+        },
+        "wardGuidance": {
+          "helpers": 0,
+          "role": "NONE",
+          "charge": 0,
+          "quads": 0,
+          "active": false,
+          "remaining": 0,
+          "panelBottom": -1,
+          "serial": 0,
+          "channel": 0,
+          "target": []
+        },
+        "wardAftermath": {
+          "opacity": 1.0,
+          "quads": 0,
+          "held": false,
+          "first": 0,
+          "second": 0
+        },
+        "finale": {
+          "title": "",
+          "quads": 0,
+          "caption": false,
+          "kind": -1,
+          "elapsed": -1,
+          "rehearsal": false,
+          "cue": "",
+          "event": "",
+          "line": "",
+          "detail": 0
+        },
+        "entranceScore": {
+          "strength": 1.0,
+          "veilOpacity": 0.21999999999999997,
+          "mantleOpacity": 0.18000000000000005,
+          "sealEnergy": 1.0,
+          "roseEnergy": 0.3037104003153921,
+          "processionHead": 0.0,
+          "riftEnergy": 0.036859280136094005
+        },
+        "entranceRitualQuads": 506,
+        "proof_image": "WorldBossWitness-duo-battle-handoff-during-1797215368717208100.png"
+      }
+    ],
+    "during_peaks": [
+      0.0,
+      0.0
+    ],
+    "duplicate_duel": "Pinned scene fixture rejected: IllegalStateException",
+    "after": [
+      {
+        "dimension": "cobbleraids:world_boss_realm",
+        "x": 1022.5,
+        "y": 129.61999988555908,
+        "z": 1060.5,
+        "perspective": "FIRST_PERSON",
+        "cameraDetached": false,
+        "eyeDistance": 1.1920928955078125e-07,
+        "yaw": -180.0,
+        "pitch": -8.0,
+        "capturedEpochMillis": 1797215371015,
+        "notifications": {
+          "keepToasts": true,
+          "clock": 102056,
+          "visible": 1,
+          "queued": 0,
+          "beforePresent": false,
+          "duringPresent": false,
+          "fixtures": []
+        },
+        "reloadOverlay": false,
+        "screen": "",
+        "nativeBattle": false,
+        "viewerSpectator": false,
+        "playerLifecycle": {
+          "levelGeneration": 1,
+          "deadTicks": 0,
+          "playerGeneration": 1,
+          "alive": true
+        },
+        "playerX": 1022.5,
+        "playerY": 128.0,
+        "playerZ": 1060.5,
+        "entranceActor": {
+          "restores": 1201,
+          "wingYaw": 0.34312957052337306,
+          "headPitch": -0.11762493240007683,
+          "draws": 1201,
+          "supported": true,
+          "applied": false,
+          "elapsed": 6145,
+          "track": "entrance"
+        },
+        "packPrompt": false,
+        "packChoice": "none",
+        "packFeedback": "idle",
+        "packProbeFailure": "",
+        "packWatch": "",
+        "serverPackPolicy": "PROMPT",
+        "observedVoiceAvailable": true,
+        "voicePackEnabled": true,
+        "voiceSentinelActive": false,
+        "voiceVolumes": {
+          "MASTER": 0.5,
+          "MUSIC": 0.0,
+          "RECORDS": 0.0,
+          "WEATHER": 0.0,
+          "BLOCKS": 0.0,
+          "HOSTILE": 0.0,
+          "NEUTRAL": 0.0,
+          "PLAYERS": 0.0,
+          "AMBIENT": 0.0,
+          "VOICE": 1.0
+        },
+        "cinematicVoice": {
+          "starts": 0,
+          "stops": 0,
+          "missing": 0,
+          "owned": false,
+          "nativeActive": false,
+          "elapsed": -1,
+          "cue": "",
+          "worldBound": false,
+          "playerBound": false,
+          "script": "",
+          "reason": "connection-ended",
+          "failed": false
+        },
+        "finaleActor": {
+          "height": 0.0,
+          "draws": 0,
+          "removed": false,
+          "rendered": false,
+          "elapsed": -1,
+          "depth": 0.0,
+          "scale": 0.0,
+          "failed": false,
+          "kind": -1
+        },
+        "wingMotion": {
+          "resets": 6,
+          "resetReason": "pose-change",
+          "error": 0.6361380345769944,
+          "choreography": "6b94ae76-1979-48f0-83ab-1f396ba4f6ee"
+        },
+        "wingLight": {
+          "after": 112,
+          "changes": 2302,
+          "before": 0,
+          "elapsed": 6145
+        },
+        "cameraClearance": {
+          "collision": "",
+          "from": {
+            "x": 1025.5815040835084,
+            "y": 131.80576645137754,
+            "z": 1089.074350227136
+          },
+          "reason": "clear",
+          "checks": 415,
+          "radius": 0.25,
+          "travel": 0.01483903276292708,
+          "to": {
+            "x": 1025.5905593969376,
+            "y": 131.8113347440081,
+            "z": 1089.0639968552591
+          }
+        },
+        "finaleLayout": {
+          "headerTop": 8,
+          "battleDock": false
+        },
+        "entranceCamera": {
+          "overrides": 830,
+          "subtitlesDrawn": true,
+          "reason": "playing",
+          "subtitles": true,
+          "elapsed": -1,
+          "name": "Pinned QA Giratina I",
+          "presentationElapsed": 6157,
+          "line": "Did you believe I would never wake?",
+          "overriding": false
+        },
+        "wardPresentation": {
+          "quads": 0,
+          "serial": 0,
+          "kind": -1,
+          "elapsed": -1,
+          "rehearsal": false
+        },
+        "wardGuidance": {
+          "charge": 0,
+          "quads": 0,
+          "active": false,
+          "remaining": 0,
+          "panelBottom": -1,
+          "serial": 0,
+          "channel": 0,
+          "target": [],
+          "helpers": 0,
+          "role": "NONE"
+        },
+        "wardAftermath": {
+          "quads": 0,
+          "held": false,
+          "first": 0,
+          "second": 0,
+          "opacity": 1.0
+        },
+        "finale": {
+          "kind": -1,
+          "elapsed": -1,
+          "rehearsal": false,
+          "cue": "",
+          "event": "",
+          "line": "",
+          "detail": 0,
+          "title": "",
+          "quads": 0,
+          "caption": false
+        },
+        "entranceScore": {
+          "strength": 1.0,
+          "veilOpacity": 0.21999999999999997,
+          "mantleOpacity": 0.18000000000000005,
+          "sealEnergy": 1.0,
+          "roseEnergy": 1.0,
+          "processionHead": 0.0,
+          "riftEnergy": 0.7865302786982133
+        },
+        "entranceRitualQuads": 579,
+        "proof_image": "WorldBossTester-duo-battle-handoff-after-1797215370662539200.png"
+      },
+      {
+        "dimension": "cobbleraids:world_boss_realm",
+        "x": 1026.5,
+        "y": 129.61999988555908,
+        "z": 1060.5,
+        "perspective": "FIRST_PERSON",
+        "cameraDetached": false,
+        "eyeDistance": 1.1920928955078125e-07,
+        "yaw": -180.0,
+        "pitch": -8.0,
+        "capturedEpochMillis": 1797215371036,
+        "notifications": {
+          "keepToasts": true,
+          "clock": 102057,
+          "visible": 0,
+          "queued": 0,
+          "beforePresent": false,
+          "duringPresent": false,
+          "fixtures": []
+        },
+        "reloadOverlay": false,
+        "screen": "",
+        "nativeBattle": false,
+        "viewerSpectator": false,
+        "playerLifecycle": {
+          "alive": true,
+          "levelGeneration": 1,
+          "deadTicks": 0,
+          "playerGeneration": 1
+        },
+        "playerX": 1026.5,
+        "playerY": 128.0,
+        "playerZ": 1060.5,
+        "entranceActor": {
+          "supported": true,
+          "applied": false,
+          "elapsed": 6168,
+          "track": "entrance",
+          "restores": 1273,
+          "wingYaw": 0.34807966754769976,
+          "headPitch": -0.12040960280248812,
+          "draws": 1273
+        },
+        "packPrompt": false,
+        "packChoice": "none",
+        "packFeedback": "idle",
+        "packProbeFailure": "",
+        "packWatch": "",
+        "serverPackPolicy": "PROMPT",
+        "observedVoiceAvailable": true,
+        "voicePackEnabled": true,
+        "voiceSentinelActive": false,
+        "voiceVolumes": {
+          "MASTER": 0.5,
+          "MUSIC": 0.0,
+          "RECORDS": 0.0,
+          "WEATHER": 0.0,
+          "BLOCKS": 0.0,
+          "HOSTILE": 0.0,
+          "NEUTRAL": 0.0,
+          "PLAYERS": 0.0,
+          "AMBIENT": 0.0,
+          "VOICE": 1.0
+        },
+        "cinematicVoice": {
+          "starts": 0,
+          "stops": 0,
+          "missing": 0,
+          "owned": false,
+          "nativeActive": false,
+          "elapsed": -1,
+          "cue": "",
+          "worldBound": false,
+          "playerBound": false,
+          "script": "",
+          "reason": "connection-ended",
+          "failed": false
+        },
+        "finaleActor": {
+          "scale": 0.0,
+          "failed": false,
+          "kind": -1,
+          "height": 0.0,
+          "draws": 0,
+          "removed": false,
+          "rendered": false,
+          "elapsed": -1,
+          "depth": 0.0
+        },
+        "wingMotion": {
+          "choreography": "6b94ae76-1979-48f0-83ab-1f396ba4f6ee",
+          "resets": 6,
+          "resetReason": "pose-change",
+          "error": 0.6270052961298334
+        },
+        "wingLight": {
+          "elapsed": 6168,
+          "after": 112,
+          "changes": 2446,
+          "before": 0
+        },
+        "cameraClearance": {
+          "to": {
+            "x": 1025.5916952998496,
+            "y": 131.812032451912,
+            "z": 1089.0626991476583
+          },
+          "collision": "",
+          "from": {
+            "x": 1025.582632899405,
+            "y": 131.80646118862978,
+            "z": 1089.0730588036806
+          },
+          "reason": "clear",
+          "checks": 415,
+          "radius": 0.25,
+          "travel": 0.01484885683395572
+        },
+        "finaleLayout": {
+          "headerTop": 8,
+          "battleDock": false
+        },
+        "entranceCamera": {
+          "line": "Did you believe I would never wake?",
+          "overriding": false,
+          "overrides": 897,
+          "subtitlesDrawn": true,
+          "reason": "playing",
+          "subtitles": true,
+          "elapsed": -1,
+          "name": "Pinned QA Giratina I",
+          "presentationElapsed": 6178
+        },
+        "wardPresentation": {
+          "quads": 0,
+          "serial": 0,
+          "kind": -1,
+          "elapsed": -1,
+          "rehearsal": false
+        },
+        "wardGuidance": {
+          "helpers": 0,
+          "role": "NONE",
+          "charge": 0,
+          "quads": 0,
+          "active": false,
+          "remaining": 0,
+          "panelBottom": -1,
+          "serial": 0,
+          "channel": 0,
+          "target": []
+        },
+        "wardAftermath": {
+          "opacity": 1.0,
+          "quads": 0,
+          "held": false,
+          "first": 0,
+          "second": 0
+        },
+        "finale": {
+          "title": "",
+          "quads": 0,
+          "caption": false,
+          "kind": -1,
+          "elapsed": -1,
+          "rehearsal": false,
+          "cue": "",
+          "event": "",
+          "line": "",
+          "detail": 0
+        },
+        "entranceScore": {
+          "strength": 1.0,
+          "veilOpacity": 0.21999999999999997,
+          "mantleOpacity": 0.18000000000000005,
+          "sealEnergy": 1.0,
+          "roseEnergy": 1.0,
+          "processionHead": 0.0,
+          "riftEnergy": 0.7943030726535685
+        },
+        "entranceRitualQuads": 579,
+        "proof_image": "WorldBossWitness-duo-battle-handoff-after-1797215370662539200.png"
+      }
+    ],
+    "after_peaks": [
+      0.0,
+      0.0
+    ],
+    "settled": [
+      {
+        "dimension": "cobbleraids:world_boss_realm",
+        "x": 1022.5,
+        "y": 129.61999988555908,
+        "z": 1060.5,
+        "perspective": "FIRST_PERSON",
+        "cameraDetached": false,
+        "eyeDistance": 1.1920928955078125e-07,
+        "yaw": -180.0,
+        "pitch": -8.0,
+        "capturedEpochMillis": 1797215374017,
+        "notifications": {
+          "keepToasts": true,
+          "clock": 105057,
+          "visible": 1,
+          "queued": 0,
+          "beforePresent": false,
+          "duringPresent": false,
+          "fixtures": []
+        },
+        "reloadOverlay": false,
+        "screen": "",
+        "nativeBattle": false,
+        "viewerSpectator": false,
+        "playerLifecycle": {
+          "levelGeneration": 1,
+          "deadTicks": 0,
+          "playerGeneration": 1,
+          "alive": true
+        },
+        "playerX": 1022.5,
+        "playerY": 128.0,
+        "playerZ": 1060.5,
+        "entranceActor": {
+          "restores": 1587,
+          "wingYaw": 0.45359487271893323,
+          "headPitch": -0.17440576999970467,
+          "draws": 1587,
+          "supported": true,
+          "applied": false,
+          "elapsed": 9146,
+          "track": "entrance"
+        },
+        "packPrompt": false,
+        "packChoice": "none",
+        "packFeedback": "idle",
+        "packProbeFailure": "",
+        "packWatch": "",
+        "serverPackPolicy": "PROMPT",
+        "observedVoiceAvailable": true,
+        "voicePackEnabled": true,
+        "voiceSentinelActive": false,
+        "voiceVolumes": {
+          "MASTER": 0.5,
+          "MUSIC": 0.0,
+          "RECORDS": 0.0,
+          "WEATHER": 0.0,
+          "BLOCKS": 0.0,
+          "HOSTILE": 0.0,
+          "NEUTRAL": 0.0,
+          "PLAYERS": 0.0,
+          "AMBIENT": 0.0,
+          "VOICE": 1.0
+        },
+        "cinematicVoice": {
+          "starts": 0,
+          "stops": 0,
+          "missing": 0,
+          "owned": false,
+          "nativeActive": false,
+          "elapsed": -1,
+          "cue": "",
+          "worldBound": false,
+          "playerBound": false,
+          "script": "",
+          "reason": "connection-ended",
+          "failed": false
+        },
+        "finaleActor": {
+          "height": 0.0,
+          "draws": 0,
+          "removed": false,
+          "rendered": false,
+          "elapsed": -1,
+          "depth": 0.0,
+          "scale": 0.0,
+          "failed": false,
+          "kind": -1
+        },
+        "wingMotion": {
+          "resets": 6,
+          "resetReason": "pose-change",
+          "error": 0.23213958113728891,
+          "choreography": "6b94ae76-1979-48f0-83ab-1f396ba4f6ee"
+        },
+        "wingLight": {
+          "after": 112,
+          "changes": 3074,
+          "before": 0,
+          "elapsed": 9146
+        },
+        "cameraClearance": {
+          "collision": "",
+          "from": {
+            "x": 1025.5815040835084,
+            "y": 131.80576645137754,
+            "z": 1089.074350227136
+          },
+          "reason": "clear",
+          "checks": 415,
+          "radius": 0.25,
+          "travel": 0.01483903276292708,
+          "to": {
+            "x": 1025.5905593969376,
+            "y": 131.8113347440081,
+            "z": 1089.0639968552591
+          }
+        },
+        "finaleLayout": {
+          "headerTop": 8,
+          "battleDock": false
+        },
+        "entranceCamera": {
+          "overrides": 830,
+          "subtitlesDrawn": true,
+          "reason": "playing",
+          "subtitles": true,
+          "elapsed": -1,
+          "name": "Pinned QA Giratina I",
+          "presentationElapsed": 9158,
+          "line": "Step forward. Let your bonds face the dark.",
+          "overriding": false
+        },
+        "wardPresentation": {
+          "quads": 0,
+          "serial": 0,
+          "kind": -1,
+          "elapsed": -1,
+          "rehearsal": false
+        },
+        "wardGuidance": {
+          "charge": 0,
+          "quads": 0,
+          "active": false,
+          "remaining": 0,
+          "panelBottom": -1,
+          "serial": 0,
+          "channel": 0,
+          "target": [],
+          "helpers": 0,
+          "role": "NONE"
+        },
+        "wardAftermath": {
+          "quads": 0,
+          "held": false,
+          "first": 0,
+          "second": 0,
+          "opacity": 1.0
+        },
+        "finale": {
+          "kind": -1,
+          "elapsed": -1,
+          "rehearsal": false,
+          "cue": "",
+          "event": "",
+          "line": "",
+          "detail": 0,
+          "title": "",
+          "quads": 0,
+          "caption": false
+        },
+        "entranceScore": {
+          "strength": 1.0,
+          "veilOpacity": 0.9268184951704623,
+          "mantleOpacity": 0.82366809194629,
+          "sealEnergy": 0.850530733871144,
+          "roseEnergy": 1.0,
+          "processionHead": 0.0,
+          "riftEnergy": 1.0
+        },
+        "entranceRitualQuads": 537,
+        "proof_image": "WorldBossTester-duo-battle-handoff-settled-1797215373920455700.png"
+      },
+      {
+        "dimension": "cobbleraids:world_boss_realm",
+        "x": 1026.5,
+        "y": 129.61999988555908,
+        "z": 1060.5,
+        "perspective": "FIRST_PERSON",
+        "cameraDetached": false,
+        "eyeDistance": 1.1920928955078125e-07,
+        "yaw": -180.0,
+        "pitch": -8.0,
+        "capturedEpochMillis": 1797215374040,
+        "notifications": {
+          "keepToasts": true,
+          "clock": 105061,
+          "visible": 0,
+          "queued": 0,
+          "beforePresent": false,
+          "duringPresent": false,
+          "fixtures": []
+        },
+        "reloadOverlay": false,
+        "screen": "",
+        "nativeBattle": false,
+        "viewerSpectator": false,
+        "playerLifecycle": {
+          "alive": true,
+          "levelGeneration": 1,
+          "deadTicks": 0,
+          "playerGeneration": 1
+        },
+        "playerX": 1026.5,
+        "playerY": 128.0,
+        "playerZ": 1060.5,
+        "entranceActor": {
+          "supported": true,
+          "applied": false,
+          "elapsed": 9171,
+          "track": "entrance",
+          "restores": 1659,
+          "wingYaw": 0.4534839304816919,
+          "headPitch": -0.17433180850821042,
+          "draws": 1659
+        },
+        "packPrompt": false,
+        "packChoice": "none",
+        "packFeedback": "idle",
+        "packProbeFailure": "",
+        "packWatch": "",
+        "serverPackPolicy": "PROMPT",
+        "observedVoiceAvailable": true,
+        "voicePackEnabled": true,
+        "voiceSentinelActive": false,
+        "voiceVolumes": {
+          "MASTER": 0.5,
+          "MUSIC": 0.0,
+          "RECORDS": 0.0,
+          "WEATHER": 0.0,
+          "BLOCKS": 0.0,
+          "HOSTILE": 0.0,
+          "NEUTRAL": 0.0,
+          "PLAYERS": 0.0,
+          "AMBIENT": 0.0,
+          "VOICE": 1.0
+        },
+        "cinematicVoice": {
+          "starts": 0,
+          "stops": 0,
+          "missing": 0,
+          "owned": false,
+          "nativeActive": false,
+          "elapsed": -1,
+          "cue": "",
+          "worldBound": false,
+          "playerBound": false,
+          "script": "",
+          "reason": "connection-ended",
+          "failed": false
+        },
+        "finaleActor": {
+          "scale": 0.0,
+          "failed": false,
+          "kind": -1,
+          "height": 0.0,
+          "draws": 0,
+          "removed": false,
+          "rendered": false,
+          "elapsed": -1,
+          "depth": 0.0
+        },
+        "wingMotion": {
+          "choreography": "6b94ae76-1979-48f0-83ab-1f396ba4f6ee",
+          "resets": 6,
+          "resetReason": "pose-change",
+          "error": 0.22976959728664856
+        },
+        "wingLight": {
+          "elapsed": 9171,
+          "after": 112,
+          "changes": 3218,
+          "before": 0
+        },
+        "cameraClearance": {
+          "to": {
+            "x": 1025.5916952998496,
+            "y": 131.812032451912,
+            "z": 1089.0626991476583
+          },
+          "collision": "",
+          "from": {
+            "x": 1025.582632899405,
+            "y": 131.80646118862978,
+            "z": 1089.0730588036806
+          },
+          "reason": "clear",
+          "checks": 415,
+          "radius": 0.25,
+          "travel": 0.01484885683395572
+        },
+        "finaleLayout": {
+          "headerTop": 8,
+          "battleDock": false
+        },
+        "entranceCamera": {
+          "line": "Step forward. Let your bonds face the dark.",
+          "overriding": false,
+          "overrides": 897,
+          "subtitlesDrawn": true,
+          "reason": "playing",
+          "subtitles": true,
+          "elapsed": -1,
+          "name": "Pinned QA Giratina I",
+          "presentationElapsed": 9182
+        },
+        "wardPresentation": {
+          "quads": 0,
+          "serial": 0,
+          "kind": -1,
+          "elapsed": -1,
+          "rehearsal": false
+        },
+        "wardGuidance": {
+          "helpers": 0,
+          "role": "NONE",
+          "charge": 0,
+          "quads": 0,
+          "active": false,
+          "remaining": 0,
+          "panelBottom": -1,
+          "serial": 0,
+          "channel": 0,
+          "target": []
+        },
+        "wardAftermath": {
+          "opacity": 1.0,
+          "quads": 0,
+          "held": false,
+          "first": 0,
+          "second": 0
+        },
+        "finale": {
+          "title": "",
+          "quads": 0,
+          "caption": false,
+          "kind": -1,
+          "elapsed": -1,
+          "rehearsal": false,
+          "cue": "",
+          "event": "",
+          "line": "",
+          "detail": 0
+        },
+        "entranceScore": {
+          "strength": 1.0,
+          "veilOpacity": 0.9320697264063581,
+          "mantleOpacity": 0.8352829260182695,
+          "sealEnergy": 0.8428222355464468,
+          "roseEnergy": 1.0,
+          "processionHead": 0.0,
+          "riftEnergy": 1.0
+        },
+        "entranceRitualQuads": 537,
+        "proof_image": "WorldBossWitness-duo-battle-handoff-settled-1797215373920455700.png"
+      }
+    ],
+    "pass": true
+  },
+  {
+    "start": "PINNED_VOICE_QA_STARTED 916edcf2-12c5-48a2-83b4-c3e8ead2bccb distortion_entrance_first_v2 480ce1a6f601af6e8ae53e442584f3a86ad585ffe5b610d4a9f6fd4702b275a3 ledger=0",
+    "before": [
+      {
+        "dimension": "cobbleraids:world_boss_realm",
+        "x": 1025.1581506894902,
+        "y": 131.53081383898567,
+        "z": 1089.5777263964815,
+        "perspective": "FIRST_PERSON",
+        "cameraDetached": true,
+        "eyeDistance": 29.26142763068317,
+        "yaw": -180.57944,
+        "pitch": -7.8575134,
+        "capturedEpochMillis": 1797215416514,
+        "notifications": {
+          "keepToasts": true,
+          "clock": 147555,
+          "visible": 1,
+          "queued": 0,
+          "beforePresent": false,
+          "duringPresent": false,
+          "fixtures": []
+        },
+        "reloadOverlay": false,
+        "screen": "",
+        "nativeBattle": false,
+        "viewerSpectator": false,
+        "playerLifecycle": {
+          "levelGeneration": 1,
+          "deadTicks": 0,
+          "playerGeneration": 1,
+          "alive": true
+        },
+        "playerX": 1022.5,
+        "playerY": 128.0,
+        "playerZ": 1060.5,
+        "entranceActor": {
+          "restores": 1971,
+          "wingYaw": -0.3141592653589793,
+          "headPitch": 0.2792526803190927,
+          "draws": 1971,
+          "supported": true,
+          "applied": false,
+          "elapsed": 2765,
+          "track": "entrance"
+        },
+        "packPrompt": false,
+        "packChoice": "none",
+        "packFeedback": "idle",
+        "packProbeFailure": "",
+        "packWatch": "",
+        "serverPackPolicy": "PROMPT",
+        "observedVoiceAvailable": true,
+        "voicePackEnabled": true,
+        "voiceSentinelActive": false,
+        "voiceVolumes": {
+          "MASTER": 0.5,
+          "MUSIC": 0.0,
+          "RECORDS": 0.0,
+          "WEATHER": 0.0,
+          "BLOCKS": 0.0,
+          "HOSTILE": 0.0,
+          "NEUTRAL": 0.0,
+          "PLAYERS": 0.0,
+          "AMBIENT": 0.0,
+          "VOICE": 1.0
+        },
+        "cinematicVoice": {
+          "starts": 0,
+          "stops": 0,
+          "missing": 0,
+          "owned": false,
+          "nativeActive": false,
+          "elapsed": -1,
+          "cue": "",
+          "worldBound": false,
+          "playerBound": false,
+          "script": "",
+          "reason": "connection-ended",
+          "failed": false
+        },
+        "finaleActor": {
+          "height": 0.0,
+          "draws": 0,
+          "removed": false,
+          "rendered": false,
+          "elapsed": -1,
+          "depth": 0.0,
+          "scale": 0.0,
+          "failed": false,
+          "kind": -1
+        },
+        "wingMotion": {
+          "resets": 9,
+          "resetReason": "pose-change",
+          "error": 0.07545649881494378,
+          "choreography": "916edcf2-12c5-48a2-83b4-c3e8ead2bccb"
+        },
+        "wingLight": {
+          "after": 112,
+          "changes": 3790,
+          "before": 0,
+          "elapsed": 2765
+        },
+        "cameraClearance": {
+          "collision": "",
+          "from": {
+            "x": 1025.1519635905634,
+            "y": 131.52654177429292,
+            "z": 1089.5854211149876
+          },
+          "reason": "clear",
+          "checks": 356,
+          "radius": 0.25,
+          "travel": 0.010758225818348977,
+          "to": {
+            "x": 1025.1581506894902,
+            "y": 131.53081383898567,
+            "z": 1089.5777263964815
+          }
+        },
+        "finaleLayout": {
+          "headerTop": 8,
+          "battleDock": false
+        },
+        "entranceCamera": {
+          "overrides": 1186,
+          "subtitlesDrawn": true,
+          "reason": "playing",
+          "subtitles": true,
+          "elapsed": 2776,
+          "name": "Pinned QA Giratina I",
+          "presentationElapsed": 2776,
+          "line": "You built your sanctuary upon my prison.",
+          "overriding": true
+        },
+        "wardPresentation": {
+          "quads": 0,
+          "serial": 0,
+          "kind": -1,
+          "elapsed": -1,
+          "rehearsal": false
+        },
+        "wardGuidance": {
+          "charge": 0,
+          "quads": 0,
+          "active": false,
+          "remaining": 0,
+          "panelBottom": -1,
+          "serial": 0,
+          "channel": 0,
+          "target": [],
+          "helpers": 0,
+          "role": "NONE"
+        },
+        "wardAftermath": {
+          "quads": 0,
+          "held": false,
+          "first": 0,
+          "second": 0,
+          "opacity": 1.0
+        },
+        "finale": {
+          "kind": -1,
+          "elapsed": -1,
+          "rehearsal": false,
+          "cue": "",
+          "event": "",
+          "line": "",
+          "detail": 0,
+          "title": "",
+          "quads": 0,
+          "caption": false
+        },
+        "entranceScore": {
+          "strength": 1.0,
+          "veilOpacity": 0.21999999999999997,
+          "mantleOpacity": 0.18000000000000005,
+          "sealEnergy": 1.0,
+          "roseEnergy": 0.0,
+          "processionHead": 6.164391691819687,
+          "riftEnergy": 0.0
+        },
+        "entranceRitualQuads": 304,
+        "proof_image": "WorldBossTester-duo-battle-handoff-before-1797215416374401000.png"
+      },
+      {
+        "dimension": "cobbleraids:world_boss_realm",
+        "x": 1025.176185170728,
+        "y": 131.54321679241926,
+        "z": 1089.555363776191,
+        "perspective": "FIRST_PERSON",
+        "cameraDetached": true,
+        "eyeDistance": 29.149020784261168,
+        "yaw": -180.59552,
+        "pitch": -7.859448,
+        "capturedEpochMillis": 1797215416537,
+        "notifications": {
+          "keepToasts": true,
+          "clock": 147557,
+          "visible": 0,
+          "queued": 0,
+          "beforePresent": false,
+          "duringPresent": false,
+          "fixtures": []
+        },
+        "reloadOverlay": false,
+        "screen": "",
+        "nativeBattle": false,
+        "viewerSpectator": false,
+        "playerLifecycle": {
+          "alive": true,
+          "levelGeneration": 1,
+          "deadTicks": 0,
+          "playerGeneration": 1
+        },
+        "playerX": 1026.5,
+        "playerY": 128.0,
+        "playerZ": 1060.5,
+        "entranceActor": {
+          "supported": true,
+          "applied": false,
+          "elapsed": 2788,
+          "track": "entrance",
+          "restores": 2113,
+          "wingYaw": -0.3141592653589793,
+          "headPitch": 0.2792526803190927,
+          "draws": 2113
+        },
+        "packPrompt": false,
+        "packChoice": "none",
+        "packFeedback": "idle",
+        "packProbeFailure": "",
+        "packWatch": "",
+        "serverPackPolicy": "PROMPT",
+        "observedVoiceAvailable": true,
+        "voicePackEnabled": true,
+        "voiceSentinelActive": false,
+        "voiceVolumes": {
+          "MASTER": 0.5,
+          "MUSIC": 0.0,
+          "RECORDS": 0.0,
+          "WEATHER": 0.0,
+          "BLOCKS": 0.0,
+          "HOSTILE": 0.0,
+          "NEUTRAL": 0.0,
+          "PLAYERS": 0.0,
+          "AMBIENT": 0.0,
+          "VOICE": 1.0
+        },
+        "cinematicVoice": {
+          "starts": 0,
+          "stops": 0,
+          "missing": 0,
+          "owned": false,
+          "nativeActive": false,
+          "elapsed": -1,
+          "cue": "",
+          "worldBound": false,
+          "playerBound": false,
+          "script": "",
+          "reason": "connection-ended",
+          "failed": false
+        },
+        "finaleActor": {
+          "scale": 0.0,
+          "failed": false,
+          "kind": -1,
+          "height": 0.0,
+          "draws": 0,
+          "removed": false,
+          "rendered": false,
+          "elapsed": -1,
+          "depth": 0.0
+        },
+        "wingMotion": {
+          "choreography": "916edcf2-12c5-48a2-83b4-c3e8ead2bccb",
+          "resets": 9,
+          "resetReason": "pose-change",
+          "error": 0.07432154543910444
+        },
+        "wingLight": {
+          "elapsed": 2788,
+          "after": 112,
+          "changes": 4074,
+          "before": 0
+        },
+        "cameraClearance": {
+          "to": {
+            "x": 1025.176185170728,
+            "y": 131.54321679241926,
+            "z": 1089.555363776191
+          },
+          "collision": "",
+          "from": {
+            "x": 1025.1698706140444,
+            "y": 131.53888235905555,
+            "z": 1089.5631826378578
+          },
+          "reason": "clear",
+          "checks": 359,
+          "radius": 0.25,
+          "travel": 0.0109451147304523
+        },
+        "finaleLayout": {
+          "headerTop": 8,
+          "battleDock": false
+        },
+        "entranceCamera": {
+          "line": "You built your sanctuary upon my prison.",
+          "overriding": true,
+          "overrides": 1256,
+          "subtitlesDrawn": true,
+          "reason": "playing",
+          "subtitles": true,
+          "elapsed": 2799,
+          "name": "Pinned QA Giratina I",
+          "presentationElapsed": 2799
+        },
+        "wardPresentation": {
+          "quads": 0,
+          "serial": 0,
+          "kind": -1,
+          "elapsed": -1,
+          "rehearsal": false
+        },
+        "wardGuidance": {
+          "helpers": 0,
+          "role": "NONE",
+          "charge": 0,
+          "quads": 0,
+          "active": false,
+          "remaining": 0,
+          "panelBottom": -1,
+          "serial": 0,
+          "channel": 0,
+          "target": []
+        },
+        "wardAftermath": {
+          "opacity": 1.0,
+          "quads": 0,
+          "held": false,
+          "first": 0,
+          "second": 0
+        },
+        "finale": {
+          "title": "",
+          "quads": 0,
+          "caption": false,
+          "kind": -1,
+          "elapsed": -1,
+          "rehearsal": false,
+          "cue": "",
+          "event": "",
+          "line": "",
+          "detail": 0
+        },
+        "entranceScore": {
+          "strength": 1.0,
+          "veilOpacity": 0.21999999999999997,
+          "mantleOpacity": 0.18000000000000005,
+          "sealEnergy": 1.0,
+          "roseEnergy": 0.0,
+          "processionHead": 5.671300756245812,
+          "riftEnergy": 0.0
+        },
+        "entranceRitualQuads": 305,
+        "proof_image": "WorldBossWitness-duo-battle-handoff-before-1797215416374401000.png"
+      }
+    ],
+    "before_peaks": [
+      0.08830051869153976,
+      0.08830051869153976
+    ],
+    "duel": "PINNED_VOICE_QA_DUEL a3fe886c-bf84-461c-a570-9ae2b97e9fc1",
+    "during": [
+      {
+        "dimension": "cobbleraids:world_boss_realm",
+        "x": 1022.5,
+        "y": 129.61999988555908,
+        "z": 1060.5,
+        "perspective": "FIRST_PERSON",
+        "cameraDetached": false,
+        "eyeDistance": 1.1920928955078125e-07,
+        "yaw": -180.0,
+        "pitch": -8.0,
+        "capturedEpochMillis": 1797215418020,
+        "notifications": {
+          "keepToasts": true,
+          "clock": 149060,
+          "visible": 1,
+          "queued": 0,
+          "beforePresent": false,
+          "duringPresent": false,
+          "fixtures": []
+        },
+        "reloadOverlay": false,
+        "screen": "com.cobblemon.mod.common.client.gui.battle.BattleGUI",
+        "nativeBattle": true,
+        "viewerSpectator": false,
+        "playerLifecycle": {
+          "levelGeneration": 1,
+          "deadTicks": 0,
+          "playerGeneration": 1,
+          "alive": true
+        },
+        "playerX": 1022.5,
+        "playerY": 128.0,
+        "playerZ": 1060.5,
+        "entranceActor": {
+          "restores": 2165,
+          "wingYaw": -0.19977352116348204,
+          "headPitch": 0.24812451088200008,
+          "draws": 2165,
+          "supported": true,
+          "applied": false,
+          "elapsed": 4272,
+          "track": "entrance"
+        },
+        "packPrompt": false,
+        "packChoice": "none",
+        "packFeedback": "idle",
+        "packProbeFailure": "",
+        "packWatch": "",
+        "serverPackPolicy": "PROMPT",
+        "observedVoiceAvailable": true,
+        "voicePackEnabled": true,
+        "voiceSentinelActive": false,
+        "voiceVolumes": {
+          "MASTER": 0.5,
+          "MUSIC": 0.0,
+          "RECORDS": 0.0,
+          "WEATHER": 0.0,
+          "BLOCKS": 0.0,
+          "HOSTILE": 0.0,
+          "NEUTRAL": 0.0,
+          "PLAYERS": 0.0,
+          "AMBIENT": 0.0,
+          "VOICE": 1.0
+        },
+        "cinematicVoice": {
+          "starts": 0,
+          "stops": 0,
+          "missing": 0,
+          "owned": false,
+          "nativeActive": false,
+          "elapsed": -1,
+          "cue": "",
+          "worldBound": false,
+          "playerBound": false,
+          "script": "",
+          "reason": "connection-ended",
+          "failed": false
+        },
+        "finaleActor": {
+          "height": 0.0,
+          "draws": 0,
+          "removed": false,
+          "rendered": false,
+          "elapsed": -1,
+          "depth": 0.0,
+          "scale": 0.0,
+          "failed": false,
+          "kind": -1
+        },
+        "wingMotion": {
+          "resets": 9,
+          "resetReason": "pose-change",
+          "error": 0.15285806626603332,
+          "choreography": "916edcf2-12c5-48a2-83b4-c3e8ead2bccb"
+        },
+        "wingLight": {
+          "after": 112,
+          "changes": 4178,
+          "before": 0,
+          "elapsed": 4272
+        },
+        "cameraClearance": {
+          "collision": "",
+          "from": {
+            "x": 1025.767289513017,
+            "y": 131.9179175285919,
+            "z": 1088.864666605243
+          },
+          "reason": "clear",
+          "checks": 435,
+          "radius": 0.25,
+          "travel": 0.018463839326011807,
+          "to": {
+            "x": 1025.7787633624323,
+            "y": 131.92470812689905,
+            "z": 1088.8518935117695
+          }
+        },
+        "finaleLayout": {
+          "headerTop": 8,
+          "battleDock": false
+        },
+        "entranceCamera": {
+          "overrides": 1265,
+          "subtitlesDrawn": false,
+          "reason": "camera-handoff",
+          "subtitles": true,
+          "elapsed": -1,
+          "name": "Pinned QA Giratina I",
+          "presentationElapsed": 4282,
+          "line": "You built your sanctuary upon my prison.",
+          "overriding": false
+        },
+        "wardPresentation": {
+          "quads": 0,
+          "serial": 0,
+          "kind": -1,
+          "elapsed": -1,
+          "rehearsal": false
+        },
+        "wardGuidance": {
+          "charge": 0,
+          "quads": 0,
+          "active": false,
+          "remaining": 0,
+          "panelBottom": -1,
+          "serial": 0,
+          "channel": 0,
+          "target": [],
+          "helpers": 0,
+          "role": "NONE"
+        },
+        "wardAftermath": {
+          "quads": 0,
+          "held": false,
+          "first": 0,
+          "second": 0,
+          "opacity": 1.0
+        },
+        "finale": {
+          "kind": -1,
+          "elapsed": -1,
+          "rehearsal": false,
+          "cue": "",
+          "event": "",
+          "line": "",
+          "detail": 0,
+          "title": "",
+          "quads": 0,
+          "caption": false
+        },
+        "entranceScore": {
+          "strength": 1.0,
+          "veilOpacity": 0.21999999999999997,
+          "mantleOpacity": 0.18000000000000005,
+          "sealEnergy": 1.0,
+          "roseEnergy": 0.3656564044527021,
+          "processionHead": 0.0,
+          "riftEnergy": 0.05452227984836582
+        },
+        "entranceRitualQuads": 513,
+        "proof_image": "WorldBossTester-duo-battle-handoff-during-1797215417765334000.png"
+      },
+      {
+        "dimension": "cobbleraids:world_boss_realm",
+        "x": 1026.5,
+        "y": 129.61999988555908,
+        "z": 1060.5,
+        "perspective": "FIRST_PERSON",
+        "cameraDetached": false,
+        "eyeDistance": 1.1920928955078125e-07,
+        "yaw": -180.0,
+        "pitch": -8.0,
+        "capturedEpochMillis": 1797215418040,
+        "notifications": {
+          "keepToasts": true,
+          "clock": 149060,
+          "visible": 0,
+          "queued": 0,
+          "beforePresent": false,
+          "duringPresent": false,
+          "fixtures": []
+        },
+        "reloadOverlay": false,
+        "screen": "com.cobblemon.mod.common.client.gui.battle.BattleGUI",
+        "nativeBattle": true,
+        "viewerSpectator": false,
+        "playerLifecycle": {
+          "alive": true,
+          "levelGeneration": 1,
+          "deadTicks": 0,
+          "playerGeneration": 1
+        },
+        "playerX": 1026.5,
+        "playerY": 128.0,
+        "playerZ": 1060.5,
+        "entranceActor": {
+          "supported": true,
+          "applied": false,
+          "elapsed": 4292,
+          "track": "entrance",
+          "restores": 2307,
+          "wingYaw": -0.1953093381045227,
+          "headPitch": 0.24602971620602726,
+          "draws": 2307
+        },
+        "packPrompt": false,
+        "packChoice": "none",
+        "packFeedback": "idle",
+        "packProbeFailure": "",
+        "packWatch": "",
+        "serverPackPolicy": "PROMPT",
+        "observedVoiceAvailable": true,
+        "voicePackEnabled": true,
+        "voiceSentinelActive": false,
+        "voiceVolumes": {
+          "MASTER": 0.5,
+          "MUSIC": 0.0,
+          "RECORDS": 0.0,
+          "WEATHER": 0.0,
+          "BLOCKS": 0.0,
+          "HOSTILE": 0.0,
+          "NEUTRAL": 0.0,
+          "PLAYERS": 0.0,
+          "AMBIENT": 0.0,
+          "VOICE": 1.0
+        },
+        "cinematicVoice": {
+          "starts": 0,
+          "stops": 0,
+          "missing": 0,
+          "owned": false,
+          "nativeActive": false,
+          "elapsed": -1,
+          "cue": "",
+          "worldBound": false,
+          "playerBound": false,
+          "script": "",
+          "reason": "connection-ended",
+          "failed": false
+        },
+        "finaleActor": {
+          "scale": 0.0,
+          "failed": false,
+          "kind": -1,
+          "height": 0.0,
+          "draws": 0,
+          "removed": false,
+          "rendered": false,
+          "elapsed": -1,
+          "depth": 0.0
+        },
+        "wingMotion": {
+          "choreography": "916edcf2-12c5-48a2-83b4-c3e8ead2bccb",
+          "resets": 9,
+          "resetReason": "pose-change",
+          "error": 0.15716943468602654
+        },
+        "wingLight": {
+          "elapsed": 4292,
+          "after": 112,
+          "changes": 4462,
+          "before": 0
+        },
+        "cameraClearance": {
+          "to": {
+            "x": 1025.7774846771456,
+            "y": 131.92395209342212,
+            "z": 1088.8533160371512
+          },
+          "collision": "",
+          "from": {
+            "x": 1025.767289513017,
+            "y": 131.9179175285919,
+            "z": 1088.864666605243
+          },
+          "reason": "clear",
+          "checks": 435,
+          "radius": 0.25,
+          "travel": 0.016407094206632594
+        },
+        "finaleLayout": {
+          "headerTop": 8,
+          "battleDock": false
+        },
+        "entranceCamera": {
+          "line": "You built your sanctuary upon my prison.",
+          "overriding": false,
+          "overrides": 1332,
+          "subtitlesDrawn": false,
+          "reason": "camera-handoff",
+          "subtitles": true,
+          "elapsed": -1,
+          "name": "Pinned QA Giratina I",
+          "presentationElapsed": 4302
+        },
+        "wardPresentation": {
+          "quads": 0,
+          "serial": 0,
+          "kind": -1,
+          "elapsed": -1,
+          "rehearsal": false
+        },
+        "wardGuidance": {
+          "helpers": 0,
+          "role": "NONE",
+          "charge": 0,
+          "quads": 0,
+          "active": false,
+          "remaining": 0,
+          "panelBottom": -1,
+          "serial": 0,
+          "channel": 0,
+          "target": []
+        },
+        "wardAftermath": {
+          "opacity": 1.0,
+          "quads": 0,
+          "held": false,
+          "first": 0,
+          "second": 0
+        },
+        "finale": {
+          "title": "",
+          "quads": 0,
+          "caption": false,
+          "kind": -1,
+          "elapsed": -1,
+          "rehearsal": false,
+          "cue": "",
+          "event": "",
+          "line": "",
+          "detail": 0
+        },
+        "entranceScore": {
+          "strength": 1.0,
+          "veilOpacity": 0.21999999999999997,
+          "mantleOpacity": 0.18000000000000005,
+          "sealEnergy": 1.0,
+          "roseEnergy": 0.37767996600454395,
+          "processionHead": 0.0,
+          "riftEnergy": 0.0583047200494377
+        },
+        "entranceRitualQuads": 518,
+        "proof_image": "WorldBossWitness-duo-battle-handoff-during-1797215417765334000.png"
+      }
+    ],
+    "during_peaks": [
+      0.0,
+      0.0
+    ],
+    "duplicate_duel": "Pinned scene fixture rejected: IllegalStateException",
+    "after": [
+      {
+        "dimension": "cobbleraids:world_boss_realm",
+        "x": 1022.5,
+        "y": 129.61999988555908,
+        "z": 1060.5,
+        "perspective": "FIRST_PERSON",
+        "cameraDetached": false,
+        "eyeDistance": 1.1920928955078125e-07,
+        "yaw": -180.0,
+        "pitch": -8.0,
+        "capturedEpochMillis": 1797215420020,
+        "notifications": {
+          "keepToasts": true,
+          "clock": 151060,
+          "visible": 1,
+          "queued": 0,
+          "beforePresent": false,
+          "duringPresent": false,
+          "fixtures": []
+        },
+        "reloadOverlay": false,
+        "screen": "",
+        "nativeBattle": false,
+        "viewerSpectator": false,
+        "playerLifecycle": {
+          "levelGeneration": 1,
+          "deadTicks": 0,
+          "playerGeneration": 1,
+          "alive": true
+        },
+        "playerX": 1022.5,
+        "playerY": 128.0,
+        "playerZ": 1060.5,
+        "entranceActor": {
+          "restores": 2423,
+          "wingYaw": 0.36866889203228703,
+          "headPitch": -0.13151967851424748,
+          "draws": 2423,
+          "supported": true,
+          "applied": false,
+          "elapsed": 6270,
+          "track": "entrance"
+        },
+        "packPrompt": false,
+        "packChoice": "none",
+        "packFeedback": "idle",
+        "packProbeFailure": "",
+        "packWatch": "",
+        "serverPackPolicy": "PROMPT",
+        "observedVoiceAvailable": true,
+        "voicePackEnabled": true,
+        "voiceSentinelActive": false,
+        "voiceVolumes": {
+          "MASTER": 0.5,
+          "MUSIC": 0.0,
+          "RECORDS": 0.0,
+          "WEATHER": 0.0,
+          "BLOCKS": 0.0,
+          "HOSTILE": 0.0,
+          "NEUTRAL": 0.0,
+          "PLAYERS": 0.0,
+          "AMBIENT": 0.0,
+          "VOICE": 1.0
+        },
+        "cinematicVoice": {
+          "starts": 0,
+          "stops": 0,
+          "missing": 0,
+          "owned": false,
+          "nativeActive": false,
+          "elapsed": -1,
+          "cue": "",
+          "worldBound": false,
+          "playerBound": false,
+          "script": "",
+          "reason": "connection-ended",
+          "failed": false
+        },
+        "finaleActor": {
+          "height": 0.0,
+          "draws": 0,
+          "removed": false,
+          "rendered": false,
+          "elapsed": -1,
+          "depth": 0.0,
+          "scale": 0.0,
+          "failed": false,
+          "kind": -1
+        },
+        "wingMotion": {
+          "resets": 9,
+          "resetReason": "pose-change",
+          "error": 0.5978543933119018,
+          "choreography": "916edcf2-12c5-48a2-83b4-c3e8ead2bccb"
+        },
+        "wingLight": {
+          "after": 112,
+          "changes": 4694,
+          "before": 0,
+          "elapsed": 6270
+        },
+        "cameraClearance": {
+          "collision": "",
+          "from": {
+            "x": 1025.767289513017,
+            "y": 131.9179175285919,
+            "z": 1088.864666605243
+          },
+          "reason": "clear",
+          "checks": 435,
+          "radius": 0.25,
+          "travel": 0.018463839326011807,
+          "to": {
+            "x": 1025.7787633624323,
+            "y": 131.92470812689905,
+            "z": 1088.8518935117695
+          }
+        },
+        "finaleLayout": {
+          "headerTop": 8,
+          "battleDock": false
+        },
+        "entranceCamera": {
+          "overrides": 1265,
+          "subtitlesDrawn": true,
+          "reason": "playing",
+          "subtitles": true,
+          "elapsed": -1,
+          "name": "Pinned QA Giratina I",
+          "presentationElapsed": 6281,
+          "line": "Did you believe I would never wake?",
+          "overriding": false
+        },
+        "wardPresentation": {
+          "quads": 0,
+          "serial": 0,
+          "kind": -1,
+          "elapsed": -1,
+          "rehearsal": false
+        },
+        "wardGuidance": {
+          "charge": 0,
+          "quads": 0,
+          "active": false,
+          "remaining": 0,
+          "panelBottom": -1,
+          "serial": 0,
+          "channel": 0,
+          "target": [],
+          "helpers": 0,
+          "role": "NONE"
+        },
+        "wardAftermath": {
+          "quads": 0,
+          "held": false,
+          "first": 0,
+          "second": 0,
+          "opacity": 1.0
+        },
+        "finale": {
+          "kind": -1,
+          "elapsed": -1,
+          "rehearsal": false,
+          "cue": "",
+          "event": "",
+          "line": "",
+          "detail": 0,
+          "title": "",
+          "quads": 0,
+          "caption": false
+        },
+        "entranceScore": {
+          "strength": 1.0,
+          "veilOpacity": 0.21999999999999997,
+          "mantleOpacity": 0.18000000000000005,
+          "sealEnergy": 1.0,
+          "roseEnergy": 1.0,
+          "processionHead": 0.0,
+          "riftEnergy": 0.8305791741867651
+        },
+        "entranceRitualQuads": 578,
+        "proof_image": "WorldBossTester-duo-battle-handoff-after-1797215419684950000.png"
+      },
+      {
+        "dimension": "cobbleraids:world_boss_realm",
+        "x": 1026.5,
+        "y": 129.61999988555908,
+        "z": 1060.5,
+        "perspective": "FIRST_PERSON",
+        "cameraDetached": false,
+        "eyeDistance": 1.1920928955078125e-07,
+        "yaw": -180.0,
+        "pitch": -8.0,
+        "capturedEpochMillis": 1797215420037,
+        "notifications": {
+          "keepToasts": true,
+          "clock": 151056,
+          "visible": 0,
+          "queued": 0,
+          "beforePresent": false,
+          "duringPresent": false,
+          "fixtures": []
+        },
+        "reloadOverlay": false,
+        "screen": "",
+        "nativeBattle": false,
+        "viewerSpectator": false,
+        "playerLifecycle": {
+          "alive": true,
+          "levelGeneration": 1,
+          "deadTicks": 0,
+          "playerGeneration": 1
+        },
+        "playerX": 1026.5,
+        "playerY": 128.0,
+        "playerZ": 1060.5,
+        "entranceActor": {
+          "supported": true,
+          "applied": false,
+          "elapsed": 6285,
+          "track": "entrance",
+          "restores": 2564,
+          "wingYaw": 0.3715050841305,
+          "headPitch": -0.13299011684919987,
+          "draws": 2564
+        },
+        "packPrompt": false,
+        "packChoice": "none",
+        "packFeedback": "idle",
+        "packProbeFailure": "",
+        "packWatch": "",
+        "serverPackPolicy": "PROMPT",
+        "observedVoiceAvailable": true,
+        "voicePackEnabled": true,
+        "voiceSentinelActive": false,
+        "voiceVolumes": {
+          "MASTER": 0.5,
+          "MUSIC": 0.0,
+          "RECORDS": 0.0,
+          "WEATHER": 0.0,
+          "BLOCKS": 0.0,
+          "HOSTILE": 0.0,
+          "NEUTRAL": 0.0,
+          "PLAYERS": 0.0,
+          "AMBIENT": 0.0,
+          "VOICE": 1.0
+        },
+        "cinematicVoice": {
+          "starts": 0,
+          "stops": 0,
+          "missing": 0,
+          "owned": false,
+          "nativeActive": false,
+          "elapsed": -1,
+          "cue": "",
+          "worldBound": false,
+          "playerBound": false,
+          "script": "",
+          "reason": "connection-ended",
+          "failed": false
+        },
+        "finaleActor": {
+          "scale": 0.0,
+          "failed": false,
+          "kind": -1,
+          "height": 0.0,
+          "draws": 0,
+          "removed": false,
+          "rendered": false,
+          "elapsed": -1,
+          "depth": 0.0
+        },
+        "wingMotion": {
+          "choreography": "916edcf2-12c5-48a2-83b4-c3e8ead2bccb",
+          "resets": 9,
+          "resetReason": "pose-change",
+          "error": 0.592962712325489
+        },
+        "wingLight": {
+          "elapsed": 6285,
+          "after": 112,
+          "changes": 4976,
+          "before": 0
+        },
+        "cameraClearance": {
+          "to": {
+            "x": 1025.7774846771456,
+            "y": 131.92395209342212,
+            "z": 1088.8533160371512
+          },
+          "collision": "",
+          "from": {
+            "x": 1025.767289513017,
+            "y": 131.9179175285919,
+            "z": 1088.864666605243
+          },
+          "reason": "clear",
+          "checks": 435,
+          "radius": 0.25,
+          "travel": 0.016407094206632594
+        },
+        "finaleLayout": {
+          "headerTop": 8,
+          "battleDock": false
+        },
+        "entranceCamera": {
+          "line": "Did you believe I would never wake?",
+          "overriding": false,
+          "overrides": 1332,
+          "subtitlesDrawn": true,
+          "reason": "playing",
+          "subtitles": true,
+          "elapsed": -1,
+          "name": "Pinned QA Giratina I",
+          "presentationElapsed": 6299
+        },
+        "wardPresentation": {
+          "quads": 0,
+          "serial": 0,
+          "kind": -1,
+          "elapsed": -1,
+          "rehearsal": false
+        },
+        "wardGuidance": {
+          "helpers": 0,
+          "role": "NONE",
+          "charge": 0,
+          "quads": 0,
+          "active": false,
+          "remaining": 0,
+          "panelBottom": -1,
+          "serial": 0,
+          "channel": 0,
+          "target": []
+        },
+        "wardAftermath": {
+          "opacity": 1.0,
+          "quads": 0,
+          "held": false,
+          "first": 0,
+          "second": 0
+        },
+        "finale": {
+          "title": "",
+          "quads": 0,
+          "caption": false,
+          "kind": -1,
+          "elapsed": -1,
+          "rehearsal": false,
+          "cue": "",
+          "event": "",
+          "line": "",
+          "detail": 0
+        },
+        "entranceScore": {
+          "strength": 1.0,
+          "veilOpacity": 0.21999999999999997,
+          "mantleOpacity": 0.18000000000000005,
+          "sealEnergy": 1.0,
+          "roseEnergy": 1.0,
+          "processionHead": 0.0,
+          "riftEnergy": 0.8365890925406484
+        },
+        "entranceRitualQuads": 577,
+        "proof_image": "WorldBossWitness-duo-battle-handoff-after-1797215419684950000.png"
+      }
+    ],
+    "after_peaks": [
+      0.0,
+      0.0
+    ],
+    "settled": [
+      {
+        "dimension": "cobbleraids:world_boss_realm",
+        "x": 1022.5,
+        "y": 129.61999988555908,
+        "z": 1060.5,
+        "perspective": "FIRST_PERSON",
+        "cameraDetached": false,
+        "eyeDistance": 1.1920928955078125e-07,
+        "yaw": -180.0,
+        "pitch": -8.0,
+        "capturedEpochMillis": 1797215423022,
+        "notifications": {
+          "keepToasts": true,
+          "clock": 154061,
+          "visible": 1,
+          "queued": 0,
+          "beforePresent": false,
+          "duringPresent": false,
+          "fixtures": []
+        },
+        "reloadOverlay": false,
+        "screen": "",
+        "nativeBattle": false,
+        "viewerSpectator": false,
+        "playerLifecycle": {
+          "levelGeneration": 1,
+          "deadTicks": 0,
+          "playerGeneration": 1,
+          "alive": true
+        },
+        "playerX": 1022.5,
+        "playerY": 128.0,
+        "playerZ": 1060.5,
+        "entranceActor": {
+          "restores": 2810,
+          "wingYaw": 0.4526474344053901,
+          "headPitch": -0.17377414445734257,
+          "draws": 2810,
+          "supported": true,
+          "applied": false,
+          "elapsed": 9272,
+          "track": "entrance"
+        },
+        "packPrompt": false,
+        "packChoice": "none",
+        "packFeedback": "idle",
+        "packProbeFailure": "",
+        "packWatch": "",
+        "serverPackPolicy": "PROMPT",
+        "observedVoiceAvailable": true,
+        "voicePackEnabled": true,
+        "voiceSentinelActive": false,
+        "voiceVolumes": {
+          "MASTER": 0.5,
+          "MUSIC": 0.0,
+          "RECORDS": 0.0,
+          "WEATHER": 0.0,
+          "BLOCKS": 0.0,
+          "HOSTILE": 0.0,
+          "NEUTRAL": 0.0,
+          "PLAYERS": 0.0,
+          "AMBIENT": 0.0,
+          "VOICE": 1.0
+        },
+        "cinematicVoice": {
+          "starts": 0,
+          "stops": 0,
+          "missing": 0,
+          "owned": false,
+          "nativeActive": false,
+          "elapsed": -1,
+          "cue": "",
+          "worldBound": false,
+          "playerBound": false,
+          "script": "",
+          "reason": "connection-ended",
+          "failed": false
+        },
+        "finaleActor": {
+          "height": 0.0,
+          "draws": 0,
+          "removed": false,
+          "rendered": false,
+          "elapsed": -1,
+          "depth": 0.0,
+          "scale": 0.0,
+          "failed": false,
+          "kind": -1
+        },
+        "wingMotion": {
+          "resets": 9,
+          "resetReason": "pose-change",
+          "error": 0.22341553951218596,
+          "choreography": "916edcf2-12c5-48a2-83b4-c3e8ead2bccb"
+        },
+        "wingLight": {
+          "after": 112,
+          "changes": 5468,
+          "before": 0,
+          "elapsed": 9272
+        },
+        "cameraClearance": {
+          "collision": "",
+          "from": {
+            "x": 1025.767289513017,
+            "y": 131.9179175285919,
+            "z": 1088.864666605243
+          },
+          "reason": "clear",
+          "checks": 435,
+          "radius": 0.25,
+          "travel": 0.018463839326011807,
+          "to": {
+            "x": 1025.7787633624323,
+            "y": 131.92470812689905,
+            "z": 1088.8518935117695
+          }
+        },
+        "finaleLayout": {
+          "headerTop": 8,
+          "battleDock": false
+        },
+        "entranceCamera": {
+          "overrides": 1265,
+          "subtitlesDrawn": true,
+          "reason": "playing",
+          "subtitles": true,
+          "elapsed": -1,
+          "name": "Pinned QA Giratina I",
+          "presentationElapsed": 9283,
+          "line": "Step forward. Let your bonds face the dark.",
+          "overriding": false
+        },
+        "wardPresentation": {
+          "quads": 0,
+          "serial": 0,
+          "kind": -1,
+          "elapsed": -1,
+          "rehearsal": false
+        },
+        "wardGuidance": {
+          "charge": 0,
+          "quads": 0,
+          "active": false,
+          "remaining": 0,
+          "panelBottom": -1,
+          "serial": 0,
+          "channel": 0,
+          "target": [],
+          "helpers": 0,
+          "role": "NONE"
+        },
+        "wardAftermath": {
+          "quads": 0,
+          "held": false,
+          "first": 0,
+          "second": 0,
+          "opacity": 1.0
+        },
+        "finale": {
+          "kind": -1,
+          "elapsed": -1,
+          "rehearsal": false,
+          "cue": "",
+          "event": "",
+          "line": "",
+          "detail": 0,
+          "title": "",
+          "quads": 0,
+          "caption": false
+        },
+        "entranceScore": {
+          "strength": 1.0,
+          "veilOpacity": 0.9518597485835756,
+          "mantleOpacity": 0.8802297502730181,
+          "sealEnergy": 0.8084070505709572,
+          "roseEnergy": 1.0,
+          "processionHead": 0.0,
+          "riftEnergy": 1.0
+        },
+        "entranceRitualQuads": 537,
+        "proof_image": "WorldBossTester-duo-battle-handoff-settled-1797215422955432300.png"
+      },
+      {
+        "dimension": "cobbleraids:world_boss_realm",
+        "x": 1026.5,
+        "y": 129.61999988555908,
+        "z": 1060.5,
+        "perspective": "FIRST_PERSON",
+        "cameraDetached": false,
+        "eyeDistance": 1.1920928955078125e-07,
+        "yaw": -180.0,
+        "pitch": -8.0,
+        "capturedEpochMillis": 1797215423038,
+        "notifications": {
+          "keepToasts": true,
+          "clock": 154058,
+          "visible": 0,
+          "queued": 0,
+          "beforePresent": false,
+          "duringPresent": false,
+          "fixtures": []
+        },
+        "reloadOverlay": false,
+        "screen": "",
+        "nativeBattle": false,
+        "viewerSpectator": false,
+        "playerLifecycle": {
+          "alive": true,
+          "levelGeneration": 1,
+          "deadTicks": 0,
+          "playerGeneration": 1
+        },
+        "playerX": 1026.5,
+        "playerY": 128.0,
+        "playerZ": 1060.5,
+        "entranceActor": {
+          "supported": true,
+          "applied": false,
+          "elapsed": 9287,
+          "track": "entrance",
+          "restores": 2950,
+          "wingYaw": 0.45246154284561485,
+          "headPitch": -0.17365021675082573,
+          "draws": 2950
+        },
+        "packPrompt": false,
+        "packChoice": "none",
+        "packFeedback": "idle",
+        "packProbeFailure": "",
+        "packWatch": "",
+        "serverPackPolicy": "PROMPT",
+        "observedVoiceAvailable": true,
+        "voicePackEnabled": true,
+        "voiceSentinelActive": false,
+        "voiceVolumes": {
+          "MASTER": 0.5,
+          "MUSIC": 0.0,
+          "RECORDS": 0.0,
+          "WEATHER": 0.0,
+          "BLOCKS": 0.0,
+          "HOSTILE": 0.0,
+          "NEUTRAL": 0.0,
+          "PLAYERS": 0.0,
+          "AMBIENT": 0.0,
+          "VOICE": 1.0
+        },
+        "cinematicVoice": {
+          "starts": 0,
+          "stops": 0,
+          "missing": 0,
+          "owned": false,
+          "nativeActive": false,
+          "elapsed": -1,
+          "cue": "",
+          "worldBound": false,
+          "playerBound": false,
+          "script": "",
+          "reason": "connection-ended",
+          "failed": false
+        },
+        "finaleActor": {
+          "scale": 0.0,
+          "failed": false,
+          "kind": -1,
+          "height": 0.0,
+          "draws": 0,
+          "removed": false,
+          "rendered": false,
+          "elapsed": -1,
+          "depth": 0.0
+        },
+        "wingMotion": {
+          "choreography": "916edcf2-12c5-48a2-83b4-c3e8ead2bccb",
+          "resets": 9,
+          "resetReason": "pose-change",
+          "error": 0.21868163470026905
+        },
+        "wingLight": {
+          "elapsed": 9287,
+          "after": 112,
+          "changes": 5748,
+          "before": 0
+        },
+        "cameraClearance": {
+          "to": {
+            "x": 1025.7774846771456,
+            "y": 131.92395209342212,
+            "z": 1088.8533160371512
+          },
+          "collision": "",
+          "from": {
+            "x": 1025.767289513017,
+            "y": 131.9179175285919,
+            "z": 1088.864666605243
+          },
+          "reason": "clear",
+          "checks": 435,
+          "radius": 0.25,
+          "travel": 0.016407094206632594
+        },
+        "finaleLayout": {
+          "headerTop": 8,
+          "battleDock": false
+        },
+        "entranceCamera": {
+          "line": "Step forward. Let your bonds face the dark.",
+          "overriding": false,
+          "overrides": 1332,
+          "subtitlesDrawn": true,
+          "reason": "playing",
+          "subtitles": true,
+          "elapsed": -1,
+          "name": "Pinned QA Giratina I",
+          "presentationElapsed": 9300
+        },
+        "wardPresentation": {
+          "quads": 0,
+          "serial": 0,
+          "kind": -1,
+          "elapsed": -1,
+          "rehearsal": false
+        },
+        "wardGuidance": {
+          "helpers": 0,
+          "role": "NONE",
+          "charge": 0,
+          "quads": 0,
+          "active": false,
+          "remaining": 0,
+          "panelBottom": -1,
+          "serial": 0,
+          "channel": 0,
+          "target": []
+        },
+        "wardAftermath": {
+          "opacity": 1.0,
+          "quads": 0,
+          "held": false,
+          "first": 0,
+          "second": 0
+        },
+        "finale": {
+          "title": "",
+          "quads": 0,
+          "caption": false,
+          "kind": -1,
+          "elapsed": -1,
+          "rehearsal": false,
+          "cue": "",
+          "event": "",
+          "line": "",
+          "detail": 0
+        },
+        "entranceScore": {
+          "strength": 1.0,
+          "veilOpacity": 0.9548224000000001,
+          "mantleOpacity": 0.8871287869440001,
+          "sealEnergy": 0.80231291015625,
+          "roseEnergy": 1.0,
+          "processionHead": 0.0,
+          "riftEnergy": 1.0
+        },
+        "entranceRitualQuads": 537,
+        "proof_image": "WorldBossWitness-duo-battle-handoff-settled-1797215422955432300.png"
+      }
+    ],
+    "pass": true
+  },
+  {
+    "inactive_duel": "Pinned scene fixture rejected: IllegalStateException",
+    "same_viewer_duel": "Pinned scene fixture rejected: IllegalStateException",
+    "start": "PINNED_VOICE_QA_STARTED be705a43-d861-4fb8-97e0-cca71ade65f1 distortion_entrance_first_v2 480ce1a6f601af6e8ae53e442584f3a86ad585ffe5b610d4a9f6fd4702b275a3 ledger=0",
+    "before": [
+      {
+        "dimension": "cobbleraids:world_boss_realm",
+        "x": 1025.177770794201,
+        "y": 131.54430380122568,
+        "z": 1089.5534022801105,
+        "perspective": "FIRST_PERSON",
+        "cameraDetached": true,
+        "eyeDistance": 29.239931353839843,
+        "yaw": -180.59692,
+        "pitch": -7.859617,
+        "capturedEpochMillis": 1797215475018,
+        "notifications": {
+          "keepToasts": true,
+          "clock": 206057,
+          "visible": 1,
+          "queued": 0,
+          "beforePresent": false,
+          "duringPresent": false,
+          "fixtures": []
+        },
+        "reloadOverlay": false,
+        "screen": "",
+        "nativeBattle": false,
+        "viewerSpectator": false,
+        "playerLifecycle": {
+          "levelGeneration": 1,
+          "deadTicks": 0,
+          "playerGeneration": 1,
+          "alive": true
+        },
+        "playerX": 1022.5,
+        "playerY": 128.0,
+        "playerZ": 1060.5,
+        "entranceActor": {
+          "restores": 3195,
+          "wingYaw": -0.3141592653589793,
+          "headPitch": 0.2792526803190927,
+          "draws": 3195,
+          "supported": true,
+          "applied": false,
+          "elapsed": 2790,
+          "track": "entrance"
+        },
+        "packPrompt": false,
+        "packChoice": "none",
+        "packFeedback": "idle",
+        "packProbeFailure": "",
+        "packWatch": "",
+        "serverPackPolicy": "PROMPT",
+        "observedVoiceAvailable": true,
+        "voicePackEnabled": true,
+        "voiceSentinelActive": false,
+        "voiceVolumes": {
+          "MASTER": 0.5,
+          "MUSIC": 0.0,
+          "RECORDS": 0.0,
+          "WEATHER": 0.0,
+          "BLOCKS": 0.0,
+          "HOSTILE": 0.0,
+          "NEUTRAL": 0.0,
+          "PLAYERS": 0.0,
+          "AMBIENT": 0.0,
+          "VOICE": 1.0
+        },
+        "cinematicVoice": {
+          "starts": 0,
+          "stops": 0,
+          "missing": 0,
+          "owned": false,
+          "nativeActive": false,
+          "elapsed": -1,
+          "cue": "",
+          "worldBound": false,
+          "playerBound": false,
+          "script": "",
+          "reason": "connection-ended",
+          "failed": false
+        },
+        "finaleActor": {
+          "height": 0.0,
+          "draws": 0,
+          "removed": false,
+          "rendered": false,
+          "elapsed": -1,
+          "depth": 0.0,
+          "scale": 0.0,
+          "failed": false,
+          "kind": -1
+        },
+        "wingMotion": {
+          "resets": 12,
+          "resetReason": "pose-change",
+          "error": 0.05981679790204152,
+          "choreography": "be705a43-d861-4fb8-97e0-cca71ade65f1"
+        },
+        "wingLight": {
+          "after": 112,
+          "changes": 6188,
+          "before": 0,
+          "elapsed": 2790
+        },
+        "cameraClearance": {
+          "collision": "",
+          "from": {
+            "x": 1025.1706574935831,
+            "y": 131.53942297390577,
+            "z": 1089.562207650756
+          },
+          "reason": "clear",
+          "checks": 359,
+          "radius": 0.25,
+          "travel": 0.012327046410652224,
+          "to": {
+            "x": 1025.177770794201,
+            "y": 131.54430380122568,
+            "z": 1089.5534022801105
+          }
+        },
+        "finaleLayout": {
+          "headerTop": 8,
+          "battleDock": false
+        },
+        "entranceCamera": {
+          "overrides": 1624,
+          "subtitlesDrawn": true,
+          "reason": "playing",
+          "subtitles": true,
+          "elapsed": 2803,
+          "name": "Pinned QA Giratina I",
+          "presentationElapsed": 2803,
+          "line": "You built your sanctuary upon my prison.",
+          "overriding": true
+        },
+        "wardPresentation": {
+          "quads": 0,
+          "serial": 0,
+          "kind": -1,
+          "elapsed": -1,
+          "rehearsal": false
+        },
+        "wardGuidance": {
+          "charge": 0,
+          "quads": 0,
+          "active": false,
+          "remaining": 0,
+          "panelBottom": -1,
+          "serial": 0,
+          "channel": 0,
+          "target": [],
+          "helpers": 0,
+          "role": "NONE"
+        },
+        "wardAftermath": {
+          "quads": 0,
+          "held": false,
+          "first": 0,
+          "second": 0,
+          "opacity": 1.0
+        },
+        "finale": {
+          "kind": -1,
+          "elapsed": -1,
+          "rehearsal": false,
+          "cue": "",
+          "event": "",
+          "line": "",
+          "detail": 0,
+          "title": "",
+          "quads": 0,
+          "caption": false
+        },
+        "entranceScore": {
+          "strength": 1.0,
+          "veilOpacity": 0.21999999999999997,
+          "mantleOpacity": 0.18000000000000005,
+          "sealEnergy": 1.0,
+          "roseEnergy": 0.0,
+          "processionHead": 5.587807682005464,
+          "riftEnergy": 0.0
+        },
+        "entranceRitualQuads": 305,
+        "proof_image": "WorldBossTester-duo-battle-handoff-before-1797215474814039600.png"
+      },
+      {
+        "dimension": "cobbleraids:world_boss_realm",
+        "x": 1025.1953982355717,
+        "y": 131.55635089572093,
+        "z": 1089.5316461092707,
+        "perspective": "FIRST_PERSON",
+        "cameraDetached": true,
+        "eyeDistance": 29.125382681615953,
+        "yaw": -180.61267,
+        "pitch": -7.8614874,
+        "capturedEpochMillis": 1797215475038,
+        "notifications": {
+          "keepToasts": true,
+          "clock": 206057,
+          "visible": 0,
+          "queued": 0,
+          "beforePresent": false,
+          "duringPresent": false,
+          "fixtures": []
+        },
+        "reloadOverlay": false,
+        "screen": "",
+        "nativeBattle": false,
+        "viewerSpectator": false,
+        "playerLifecycle": {
+          "alive": true,
+          "levelGeneration": 1,
+          "deadTicks": 0,
+          "playerGeneration": 1
+        },
+        "playerX": 1026.5,
+        "playerY": 128.0,
+        "playerZ": 1060.5,
+        "entranceActor": {
+          "supported": true,
+          "applied": false,
+          "elapsed": 2813,
+          "track": "entrance",
+          "restores": 3402,
+          "wingYaw": -0.3141592653589793,
+          "headPitch": 0.2792526803190927,
+          "draws": 3402
+        },
+        "packPrompt": false,
+        "packChoice": "none",
+        "packFeedback": "idle",
+        "packProbeFailure": "",
+        "packWatch": "",
+        "serverPackPolicy": "PROMPT",
+        "observedVoiceAvailable": true,
+        "voicePackEnabled": true,
+        "voiceSentinelActive": false,
+        "voiceVolumes": {
+          "MASTER": 0.5,
+          "MUSIC": 0.0,
+          "RECORDS": 0.0,
+          "WEATHER": 0.0,
+          "BLOCKS": 0.0,
+          "HOSTILE": 0.0,
+          "NEUTRAL": 0.0,
+          "PLAYERS": 0.0,
+          "AMBIENT": 0.0,
+          "VOICE": 1.0
+        },
+        "cinematicVoice": {
+          "starts": 0,
+          "stops": 0,
+          "missing": 0,
+          "owned": false,
+          "nativeActive": false,
+          "elapsed": -1,
+          "cue": "",
+          "worldBound": false,
+          "playerBound": false,
+          "script": "",
+          "reason": "connection-ended",
+          "failed": false
+        },
+        "finaleActor": {
+          "scale": 0.0,
+          "failed": false,
+          "kind": -1,
+          "height": 0.0,
+          "draws": 0,
+          "removed": false,
+          "rendered": false,
+          "elapsed": -1,
+          "depth": 0.0
+        },
+        "wingMotion": {
+          "choreography": "be705a43-d861-4fb8-97e0-cca71ade65f1",
+          "resets": 12,
+          "resetReason": "pose-change",
+          "error": 0.05937450995853882
+        },
+        "wingLight": {
+          "elapsed": 2813,
+          "after": 112,
+          "changes": 6602,
+          "before": 0
+        },
+        "cameraClearance": {
+          "to": {
+            "x": 1025.1953982355717,
+            "y": 131.55635089572093,
+            "z": 1089.5316461092707
+          },
+          "collision": "",
+          "from": {
+            "x": 1025.1889487636067,
+            "y": 131.55195101983696,
+            "z": 1089.5395956399896
+          },
+          "reason": "clear",
+          "checks": 363,
+          "radius": 0.25,
+          "travel": 0.011142245512970848
+        },
+        "finaleLayout": {
+          "headerTop": 8,
+          "battleDock": false
+        },
+        "entranceCamera": {
+          "line": "You built your sanctuary upon my prison.",
+          "overriding": true,
+          "overrides": 1695,
+          "subtitlesDrawn": true,
+          "reason": "playing",
+          "subtitles": true,
+          "elapsed": 2823,
+          "name": "Pinned QA Giratina I",
+          "presentationElapsed": 2823
+        },
+        "wardPresentation": {
+          "quads": 0,
+          "serial": 0,
+          "kind": -1,
+          "elapsed": -1,
+          "rehearsal": false
+        },
+        "wardGuidance": {
+          "helpers": 0,
+          "role": "NONE",
+          "charge": 0,
+          "quads": 0,
+          "active": false,
+          "remaining": 0,
+          "panelBottom": -1,
+          "serial": 0,
+          "channel": 0,
+          "target": []
+        },
+        "wardAftermath": {
+          "opacity": 1.0,
+          "quads": 0,
+          "held": false,
+          "first": 0,
+          "second": 0
+        },
+        "finale": {
+          "title": "",
+          "quads": 0,
+          "caption": false,
+          "kind": -1,
+          "elapsed": -1,
+          "rehearsal": false,
+          "cue": "",
+          "event": "",
+          "line": "",
+          "detail": 0
+        },
+        "entranceScore": {
+          "strength": 1.0,
+          "veilOpacity": 0.21999999999999997,
+          "mantleOpacity": 0.18000000000000005,
+          "sealEnergy": 1.0,
+          "roseEnergy": 0.0,
+          "processionHead": 5.180427892693347,
+          "riftEnergy": 0.0
+        },
+        "entranceRitualQuads": 305,
+        "proof_image": "WorldBossWitness-duo-battle-handoff-before-1797215474814039600.png"
+      }
+    ],
+    "before_peaks": [
+      0.09374605864286423,
+      0.09374605864286423
+    ],
+    "duel": "PINNED_VOICE_QA_DUEL b6e15862-85cc-4bc6-a12e-49e5d6987b41",
+    "during": [
+      {
+        "dimension": "cobbleraids:world_boss_realm",
+        "x": 1022.5,
+        "y": 129.61999988555908,
+        "z": 1060.5,
+        "perspective": "FIRST_PERSON",
+        "cameraDetached": false,
+        "eyeDistance": 1.1920928955078125e-07,
+        "yaw": -180.0,
+        "pitch": -8.0,
+        "capturedEpochMillis": 1797215479020,
+        "notifications": {
+          "keepToasts": true,
+          "clock": 210060,
+          "visible": 1,
+          "queued": 0,
+          "beforePresent": false,
+          "duringPresent": false,
+          "fixtures": []
+        },
+        "reloadOverlay": false,
+        "screen": "com.cobblemon.mod.common.client.gui.battle.BattleGUI",
+        "nativeBattle": true,
+        "viewerSpectator": false,
+        "playerLifecycle": {
+          "levelGeneration": 1,
+          "deadTicks": 0,
+          "playerGeneration": 1,
+          "alive": true
+        },
+        "playerX": 1022.5,
+        "playerY": 128.0,
+        "playerZ": 1060.5,
+        "entranceActor": {
+          "restores": 3710,
+          "wingYaw": 0.43771306261331117,
+          "headPitch": -0.16583003668679666,
+          "draws": 3710,
+          "supported": true,
+          "applied": false,
+          "elapsed": 6795,
+          "track": "entrance"
+        },
+        "packPrompt": false,
+        "packChoice": "none",
+        "packFeedback": "idle",
+        "packProbeFailure": "",
+        "packWatch": "",
+        "serverPackPolicy": "PROMPT",
+        "observedVoiceAvailable": true,
+        "voicePackEnabled": true,
+        "voiceSentinelActive": false,
+        "voiceVolumes": {
+          "MASTER": 0.5,
+          "MUSIC": 0.0,
+          "RECORDS": 0.0,
+          "WEATHER": 0.0,
+          "BLOCKS": 0.0,
+          "HOSTILE": 0.0,
+          "NEUTRAL": 0.0,
+          "PLAYERS": 0.0,
+          "AMBIENT": 0.0,
+          "VOICE": 1.0
+        },
+        "cinematicVoice": {
+          "starts": 0,
+          "stops": 0,
+          "missing": 0,
+          "owned": false,
+          "nativeActive": false,
+          "elapsed": -1,
+          "cue": "",
+          "worldBound": false,
+          "playerBound": false,
+          "script": "",
+          "reason": "connection-ended",
+          "failed": false
+        },
+        "finaleActor": {
+          "height": 0.0,
+          "draws": 0,
+          "removed": false,
+          "rendered": false,
+          "elapsed": -1,
+          "depth": 0.0,
+          "scale": 0.0,
+          "failed": false,
+          "kind": -1
+        },
+        "wingMotion": {
+          "resets": 12,
+          "resetReason": "pose-change",
+          "error": 0.16379256939990214,
+          "choreography": "be705a43-d861-4fb8-97e0-cca71ade65f1"
+        },
+        "wingLight": {
+          "after": 112,
+          "changes": 7218,
+          "before": 0,
+          "elapsed": 6795
+        },
+        "cameraClearance": {
+          "collision": "",
+          "from": {
+            "x": 1025.7271152215967,
+            "y": 131.89402238817885,
+            "z": 1088.909544114203
+          },
+          "reason": "clear",
+          "checks": 430,
+          "radius": 0.25,
+          "travel": 0.01607593082186133,
+          "to": {
+            "x": 1025.7370682777037,
+            "y": 131.89995976324067,
+            "z": 1088.8984032074493
+          }
+        },
+        "finaleLayout": {
+          "headerTop": 8,
+          "battleDock": false
+        },
+        "entranceCamera": {
+          "overrides": 1695,
+          "subtitlesDrawn": false,
+          "reason": "camera-handoff",
+          "subtitles": true,
+          "elapsed": -1,
+          "name": "Pinned QA Giratina I",
+          "presentationElapsed": 6806,
+          "line": "Did you believe I would never wake?",
+          "overriding": false
+        },
+        "wardPresentation": {
+          "quads": 0,
+          "serial": 0,
+          "kind": -1,
+          "elapsed": -1,
+          "rehearsal": false
+        },
+        "wardGuidance": {
+          "charge": 0,
+          "quads": 0,
+          "active": false,
+          "remaining": 0,
+          "panelBottom": -1,
+          "serial": 0,
+          "channel": 0,
+          "target": [],
+          "helpers": 0,
+          "role": "NONE"
+        },
+        "wardAftermath": {
+          "quads": 0,
+          "held": false,
+          "first": 0,
+          "second": 0,
+          "opacity": 1.0
+        },
+        "finale": {
+          "kind": -1,
+          "elapsed": -1,
+          "rehearsal": false,
+          "cue": "",
+          "event": "",
+          "line": "",
+          "detail": 0,
+          "title": "",
+          "quads": 0,
+          "caption": false
+        },
+        "entranceScore": {
+          "strength": 1.0,
+          "veilOpacity": 0.2245529147084241,
+          "mantleOpacity": 0.18000000000000005,
+          "sealEnergy": 1.0,
+          "roseEnergy": 1.0,
+          "processionHead": 0.0,
+          "riftEnergy": 0.9604214806572174
+        },
+        "entranceRitualQuads": 569,
+        "proof_image": "WorldBossTester-duo-battle-handoff-during-1797215478786961000.png"
+      },
+      {
+        "dimension": "cobbleraids:world_boss_realm",
+        "x": 1026.5,
+        "y": 129.61999988555908,
+        "z": 1060.5,
+        "perspective": "FIRST_PERSON",
+        "cameraDetached": false,
+        "eyeDistance": 1.1920928955078125e-07,
+        "yaw": -180.0,
+        "pitch": -8.0,
+        "capturedEpochMillis": 1797215479039,
+        "notifications": {
+          "keepToasts": true,
+          "clock": 210058,
+          "visible": 0,
+          "queued": 0,
+          "beforePresent": false,
+          "duringPresent": false,
+          "fixtures": []
+        },
+        "reloadOverlay": false,
+        "screen": "com.cobblemon.mod.common.client.gui.battle.BattleGUI",
+        "nativeBattle": true,
+        "viewerSpectator": false,
+        "playerLifecycle": {
+          "alive": true,
+          "levelGeneration": 1,
+          "deadTicks": 0,
+          "playerGeneration": 1
+        },
+        "playerX": 1026.5,
+        "playerY": 128.0,
+        "playerZ": 1060.5,
+        "entranceActor": {
+          "supported": true,
+          "applied": false,
+          "elapsed": 6814,
+          "track": "entrance",
+          "restores": 3917,
+          "wingYaw": 0.43907549482708763,
+          "headPitch": -0.16654325035995945,
+          "draws": 3917
+        },
+        "packPrompt": false,
+        "packChoice": "none",
+        "packFeedback": "idle",
+        "packProbeFailure": "",
+        "packWatch": "",
+        "serverPackPolicy": "PROMPT",
+        "observedVoiceAvailable": true,
+        "voicePackEnabled": true,
+        "voiceSentinelActive": false,
+        "voiceVolumes": {
+          "MASTER": 0.5,
+          "MUSIC": 0.0,
+          "RECORDS": 0.0,
+          "WEATHER": 0.0,
+          "BLOCKS": 0.0,
+          "HOSTILE": 0.0,
+          "NEUTRAL": 0.0,
+          "PLAYERS": 0.0,
+          "AMBIENT": 0.0,
+          "VOICE": 1.0
+        },
+        "cinematicVoice": {
+          "starts": 0,
+          "stops": 0,
+          "missing": 0,
+          "owned": false,
+          "nativeActive": false,
+          "elapsed": -1,
+          "cue": "",
+          "worldBound": false,
+          "playerBound": false,
+          "script": "",
+          "reason": "connection-ended",
+          "failed": false
+        },
+        "finaleActor": {
+          "scale": 0.0,
+          "failed": false,
+          "kind": -1,
+          "height": 0.0,
+          "draws": 0,
+          "removed": false,
+          "rendered": false,
+          "elapsed": -1,
+          "depth": 0.0
+        },
+        "wingMotion": {
+          "choreography": "be705a43-d861-4fb8-97e0-cca71ade65f1",
+          "resets": 12,
+          "resetReason": "pose-change",
+          "error": 0.15873546940812933
+        },
+        "wingLight": {
+          "elapsed": 6814,
+          "after": 112,
+          "changes": 7632,
+          "before": 0
+        },
+        "cameraClearance": {
+          "to": {
+            "x": 1025.7383166379113,
+            "y": 131.90070363988235,
+            "z": 1088.8970069240372
+          },
+          "collision": "",
+          "from": {
+            "x": 1025.7283560690178,
+            "y": 131.89476323467255,
+            "z": 1088.908154353124
+          },
+          "reason": "clear",
+          "checks": 431,
+          "radius": 0.25,
+          "travel": 0.016086221494981418
+        },
+        "finaleLayout": {
+          "headerTop": 8,
+          "battleDock": false
+        },
+        "entranceCamera": {
+          "line": "Did you believe I would never wake?",
+          "overriding": false,
+          "overrides": 1763,
+          "subtitlesDrawn": false,
+          "reason": "camera-handoff",
+          "subtitles": true,
+          "elapsed": -1,
+          "name": "Pinned QA Giratina I",
+          "presentationElapsed": 6825
+        },
+        "wardPresentation": {
+          "quads": 0,
+          "serial": 0,
+          "kind": -1,
+          "elapsed": -1,
+          "rehearsal": false
+        },
+        "wardGuidance": {
+          "helpers": 0,
+          "role": "NONE",
+          "charge": 0,
+          "quads": 0,
+          "active": false,
+          "remaining": 0,
+          "panelBottom": -1,
+          "serial": 0,
+          "channel": 0,
+          "target": []
+        },
+        "wardAftermath": {
+          "opacity": 1.0,
+          "quads": 0,
+          "held": false,
+          "first": 0,
+          "second": 0
+        },
+        "finale": {
+          "title": "",
+          "quads": 0,
+          "caption": false,
+          "kind": -1,
+          "elapsed": -1,
+          "rehearsal": false,
+          "cue": "",
+          "event": "",
+          "line": "",
+          "detail": 0
+        },
+        "entranceScore": {
+          "strength": 1.0,
+          "veilOpacity": 0.2254075700087761,
+          "mantleOpacity": 0.18000000000000005,
+          "sealEnergy": 1.0,
+          "roseEnergy": 1.0,
+          "processionHead": 0.0,
+          "riftEnergy": 0.9632884689140324
+        },
+        "entranceRitualQuads": 564,
+        "proof_image": "WorldBossWitness-duo-battle-handoff-during-1797215478786961000.png"
+      }
+    ],
+    "during_peaks": [
+      0.0,
+      0.0
+    ],
+    "duplicate_duel": "Pinned scene fixture rejected: IllegalStateException",
+    "after": [
+      {
+        "dimension": "cobbleraids:world_boss_realm",
+        "x": 1022.5,
+        "y": 129.61999988555908,
+        "z": 1060.5,
+        "perspective": "FIRST_PERSON",
+        "cameraDetached": false,
+        "eyeDistance": 1.1920928955078125e-07,
+        "yaw": -180.0,
+        "pitch": -8.0,
+        "capturedEpochMillis": 1797215481020,
+        "notifications": {
+          "keepToasts": true,
+          "clock": 212059,
+          "visible": 1,
+          "queued": 0,
+          "beforePresent": false,
+          "duringPresent": false,
+          "fixtures": []
+        },
+        "reloadOverlay": false,
+        "screen": "",
+        "nativeBattle": false,
+        "viewerSpectator": false,
+        "playerLifecycle": {
+          "levelGeneration": 1,
+          "deadTicks": 0,
+          "playerGeneration": 1,
+          "alive": true
+        },
+        "playerX": 1022.5,
+        "playerY": 128.0,
+        "playerZ": 1060.5,
+        "entranceActor": {
+          "restores": 3967,
+          "wingYaw": 0.4537856055185257,
+          "headPitch": -0.17453292519943295,
+          "draws": 3967,
+          "supported": true,
+          "applied": false,
+          "elapsed": 8792,
+          "track": "entrance"
+        },
+        "packPrompt": false,
+        "packChoice": "none",
+        "packFeedback": "idle",
+        "packProbeFailure": "",
+        "packWatch": "",
+        "serverPackPolicy": "PROMPT",
+        "observedVoiceAvailable": true,
+        "voicePackEnabled": true,
+        "voiceSentinelActive": false,
+        "voiceVolumes": {
+          "MASTER": 0.5,
+          "MUSIC": 0.0,
+          "RECORDS": 0.0,
+          "WEATHER": 0.0,
+          "BLOCKS": 0.0,
+          "HOSTILE": 0.0,
+          "NEUTRAL": 0.0,
+          "PLAYERS": 0.0,
+          "AMBIENT": 0.0,
+          "VOICE": 1.0
+        },
+        "cinematicVoice": {
+          "starts": 0,
+          "stops": 0,
+          "missing": 0,
+          "owned": false,
+          "nativeActive": false,
+          "elapsed": -1,
+          "cue": "",
+          "worldBound": false,
+          "playerBound": false,
+          "script": "",
+          "reason": "connection-ended",
+          "failed": false
+        },
+        "finaleActor": {
+          "height": 0.0,
+          "draws": 0,
+          "removed": false,
+          "rendered": false,
+          "elapsed": -1,
+          "depth": 0.0,
+          "scale": 0.0,
+          "failed": false,
+          "kind": -1
+        },
+        "wingMotion": {
+          "resets": 12,
+          "resetReason": "pose-change",
+          "error": 0.02884083653354692,
+          "choreography": "be705a43-d861-4fb8-97e0-cca71ade65f1"
+        },
+        "wingLight": {
+          "after": 112,
+          "changes": 7732,
+          "before": 0,
+          "elapsed": 8792
+        },
+        "cameraClearance": {
+          "collision": "",
+          "from": {
+            "x": 1025.7271152215967,
+            "y": 131.89402238817885,
+            "z": 1088.909544114203
+          },
+          "reason": "clear",
+          "checks": 430,
+          "radius": 0.25,
+          "travel": 0.01607593082186133,
+          "to": {
+            "x": 1025.7370682777037,
+            "y": 131.89995976324067,
+            "z": 1088.8984032074493
+          }
+        },
+        "finaleLayout": {
+          "headerTop": 8,
+          "battleDock": false
+        },
+        "entranceCamera": {
+          "overrides": 1695,
+          "subtitlesDrawn": true,
+          "reason": "playing",
+          "subtitles": true,
+          "elapsed": -1,
+          "name": "Pinned QA Giratina I",
+          "presentationElapsed": 8805,
+          "line": "Step forward. Let your bonds face the dark.",
+          "overriding": false
+        },
+        "wardPresentation": {
+          "quads": 0,
+          "serial": 0,
+          "kind": -1,
+          "elapsed": -1,
+          "rehearsal": false
+        },
+        "wardGuidance": {
+          "charge": 0,
+          "quads": 0,
+          "active": false,
+          "remaining": 0,
+          "panelBottom": -1,
+          "serial": 0,
+          "channel": 0,
+          "target": [],
+          "helpers": 0,
+          "role": "NONE"
+        },
+        "wardAftermath": {
+          "quads": 0,
+          "held": false,
+          "first": 0,
+          "second": 0,
+          "opacity": 1.0
+        },
+        "finale": {
+          "kind": -1,
+          "elapsed": -1,
+          "rehearsal": false,
+          "cue": "",
+          "event": "",
+          "line": "",
+          "detail": 0,
+          "title": "",
+          "quads": 0,
+          "caption": false
+        },
+        "entranceScore": {
+          "strength": 1.0,
+          "veilOpacity": 0.8268296045139447,
+          "mantleOpacity": 0.6237813685558695,
+          "sealEnergy": 0.9411154992407044,
+          "roseEnergy": 1.0,
+          "processionHead": 0.0,
+          "riftEnergy": 1.0
+        },
+        "entranceRitualQuads": 537,
+        "proof_image": "WorldBossTester-duo-battle-handoff-after-1797215480640017400.png"
+      },
+      {
+        "dimension": "cobbleraids:world_boss_realm",
+        "x": 1026.5,
+        "y": 129.61999988555908,
+        "z": 1060.5,
+        "perspective": "FIRST_PERSON",
+        "cameraDetached": false,
+        "eyeDistance": 1.1920928955078125e-07,
+        "yaw": -180.0,
+        "pitch": -8.0,
+        "capturedEpochMillis": 1797215481040,
+        "notifications": {
+          "keepToasts": true,
+          "clock": 212058,
+          "visible": 0,
+          "queued": 0,
+          "beforePresent": false,
+          "duringPresent": false,
+          "fixtures": []
+        },
+        "reloadOverlay": false,
+        "screen": "",
+        "nativeBattle": false,
+        "viewerSpectator": false,
+        "playerLifecycle": {
+          "alive": true,
+          "levelGeneration": 1,
+          "deadTicks": 0,
+          "playerGeneration": 1
+        },
+        "playerX": 1026.5,
+        "playerY": 128.0,
+        "playerZ": 1060.5,
+        "entranceActor": {
+          "supported": true,
+          "applied": false,
+          "elapsed": 8815,
+          "track": "entrance",
+          "restores": 4174,
+          "wingYaw": 0.4537856055185257,
+          "headPitch": -0.17453292519943295,
+          "draws": 4174
+        },
+        "packPrompt": false,
+        "packChoice": "none",
+        "packFeedback": "idle",
+        "packProbeFailure": "",
+        "packWatch": "",
+        "serverPackPolicy": "PROMPT",
+        "observedVoiceAvailable": true,
+        "voicePackEnabled": true,
+        "voiceSentinelActive": false,
+        "voiceVolumes": {
+          "MASTER": 0.5,
+          "MUSIC": 0.0,
+          "RECORDS": 0.0,
+          "WEATHER": 0.0,
+          "BLOCKS": 0.0,
+          "HOSTILE": 0.0,
+          "NEUTRAL": 0.0,
+          "PLAYERS": 0.0,
+          "AMBIENT": 0.0,
+          "VOICE": 1.0
+        },
+        "cinematicVoice": {
+          "starts": 0,
+          "stops": 0,
+          "missing": 0,
+          "owned": false,
+          "nativeActive": false,
+          "elapsed": -1,
+          "cue": "",
+          "worldBound": false,
+          "playerBound": false,
+          "script": "",
+          "reason": "connection-ended",
+          "failed": false
+        },
+        "finaleActor": {
+          "scale": 0.0,
+          "failed": false,
+          "kind": -1,
+          "height": 0.0,
+          "draws": 0,
+          "removed": false,
+          "rendered": false,
+          "elapsed": -1,
+          "depth": 0.0
+        },
+        "wingMotion": {
+          "choreography": "be705a43-d861-4fb8-97e0-cca71ade65f1",
+          "resets": 12,
+          "resetReason": "pose-change",
+          "error": 0.028638721692584336
+        },
+        "wingLight": {
+          "elapsed": 8815,
+          "after": 112,
+          "changes": 8146,
+          "before": 0
+        },
+        "cameraClearance": {
+          "to": {
+            "x": 1025.7383166379113,
+            "y": 131.90070363988235,
+            "z": 1088.8970069240372
+          },
+          "collision": "",
+          "from": {
+            "x": 1025.7283560690178,
+            "y": 131.89476323467255,
+            "z": 1088.908154353124
+          },
+          "reason": "clear",
+          "checks": 431,
+          "radius": 0.25,
+          "travel": 0.016086221494981418
+        },
+        "finaleLayout": {
+          "headerTop": 8,
+          "battleDock": false
+        },
+        "entranceCamera": {
+          "line": "Step forward. Let your bonds face the dark.",
+          "overriding": false,
+          "overrides": 1763,
+          "subtitlesDrawn": true,
+          "reason": "playing",
+          "subtitles": true,
+          "elapsed": -1,
+          "name": "Pinned QA Giratina I",
+          "presentationElapsed": 8825
+        },
+        "wardPresentation": {
+          "quads": 0,
+          "serial": 0,
+          "kind": -1,
+          "elapsed": -1,
+          "rehearsal": false
+        },
+        "wardGuidance": {
+          "helpers": 0,
+          "role": "NONE",
+          "charge": 0,
+          "quads": 0,
+          "active": false,
+          "remaining": 0,
+          "panelBottom": -1,
+          "serial": 0,
+          "channel": 0,
+          "target": []
+        },
+        "wardAftermath": {
+          "opacity": 1.0,
+          "quads": 0,
+          "held": false,
+          "first": 0,
+          "second": 0
+        },
+        "finale": {
+          "title": "",
+          "quads": 0,
+          "caption": false,
+          "kind": -1,
+          "elapsed": -1,
+          "rehearsal": false,
+          "cue": "",
+          "event": "",
+          "line": "",
+          "detail": 0
+        },
+        "entranceScore": {
+          "strength": 1.0,
+          "veilOpacity": 0.8335351826106683,
+          "mantleOpacity": 0.636014419556,
+          "sealEnergy": 0.9371674160194396,
+          "roseEnergy": 1.0,
+          "processionHead": 0.0,
+          "riftEnergy": 1.0
+        },
+        "entranceRitualQuads": 537,
+        "proof_image": "WorldBossWitness-duo-battle-handoff-after-1797215480640017400.png"
+      }
+    ],
+    "after_peaks": [
+      0.0,
+      0.0
+    ],
+    "settled": [
+      {
+        "dimension": "cobbleraids:world_boss_realm",
+        "x": 1022.5,
+        "y": 129.61999988555908,
+        "z": 1060.5,
+        "perspective": "FIRST_PERSON",
+        "cameraDetached": false,
+        "eyeDistance": 1.1920928955078125e-07,
+        "yaw": -180.0,
+        "pitch": -8.0,
+        "capturedEpochMillis": 1797215484021,
+        "notifications": {
+          "keepToasts": true,
+          "clock": 215060,
+          "visible": 1,
+          "queued": 0,
+          "beforePresent": false,
+          "duringPresent": false,
+          "fixtures": []
+        },
+        "reloadOverlay": false,
+        "screen": "",
+        "nativeBattle": false,
+        "viewerSpectator": false,
+        "playerLifecycle": {
+          "levelGeneration": 1,
+          "deadTicks": 0,
+          "playerGeneration": 1,
+          "alive": true
+        },
+        "playerX": 1022.5,
+        "playerY": 128.0,
+        "playerZ": 1060.5,
+        "entranceActor": {
+          "restores": 4351,
+          "wingYaw": 0.3442523082442877,
+          "headPitch": -0.1032756924732863,
+          "draws": 4351,
+          "supported": true,
+          "applied": false,
+          "elapsed": 11796,
+          "track": "entrance"
+        },
+        "packPrompt": false,
+        "packChoice": "none",
+        "packFeedback": "idle",
+        "packProbeFailure": "",
+        "packWatch": "",
+        "serverPackPolicy": "PROMPT",
+        "observedVoiceAvailable": true,
+        "voicePackEnabled": true,
+        "voiceSentinelActive": false,
+        "voiceVolumes": {
+          "MASTER": 0.5,
+          "MUSIC": 0.0,
+          "RECORDS": 0.0,
+          "WEATHER": 0.0,
+          "BLOCKS": 0.0,
+          "HOSTILE": 0.0,
+          "NEUTRAL": 0.0,
+          "PLAYERS": 0.0,
+          "AMBIENT": 0.0,
+          "VOICE": 1.0
+        },
+        "cinematicVoice": {
+          "starts": 0,
+          "stops": 0,
+          "missing": 0,
+          "owned": false,
+          "nativeActive": false,
+          "elapsed": -1,
+          "cue": "",
+          "worldBound": false,
+          "playerBound": false,
+          "script": "",
+          "reason": "connection-ended",
+          "failed": false
+        },
+        "finaleActor": {
+          "height": 0.0,
+          "draws": 0,
+          "removed": false,
+          "rendered": false,
+          "elapsed": -1,
+          "depth": 0.0,
+          "scale": 0.0,
+          "failed": false,
+          "kind": -1
+        },
+        "wingMotion": {
+          "resets": 12,
+          "resetReason": "pose-change",
+          "error": 0.40753533407227427,
+          "choreography": "be705a43-d861-4fb8-97e0-cca71ade65f1"
+        },
+        "wingLight": {
+          "after": 112,
+          "changes": 8500,
+          "before": 0,
+          "elapsed": 11796
+        },
+        "cameraClearance": {
+          "collision": "",
+          "from": {
+            "x": 1025.7271152215967,
+            "y": 131.89402238817885,
+            "z": 1088.909544114203
+          },
+          "reason": "clear",
+          "checks": 430,
+          "radius": 0.25,
+          "travel": 0.01607593082186133,
+          "to": {
+            "x": 1025.7370682777037,
+            "y": 131.89995976324067,
+            "z": 1088.8984032074493
+          }
+        },
+        "finaleLayout": {
+          "headerTop": 8,
+          "battleDock": false
+        },
+        "entranceCamera": {
+          "overrides": 1695,
+          "subtitlesDrawn": true,
+          "reason": "playing",
+          "subtitles": true,
+          "elapsed": -1,
+          "name": "Pinned QA Giratina I",
+          "presentationElapsed": 11807,
+          "line": "Step forward. Let your bonds face the dark.",
+          "overriding": false
+        },
+        "wardPresentation": {
+          "quads": 0,
+          "serial": 0,
+          "kind": -1,
+          "elapsed": -1,
+          "rehearsal": false
+        },
+        "wardGuidance": {
+          "charge": 0,
+          "quads": 0,
+          "active": false,
+          "remaining": 0,
+          "panelBottom": -1,
+          "serial": 0,
+          "channel": 0,
+          "target": [],
+          "helpers": 0,
+          "role": "NONE"
+        },
+        "wardAftermath": {
+          "quads": 0,
+          "held": false,
+          "first": 0,
+          "second": 0,
+          "opacity": 1.0
+        },
+        "finale": {
+          "kind": -1,
+          "elapsed": -1,
+          "rehearsal": false,
+          "cue": "",
+          "event": "",
+          "line": "",
+          "detail": 0,
+          "title": "",
+          "quads": 0,
+          "caption": false
+        },
+        "entranceScore": {
+          "strength": 0.9847254306163472,
+          "veilOpacity": 1.0,
+          "mantleOpacity": 1.0,
+          "sealEnergy": 0.0010276211388065865,
+          "roseEnergy": 0.9847254306163472,
+          "processionHead": 0.0,
+          "riftEnergy": 0.45032402330816934
+        },
+        "entranceRitualQuads": 246,
+        "proof_image": "WorldBossTester-duo-battle-handoff-settled-1797215483912238100.png"
+      },
+      {
+        "dimension": "cobbleraids:world_boss_realm",
+        "x": 1026.5,
+        "y": 129.61999988555908,
+        "z": 1060.5,
+        "perspective": "FIRST_PERSON",
+        "cameraDetached": false,
+        "eyeDistance": 1.1920928955078125e-07,
+        "yaw": -180.0,
+        "pitch": -8.0,
+        "capturedEpochMillis": 1797215484043,
+        "notifications": {
+          "keepToasts": true,
+          "clock": 215061,
+          "visible": 0,
+          "queued": 0,
+          "beforePresent": false,
+          "duringPresent": false,
+          "fixtures": []
+        },
+        "reloadOverlay": false,
+        "screen": "",
+        "nativeBattle": false,
+        "viewerSpectator": false,
+        "playerLifecycle": {
+          "alive": true,
+          "levelGeneration": 1,
+          "deadTicks": 0,
+          "playerGeneration": 1
+        },
+        "playerX": 1026.5,
+        "playerY": 128.0,
+        "playerZ": 1060.5,
+        "entranceActor": {
+          "supported": true,
+          "applied": false,
+          "elapsed": 11817,
+          "track": "entrance",
+          "restores": 4560,
+          "wingYaw": 0.3432342740780652,
+          "headPitch": -0.10297028222341956,
+          "draws": 4560
+        },
+        "packPrompt": false,
+        "packChoice": "none",
+        "packFeedback": "idle",
+        "packProbeFailure": "",
+        "packWatch": "",
+        "serverPackPolicy": "PROMPT",
+        "observedVoiceAvailable": true,
+        "voicePackEnabled": true,
+        "voiceSentinelActive": false,
+        "voiceVolumes": {
+          "MASTER": 0.5,
+          "MUSIC": 0.0,
+          "RECORDS": 0.0,
+          "WEATHER": 0.0,
+          "BLOCKS": 0.0,
+          "HOSTILE": 0.0,
+          "NEUTRAL": 0.0,
+          "PLAYERS": 0.0,
+          "AMBIENT": 0.0,
+          "VOICE": 1.0
+        },
+        "cinematicVoice": {
+          "starts": 0,
+          "stops": 0,
+          "missing": 0,
+          "owned": false,
+          "nativeActive": false,
+          "elapsed": -1,
+          "cue": "",
+          "worldBound": false,
+          "playerBound": false,
+          "script": "",
+          "reason": "connection-ended",
+          "failed": false
+        },
+        "finaleActor": {
+          "scale": 0.0,
+          "failed": false,
+          "kind": -1,
+          "height": 0.0,
+          "draws": 0,
+          "removed": false,
+          "rendered": false,
+          "elapsed": -1,
+          "depth": 0.0
+        },
+        "wingMotion": {
+          "choreography": "be705a43-d861-4fb8-97e0-cca71ade65f1",
+          "resets": 12,
+          "resetReason": "pose-change",
+          "error": 0.41330015106559614
+        },
+        "wingLight": {
+          "elapsed": 11817,
+          "after": 112,
+          "changes": 8918,
+          "before": 0
+        },
+        "cameraClearance": {
+          "to": {
+            "x": 1025.7383166379113,
+            "y": 131.90070363988235,
+            "z": 1088.8970069240372
+          },
+          "collision": "",
+          "from": {
+            "x": 1025.7283560690178,
+            "y": 131.89476323467255,
+            "z": 1088.908154353124
+          },
+          "reason": "clear",
+          "checks": 431,
+          "radius": 0.25,
+          "travel": 0.016086221494981418
+        },
+        "finaleLayout": {
+          "headerTop": 8,
+          "battleDock": false
+        },
+        "entranceCamera": {
+          "line": "Step forward. Let your bonds face the dark.",
+          "overriding": false,
+          "overrides": 1763,
+          "subtitlesDrawn": true,
+          "reason": "playing",
+          "subtitles": true,
+          "elapsed": -1,
+          "name": "Pinned QA Giratina I",
+          "presentationElapsed": 11828
+        },
+        "wardPresentation": {
+          "quads": 0,
+          "serial": 0,
+          "kind": -1,
+          "elapsed": -1,
+          "rehearsal": false
+        },
+        "wardGuidance": {
+          "helpers": 0,
+          "role": "NONE",
+          "charge": 0,
+          "quads": 0,
+          "active": false,
+          "remaining": 0,
+          "panelBottom": -1,
+          "serial": 0,
+          "channel": 0,
+          "target": []
+        },
+        "wardAftermath": {
+          "opacity": 1.0,
+          "quads": 0,
+          "held": false,
+          "first": 0,
+          "second": 0
+        },
+        "finale": {
+          "title": "",
+          "quads": 0,
+          "caption": false,
+          "kind": -1,
+          "elapsed": -1,
+          "rehearsal": false,
+          "cue": "",
+          "event": "",
+          "line": "",
+          "detail": 0
+        },
+        "entranceScore": {
+          "strength": 0.98162725512841,
+          "veilOpacity": 1.0,
+          "mantleOpacity": 1.0,
+          "sealEnergy": 0.0007309884030782821,
+          "roseEnergy": 0.98162725512841,
+          "processionHead": 0.0,
+          "riftEnergy": 0.4335373256270003
+        },
+        "entranceRitualQuads": 246,
+        "proof_image": "WorldBossWitness-duo-battle-handoff-settled-1797215483912238100.png"
+      }
+    ],
+    "pass": true
+  }
+]

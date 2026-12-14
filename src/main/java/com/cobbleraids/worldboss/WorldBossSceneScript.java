@@ -25,6 +25,14 @@ record WorldBossSceneScript(String id, Kind kind, int durationMillis, List<Beat>
         catch (NoSuchAlgorithmException impossible) { throw new IllegalStateException(impossible); }
     }
     static WorldBossSceneScript select(String definition, long awakening, Kind kind) {
+        var previous = legacy(definition, awakening, kind);
+        if (kind != Kind.ENTRANCE && !previous.id().equals("distortion_victory_first_v1")) return previous;
+        var offsets = kind == Kind.ENTRANCE ? List.of(0, 4500, 8500) : List.of(0, 4000, 7400);
+        var revised = new java.util.ArrayList<Beat>();
+        for (int i = 0; i < previous.beats().size(); i++) revised.add(new Beat(offsets.get(i), previous.beats().get(i).text()));
+        return new WorldBossSceneScript(previous.id().replace("_v1", "_v2"), kind, previous.durationMillis(), revised);
+    }
+    private static WorldBossSceneScript legacy(String definition, long awakening, Kind kind) {
         if (awakening < 1) throw new IllegalArgumentException("Invalid scene awakening");
         boolean distortion = definition.equals("cobbleraids:giratina");
         if (kind == Kind.ENTRANCE) {
@@ -45,9 +53,18 @@ record WorldBossSceneScript(String id, Kind kind, int durationMillis, List<Beat>
                 new Beat(0, "Your wards are failing."), new Beat(4000, "Next time, bring more than courage."));
     }
     static List<WorldBossSceneScript> catalogue() {
-        return List.of(select("cobbleraids:giratina", 1, Kind.ENTRANCE), select("cobbleraids:giratina", 2, Kind.ENTRANCE), select("cobbleraids:giratina", 3, Kind.ENTRANCE),
-                select("cobbleraids:giratina", 1, Kind.VICTORY), select("cobbleraids:giratina", 2, Kind.VICTORY), select("cobbleraids:giratina", 1, Kind.ESCAPE),
-                select("generic:boss", 1, Kind.ENTRANCE), select("generic:boss", 1, Kind.VICTORY), select("generic:boss", 1, Kind.ESCAPE));
+        var versions = new java.util.LinkedHashMap<String, WorldBossSceneScript>();
+        for (boolean historic : List.of(true, false)) {
+            for (var definition : List.of("cobbleraids:giratina", "generic:boss")) {
+                for (var kind : Kind.values()) {
+                    for (long awakening : List.of(1L, 2L, 3L)) {
+                        var value = historic ? legacy(definition, awakening, kind) : select(definition, awakening, kind);
+                        versions.putIfAbsent(value.id(), value);
+                    }
+                }
+            }
+        }
+        return List.copyOf(versions.values());
     }
     private static WorldBossSceneScript script(String id, Kind kind, int duration, Beat... beats) { return new WorldBossSceneScript(id, kind, duration, List.of(beats)); }
 }
