@@ -178,6 +178,21 @@ public final class WorldBossRules {
         return left <= 0L ? 0 : (int) Math.min(countdownSeconds, (left + 999L) / 1000L);
     }
 
+    /** Who is told of a hit: everyone else who is mid-duel. The one who landed it sees it in their own battle. */
+    public static java.util.List<java.util.UUID> toldOfHit(java.util.Collection<java.util.UUID> dueling, java.util.UUID attacker) {
+        return dueling.stream().filter(id -> !id.equals(attacker)).toList();
+    }
+
+    /** The number shown for a hit that landed: whole, and never 0. */
+    public static int shownDamage(float dealt) {
+        return Math.max(1, Math.round(dealt));
+    }
+
+    /** How far over the boss's feet the numbers hang: part way up it, kept between a player's eye line and the top of the screen. */
+    public static double hitAnchorHeight(float bossHeight) {
+        return Math.max(2.5, Math.min(9.0, bossHeight * 0.6));
+    }
+
     /**
      * How long a World Boss was fought, in ticks, for the reward screen: from the fight opening, which is when the join countdown ended. A duel
      * fight has no combat clock of its own, since the pool is shared by duels that each run on their own. 0 when the start is unknown.

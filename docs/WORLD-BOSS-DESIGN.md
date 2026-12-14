@@ -325,3 +325,7 @@ crater; its cores are the season's crafting material for stars (AscensionLib `do
 - **State**: `meteor_size` and `meteor_next_at` saved with the World Boss state; the next wait is drawn again after each meteor.
 
 Not built: the sky streak and crater, a larger dome for large meteors, a celestial look beyond the name, per-size loot tables.
+
+When a hit comes off the shared health, everyone else mid-duel is sent `cobbleraids:boss_hit` (name, damage, a spot over the boss). The
+Snobblemon client mod draws it over the boss, or above the hotbar with an arrow when the boss is off screen. Players without that client
+see nothing extra.

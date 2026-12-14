@@ -819,7 +819,24 @@ public final class WorldBossService {
         s.touch();
         stateDirty = true;
         barDirty = true;
+        // Before any defeat handling, which ends the other duels: the winning hit is shown too.
+        RaidFaultBarrier.guard("worldboss:tell-hit", () -> tellOfHit(current, s, playerId, dealt));
         if (s.pool().current() <= 0f) handleDefeat(current);
+    }
+
+    /** Shows the other fighters who took that much off the shared health, so their bar does not drop for no reason. */
+    private static void tellOfHit(MinecraftServer current, WorldBossState s, UUID attacker, float dealt) {
+        ServerPlayer by = current.getPlayerList().getPlayer(attacker);
+        if (by == null || DUELS.isEmpty()) return;
+        Entity boss = showpiece(current, s);
+        BossHitPayload hit = new BossHitPayload(by.getGameProfile().getName(), WorldBossRules.shownDamage(dealt),
+                boss == null ? s.x() : boss.getX(),
+                (boss == null ? s.y() : boss.getY()) + WorldBossRules.hitAnchorHeight(boss == null ? 0f : boss.getBbHeight()),
+                boss == null ? s.z() : boss.getZ());
+        for (UUID viewer : WorldBossRules.toldOfHit(DUELS.keySet(), attacker)) {
+            ServerPlayer player = current.getPlayerList().getPlayer(viewer);
+            if (player != null) BossHitNetworking.send(player, hit);
+        }
     }
 
     private static void duelEnded(EncounterResult result) {

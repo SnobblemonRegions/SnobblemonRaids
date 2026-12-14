@@ -80,6 +80,7 @@ public final class CobbleRaids implements ModInitializer {
         // Last of the items: Polymer's recipe-viewer support (JEI, REI, EMI) only lists items in a creative tab.
         com.cobbleraids.item.RaidCreativeTab.register();
         com.cobbleraids.radar.RadarHologramNetworking.register();
+        com.cobbleraids.worldboss.BossHitNetworking.register();
 
         RaidInstructionRegistrar.register();
         RaidBattleEventCoordinator.register();

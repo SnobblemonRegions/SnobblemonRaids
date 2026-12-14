@@ -31,8 +31,20 @@ def read(path: Path) -> str:
     return path.read_text(encoding="utf-8")
 
 
+# The only packets the mod may register: each is extra display, sent only to a client that says it can read it.
+OPTIONAL_PACKETS = {
+    JAVA / "radar/RadarHologramNetworking.java": (
+        "ServerPlayNetworking.canSend(player, RadarHologramPayload.TYPE)",
+        "if (canShow(player)) ServerPlayNetworking.send(player, payload);",
+    ),
+    JAVA / "worldboss/BossHitNetworking.java": (
+        "if (ServerPlayNetworking.canSend(player, BossHitPayload.TYPE)) ServerPlayNetworking.send(player, hit);",
+    ),
+}
+
+
 def validate_physical_side_boundary() -> None:
-    # The mod is server-only: no client code, no client entrypoint, and no required client companion. The radar display channel is capability-gated.
+    # The mod is server-only: no client code, no client entrypoint, and no required client companion. Its display channels are capability-gated.
     assert not (JAVA / "client").exists(), "a client package has come back"
     assert not (JAVA / "mixin/client").exists(), "client mixins have come back"
     manifest = json.loads(read(RESOURCES / "fabric.mod.json"))
@@ -43,9 +55,9 @@ def validate_physical_side_boundary() -> None:
         text = strip_comments(read(path))
         assert "ClientPlayNetworking" not in text, f"{path} references ClientPlayNetworking"
         if "PayloadTypeRegistry" in text:
-            assert path == JAVA / "radar/RadarHologramNetworking.java", f"{path} registers an unexpected packet"
-            assert "ServerPlayNetworking.canSend(player, RadarHologramPayload.TYPE)" in text
-            assert "if (canShow(player)) ServerPlayNetworking.send(player, payload);" in text
+            assert path in OPTIONAL_PACKETS, f"{path} registers an unexpected packet"
+            for gate in OPTIONAL_PACKETS[path]:
+                assert gate in text, f"{path} no longer asks the client before sending"
         assert "net.minecraft.client." not in text, f"{path} references client rendering code"
 
 
