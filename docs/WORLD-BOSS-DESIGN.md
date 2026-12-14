@@ -300,7 +300,9 @@ music, and a purple bar with a starlight name instead of the event's. Its own ef
 full-bright item displays that are never added to the world, with vanilla particles for trails, sparks and dust (`MeteorSky` places
 both, `MeteorEffects` sends them): a molten rock falls for 2.5 s and strikes with a shockwave (the boss stands up only then), a
 seven-star constellation and three comets turn over the crater, stars shimmer along the zone's edge (`border_particles` turns that
-off), and a burst marks the defeat. The gold ground seal is shared with the daily boss. Duel copies fight at `meteor.duel_level` (100; 0 for
+off), and a burst marks the defeat. The floor under it is its own too (2026-12-13, owner): a galaxy in
+place of the daily boss's gold seal (`tools/meteor_floor_art.py`, 2048 px), in moonlight while players gather, starlight once the fight
+opens and nova pink when the boss burns low; the daily boss keeps the gold. Duel copies fight at `meteor.duel_level` (100; 0 for
 the boss's own raid level, which is 25 for a starter).
 
 Owner direction, 11 Dec 2026 (Season 1, "Fallen Star"): during a season, meteors fall at random times and a **celestial boss** stands in each
