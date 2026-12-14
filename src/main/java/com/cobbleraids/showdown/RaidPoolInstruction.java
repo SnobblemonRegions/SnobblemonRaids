@@ -111,6 +111,19 @@ abstract class RaidPoolInstruction implements InterpreterInstruction {
                 ? publicMessage.battlePokemon(0, battle)
                 : bossActive.getBattlePokemon();
         String pnx = bossActive == null ? RaidBattleTargets.pnx(publicMessage.argumentAt(0)) : bossActive.getPNX();
+        sendHealth(raid, battle, bossActor, target, pnx, health);
+    }
+
+    /** Shows the pool as it now stands, for a change no Showdown line announced: a shared pool that someone else moved. */
+    static void showHealth(RaidSession raid, PokemonBattle battle) {
+        BattleActor bossActor = battle.getActor(raid.getBossActorId());
+        ActiveBattlePokemon bossActive = RaidBattleTargets.bossActive(bossActor);
+        if (bossActive == null) return;
+        sendHealth(raid, battle, bossActor, bossActive.getBattlePokemon(), bossActive.getPNX(), raid.getCurrentHealth());
+    }
+
+    private static void sendHealth(RaidSession raid, PokemonBattle battle, BattleActor bossActor, BattlePokemon target, String pnx,
+                                   float health) {
         if (target == null || target.getEffectedPokemon() == null || bossActor == null || pnx == null) return;
 
         float ratio = Math.max(0.0f, Math.min(1.0f, health / raid.getMaxHealth()));

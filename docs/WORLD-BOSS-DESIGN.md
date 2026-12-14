@@ -130,7 +130,10 @@ Answers: chain mode on with a 30 second breather, 45 seconds when every Pokemon 
 
 - Settings are `config/cobbleraids/world_boss.json` (created on first run, **`enabled: false`**), not a datapack folder. `/cr worldboss reload` and `/reload` re-read it.
 - Added `spawn.interval_minutes` (gap between bosses in the window) and `spawn.lifetime_minutes` (how long one boss stays), so the event can recur through the weekend.
-- Duels keep health and PP (`withCarryover(true, true)`): fainted Pokemon stay fainted, which is what makes the 45 second breather meaningful. The duel time limit is enforced by the service.
+- Duels keep health and PP (`withCarryover(true, true)`): fainted Pokemon stay fainted, which is what makes the 45 second breather meaningful.
+- A duel is one long battle (14 Dec): its health mirrors the World Pool, it has no time limit and no `duel.boss_health`, leaving the zone ends
+  it, and its copy is always invisible. So that Toxic cannot snowball, the boss burns it off after 4 hurts and cannot be poisoned for 3 turns.
+  This replaces the small, short duel pool of the sections above.
 - Rewards: Raid Points are paid at most once (flag saved first); `WorldBossListener.onDefeated` is at least once (flag saved after), so other mods key on the boss id.
 - After a defeat, duels already running are allowed to finish; their hits no longer count (the pool is empty).
 

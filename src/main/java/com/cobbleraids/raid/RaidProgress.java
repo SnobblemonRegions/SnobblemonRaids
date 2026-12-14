@@ -35,8 +35,9 @@ public final class RaidProgress {
     private final Set<UUID> participants = ConcurrentHashMap.newKeySet();
     private final Set<UUID> activeParticipants = ConcurrentHashMap.newKeySet();
     private final Map<UUID, Float> contribution = new ConcurrentHashMap<>();
-    private final float maxHealth;
-    private final RaidCombatClock combatClock;
+    private volatile float maxHealth;
+    private RaidCombatClock combatClock;
+    private volatile boolean sharedHealth;
 
     private volatile float currentHealth;
     private volatile RaidSession.Status status = RaidSession.Status.WAITING;
@@ -105,10 +106,36 @@ public final class RaidProgress {
     }
 
     public synchronized float heal(float amount) {
-        if (status != RaidSession.Status.ACTIVE || amount <= 0) return 0;
+        if (sharedHealth || status != RaidSession.Status.ACTIVE || amount <= 0) return 0;
         float applied = Math.min(amount, maxHealth - currentHealth);
         currentHealth += applied;
         return applied;
+    }
+
+    /**
+     * Takes this raid's health from a pool shared with other battles (a World Boss): from here it follows what that pool says and cannot
+     * be healed on its own. It is kept above zero, so only a hit in this raid completes it. A raid that is not being fought is left alone.
+     */
+    public synchronized void shareHealth(float max, float current) {
+        if (status != RaidSession.Status.ACTIVE) return;
+        sharedHealth = true;
+        maxHealth = Math.max(1f, max);
+        currentHealth = Math.max(1f, Math.min(maxHealth, current));
+    }
+
+    /**
+     * Who a hit is credited to. A shared fight is one player's duel against a health everyone shares, so whatever comes off it there is
+     * theirs: poison and burn name nobody, and recoil names the boss itself. Left uncredited it would miss the shared pool, and the next
+     * mirroring would put it back.
+     */
+    public UUID creditFor(UUID contributor) {
+        if (!sharedHealth || participants.size() != 1) return contributor;
+        return participants.iterator().next();
+    }
+
+    /** The fight no longer runs out of time. */
+    public synchronized void removeTimeLimit() {
+        combatClock = new RaidCombatClock(0);
     }
 
     /** Drops a player from the active set. They keep the contribution they already earned. */

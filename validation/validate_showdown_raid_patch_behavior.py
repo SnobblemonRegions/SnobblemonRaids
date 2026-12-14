@@ -29,6 +29,7 @@ ROOT = Path(__file__).resolve().parent.parent
 BUILD_GRADLE = ROOT / "build.gradle"
 RAID_PATCH = ROOT / "src/main/resources/assets/cobbleraids/showdown/raid-patch.js"
 TEST_SCRIPT = ROOT / "validation/showdown_raid_patch_test.js"
+VENOM_TEST_SCRIPT = ROOT / "validation/showdown_raid_venom_test.js"
 
 
 def find_cobblemon_jar() -> Path | None:
@@ -89,18 +90,16 @@ def main() -> None:
             bundle.extractall(tmp_path)
         install_raid_integration(tmp_path)
 
-        result = subprocess.run(
-            ["node", str(TEST_SCRIPT), str(tmp_path)],
-            capture_output=True, text=True,
-        )
+        results = [subprocess.run(["node", str(script), str(tmp_path)], capture_output=True, text=True)
+                   for script in (TEST_SCRIPT, VENOM_TEST_SCRIPT)]
 
-    if result.returncode != 0:
-        print("Showdown raid-patch behaviour validation: FAIL", file=sys.stderr)
-        print(result.stdout, file=sys.stderr)
-        print(result.stderr, file=sys.stderr)
-        raise SystemExit(1)
-
-    print(result.stdout.strip())
+    for result in results:
+        if result.returncode != 0:
+            print("Showdown raid-patch behaviour validation: FAIL", file=sys.stderr)
+            print(result.stdout, file=sys.stderr)
+            print(result.stderr, file=sys.stderr)
+            raise SystemExit(1)
+        print(result.stdout.strip())
 
 
 if __name__ == "__main__":

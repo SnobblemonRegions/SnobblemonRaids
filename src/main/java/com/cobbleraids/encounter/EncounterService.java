@@ -16,6 +16,7 @@ import com.cobbleraids.raid.RaidFactory;
 import com.cobbleraids.raid.RaidScalingPolicy;
 import com.cobbleraids.raid.RaidSession;
 import com.cobbleraids.renown.RenownRequest;
+import com.cobbleraids.showdown.RaidPoolSync;
 import com.cobbleraids.spawn.RaidBossEntityMarker;
 import com.cobbleraids.spawn.RaidBossSpawner;
 import com.cobblemon.mod.common.entity.pokemon.PokemonEntity;
@@ -125,6 +126,30 @@ public final class EncounterService {
         rules.weather().ifPresent(id -> text.append("weather=").append(id).append(' '));
         rules.terrain().ifPresent(id -> text.append("terrain=").append(id).append(' '));
         return text.toString().trim();
+    }
+
+    /**
+     * Makes an owned encounter one long fight against health it shares with other battles (a World Boss duel): it has no time limit, Toxic
+     * is burned off after {@code venomTicks} hurts and cannot return for {@code venomImmuneTurns} turns, and its health is the shared pool's.
+     */
+    public static void shareBattle(UUID encounterId, float max, float current, int venomTicks, int venomImmuneTurns) {
+        RaidSession session = encounterId == null ? null : ACTIVE.get(encounterId);
+        if (session == null) return;
+        session.removeTimeLimit();
+        RaidFaultBarrier.guard("encounter:venom-limit", () ->
+                session.getBattle().writeShowdownAction(">raidvenom " + venomTicks + " " + venomImmuneTurns));
+        shareHealth(encounterId, max, current);
+    }
+
+    /** Brings a shared encounter's health up to what the shared pool says now. Does nothing when it already agrees. */
+    public static void shareHealth(UUID encounterId, float max, float current) {
+        RaidSession session = encounterId == null ? null : ACTIVE.get(encounterId);
+        if (session == null || session.getStatus() != RaidSession.Status.ACTIVE || session.getBattle().getEnded()) return;
+        float maxBefore = session.getMaxHealth();
+        float currentBefore = session.getCurrentHealth();
+        session.shareHealth(max, current);
+        if (session.getMaxHealth() == maxBefore && session.getCurrentHealth() == currentBefore) return;
+        RaidFaultBarrier.guard("encounter:share-health", () -> RaidPoolSync.publish(session.getBattle(), session));
     }
 
     public static boolean abort(UUID encounterId) {

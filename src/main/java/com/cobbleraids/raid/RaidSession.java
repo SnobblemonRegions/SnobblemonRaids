@@ -129,6 +129,9 @@ public final class RaidSession {
     public boolean tickCombatTimer() { return progress.tickCombatTimer(); }
     public float damage(UUID contributor, float amount) { return progress.damage(contributor, amount); }
     public float heal(float amount) { return progress.heal(amount); }
+    public void shareHealth(float max, float current) { progress.shareHealth(max, current); }
+    public void removeTimeLimit() { progress.removeTimeLimit(); }
+    public UUID creditFor(UUID contributor) { return progress.creditFor(contributor); }
     public boolean removeParticipant(UUID playerId) { return progress.removeParticipant(playerId); }
     public boolean failIfNoActiveParticipants() { return progress.failIfNoActiveParticipants(); }
     public boolean fail() { return progress.fail(); }

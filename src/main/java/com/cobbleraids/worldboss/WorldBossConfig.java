@@ -27,8 +27,6 @@ import java.util.Optional;
  * @param maxMinutes               ceiling on the intended fight length, whatever the crowd
  * @param activeWindowSeconds      a player counts as active for this long after starting a duel
  * @param duelBossLevel            level of each duel's private boss
- * @param duelBossHealth           the duel pool: each duel's private boss health, and so the most one duel can deal
- * @param duelTimeLimitSeconds     a duel still running after this long is ended
  * @param breatherSeconds          pause between chained duels
  * @param allFaintedBreatherSeconds pause when every Pokemon in the player's party has fainted
  * @param chain                    whether the next duel starts by itself after the breather
@@ -71,8 +69,6 @@ public record WorldBossConfig(
         float maxMinutes,
         int activeWindowSeconds,
         int duelBossLevel,
-        long duelBossHealth,
-        int duelTimeLimitSeconds,
         int breatherSeconds,
         int allFaintedBreatherSeconds,
         boolean chain,
@@ -301,14 +297,14 @@ public record WorldBossConfig(
     /**
      * What players see of the bosses in the zone, so the fight feels like one against the big boss on the mountain.
      *
-     * @param duelBossInvisible hide each duel's private copy of the boss (the showpiece stays): the battle still runs against it, but only the
-     *                          big boss is drawn
-     * @param noGlowInZone      no glowing outline on any raid boss standing inside an active World Boss zone, which would otherwise draw the copy
-     *                          and the showpiece through terrain
+     * <p>Each duel's private copy of the boss is always hidden and is deliberately not a setting: players fight the big boss.
+     *
+     * @param noGlowInZone no glowing outline on any raid boss standing inside an active World Boss zone, which would otherwise draw the showpiece
+     *                     through terrain
      */
-    public record Look(boolean duelBossInvisible, boolean noGlowInZone) {
+    public record Look(boolean noGlowInZone) {
         public static Look defaults() {
-            return new Look(false, true);
+            return new Look(true);
         }
     }
 
@@ -375,8 +371,6 @@ public record WorldBossConfig(
         require(bossBannedMoves != null, "duel.boss_banned_moves", "must be a list");
         bossBannedMoves = bossBannedMoves.stream().map(m -> m == null ? "" : m.trim().toLowerCase(java.util.Locale.ROOT)).filter(m -> !m.isEmpty()).distinct().toList();
         require(duelBossLevel >= 1 && duelBossLevel <= 100, "duel.boss_level", "must be 1 to 100");
-        require(duelBossHealth >= 1, "duel.boss_health", "must be at least 1");
-        require(duelTimeLimitSeconds >= 30, "duel.time_limit_seconds", "must be at least 30");
         require(breatherSeconds >= 0 && breatherSeconds <= 600, "duel.breather_seconds", "must be 0 to 600");
         require(allFaintedBreatherSeconds >= breatherSeconds && allFaintedBreatherSeconds <= 600,
                 "duel.all_fainted_breather_seconds", "must be at least the breather, and at most 600");
@@ -433,7 +427,7 @@ public record WorldBossConfig(
         return new WorldBossConfig(false, List.of("cobbleraids:marshadow", "cobbleraids:gengar",
                 "cobbleraids:chandelure", "cobbleraids:giratina", "cobbleraids:darkrai"), Optional.empty(), Optional.empty(),
                 20_000f, 6_000f, 1f, 20f, 900,
-                70, 3_000L, 240, 30, 45, true, 128.0,
+                70, 30, 45, true, 128.0,
                 "minecraft:overworld", 300, 1500, 30, 30, true, 40, 60,
                 5f, DEFAULT_REWARD_RAID_POINTS, 0, true, 40, 8f, 3f, "#9A5CC6", 50, Music.defaults(), Dome.defaults(), Look.defaults(), Night.defaults(), Arena.defaults(),
                 150_000f, HEALING_MOVES, Daily.defaults(), List.of(), Meteor.defaults());
@@ -485,8 +479,6 @@ public record WorldBossConfig(
                 num(pool, "pool.max_minutes", d.maxMinutes),
                 (int) num(pool, "pool.active_window_seconds", d.activeWindowSeconds),
                 (int) num(duel, "duel.boss_level", d.duelBossLevel),
-                (long) num(duel, "duel.boss_health", d.duelBossHealth),
-                (int) num(duel, "duel.time_limit_seconds", d.duelTimeLimitSeconds),
                 (int) num(duel, "duel.breather_seconds", d.breatherSeconds),
                 (int) num(duel, "duel.all_fainted_breather_seconds", d.allFaintedBreatherSeconds),
                 bool(duel, "duel.chain", d.chain),
@@ -518,8 +510,7 @@ public record WorldBossConfig(
                         (int) num(domeJson, "dome.height", dd.height),
                         (int) num(domeJson, "dome.detail", dd.detail),
                         bool(domeJson, "dome.full", dd.full)),
-                new Look(bool(visual, "visual.duel_boss_invisible", dl.duelBossInvisible),
-                        bool(visual, "visual.no_glow_in_zone", dl.noGlowInZone)),
+                new Look(bool(visual, "visual.no_glow_in_zone", dl.noGlowInZone)),
                 new Night(bool(spawn, "spawn.night_only", dn.only),
                         (int) num(spawn, "spawn.night_from_tick", dn.fromTick),
                         (int) num(spawn, "spawn.night_to_tick", dn.toTick)),
@@ -606,8 +597,6 @@ public record WorldBossConfig(
         root.add("pool", pool);
         JsonObject duel = new JsonObject();
         duel.addProperty("boss_level", duelBossLevel);
-        duel.addProperty("boss_health", duelBossHealth);
-        duel.addProperty("time_limit_seconds", duelTimeLimitSeconds);
         duel.addProperty("breather_seconds", breatherSeconds);
         duel.addProperty("all_fainted_breather_seconds", allFaintedBreatherSeconds);
         duel.addProperty("chain", chain);
@@ -649,7 +638,6 @@ public record WorldBossConfig(
         visual.addProperty("duel_boss_scale", duelBossScale);
         visual.addProperty("wall_color", wallColor);
         visual.addProperty("wall_opacity_percent", wallOpacityPercent);
-        visual.addProperty("duel_boss_invisible", look.duelBossInvisible());
         visual.addProperty("no_glow_in_zone", look.noGlowInZone());
         root.add("visual", visual);
         JsonObject musicJson = new JsonObject();

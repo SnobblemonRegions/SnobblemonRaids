@@ -36,6 +36,12 @@ public final class WorldBossRules {
         return Window.OPEN;
     }
 
+    /** A duel is one long fight, so Toxic is not allowed to snowball: the boss burns it off after this many hurts... */
+    public static final int VENOM_TICKS = 4;
+
+    /** ...and cannot be poisoned again for this many turns. */
+    public static final int VENOM_IMMUNE_TURNS = 3;
+
     /** Seconds to wait between two chained duels. Fainted parties wait longer. */
     public static int breatherSeconds(WorldBossConfig config, boolean everyPokemonFainted) {
         return everyPokemonFainted ? config.allFaintedBreatherSeconds() : config.breatherSeconds();
@@ -170,6 +176,16 @@ public final class WorldBossRules {
         if (countdownSeconds <= 0) return 0;
         long left = startedAtMillis + countdownSeconds * 1000L - nowMillis;
         return left <= 0L ? 0 : (int) Math.min(countdownSeconds, (left + 999L) / 1000L);
+    }
+
+    /**
+     * How long a World Boss was fought, in ticks, for the reward screen: from the fight opening, which is when the join countdown ended. A duel
+     * fight has no combat clock of its own, since the pool is shared by duels that each run on their own. 0 when the start is unknown.
+     */
+    public static int fightTicks(long startedAtMillis, int countdownSeconds, long nowMillis) {
+        if (startedAtMillis <= 0L) return 0;
+        long fought = nowMillis - startedAtMillis - Math.max(0, countdownSeconds) * 1000L;
+        return (int) Math.max(0L, Math.min(Integer.MAX_VALUE, fought / 50L));
     }
 
     /**

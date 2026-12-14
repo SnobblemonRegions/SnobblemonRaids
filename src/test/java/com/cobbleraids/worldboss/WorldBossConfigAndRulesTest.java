@@ -414,6 +414,17 @@ class WorldBossConfigAndRulesTest {
         assertEquals(60, WorldBossRules.joinSecondsLeft(start, 60, start - 5_000L), "never more than the configured length");
     }
 
+    @Test
+    void theFightTimeRunsFromWhenTheFightOpensInTicks() {
+        long start = 1_000_000L;
+        assertEquals(20, WorldBossRules.fightTicks(start, 60, start + 61_000L), "one second past the countdown");
+        assertEquals(2400, WorldBossRules.fightTicks(start, 30, start + 150_000L), "the countdown is not fighting");
+        assertEquals(1200, WorldBossRules.fightTicks(start, 0, start + 60_000L), "no countdown: from the boss appearing");
+        assertEquals(0, WorldBossRules.fightTicks(start, 60, start + 30_000L), "won before the countdown ended (the win command)");
+        assertEquals(0, WorldBossRules.fightTicks(0L, 60, start), "a boss with no recorded start has no time to show");
+        assertEquals(Integer.MAX_VALUE, WorldBossRules.fightTicks(1L, 0, Long.MAX_VALUE), "never wraps negative");
+    }
+
     @org.junit.jupiter.api.Test
     @org.junit.jupiter.api.DisplayName("the old shipped reward of 200 moves to 75; any other value is the operator's")
     void untouchedRewardMovesToTheNewDefault() {
@@ -421,5 +432,15 @@ class WorldBossConfigAndRulesTest {
         assertEquals(75, WorldBossConfig.migratedRewardRaidPoints(200));
         assertEquals(500, WorldBossConfig.migratedRewardRaidPoints(500));
         assertEquals(0, WorldBossConfig.migratedRewardRaidPoints(0));
+    }
+
+    @Test
+    void aDuelHasNoTimeLimitOrHealthOfItsOwnToSetAndAnOldConfigStillLoads() {
+        var config = WorldBossConfig.fromJson(com.google.gson.JsonParser.parseString(
+                "{\"duel\":{\"boss_health\":3000,\"time_limit_seconds\":240,\"breather_seconds\":12}}").getAsJsonObject());
+        assertEquals(12, config.breatherSeconds(), "the rest of duel still reads");
+        var duel = config.toJson().getAsJsonObject("duel");
+        assertFalse(duel.has("boss_health"), "a duel's health is the World Boss's");
+        assertFalse(duel.has("time_limit_seconds"), "a duel lasts as long as the boss does");
     }
 }
