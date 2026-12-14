@@ -1,0 +1,4 @@
+{"far": 1, "peaks": [0.0, 0.08567456156015396], "eyes": [1.1920928955078125e-07, 28.977683666566676], "screens": ["", ""], "camera": [false, true]}
+{"far": 0, "peaks": [0.09374605864286423, 0.0], "eyes": [28.96200118174039, 1.1920928955078125e-07], "screens": ["", ""], "camera": [true, false]}
+{"far": -1, "peaks": [0.0, 0.0], "eyes": [1.1920928955078125e-07, 1.1920928955078125e-07], "screens": ["", ""], "camera": [false, false]}
+PINNED_DISTANT_VOICE_PASS both clients; silent negative control passed
