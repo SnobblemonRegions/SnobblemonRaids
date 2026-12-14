@@ -25,8 +25,7 @@ final class PinnedSceneProbe {
     private static Map<?, ?> map(Class<?> owner, String name) throws ReflectiveOperationException {
         Field field = owner.getDeclaredField(name); field.setAccessible(true); return (Map<?, ?>) field.get(null);
     }
-    @SuppressWarnings("unchecked")
-    static String start(MinecraftServer server, ServerPlayer first, ServerPlayer second) throws ReflectiveOperationException {
+    private static Object prepared(MinecraftServer server, ServerPlayer first, ServerPlayer second) throws ReflectiveOperationException {
         if (!Boolean.getBoolean("cobbleraids.voicePackProbe") || !"127.0.0.1".equals(server.getLocalIp()) || server.getPort() != 25741 || first == second)
             throw new IllegalStateException("Owned paired loopback rehearsal required");
         Object state = method(type("WorldBossService"), "collectionState").invoke(null);
@@ -38,6 +37,28 @@ final class PinnedSceneProbe {
         for (ServerPlayer viewer : new ServerPlayer[]{first, second})
             if (!viewer.isAlive() || viewer.hasDisconnected() || !viewer.level().dimension().location().toString().equals(dimension))
                 throw new IllegalStateException("Connected arena viewers required");
+        return state;
+    }
+    static String duel(MinecraftServer server, ServerPlayer first, ServerPlayer second) throws ReflectiveOperationException {
+        prepared(server, first, second);
+        Class<?> registry = Class.forName("com.cobblemon.mod.common.battles.BattleRegistry");
+        Method current = registry.getMethod("getBattleByParticipatingPlayer", ServerPlayer.class);
+        if (current.invoke(null, first) != null || current.invoke(null, second) != null)
+            throw new IllegalStateException("Both fixture viewers must be free of battle");
+        Class<?> builder = Class.forName("com.cobblemon.mod.common.battles.BattleBuilder"), format = Class.forName("com.cobblemon.mod.common.battles.BattleFormat");
+        Object companion = format.getField("Companion").get(null);
+        Object singles = companion.getClass().getMethod("getGEN_9_SINGLES").invoke(companion);
+        // Native defaults validate parties/busy actors. Clone and heal the battle teams only.
+        builder.getMethod("pvp1v1", ServerPlayer.class, ServerPlayer.class, UUID.class, UUID.class, format, boolean.class, boolean.class)
+                .invoke(builder.getField("INSTANCE").get(null), first, second, null, null, singles, true, true);
+        Object battle = current.invoke(null, first);
+        if (battle == null || battle != current.invoke(null, second)) throw new IllegalStateException("Native paired battle did not start");
+        return "PINNED_VOICE_QA_DUEL " + battle.getClass().getMethod("getBattleId").invoke(battle);
+    }
+    @SuppressWarnings("unchecked")
+    static String start(MinecraftServer server, ServerPlayer first, ServerPlayer second) throws ReflectiveOperationException {
+        Object state = prepared(server, first, second);
+        String dimension = (String) value(state, "dimension");
         Class<?> kindType = type("WorldBossSceneScript$Kind"), scriptType = type("WorldBossSceneScript");
         Object kind = java.util.Arrays.stream(kindType.getEnumConstants()).filter(x -> x.toString().equals("ENTRANCE")).findFirst().orElseThrow();
         Object script = method(scriptType, "select", String.class, long.class, kindType).invoke(null, "cobbleraids:giratina", 1L, kind);

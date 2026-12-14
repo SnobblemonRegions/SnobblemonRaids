@@ -1,0 +1,9 @@
+bash validation/ci_local.sh: exit 0
+ci_local: all checks passed for 0.8.211-worldboss-playtest
+BUILD SUCCESSFUL in 25s
+JUnit XML: core1462 + client140 =1602; failures=0 errors=0 skipped=0
+Exact release-bundle preflight: Ran 7 tests in 0.077s; OK
+Optional server probe: :radar-client:remapPackSmokeJar BUILD SUCCESSFUL in 7s
+Native actual two-client battle handoff: 3 passing trials; first rejected setup excluded
+Restoration: original core verified/restarted, original options restored before client launch, fixture-only pack removed, two clients reconnected alive in first person; no event/season, daily disabled
+Unchanged tasks reused outputs where reported. No shipping camera/audio changes. Normal pre-push gate required without bypass.

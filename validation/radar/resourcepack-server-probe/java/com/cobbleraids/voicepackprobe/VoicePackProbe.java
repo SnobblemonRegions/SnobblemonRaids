@@ -50,15 +50,19 @@ public final class VoicePackProbe implements ModInitializer {
                     } catch (Exception failure) { ctx.getSource().sendFailure(Component.literal("QA pack fixture failed: " + failure.getClass().getSimpleName())); return 0; }
                 })));
             }
-            root.then(Commands.literal("pinned").then(Commands.argument("first", EntityArgument.player())
-                    .then(Commands.argument("second", EntityArgument.player()).executes(ctx -> {
-                        try {
-                            String result = PinnedSceneProbe.start(ctx.getSource().getServer(), EntityArgument.getPlayer(ctx, "first"), EntityArgument.getPlayer(ctx, "second"));
-                            ctx.getSource().sendSuccess(() -> Component.literal(result), false); return 1;
-                        } catch (ReflectiveOperationException | RuntimeException failure) {
-                            ctx.getSource().sendFailure(Component.literal("Pinned scene fixture rejected: " + failure.getClass().getSimpleName())); return 0;
-                        }
-                    }))));
+            for (String operation : new String[]{"pinned", "duel"}) {
+                root.then(Commands.literal(operation).then(Commands.argument("first", EntityArgument.player())
+                        .then(Commands.argument("second", EntityArgument.player()).executes(ctx -> {
+                            try {
+                                var server = ctx.getSource().getServer();
+                                var first = EntityArgument.getPlayer(ctx, "first"); var second = EntityArgument.getPlayer(ctx, "second");
+                                String result = operation.equals("pinned") ? PinnedSceneProbe.start(server, first, second) : PinnedSceneProbe.duel(server, first, second);
+                                ctx.getSource().sendSuccess(() -> Component.literal(result), false); return 1;
+                            } catch (ReflectiveOperationException | RuntimeException failure) {
+                                ctx.getSource().sendFailure(Component.literal("Pinned scene fixture rejected: " + failure.getClass().getSimpleName())); return 0;
+                            }
+                        }))));
+            }
             dispatcher.register(root);
         });
     }

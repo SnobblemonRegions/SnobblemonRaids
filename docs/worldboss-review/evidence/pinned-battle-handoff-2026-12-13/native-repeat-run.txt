@@ -1,0 +1,2 @@
+PINNED_VOICE_QA_DUEL a3fe886c-bf84-461c-a570-9ae2b97e9fc1
+NATIVE_PINNED_BATTLE_HANDOFF_PASS {"before_peaks": [0.08830051869153976, 0.08830051869153976], "during_peaks": [0.0, 0.0], "after_peaks": [0.0, 0.0]}
