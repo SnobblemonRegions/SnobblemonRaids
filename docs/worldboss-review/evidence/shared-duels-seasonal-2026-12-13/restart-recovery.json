@@ -1,0 +1,395 @@
+{
+  "state": {
+    "active": false,
+    "testMode": true,
+    "bossId": "8d75aca7-b8e5-4b40-8a19-469a71a620a1",
+    "closeReason": "CANCELLED",
+    "max": 1.0,
+    "current": 1.0,
+    "contributions": {},
+    "activeSeason": "qa-dispatch-20261213",
+    "dailyEnabled": false,
+    "occurrences": {
+      "qa-dispatch-20261213|r1|2026-12-14T12:00[America/New_York]": {
+        "key": "qa-dispatch-20261213|r1|2026-12-14T12:00[America/New_York]",
+        "season": "qa-dispatch-20261213",
+        "characterId": "aebafec0-e27a-4692-877e-0fc0cbfa4fe0",
+        "name": "QA Giratina",
+        "definition": "cobbleraids:giratina",
+        "awakening": 1,
+        "combatAtMillis": 1797267600000,
+        "offsetSeconds": -18000,
+        "eventId": "8d75aca7-b8e5-4b40-8a19-469a71a620a1",
+        "status": "SKIPPED",
+        "cues": 8,
+        "reason": "OFFLINE_PREPARATION"
+      }
+    },
+    "sceneCount": 1,
+    "receiptHashes": {
+      "Key[event=8d75aca7-b8e5-4b40-8a19-469a71a620a1, kind=ENTRANCE]": "480ce1a6f601af6e8ae53e442584f3a86ad585ffe5b610d4a9f6fd4702b275a3"
+    },
+    "consumedReceiptCount": 1,
+    "playingCount": 0,
+    "rewardPlan": {},
+    "duels": []
+  },
+  "captures": [
+    {
+      "dimension": "cobbleraids:world_boss_realm",
+      "x": 1022.5,
+      "y": 129.61999988555908,
+      "z": 1092.5,
+      "perspective": "FIRST_PERSON",
+      "cameraDetached": false,
+      "eyeDistance": 1.1920928955078125e-07,
+      "yaw": -136.35002,
+      "pitch": 4.8999996,
+      "capturedEpochMillis": 1797218982375,
+      "notifications": {
+        "keepToasts": true,
+        "clock": 56868,
+        "visible": 1,
+        "queued": 0,
+        "beforePresent": false,
+        "duringPresent": false,
+        "fixtures": []
+      },
+      "reloadOverlay": false,
+      "screen": "",
+      "nativeBattle": false,
+      "viewerSpectator": false,
+      "playerLifecycle": {
+        "playerGeneration": 1,
+        "deadTicks": 0,
+        "levelGeneration": 1,
+        "alive": true
+      },
+      "playerX": 1022.5,
+      "playerY": 128.0,
+      "playerZ": 1092.5,
+      "entranceActor": {
+        "applied": false,
+        "supported": false,
+        "draws": 0,
+        "headPitch": 0.0,
+        "wingYaw": 0.0,
+        "restores": 0,
+        "track": "native",
+        "elapsed": -1
+      },
+      "packPrompt": false,
+      "packChoice": "none",
+      "packFeedback": "idle",
+      "packProbeFailure": "",
+      "packWatch": "",
+      "serverPackPolicy": "PROMPT",
+      "observedVoiceAvailable": true,
+      "voicePackEnabled": true,
+      "voiceSentinelActive": false,
+      "voiceVolumes": {
+        "MASTER": 0.5,
+        "MUSIC": 0.0,
+        "RECORDS": 0.0,
+        "WEATHER": 0.0,
+        "BLOCKS": 0.0,
+        "HOSTILE": 0.0,
+        "NEUTRAL": 0.0,
+        "PLAYERS": 0.0,
+        "AMBIENT": 0.0,
+        "VOICE": 1.0
+      },
+      "cinematicVoice": {
+        "starts": 0,
+        "stops": 0,
+        "missing": 0,
+        "owned": false,
+        "nativeActive": false,
+        "elapsed": -1,
+        "cue": "",
+        "worldBound": false,
+        "playerBound": false,
+        "script": "",
+        "reason": "idle",
+        "failed": false
+      },
+      "finaleActor": {
+        "kind": -1,
+        "failed": false,
+        "scale": 0.0,
+        "depth": 0.0,
+        "elapsed": -1,
+        "rendered": false,
+        "removed": false,
+        "draws": 0,
+        "height": 0.0
+      },
+      "wingMotion": {
+        "error": 0.0,
+        "resetReason": "idle",
+        "resets": 0,
+        "choreography": ""
+      },
+      "wingLight": {
+        "before": 0,
+        "changes": 0,
+        "after": 0,
+        "elapsed": -1
+      },
+      "cameraClearance": {
+        "to": "",
+        "travel": 0.0,
+        "radius": 0.0,
+        "checks": 0,
+        "reason": "idle",
+        "from": "",
+        "collision": ""
+      },
+      "finaleLayout": {
+        "headerTop": 8,
+        "battleDock": false
+      },
+      "entranceCamera": {
+        "line": "",
+        "presentationElapsed": -1,
+        "name": "",
+        "elapsed": -1,
+        "subtitles": false,
+        "reason": "idle",
+        "subtitlesDrawn": false,
+        "overrides": 0,
+        "overriding": false
+      },
+      "wardPresentation": {
+        "rehearsal": false,
+        "elapsed": -1,
+        "kind": -1,
+        "serial": 0,
+        "quads": 0
+      },
+      "wardGuidance": {
+        "target": [],
+        "channel": 0,
+        "serial": 0,
+        "panelBottom": -1,
+        "remaining": 0,
+        "active": false,
+        "quads": 0,
+        "charge": 0,
+        "role": "NONE",
+        "helpers": 0
+      },
+      "wardAftermath": {
+        "second": 0,
+        "first": 0,
+        "held": false,
+        "quads": 0,
+        "opacity": 0.0
+      },
+      "finale": {
+        "title": "",
+        "detail": 0,
+        "line": "",
+        "event": "",
+        "cue": "",
+        "rehearsal": false,
+        "elapsed": -1,
+        "kind": -1,
+        "caption": false,
+        "quads": 0
+      },
+      "entranceScore": {
+        "strength": 0.0,
+        "veilOpacity": 1.0,
+        "mantleOpacity": 1.0,
+        "sealEnergy": 0.0,
+        "roseEnergy": 0.0,
+        "processionHead": 0.0,
+        "riftEnergy": 0.0
+      },
+      "entranceRitualQuads": 0,
+      "proof_image": "WorldBossTester-duo-dispatch-recovered-1797218982200747500.png"
+    },
+    {
+      "dimension": "cobbleraids:world_boss_realm",
+      "x": 1026.5,
+      "y": 129.61999988555908,
+      "z": 1092.5,
+      "perspective": "FIRST_PERSON",
+      "cameraDetached": false,
+      "eyeDistance": 1.1920928955078125e-07,
+      "yaw": -180.0,
+      "pitch": -8.0,
+      "capturedEpochMillis": 1797218982379,
+      "notifications": {
+        "keepToasts": true,
+        "clock": 57719,
+        "visible": 1,
+        "queued": 0,
+        "beforePresent": false,
+        "duringPresent": false,
+        "fixtures": []
+      },
+      "reloadOverlay": false,
+      "screen": "",
+      "nativeBattle": false,
+      "viewerSpectator": false,
+      "playerLifecycle": {
+        "alive": true,
+        "levelGeneration": 1,
+        "deadTicks": 0,
+        "playerGeneration": 1
+      },
+      "playerX": 1026.5,
+      "playerY": 128.0,
+      "playerZ": 1092.5,
+      "entranceActor": {
+        "headPitch": 0.0,
+        "draws": 0,
+        "supported": false,
+        "applied": false,
+        "elapsed": -1,
+        "track": "native",
+        "restores": 0,
+        "wingYaw": 0.0
+      },
+      "packPrompt": false,
+      "packChoice": "none",
+      "packFeedback": "idle",
+      "packProbeFailure": "",
+      "packWatch": "",
+      "serverPackPolicy": "PROMPT",
+      "observedVoiceAvailable": true,
+      "voicePackEnabled": true,
+      "voiceSentinelActive": false,
+      "voiceVolumes": {
+        "MASTER": 0.5,
+        "MUSIC": 0.0,
+        "RECORDS": 0.0,
+        "WEATHER": 0.0,
+        "BLOCKS": 0.0,
+        "HOSTILE": 0.0,
+        "NEUTRAL": 0.0,
+        "PLAYERS": 0.0,
+        "AMBIENT": 0.0,
+        "VOICE": 1.0
+      },
+      "cinematicVoice": {
+        "starts": 0,
+        "stops": 0,
+        "missing": 0,
+        "owned": false,
+        "nativeActive": false,
+        "elapsed": -1,
+        "cue": "",
+        "worldBound": false,
+        "playerBound": false,
+        "script": "",
+        "reason": "idle",
+        "failed": false
+      },
+      "finaleActor": {
+        "depth": 0.0,
+        "scale": 0.0,
+        "failed": false,
+        "kind": -1,
+        "height": 0.0,
+        "draws": 0,
+        "removed": false,
+        "rendered": false,
+        "elapsed": -1
+      },
+      "wingMotion": {
+        "error": 0.0,
+        "choreography": "",
+        "resets": 0,
+        "resetReason": "idle"
+      },
+      "wingLight": {
+        "before": 0,
+        "elapsed": -1,
+        "after": 0,
+        "changes": 0
+      },
+      "cameraClearance": {
+        "travel": 0.0,
+        "to": "",
+        "collision": "",
+        "from": "",
+        "reason": "idle",
+        "checks": 0,
+        "radius": 0.0
+      },
+      "finaleLayout": {
+        "battleDock": false,
+        "headerTop": 8
+      },
+      "entranceCamera": {
+        "presentationElapsed": -1,
+        "line": "",
+        "overriding": false,
+        "overrides": 0,
+        "subtitlesDrawn": false,
+        "reason": "idle",
+        "subtitles": false,
+        "elapsed": -1,
+        "name": ""
+      },
+      "wardPresentation": {
+        "rehearsal": false,
+        "quads": 0,
+        "serial": 0,
+        "kind": -1,
+        "elapsed": -1
+      },
+      "wardGuidance": {
+        "target": [],
+        "helpers": 0,
+        "role": "NONE",
+        "charge": 0,
+        "quads": 0,
+        "active": false,
+        "remaining": 0,
+        "panelBottom": -1,
+        "serial": 0,
+        "channel": 0
+      },
+      "wardAftermath": {
+        "second": 0,
+        "opacity": 0.0,
+        "quads": 0,
+        "held": false,
+        "first": 0
+      },
+      "finale": {
+        "detail": 0,
+        "title": "",
+        "quads": 0,
+        "caption": false,
+        "kind": -1,
+        "elapsed": -1,
+        "rehearsal": false,
+        "cue": "",
+        "event": "",
+        "line": ""
+      },
+      "entranceScore": {
+        "strength": 0.0,
+        "veilOpacity": 1.0,
+        "mantleOpacity": 1.0,
+        "sealEnergy": 0.0,
+        "roseEnergy": 0.0,
+        "processionHead": 0.0,
+        "riftEnergy": 0.0
+      },
+      "entranceRitualQuads": 0,
+      "proof_image": "WorldBossWitness-duo-dispatch-recovered-1797218982200747500.png"
+    }
+  ],
+  "peaks": [
+    0.0,
+    0.0
+  ],
+  "preflight": "World Boss enabled: trueArena safety: scoped native protection and reserved duel lanes; direct mod/command world writes and native party placement require separate verification.Recovery: e9f40028-3d85-49e0-b6b4-0ecf9c34a4c0, journal sequence 5841, retained payout promises 0World Boss simulator: ready (private world-boss simulator)World Boss simulator tickets: pending=0, open=0, closing=0, closed=0, input=0, output=0, terminated=falseWorld Boss login continuations: pending=0, queued=2, applied=2, rejected=0, discarded=0; directories prepared=10; startup codecs=true, templates=16, dexFunctions=true, pathNodes=true, navigationContext=true, commandPacket=true, restingControl=true, entityMap=true, playerFunctionHolders=true, loginTypes=true, profileCachePrimingCalls=2, partyFunctions=true, worldFunctions=true; managed async consoles=1, rolling logs=1; command node maps=2, packet node maps=3; protocol setup: queued=2, prepared=2, consumed=2, failed=0, fallbacks=0; profile cache IO: prepared=2, opened=2, used=2, released=2, pending=0, fallbacks=2, errors=0, pinned=true; POI read ahead: queued=0, cached=0, outstanding=0, reads=16, published=16, hits=16, pendingFallbacks=0, readFailures=0, invalidations=7936, writeInvalidations=72, skipped=0, failed=falseWorld Boss player autosaves: idleWorld Boss world NBT autosaves: idleWorld Boss advancement autosaves: pending=0, scheduled=0, processed=0, superseded=0, failed=false; advancement IO: pending=0, bytes=0, submitted=0, completed=0, failed=falseWorld Boss card stat diagnostics routed to DEBUG: 0World Boss Cards INFO output: idleWorld Boss control save: noneWorld Boss arena recovery: readyRecorded voice assets: 9/14; missing recordings use scene text and vanilla cues. Voice quality signoff remains separate.cobbleraids:giratina rules_fingerprint: a2f5ace3c19d4b09ed9dedbda885a60a51264047ef30e97793e8808def0ca59cLive start blocked: measured calibration is missing or its rules fingerprint changed; use /cr worldboss preflightArena basic geometry/arrival checks: readySeason qa-dispatch-20261213: QA Giratina, next awakening 1, natural victories 0No staged season.Daily launches: false (12:00 and 20:00 America/New_York)Archived/active seasons: 1, occurrence receipts: 1Full release verification remains incomplete.",
+  "pass": true
+}

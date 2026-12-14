@@ -1,0 +1,9 @@
+Traceback (most recent call last):
+  File "C:\Users\Facel\SnobblemonRaids\build\latest-mods-2026-11-26\SnobblemonRaids\validation\radar\shared_health_native.py", line 147, in <module>
+    main()
+  File "C:\Users\Facel\SnobblemonRaids\build\latest-mods-2026-11-26\SnobblemonRaids\validation\radar\shared_health_native.py", line 121, in main
+    result["one_stopped"] = until(lambda s: len(s["duels"]) == 1, 12)
+                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Facel\SnobblemonRaids\build\latest-mods-2026-11-26\SnobblemonRaids\validation\radar\shared_health_native.py", line 55, in until
+    raise AssertionError("Native state deadline: " + json.dumps(current))
+AssertionError: Native state deadline: {"active": true, "testMode": true, "bossId": "000db9d4-75e4-469e-8868-023f8b6c9690", "max": 16000.0, "current": 15476.0, "contributions": {"0dff1f91-541c-39ea-8fa5-5716a76f6ed4": 262.0, "9a0d9ea9-7301-35f5-868d-eb22080f02c3": 262.0}, "dailyEnabled": false, "occurrences": {}, "sceneCount": 0, "receiptHashes": {}, "duels": [{"player": "0dff1f91-541c-39ea-8fa5-5716a76f6ed4", "encounter": "1a820742-1548-4205-9ee7-f83078c17b11", "encounterStatus": "ACTIVE", "nativeEnded": true}, {"player": "9a0d9ea9-7301-35f5-868d-eb22080f02c3", "encounter": "713d65bf-0969-4949-b3d3-f36859641330", "encounterStatus": "ACTIVE", "nativeEnded": false, "battle": "348613e2-4e49-46c3-b917-419efd64298b", "mustChoose": true, "moves": ["lastresort", "blizzard", "mirrorcoat", "freezedry"]}]}

@@ -1,0 +1,84 @@
+{
+  "bundle_matches_core": true,
+  "release_approved": false,
+  "audio_decoded": false,
+  "scope": "Archive/metadata consistency only; catalogue must come from this exact core runtime",
+  "core_sha256": "f457c45a3fa1a6dcba22247df557557ae7ea59c59ef3ce9f18f3b77e4bed0232",
+  "pack_sha256": "470693645704def7f29447db9d1452c5a57dbda348dfd2ef0c799153173b1999",
+  "catalogue_sha256": "ab7c952762f0dc7cf0f327b4ff50a639eaab377fe0ace3a4c8e97ac2c12c8c6f",
+  "manifest_sha256": "6258516700e5b7a5cc3e23803b104e3f3cef2f3c19cb90663f3a49dfc32cc7d2",
+  "recordings": 9,
+  "aliases": 18,
+  "voice_assets": [
+    {
+      "script": "distortion_victory_respect_v1",
+      "script_sha256": "384557b748528bf2daa1900ff1c97936fdc319fe17e563f41c8a485766d6df8a",
+      "file": "worldboss/v1/distortion_victory_respect_v1.ogg",
+      "sha256": "a01b5464c5109974533cd9351abe6c2a924916eee74543ea2f458c069c3fb152",
+      "duration_ms": 9000
+    },
+    {
+      "script": "distortion_escape_v1",
+      "script_sha256": "0bc5c0455105e1d869bc29d1b539ef79315778da867a3fdb546632427fbefb80",
+      "file": "worldboss/v1/distortion_escape_v1.ogg",
+      "sha256": "c0f274a4e974d0cde89ce7cf272910619ddd3dbed5f194da4830ec3dac8c05e0",
+      "duration_ms": 7000
+    },
+    {
+      "script": "victory_generic_v1",
+      "script_sha256": "c9c7e29bfdd5d848f2da2419c2f07bb1fb9ee2355b80338acb7119d942e89128",
+      "file": "worldboss/v1/victory_generic_v1.ogg",
+      "sha256": "a01b5464c5109974533cd9351abe6c2a924916eee74543ea2f458c069c3fb152",
+      "duration_ms": 9000
+    },
+    {
+      "script": "escape_generic_v1",
+      "script_sha256": "7a73aab71860d594f3c49ee8ca86af0f9a7ea71b968fef13d78b841595f4b534",
+      "file": "worldboss/v1/escape_generic_v1.ogg",
+      "sha256": "c0f274a4e974d0cde89ce7cf272910619ddd3dbed5f194da4830ec3dac8c05e0",
+      "duration_ms": 7000
+    },
+    {
+      "script": "distortion_entrance_first_v2",
+      "script_sha256": "b18f755896e02044bfb969999880e0c05d33bea45150aa59611d19195b9afd61",
+      "file": "worldboss/v1/distortion_entrance_first_v2.ogg",
+      "sha256": "480ce1a6f601af6e8ae53e442584f3a86ad585ffe5b610d4a9f6fd4702b275a3",
+      "duration_ms": 13000
+    },
+    {
+      "script": "distortion_entrance_return_v2",
+      "script_sha256": "d9125f745f49faaee5d3094bd0614bf52cbb26424b850fd47a96bf0b5814ee0d",
+      "file": "worldboss/v1/distortion_entrance_return_v2.ogg",
+      "sha256": "7648904a71f8ed4e8ca89b87142896392cc9564e48a7168e66a93b0e43819246",
+      "duration_ms": 13000
+    },
+    {
+      "script": "distortion_entrance_third_v2",
+      "script_sha256": "852ae1623a53db151781020cdc6f2e8a0d5f805ac253efc4ff32ad78b7b7db6f",
+      "file": "worldboss/v1/distortion_entrance_third_v2.ogg",
+      "sha256": "6b8f392b629f85856631344820ea9e0cd10b04aa4d448e4519c345a78422bda7",
+      "duration_ms": 13000
+    },
+    {
+      "script": "entrance_generic_v2",
+      "script_sha256": "f088addb11bfc4789f88165c24165a5f871d8948889bf7686f24f781ecf639b3",
+      "file": "worldboss/v1/entrance_generic_v2.ogg",
+      "sha256": "7648904a71f8ed4e8ca89b87142896392cc9564e48a7168e66a93b0e43819246",
+      "duration_ms": 13000
+    },
+    {
+      "script": "distortion_victory_first_v2",
+      "script_sha256": "6cff7cfb93577dc47c2fc8e26aa0d9f8c4eb0882b9bacb043a6b216e0f3dc3b7",
+      "file": "worldboss/v1/distortion_victory_first_v2.ogg",
+      "sha256": "10e2a789a9d16df587519b9a98604821751348872345941e679a44716e06aaf8",
+      "duration_ms": 10000
+    }
+  ],
+  "remaining": [
+    "source audio decoding and exact-script Gradle checks",
+    "documented rights and performer credit review",
+    "listening and subtitle timing",
+    "native acceptance of this exact pack hash",
+    "production readiness"
+  ]
+}

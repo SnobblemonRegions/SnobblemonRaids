@@ -1,0 +1,50 @@
+FFF
+======================================================================
+FAIL: test_evidence_failure_does_not_prevent_both_battles_and_event_cleanup (test_shared_health_native.NativeCleanupTest.test_evidence_failure_does_not_prevent_both_battles_and_event_cleanup)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\Facel\SnobblemonRaids\build\latest-mods-2026-11-26\SnobblemonRaids\validation\radar\test_shared_health_native.py", line 41, in test_evidence_failure_does_not_prevent_both_battles_and_event_cleanup
+    self.assertEqual(self.expected, self.exercise(write_fails=True))
+AssertionError: Lists differ: ['stopbattle First', 'stopbattle Second', 'cr worldboss stop'] != []
+
+First list contains 3 additional elements.
+First extra element 0:
+'stopbattle First'
+
+- ['stopbattle First', 'stopbattle Second', 'cr worldboss stop']
++ []
+
+======================================================================
+FAIL: test_one_stop_failure_does_not_prevent_peer_and_event_cleanup (test_shared_health_native.NativeCleanupTest.test_one_stop_failure_does_not_prevent_peer_and_event_cleanup)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\Facel\SnobblemonRaids\build\latest-mods-2026-11-26\SnobblemonRaids\validation\radar\test_shared_health_native.py", line 44, in test_one_stop_failure_does_not_prevent_peer_and_event_cleanup
+    self.assertEqual(self.expected, self.exercise(stop_fails=True))
+AssertionError: Lists differ: ['stopbattle First', 'stopbattle Second', 'cr worldboss stop'] != ['stopbattle First']
+
+First list contains 2 additional elements.
+First extra element 1:
+'stopbattle Second'
+
+- ['stopbattle First', 'stopbattle Second', 'cr worldboss stop']
++ ['stopbattle First']
+
+======================================================================
+FAIL: test_state_failure_does_not_prevent_both_battles_and_event_cleanup (test_shared_health_native.NativeCleanupTest.test_state_failure_does_not_prevent_both_battles_and_event_cleanup)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\Facel\SnobblemonRaids\build\latest-mods-2026-11-26\SnobblemonRaids\validation\radar\test_shared_health_native.py", line 38, in test_state_failure_does_not_prevent_both_battles_and_event_cleanup
+    self.assertEqual(self.expected, self.exercise(state_fails=True))
+AssertionError: Lists differ: ['stopbattle First', 'stopbattle Second', 'cr worldboss stop'] != []
+
+First list contains 3 additional elements.
+First extra element 0:
+'stopbattle First'
+
+- ['stopbattle First', 'stopbattle Second', 'cr worldboss stop']
++ []
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.003s
+
+FAILED (failures=3)

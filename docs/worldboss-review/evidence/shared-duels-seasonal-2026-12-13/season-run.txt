@@ -1,0 +1,1 @@
+SEASON_GUARD_AND_DURABLE_DISPATCH_FIXTURE_PASS {"activation": "measured calibration is missing or its rules fingerprint changed; use /cr worldboss preflight", "peaks": [0.1768798828125, 0.1768798828125], "hash": "480ce1a6f601af6e8ae53e442584f3a86ad585ffe5b610d4a9f6fd4702b275a3"}

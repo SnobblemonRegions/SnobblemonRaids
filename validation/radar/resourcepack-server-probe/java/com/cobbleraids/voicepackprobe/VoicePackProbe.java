@@ -50,19 +50,34 @@ public final class VoicePackProbe implements ModInitializer {
                     } catch (Exception failure) { ctx.getSource().sendFailure(Component.literal("QA pack fixture failed: " + failure.getClass().getSimpleName())); return 0; }
                 })));
             }
-            for (String operation : new String[]{"pinned", "duel"}) {
+            for (String operation : new String[]{"pinned", "duel", "dispatch-fixture"}) {
                 root.then(Commands.literal(operation).then(Commands.argument("first", EntityArgument.player())
                         .then(Commands.argument("second", EntityArgument.player()).executes(ctx -> {
                             try {
                                 var server = ctx.getSource().getServer();
                                 var first = EntityArgument.getPlayer(ctx, "first"); var second = EntityArgument.getPlayer(ctx, "second");
-                                String result = operation.equals("pinned") ? PinnedSceneProbe.start(server, first, second) : PinnedSceneProbe.duel(server, first, second);
+                                String result = switch (operation) {
+                                    case "pinned" -> PinnedSceneProbe.start(server, first, second);
+                                    case "duel" -> PinnedSceneProbe.duel(server, first, second);
+                                    default -> PinnedSceneProbe.dispatchFixture(server, first, second);
+                                };
                                 ctx.getSource().sendSuccess(() -> Component.literal(result), false); return 1;
                             } catch (ReflectiveOperationException | RuntimeException failure) {
                                 ctx.getSource().sendFailure(Component.literal("Pinned scene fixture rejected: " + failure.getClass().getSimpleName())); return 0;
                             }
                         }))));
             }
+            root.then(Commands.literal("state").executes(ctx -> {
+                try { String result = PinnedSceneProbe.snapshot(ctx.getSource().getServer()); ctx.getSource().sendSuccess(() -> Component.literal(result), false); return 1; }
+                catch (ReflectiveOperationException | RuntimeException failure) { ctx.getSource().sendFailure(Component.literal("QA state rejected: " + failure.getClass().getSimpleName())); return 0; }
+            }));
+            root.then(Commands.literal("move").then(Commands.argument("viewer", EntityArgument.player())
+                    .then(Commands.argument("move", com.mojang.brigadier.arguments.StringArgumentType.word()).executes(ctx -> {
+                        try {
+                            String result = PinnedSceneProbe.move(ctx.getSource().getServer(), EntityArgument.getPlayer(ctx, "viewer"), com.mojang.brigadier.arguments.StringArgumentType.getString(ctx, "move"));
+                            ctx.getSource().sendSuccess(() -> Component.literal(result), false); return 1;
+                        } catch (ReflectiveOperationException | RuntimeException failure) { ctx.getSource().sendFailure(Component.literal("QA move rejected: " + failure.getClass().getSimpleName())); return 0; }
+                    }))));
             dispatcher.register(root);
         });
     }
