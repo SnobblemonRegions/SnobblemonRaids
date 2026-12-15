@@ -204,6 +204,8 @@ public final class RaidDuelService {
 
     private static String startDuel(DuelRaid raid, ServerPlayer player) {
         if (Cobblemon.INSTANCE.getBattleRegistry().getBattleByParticipatingPlayer(player) != null) return "finish your current battle first";
+        String capped = com.cobbleraids.raid.LevelCapHook.refusal(player);
+        if (capped != null) return capped;
         if (!hasFightingPokemon(player)) return "none of your Pokemon can fight";
         UUID encounterId = UUID.randomUUID();
         Vec3 position = copyPosition(raid, player);
@@ -533,8 +535,7 @@ public final class RaidDuelService {
     }
 
     private static boolean hasFightingPokemon(ServerPlayer player) {
-        for (Pokemon pokemon : Cobblemon.INSTANCE.getStorage().getParty(player)) if (!pokemon.isFainted()) return true;
-        return false;
+        return com.cobbleraids.raid.LevelCapHook.hasFighter(player);
     }
 
     private static void say(ServerPlayer player, String text, ChatFormatting color) {

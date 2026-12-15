@@ -250,8 +250,10 @@ public final class RaidLobbyManager {
 
             List<Integer> levels = new ArrayList<>();
             for (ServerPlayer player : eligible) {
+                int cap = com.cobbleraids.raid.LevelCapHook.capFor(player);
                 for (BattlePokemon member : Cobblemon.INSTANCE.getStorage().getParty(player).toBattleTeam(true, false)) {
-                    levels.add(member.getEffectedPokemon().getLevel());
+                    // A Pokemon that will sit out must not raise the boss.
+                    if (member.getEffectedPokemon().getLevel() <= cap) levels.add(member.getEffectedPokemon().getLevel());
                 }
             }
 
@@ -317,6 +319,12 @@ public final class RaidLobbyManager {
         if (!isWithinRecruitmentRadius(player, boss, definition.recruitment().radius())) return false;
         if (Cobblemon.INSTANCE.getBattleRegistry().getBattleByParticipatingPlayer(player) != null) return false;
         if (com.cobbleraids.duel.RaidDuelService.isInRaid(player.getUUID())) return false;
+        // Left out here, not at the battle: one player with nothing to field would otherwise cancel the raid for everyone.
+        String capped = com.cobbleraids.raid.LevelCapHook.refusal(player);
+        if (capped != null) {
+            player.sendSystemMessage(Component.literal(capped).withStyle(ChatFormatting.RED));
+            return false;
+        }
         return !Cobblemon.INSTANCE.getStorage().getParty(player).toBattleTeam(true, false).isEmpty();
     }
 

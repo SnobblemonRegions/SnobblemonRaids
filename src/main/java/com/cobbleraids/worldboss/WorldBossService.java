@@ -696,6 +696,8 @@ public final class WorldBossService {
         if (Cobblemon.INSTANCE.getBattleRegistry().getBattleByParticipatingPlayer(player) != null) {
             return "Finish your current battle first.";
         }
+        String capped = com.cobbleraids.raid.LevelCapHook.refusal(player);
+        if (capped != null) return capped;
         if (!hasFightingPokemon(player)) return "None of your Pokemon can fight. Heal them first.";
         return null;
     }
@@ -1653,10 +1655,7 @@ public final class WorldBossService {
     }
 
     private static boolean hasFightingPokemon(ServerPlayer player) {
-        for (Pokemon pokemon : Cobblemon.INSTANCE.getStorage().getParty(player)) {
-            if (!pokemon.isFainted()) return true;
-        }
-        return false;
+        return com.cobbleraids.raid.LevelCapHook.hasFighter(player);
     }
 
     // ---- reads for commands ----
