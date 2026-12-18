@@ -25,6 +25,8 @@ public final class WorldBossBarText {
     public record Palette(int nameFrom, int nameTo, int fighting, int time, int separator) {
         public static final Palette EVENT = new Palette(NAME_FROM, NAME_TO, 0xD9B3FF, 0xB8B0C8, SEPARATOR);
         public static final Palette RENOWN = new Palette(0xFFE7A8, 0xD9963F, 0xF2D29B, 0xC9B79A, 0x7D6A50);
+        /** A meteor's: starlight, pale gold into blue. */
+        public static final Palette STARFALL = new Palette(0xFFF0B8, 0x9FC4FF, 0xCFE0FF, 0xAEB6D0, 0x6A7090);
     }
 
     private WorldBossBarText() {}

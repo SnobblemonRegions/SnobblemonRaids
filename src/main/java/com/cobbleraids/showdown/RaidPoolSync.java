@@ -12,6 +12,12 @@ public final class RaidPoolSync {
 
     private RaidPoolSync() {}
 
+    /** For a pool moved from outside this battle (a shared World Boss pool): tells Showdown and redraws the health bar. */
+    public static void publish(PokemonBattle battle, RaidSession raid) {
+        send(battle, raid);
+        RaidPoolInstruction.showHealth(raid, battle);
+    }
+
     public static void send(PokemonBattle battle, RaidSession raid) {
         if (battle == null || raid == null) return;
         String line = RaidPoolCommand.of(raid.getCurrentHealth(), raid.getMaxHealth());

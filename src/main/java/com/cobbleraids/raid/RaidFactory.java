@@ -29,6 +29,8 @@ import java.util.Collections;
 import java.util.List;
 import java.util.Objects;
 import java.util.Optional;
+import net.minecraft.ChatFormatting;
+import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerPlayer;
 
 /** Turns a frozen recruitment snapshot and the physical wild boss into one shared Cobblemon raid battle. */
@@ -59,7 +61,16 @@ public final class RaidFactory {
                 throw new IllegalStateException("Player is already in a battle: " + player.getGameProfile().getName());
             var team = Cobblemon.INSTANCE.getStorage().getParty(player).toBattleTeam(true, false);
             if (team.isEmpty()) throw new IllegalStateException("Player has no battle-capable Pokémon: " + player.getGameProfile().getName());
-            playerActors.add(new PlayerBattleActor(player.getUUID(), team));
+            // This battle is started without Cobblemon's pre-start event, so the level cap is applied here or nowhere.
+            int cap = LevelCapHook.capFor(player);
+            String capped = LevelCapHook.refusal(player);
+            if (capped != null) throw new IllegalStateException(capped);
+            var fielded = LevelCapRules.fielded(team, member -> member.getOriginalPokemon().getLevel(), cap);
+            if (fielded.size() < team.size()) {
+                player.sendSystemMessage(Component.literal(LevelCapRules.satOutMessage(team.size() - fielded.size(), cap))
+                        .withStyle(ChatFormatting.GOLD));
+            }
+            playerActors.add(new PlayerBattleActor(player.getUUID(), new ArrayList<>(fielded)));
         }
 
         // Before the battle starts, so the affix is in the >start payload. A boss renowned before affixes

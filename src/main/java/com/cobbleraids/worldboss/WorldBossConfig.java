@@ -27,8 +27,6 @@ import java.util.Optional;
  * @param maxMinutes               ceiling on the intended fight length, whatever the crowd
  * @param activeWindowSeconds      a player counts as active for this long after starting a duel
  * @param duelBossLevel            level of each duel's private boss
- * @param duelBossHealth           the duel pool: each duel's private boss health, and so the most one duel can deal
- * @param duelTimeLimitSeconds     a duel still running after this long is ended
  * @param breatherSeconds          pause between chained duels
  * @param allFaintedBreatherSeconds pause when every Pokemon in the player's party has fainted
  * @param chain                    whether the next duel starts by itself after the breather
@@ -71,8 +69,6 @@ public record WorldBossConfig(
         float maxMinutes,
         int activeWindowSeconds,
         int duelBossLevel,
-        long duelBossHealth,
-        int duelTimeLimitSeconds,
         int breatherSeconds,
         int allFaintedBreatherSeconds,
         boolean chain,
@@ -102,7 +98,74 @@ public record WorldBossConfig(
         float poolMax,
         List<String> bossBannedMoves,
         Daily daily,
-        List<Seasonal> seasonal) {
+        List<Seasonal> seasonal,
+        Meteor meteor) {
+
+    /**
+     * Meteors (docs/STARS-DESIGN.md): at random times a meteor falls and a celestial boss stands in its crater, a shared fight like the daily boss
+     * that pays Star Cores. Off by default; it never starts within {@code quietBeforeDailyMinutes} of the daily boss's slot, and the daily boss wins
+     * any tie because only one World Boss runs at a time.
+     *
+     * @param enabled                 let meteors fall (also needs the system's own {@code enabled})
+     * @param minMinutes              the least time between one meteor ending and the next falling
+     * @param maxMinutes              the most time between them (the wait is drawn between the two)
+     * @param quietBeforeDailyMinutes no meteor starts this long before the daily slot, nor while that day's daily boss is still due
+     * @param maxPlayers              the most players who may take part; 0 for no cap
+     * @param duelLevel               level of each duel copy; 0 means the boss's own raid level (a starter's 25)
+     * @param duelHealth              each duel copy's health, and so the most one duel takes off the World Pool
+     * @param minPlayers              the pool is never smaller than for this many players
+     * @param graceSeconds            how long a player who left the zone still counts toward the pool
+     * @param sizes                   the sizes that can fall, with their odds and strength
+     */
+    public record Meteor(boolean enabled, int minMinutes, int maxMinutes, int quietBeforeDailyMinutes, int maxPlayers, int duelLevel,
+                         long duelHealth, int minPlayers, int graceSeconds, List<Size> sizes) {
+        /**
+         * One meteor size. {@code id} is {@code small}, {@code medium} or {@code large} (the ids AscensionLib pays by); {@code weight} is its share of
+         * the draw; {@code winsPerPlayer} sizes the pool as for the daily boss; {@code tiers} are the rarity tiers its boss is drawn from.
+         */
+        public record Size(String id, int weight, float winsPerPlayer, int lifetimeMinutes, List<String> tiers) {
+            public Size {
+                require(id != null && List.of("small", "medium", "large").contains(id), "meteor.sizes.id", "must be small, medium or large");
+                require(weight >= 0 && weight <= 1000, "meteor.sizes.weight", "must be 0 to 1000");
+                require(Float.isFinite(winsPerPlayer) && winsPerPlayer > 0f && winsPerPlayer <= 100f, "meteor.sizes.wins_per_player", "must be above 0, at most 100");
+                require(lifetimeMinutes >= 1 && lifetimeMinutes <= 240, "meteor.sizes.lifetime_minutes", "must be 1 to 240");
+                require(tiers != null && !tiers.isEmpty(), "meteor.sizes.tiers", "must name at least one tier");
+                tiers = tiers.stream().map(t -> t == null ? "" : t.trim().toLowerCase(java.util.Locale.ROOT)).distinct().toList();
+                for (String tier : tiers) {
+                    require(List.of("starter", "powerhouse", "legendary", "mythical").contains(tier), "meteor.sizes.tiers",
+                            "must be starter, powerhouse, legendary or mythical");
+                }
+            }
+        }
+
+        public Meteor {
+            require(minMinutes >= 1 && minMinutes <= 10_080, "meteor.min_minutes", "must be 1 to 10080");
+            require(maxMinutes >= minMinutes && maxMinutes <= 10_080, "meteor.max_minutes", "must be at least min_minutes, at most 10080");
+            require(quietBeforeDailyMinutes >= 0 && quietBeforeDailyMinutes <= 180, "meteor.quiet_before_daily_minutes", "must be 0 to 180");
+            require(maxPlayers >= 0 && maxPlayers <= 200, "meteor.max_players", "must be 0 (no cap) to 200");
+            require(duelLevel >= 0 && duelLevel <= 100, "meteor.duel_level", "must be 0 (the boss's own level) to 100");
+            require(duelHealth >= 100 && duelHealth <= 1_000_000, "meteor.duel_health", "must be 100 to 1000000");
+            require(minPlayers >= 1 && minPlayers <= 200, "meteor.min_players", "must be 1 to 200");
+            require(graceSeconds >= 0 && graceSeconds <= 1800, "meteor.grace_seconds", "must be 0 to 1800");
+            require(sizes != null && !sizes.isEmpty(), "meteor.sizes", "must list at least one size");
+            sizes = List.copyOf(sizes);
+            require(sizes.stream().map(Size::id).distinct().count() == sizes.size(), "meteor.sizes", "each size may appear once");
+            require(sizes.stream().mapToInt(Size::weight).sum() > 0, "meteor.sizes", "at least one size needs a weight above 0");
+        }
+
+        public static Meteor defaults() {
+            return new Meteor(false, 90, 240, 45, 25, 100, 5_000L, 3, 180, List.of(
+                    new Size("small", 60, 3f, 20, List.of("starter", "powerhouse")),
+                    new Size("medium", 30, 6f, 30, List.of("powerhouse", "legendary")),
+                    new Size("large", 10, 10f, 45, List.of("legendary", "mythical"))));
+        }
+
+        /** The size with this id, or null. */
+        public Size size(String id) {
+            for (Size one : sizes) if (one.id().equals(id)) return one;
+            return null;
+        }
+    }
 
     /**
      * One seasonal exclusive an event World Boss pays (owner, 2026-11-27): rolled once per qualifying player per defeat, added to their reward
@@ -234,14 +297,14 @@ public record WorldBossConfig(
     /**
      * What players see of the bosses in the zone, so the fight feels like one against the big boss on the mountain.
      *
-     * @param duelBossInvisible hide each duel's private copy of the boss (the showpiece stays): the battle still runs against it, but only the
-     *                          big boss is drawn
-     * @param noGlowInZone      no glowing outline on any raid boss standing inside an active World Boss zone, which would otherwise draw the copy
-     *                          and the showpiece through terrain
+     * <p>Each duel's private copy of the boss is always hidden and is deliberately not a setting: players fight the big boss.
+     *
+     * @param noGlowInZone no glowing outline on any raid boss standing inside an active World Boss zone, which would otherwise draw the showpiece
+     *                     through terrain
      */
-    public record Look(boolean duelBossInvisible, boolean noGlowInZone) {
+    public record Look(boolean noGlowInZone) {
         public static Look defaults() {
-            return new Look(false, true);
+            return new Look(true);
         }
     }
 
@@ -308,8 +371,6 @@ public record WorldBossConfig(
         require(bossBannedMoves != null, "duel.boss_banned_moves", "must be a list");
         bossBannedMoves = bossBannedMoves.stream().map(m -> m == null ? "" : m.trim().toLowerCase(java.util.Locale.ROOT)).filter(m -> !m.isEmpty()).distinct().toList();
         require(duelBossLevel >= 1 && duelBossLevel <= 100, "duel.boss_level", "must be 1 to 100");
-        require(duelBossHealth >= 1, "duel.boss_health", "must be at least 1");
-        require(duelTimeLimitSeconds >= 30, "duel.time_limit_seconds", "must be at least 30");
         require(breatherSeconds >= 0 && breatherSeconds <= 600, "duel.breather_seconds", "must be 0 to 600");
         require(allFaintedBreatherSeconds >= breatherSeconds && allFaintedBreatherSeconds <= 600,
                 "duel.all_fainted_breather_seconds", "must be at least the breather, and at most 600");
@@ -331,6 +392,7 @@ public record WorldBossConfig(
         require(wallColor != null && wallColor.matches("#[0-9a-fA-F]{6}"), "visual.wall_color", "must look like #9A5CC6");
         require(wallOpacityPercent >= 0 && wallOpacityPercent <= 100, "visual.wall_opacity_percent", "must be 0 to 100");
         if (daily == null) daily = Daily.defaults();
+        if (meteor == null) meteor = Meteor.defaults();
         if (windowStart.isPresent() && windowEnd.isPresent()) {
             require(windowEnd.get().isAfter(windowStart.get()), "window.end", "must be after window.start");
         }
@@ -365,10 +427,10 @@ public record WorldBossConfig(
         return new WorldBossConfig(false, List.of("cobbleraids:marshadow", "cobbleraids:gengar",
                 "cobbleraids:chandelure", "cobbleraids:giratina", "cobbleraids:darkrai"), Optional.empty(), Optional.empty(),
                 20_000f, 6_000f, 1f, 20f, 900,
-                70, 3_000L, 240, 30, 45, true, 128.0,
+                70, 30, 45, true, 128.0,
                 "minecraft:overworld", 300, 1500, 30, 30, true, 40, 60,
                 5f, DEFAULT_REWARD_RAID_POINTS, 0, true, 40, 8f, 3f, "#9A5CC6", 50, Music.defaults(), Dome.defaults(), Look.defaults(), Night.defaults(), Arena.defaults(),
-                150_000f, HEALING_MOVES, Daily.defaults(), List.of());
+                150_000f, HEALING_MOVES, Daily.defaults(), List.of(), Meteor.defaults());
     }
 
     /** The wall's tint as an ARGB int: {@link #wallColor} with the alpha of {@link #wallOpacityPercent}. */
@@ -380,6 +442,9 @@ public record WorldBossConfig(
 
     /** Whether the daily renowned World Boss runs, and so owns renown: while true, wild raids are never renowned. */
     public boolean dailyRenown() { return enabled && daily.enabled(); }
+
+    /** Whether meteors fall. */
+    public boolean meteorsOn() { return enabled && meteor.enabled(); }
 
     /** The least a player may deal, as a fraction of the average per player who dealt any, to earn the defeat reward. */
     public float minOfAverage() { return minPercentOfAverage / 100f; }
@@ -401,6 +466,8 @@ public record WorldBossConfig(
         Night dn = d.night;
         JsonObject dailyJson = obj(root, "daily");
         Daily dy = d.daily;
+        JsonObject meteorJson = obj(root, "meteor");
+        Meteor dm2 = d.meteor;
         return new WorldBossConfig(
                 bool(root, "enabled", d.enabled),
                 definitions(root, d.raidDefinitions),
@@ -412,8 +479,6 @@ public record WorldBossConfig(
                 num(pool, "pool.max_minutes", d.maxMinutes),
                 (int) num(pool, "pool.active_window_seconds", d.activeWindowSeconds),
                 (int) num(duel, "duel.boss_level", d.duelBossLevel),
-                (long) num(duel, "duel.boss_health", d.duelBossHealth),
-                (int) num(duel, "duel.time_limit_seconds", d.duelTimeLimitSeconds),
                 (int) num(duel, "duel.breather_seconds", d.breatherSeconds),
                 (int) num(duel, "duel.all_fainted_breather_seconds", d.allFaintedBreatherSeconds),
                 bool(duel, "duel.chain", d.chain),
@@ -445,8 +510,7 @@ public record WorldBossConfig(
                         (int) num(domeJson, "dome.height", dd.height),
                         (int) num(domeJson, "dome.detail", dd.detail),
                         bool(domeJson, "dome.full", dd.full)),
-                new Look(bool(visual, "visual.duel_boss_invisible", dl.duelBossInvisible),
-                        bool(visual, "visual.no_glow_in_zone", dl.noGlowInZone)),
+                new Look(bool(visual, "visual.no_glow_in_zone", dl.noGlowInZone)),
                 new Night(bool(spawn, "spawn.night_only", dn.only),
                         (int) num(spawn, "spawn.night_from_tick", dn.fromTick),
                         (int) num(spawn, "spawn.night_to_tick", dn.toTick)),
@@ -466,7 +530,35 @@ public record WorldBossConfig(
                         num(dailyJson, "daily.wins_per_player", dy.winsPerPlayer()),
                         (int) num(dailyJson, "daily.min_players", dy.minPlayers()),
                         (int) num(dailyJson, "daily.grace_seconds", dy.graceSeconds())),
-                seasonal(reward));
+                seasonal(reward),
+                new Meteor(bool(meteorJson, "meteor.enabled", dm2.enabled()),
+                        (int) num(meteorJson, "meteor.min_minutes", dm2.minMinutes()),
+                        (int) num(meteorJson, "meteor.max_minutes", dm2.maxMinutes()),
+                        (int) num(meteorJson, "meteor.quiet_before_daily_minutes", dm2.quietBeforeDailyMinutes()),
+                        (int) num(meteorJson, "meteor.max_players", dm2.maxPlayers()),
+                        (int) num(meteorJson, "meteor.duel_level", dm2.duelLevel()),
+                        (long) num(meteorJson, "meteor.duel_health", dm2.duelHealth()),
+                        (int) num(meteorJson, "meteor.min_players", dm2.minPlayers()),
+                        (int) num(meteorJson, "meteor.grace_seconds", dm2.graceSeconds()),
+                        meteorSizes(meteorJson, dm2.sizes())));
+    }
+
+    private static List<Meteor.Size> meteorSizes(JsonObject meteorJson, List<Meteor.Size> fallback) {
+        if (meteorJson == null || !meteorJson.has("sizes") || meteorJson.get("sizes").isJsonNull()) return fallback;
+        if (!meteorJson.get("sizes").isJsonArray()) throw new IllegalArgumentException("meteor.sizes must be a list");
+        List<Meteor.Size> out = new ArrayList<>();
+        for (var element : meteorJson.getAsJsonArray("sizes")) {
+            if (!element.isJsonObject()) throw new IllegalArgumentException("meteor.sizes entries must be objects");
+            JsonObject one = element.getAsJsonObject();
+            String id = str(one, "meteor.sizes.id", null);
+            Meteor.Size base = id == null ? null : Meteor.defaults().size(id);
+            Meteor.Size seed = base != null ? base : new Meteor.Size("small", 1, 1f, 20, List.of("starter"));
+            out.add(new Meteor.Size(id, (int) num(one, "meteor.sizes.weight", seed.weight()),
+                    num(one, "meteor.sizes.wins_per_player", seed.winsPerPlayer()),
+                    (int) num(one, "meteor.sizes.lifetime_minutes", seed.lifetimeMinutes()),
+                    idList(one, "meteor.sizes.tiers", seed.tiers())));
+        }
+        return out;
     }
 
     private static List<Seasonal> seasonal(JsonObject reward) {
@@ -505,8 +597,6 @@ public record WorldBossConfig(
         root.add("pool", pool);
         JsonObject duel = new JsonObject();
         duel.addProperty("boss_level", duelBossLevel);
-        duel.addProperty("boss_health", duelBossHealth);
-        duel.addProperty("time_limit_seconds", duelTimeLimitSeconds);
         duel.addProperty("breather_seconds", breatherSeconds);
         duel.addProperty("all_fainted_breather_seconds", allFaintedBreatherSeconds);
         duel.addProperty("chain", chain);
@@ -548,7 +638,6 @@ public record WorldBossConfig(
         visual.addProperty("duel_boss_scale", duelBossScale);
         visual.addProperty("wall_color", wallColor);
         visual.addProperty("wall_opacity_percent", wallOpacityPercent);
-        visual.addProperty("duel_boss_invisible", look.duelBossInvisible());
         visual.addProperty("no_glow_in_zone", look.noGlowInZone());
         root.add("visual", visual);
         JsonObject musicJson = new JsonObject();
@@ -590,6 +679,30 @@ public record WorldBossConfig(
         dailyOut.addProperty("min_players", daily.minPlayers());
         dailyOut.addProperty("grace_seconds", daily.graceSeconds());
         root.add("daily", dailyOut);
+        JsonObject meteorOut = new JsonObject();
+        meteorOut.addProperty("enabled", meteor.enabled());
+        meteorOut.addProperty("min_minutes", meteor.minMinutes());
+        meteorOut.addProperty("max_minutes", meteor.maxMinutes());
+        meteorOut.addProperty("quiet_before_daily_minutes", meteor.quietBeforeDailyMinutes());
+        meteorOut.addProperty("max_players", meteor.maxPlayers());
+        meteorOut.addProperty("duel_level", meteor.duelLevel());
+        meteorOut.addProperty("duel_health", meteor.duelHealth());
+        meteorOut.addProperty("min_players", meteor.minPlayers());
+        meteorOut.addProperty("grace_seconds", meteor.graceSeconds());
+        com.google.gson.JsonArray sizesOut = new com.google.gson.JsonArray();
+        for (Meteor.Size one : meteor.sizes()) {
+            JsonObject entry = new JsonObject();
+            entry.addProperty("id", one.id());
+            entry.addProperty("weight", one.weight());
+            entry.addProperty("wins_per_player", one.winsPerPlayer());
+            entry.addProperty("lifetime_minutes", one.lifetimeMinutes());
+            com.google.gson.JsonArray sizeTiers = new com.google.gson.JsonArray();
+            one.tiers().forEach(sizeTiers::add);
+            entry.add("tiers", sizeTiers);
+            sizesOut.add(entry);
+        }
+        meteorOut.add("sizes", sizesOut);
+        root.add("meteor", meteorOut);
         return root;
     }
 

@@ -6,6 +6,22 @@
 const Conditions = {};
 Conditions.raidboss = {
   name: 'raidboss',
+  // A long battle must not let Toxic snowball (battle.raidVenom, set by >raidvenom; unset means stock Toxic): once it has
+  // hurt the boss `ticks` times the boss burns it off, and no poison takes again for `immuneTurns` turns.
+  onResidualOrder: 10, // after poison and Toxic have hurt (9)
+  onResidual(pokemon) {
+    const venom = this.raidVenom;
+    if (!venom || pokemon.status !== 'tox' || pokemon.statusState.stage < venom.ticks) return;
+    pokemon.m.raidVenomImmuneUntil = this.turn + venom.immuneTurns;
+    pokemon.cureStatus();
+    this.add('-message', 'The boss burned off the venom!');
+  },
+  onSetStatus(status, target) {
+    if (!this.raidVenom || (status.id !== 'tox' && status.id !== 'psn')) return;
+    if (!(this.turn <= target.m.raidVenomImmuneUntil)) return;
+    this.add('-message', 'The boss is still shaking off the venom!');
+    return false;
+  },
   onDamage(damage, target, source, effect) {
     if (target?.side?.battle?.gameType !== 'raid') return damage;
     // Showdown follows every Damage event with an ordinary -damage line carrying simulator
