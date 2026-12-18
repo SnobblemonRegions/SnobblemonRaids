@@ -696,6 +696,9 @@ public final class WorldBossService {
         if (Cobblemon.INSTANCE.getBattleRegistry().getBattleByParticipatingPlayer(player) != null) {
             return "Finish your current battle first.";
         }
+        String locked = com.cobbleraids.config.EntryCaps.refusal("World Bosses", com.cobbleraids.raid.LevelCapHook.capFor(player),
+                com.cobbleraids.config.EntryCapsManager.get().worldBoss());
+        if (locked != null) return locked;
         String capped = com.cobbleraids.raid.LevelCapHook.refusal(player);
         if (capped != null) return capped;
         if (!hasFightingPokemon(player)) return "None of your Pokemon can fight. Heal them first.";

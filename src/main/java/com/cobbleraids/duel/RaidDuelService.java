@@ -112,7 +112,9 @@ public final class RaidDuelService {
                     .filter(b -> b.kind() == com.cobbleraids.renown.RenownBoon.Kind.STAT_FOCUS).orElse(null);
             // A renowned boss has a larger shared pool, and a larger one again with the hp_pool boon, as its party raid had.
             var renownConfig = com.cobbleraids.config.CobbleRaidsConfigManager.get().renown();
-            long basePool = RaidDuelRules.poolFor(definition.rarityTier(), players.size(), definition.level(), bossLevel);
+            long basePool = com.cobbleraids.config.EntryCaps.trimmedHealth(
+                    RaidDuelRules.poolFor(definition.rarityTier(), players.size(), definition.level(), bossLevel),
+                    definition.level(), bossLevel);
             this.pool = new WorldBossPool(renown.isEmpty() ? basePool : com.cobbleraids.raid.RaidScalingPolicy.renownPool(basePool,
                     renownConfig.baseHealthBonus(), renown.get().boon().kind() == com.cobbleraids.renown.RenownBoon.Kind.HP_POOL,
                     renownConfig.healthBonus()));
@@ -211,7 +213,9 @@ public final class RaidDuelService {
         Vec3 position = copyPosition(raid, player);
         if (position == null) return "there is no room for the duel where you are standing";
         EncounterRequest request = new EncounterRequest(OWNER, encounterId, List.of(player), raid.definition.id(),
-                player.serverLevel(), position, raid.bossLevel, OptionalLong.of(RaidDuelRules.duelHealth(raid.definition.rarityTier(), raid.definition.level(), raid.bossLevel)),
+                player.serverLevel(), position, raid.bossLevel, OptionalLong.of(com.cobbleraids.config.EntryCaps.trimmedHealth(
+                        RaidDuelRules.duelHealth(raid.definition.rarityTier(), raid.definition.level(), raid.bossLevel),
+                        raid.definition.level(), raid.bossLevel)),
                 EncounterPolicy.none().withCarryover(true, true), EncounterRules.none());
         // Owned encounters are not armed by the factory, so the duel arms its own player for the raid's declared boss.
         List<UUID> self = List.of(player.getUUID());

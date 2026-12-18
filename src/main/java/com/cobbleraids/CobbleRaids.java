@@ -64,6 +64,8 @@ public final class CobbleRaids implements ModInitializer {
         TitleCatalogManager.load();
         // Off by default: the World Boss event system does nothing until an operator enables it.
         RaidFaultBarrier.guard("startup:world-boss-config", com.cobbleraids.worldboss.WorldBossConfigManager::load);
+        // A file that cannot be read leaves the default entry caps in place, so a typo never opens everything.
+        RaidFaultBarrier.guard("startup:entry-caps", com.cobbleraids.config.EntryCapsManager::load);
 
         // Before anything that could look an item up by id, and before the reward policy is used:
         // a loot table naming an unregistered id costs the whole table, not just the entry.
