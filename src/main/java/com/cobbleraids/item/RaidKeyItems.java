@@ -49,7 +49,7 @@ public final class RaidKeyItems {
                     Items.ECHO_SHARD, tier.serializedName() + "_raid_key",
                     tier.displayName() + " Raid Key",
                     new RaidPolymerItem.Tip("raid_" + tier.serializedName(), "Raid key", List.of("Spend one|open a crate"),
-                            List.of("Opens " + tier.displayName() + " crates."))));
+                            List.of("Opens " + tier.displayName() + " crates."), List.of())));
             KEYS.put(tier, key);
             FRAGMENTS.put(tier, register(fragmentId(tier),
                     new RaidKeyFragmentItem(new Item.Properties().stacksTo(FRAGMENTS_PER_KEY), tier)));

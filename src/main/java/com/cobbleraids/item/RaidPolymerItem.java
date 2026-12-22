@@ -21,8 +21,8 @@ public class RaidPolymerItem extends Item implements PolymerItem {
     private final Item base;
     private final PolymerModelData model;
     private final Component name;
-    /** The words under the name: a badge and kind, a table of uses ("on|gives"), then notes. */
-    public record Tip(String badge, String kind, List<String> uses, List<String> notes) {}
+    /** The words under the name: a badge and kind, a table of uses ("on|gives"), then notes; {@code plain} is all of it where AscensionLib is not there. */
+    public record Tip(String badge, String kind, List<String> uses, List<String> notes, List<String> plain) {}
 
     private final Tip tip;
     /** Built on first sight, not here: items are registered before AscensionLib is sure to be loaded. */
@@ -54,12 +54,8 @@ public class RaidPolymerItem extends Item implements PolymerItem {
         lines.addAll(this.lines);
     }
 
-    /** The same words without the library: a use on one line each, then the notes. */
     private static List<Component> plain(Tip tip) {
-        var out = new java.util.ArrayList<Component>();
-        for (String use : tip.uses()) out.add(Component.literal(use.replace("|", ": ")).withStyle(ChatFormatting.GRAY));
-        for (String note : tip.notes()) out.add(Component.literal(note).withStyle(ChatFormatting.DARK_GRAY));
-        return out;
+        return tip.plain().stream().map(line -> (Component) Component.literal(line).withStyle(ChatFormatting.GRAY)).toList();
     }
 
     @Override
