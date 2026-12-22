@@ -124,12 +124,15 @@ public class RenownCoinItem extends Item implements PolymerItem {
     @Override
     public void appendHoverText(ItemStack stack, TooltipContext context, List<Component> lines, TooltipFlag flag) {
         ResourceLocation species = species(stack);
-        lines.add(Component.literal("Struck from a Daily Boss.").withStyle(ChatFormatting.GRAY));
         String type = primaryType(species);
-        if (type != null) {
-            lines.add(Component.literal("Album page: " + Character.toUpperCase(type.charAt(0)) + type.substring(1)).withStyle(ChatFormatting.GRAY));
-        }
-        lines.add(Component.literal("Collect it in the Coin Album, or spend it at the Renown Vendor.").withStyle(ChatFormatting.DARK_GRAY));
+        String page = type == null || type.isEmpty() ? null : Character.toUpperCase(type.charAt(0)) + type.substring(1);
+        List<Component> plain = new java.util.ArrayList<>();
+        plain.add(Component.literal("Struck from a Daily Boss.").withStyle(ChatFormatting.GRAY));
+        if (page != null) plain.add(Component.literal("Album page: " + page).withStyle(ChatFormatting.GRAY));
+        plain.add(Component.literal("Collect it in the Coin Album, or spend it at the Renown Vendor.").withStyle(ChatFormatting.DARK_GRAY));
+        lines.addAll(CharterTooltip.lines("raid_" + tier(stack), "Currency",
+                List.of("Coin Album|" + (page == null ? "collect it" : page + " page"), "Renown Vendor|spend it"),
+                List.of("Struck from a Daily Boss."), null, null, plain));
     }
 
     @Override

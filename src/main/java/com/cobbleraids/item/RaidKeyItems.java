@@ -2,6 +2,7 @@ package com.cobbleraids.item;
 
 import com.cobbleraids.config.RaidRarityTier;
 import java.util.EnumMap;
+import java.util.List;
 import java.util.Map;
 import net.minecraft.core.Registry;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -46,7 +47,9 @@ public final class RaidKeyItems {
         for (RaidRarityTier tier : RaidRarityTier.values()) {
             Item key = register(keyId(tier), new RaidPolymerItem(new Item.Properties().stacksTo(16),
                     Items.ECHO_SHARD, tier.serializedName() + "_raid_key",
-                    tier.displayName() + " Raid Key"));
+                    tier.displayName() + " Raid Key",
+                    new RaidPolymerItem.Tip("raid_" + tier.serializedName(), "Raid key", List.of("Spend one|open a crate"),
+                            List.of("Opens " + tier.displayName() + " crates."))));
             KEYS.put(tier, key);
             FRAGMENTS.put(tier, register(fragmentId(tier),
                     new RaidKeyFragmentItem(new Item.Properties().stacksTo(FRAGMENTS_PER_KEY), tier)));

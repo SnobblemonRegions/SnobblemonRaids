@@ -71,16 +71,26 @@ public final class RaidRadarItem extends Item implements PolymerItem {
     }
     @Override public Component getName(ItemStack stack) { return Component.literal(RaidioMode.enabled() ? "Raidio" : "Raid Radar"); }
     @Override public void appendHoverText(ItemStack stack, TooltipContext context, List<Component> lines, TooltipFlag flag) {
+        lines.addAll(RaidioMode.enabled()
+                ? CharterTooltip.lines("tool", "Raid finder", List.of("Use|tune in, or menu", "Sneak + use|next raid"),
+                        List.of("Turn slowly: a clear tune means a raid is that way. It quickens and rises as you close in."), null, null, plainLines())
+                : CharterTooltip.lines("tool", "Raid finder", List.of("Use|the radar menu", "Sneak + use|next raid"),
+                        List.of("Shows the ground around you and the way to the raid."), null, null, plainLines()));
+    }
+
+    private static List<Component> plainLines() {
+        List<Component> plain = new java.util.ArrayList<>();
         if (RaidioMode.enabled()) {
-            lines.add(Component.literal("Use: tune in, or open the menu").withStyle(ChatFormatting.AQUA));
-            lines.add(Component.literal("Turn around slowly: a clear tune means a raid is that way").withStyle(ChatFormatting.GRAY));
-            lines.add(Component.literal("Sneak + use: next raid").withStyle(ChatFormatting.GRAY));
-            lines.add(Component.literal("Each tier has its own tune; it quickens and rises as you close in").withStyle(ChatFormatting.DARK_GRAY));
-            return;
+            plain.add(Component.literal("Use: tune in, or open the menu").withStyle(ChatFormatting.AQUA));
+            plain.add(Component.literal("Turn around slowly: a clear tune means a raid is that way").withStyle(ChatFormatting.GRAY));
+            plain.add(Component.literal("Sneak + use: next raid").withStyle(ChatFormatting.GRAY));
+            plain.add(Component.literal("Each tier has its own tune; it quickens and rises as you close in").withStyle(ChatFormatting.DARK_GRAY));
+            return plain;
         }
-        lines.add(Component.literal("Use: raid charges / radar menu").withStyle(ChatFormatting.AQUA));
-        lines.add(Component.literal("Sneak + use: next raid").withStyle(ChatFormatting.GRAY));
-        lines.add(Component.literal("Topography of loaded terrain; direct bearing").withStyle(ChatFormatting.DARK_GRAY));
+        plain.add(Component.literal("Use: raid charges / radar menu").withStyle(ChatFormatting.AQUA));
+        plain.add(Component.literal("Sneak + use: next raid").withStyle(ChatFormatting.GRAY));
+        plain.add(Component.literal("Topography of loaded terrain; direct bearing").withStyle(ChatFormatting.DARK_GRAY));
+        return plain;
     }
     @Override public InteractionResultHolder<ItemStack> use(Level level, Player player, InteractionHand hand) {
         ItemStack stack = player.getItemInHand(hand);

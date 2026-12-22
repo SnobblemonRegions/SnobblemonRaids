@@ -138,10 +138,12 @@ public class RaidKeyFragmentItem extends RaidPolymerItem {
     public void appendHoverText(ItemStack stack, TooltipContext context, List<Component> lines,
                                 TooltipFlag flag) {
         // Plain text, not language keys: see RaidPolymerItem.
-        lines.add(Component.literal("Right-click to combine " + RaidKeyItems.FRAGMENTS_PER_KEY + " into a key")
-                .withStyle(ChatFormatting.GRAY));
-        lines.add(Component.literal("Opens ").withStyle(ChatFormatting.DARK_GRAY)
-                .append(Component.literal(tier.displayName()).withStyle(RaidTierPresentation.color(tier)))
-                .append(Component.literal(" crates").withStyle(ChatFormatting.DARK_GRAY)));
+        lines.addAll(CharterTooltip.lines("raid_" + tier.serializedName(), "Key fragment",
+                List.of(RaidKeyItems.FRAGMENTS_PER_KEY + " fragments|one Raid Key"),
+                List.of("For " + tier.displayName() + " crates."), "Right-click to combine", null, List.of(
+                Component.literal("Right-click to combine " + RaidKeyItems.FRAGMENTS_PER_KEY + " into a key").withStyle(ChatFormatting.GRAY),
+                Component.literal("Opens ").withStyle(ChatFormatting.DARK_GRAY)
+                        .append(Component.literal(tier.displayName()).withStyle(RaidTierPresentation.color(tier)))
+                        .append(Component.literal(" crates").withStyle(ChatFormatting.DARK_GRAY)))));
     }
 }
