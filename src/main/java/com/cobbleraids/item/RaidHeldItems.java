@@ -43,14 +43,16 @@ public final class RaidHeldItems {
         if (raidCore != null) return;
         raidCore = register("raid_core", new RaidPolymerItem(new Item.Properties().stacksTo(1),
                 Items.HEART_OF_THE_SEA, "raid_core", "Raid Core",
-                List.of("Held item", "+20% Raid Points when you claim a raid reward",
-                        "while a Pokemon in your party holds it.")));
+                new RaidPolymerItem.Tip("held", "Raid gear", List.of("Party holds it|+20% Raid Points"),
+                        List.of("Counts as you claim rewards."),
+                        List.of("Held item", "+20% Raid Points when you claim a raid reward", "while a Pokemon in your party holds it."))));
         guardianScale = register("guardian_scale", new RaidPolymerItem(new Item.Properties().stacksTo(1)
                 .component(CobblemonItemComponents.HELD_ITEM_EFFECT,
                         new HeldItemEffectComponent(GUARDIAN_SCALE_SHOWDOWN_ID, true)),
                 Items.TURTLE_SCUTE, "guardian_scale", "Guardian Scale",
-                List.of("Held item", "Once per battle, survives a hit that would faint",
-                        "its holder, leaving it at 20% HP.")));
+                new RaidPolymerItem.Tip("held", "Raid gear", List.of("A fainting hit|left at 20% HP"),
+                        List.of("Saves its holder once per battle."),
+                        List.of("Held item", "Once per battle, survives a hit that would faint", "its holder, leaving it at 20% HP."))));
     }
 
     private static Item register(String path, Item item) {

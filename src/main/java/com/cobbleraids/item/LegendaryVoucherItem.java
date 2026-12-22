@@ -110,9 +110,13 @@ public class LegendaryVoucherItem extends Item implements PolymerItem {
 
     @Override
     public void appendHoverText(ItemStack stack, TooltipContext context, List<Component> lines, TooltipFlag flag) {
-        lines.add(Component.literal("Use it to choose any legendary Pokemon,").withStyle(ChatFormatting.GRAY));
-        lines.add(Component.literal("given at level 1.").withStyle(ChatFormatting.GRAY));
-        if (owner(stack) != null) lines.add(Component.literal("Bound to " + ownerName(stack)).withStyle(ChatFormatting.DARK_GRAY));
+        String held = owner(stack) != null ? "Bound to " + ownerName(stack) : null;
+        List<Component> plain = new java.util.ArrayList<>(List.of(
+                Component.literal("Use it to choose any legendary Pokemon,").withStyle(ChatFormatting.GRAY),
+                Component.literal("given at level 1.").withStyle(ChatFormatting.GRAY)));
+        if (held != null) plain.add(Component.literal(held).withStyle(ChatFormatting.DARK_GRAY));
+        lines.addAll(CharterTooltip.lines("raid_legendary", "Voucher", List.of("One voucher|any legendary"),
+                List.of("You choose the Pokemon. It comes at level 1."), "Right-click to choose", held, plain));
     }
 
     @Override
