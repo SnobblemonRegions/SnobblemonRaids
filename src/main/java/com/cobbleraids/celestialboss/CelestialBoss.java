@@ -152,12 +152,17 @@ public final class CelestialBoss {
         return Component.literal("[Meteor] ").withStyle(ChatFormatting.GOLD, ChatFormatting.BOLD);
     }
 
-    /** The raid reward for everyone who dealt damage (the World Boss's part), then the burst and the Star Cores (the celestial boss's). */
+    /** The Star Cores (the celestial boss's part), then the raid reward for everyone who dealt damage (the World Boss's), and the burst. */
     public static void pay(MinecraftServer current, WorldBossState s, Map<UUID, Float> damage) {
         Map<UUID, Float> fighters = new LinkedHashMap<>();
         damage.forEach((id, amount) -> {
             if (amount != null && amount > 0f) fighters.put(id, amount);
         });
+        // Before the fight is marked paid: AscensionLib pays once for each boss and player however often it is asked, so a crash in between only asks again.
+        String size = s.meteorSize();
+        Map<UUID, String> settled = new LinkedHashMap<>();
+        RaidFaultBarrier.guard("worldboss:meteor-cores", () -> settled.putAll(
+                AscensionLibArming.settleMeteor("meteor:" + s.bossId(), size, fighters)));
         RaidDefinition definition = WorldBossService.grantSharedReward(current, s, fighters);
         if (definition == null) {
             RaidLog.warn("Meteor boss {} defeated, but nothing was paid: {}", s.bossId(),
@@ -165,15 +170,11 @@ public final class CelestialBoss {
             return;
         }
         RaidFaultBarrier.guard("worldboss:meteor-nova", () -> MeteorEffects.nova(current, s));
-        String size = s.meteorSize();
-        Map<UUID, String> settled = new LinkedHashMap<>();
-        RaidFaultBarrier.guard("worldboss:meteor-cores", () -> settled.putAll(
-                AscensionLibArming.settleMeteor("meteor:" + s.bossId(), size, fighters)));
         for (UUID playerId : fighters.keySet()) {
             ServerPlayer online = current.getPlayerList().getPlayer(playerId);
             if (online == null) continue;
             String status = settled.get(playerId);
-            String cores = "GRANTED".equals(status) || "ALREADY_GRANTED".equals(status) ? " Your Star Cores are in your wallet." : "";
+            String cores = "GRANTED".equals(status) || "ALREADY_GRANTED".equals(status) ? " Your Star Cores have been delivered." : "";
             WorldBossService.say(online, "Your reward for the " + size + " meteor is ready." + cores, ChatFormatting.GREEN);
         }
         RaidLog.info("Meteor boss {} ({}) defeated: {} player(s) given a {} reward; AscensionLib answered {}", s.bossId(), size, fighters.size(),
