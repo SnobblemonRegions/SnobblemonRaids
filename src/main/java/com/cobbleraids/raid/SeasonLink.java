@@ -95,5 +95,14 @@ public final class SeasonLink {
         if (player != null && on()) POST.ask(null, player, fact, fields == null ? "{}" : fields.toString());
     }
 
+    /** A raid or boss kept out by the player's level cap; {@code gate} is what was closed, and {@code required} the cap that opens it. */
+    public static void capRefused(ServerPlayer player, String gate, int required) {
+        JsonObject fields = new JsonObject();
+        fields.addProperty("gate", gate);
+        String step = com.cobbleraids.config.EntryCaps.stepFor(required);
+        if (step != null) fields.addProperty("need", step);
+        post(player, "cap.refused", fields);
+    }
+
     public static void post(ServerPlayer player, String fact) { post(player, fact, null); }
 }

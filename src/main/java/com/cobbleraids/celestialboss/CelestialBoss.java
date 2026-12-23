@@ -1,10 +1,18 @@
 package com.cobbleraids.celestialboss;
 
 import com.cobbleraids.RaidLog;
+import com.cobbleraids.config.EntryCaps;
+import com.cobbleraids.config.EntryCapsManager;
 import com.cobbleraids.config.RaidDefinition;
 import com.cobbleraids.config.RaidDefinitionRegistry;
 import com.cobbleraids.fault.RaidFaultBarrier;
 import com.cobbleraids.raid.AscensionLibArming;
+import com.cobbleraids.raid.SeasonDates;
+import com.cobbleraids.raid.SeasonLink;
+import com.cobbleraids.spawn.RaidSpawnAnnouncementService;
+import com.cobbleraids.worldboss.MeteorFighters;
+import com.cobbleraids.worldboss.MeteorPay;
+import com.cobbleraids.worldboss.StarRide;
 import com.cobbleraids.worldboss.WorldBossConfig;
 import com.cobbleraids.worldboss.WorldBossConfigManager;
 import com.cobbleraids.worldboss.WorldBossKind;
@@ -12,11 +20,14 @@ import com.cobbleraids.worldboss.WorldBossRules;
 import com.cobbleraids.worldboss.WorldBossScaling;
 import com.cobbleraids.worldboss.WorldBossService;
 import com.cobbleraids.worldboss.WorldBossState;
+import com.google.gson.JsonObject;
 import java.time.Instant;
 import java.util.ArrayList;
 import java.util.LinkedHashMap;
+import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Map;
+import java.util.Set;
 import java.util.UUID;
 import java.util.concurrent.ThreadLocalRandom;
 import net.minecraft.ChatFormatting;
@@ -42,36 +53,49 @@ public final class CelestialBoss {
     private static int fallTicks;
     private static long ticks;
     private static String lastProblem;
+    /** Whether the crater was full when the guide was last told, null before the first time. */
+    private static Boolean toldFull;
 
     public static void reset() {
         fallTicks = 0;
         ticks = 0L;
         lastProblem = null;
+        toldFull = null;
         MeteorEffects.reset();
     }
 
     /**
      * Meteors: draws the wait the first time the system is idle, then, once it is over, drops a meteor of a size drawn by weight. It holds off for
      * the daily boss (its quiet time and late start), for a running boss, and for an empty server, and counts the next wait from the end of the fight.
+     * The season has its own waits and odds, a last meteor on a set date, and none after it.
      */
     public static void tickSchedule(MinecraftServer current, WorldBossConfig config, WorldBossState s, long now) {
         if (!config.meteorsOn()) return;
-        WorldBossConfig.Meteor meteor = config.meteor();
-        if (MeteorSchedule.needsDraw(s.meteorNextAtMillis())) {
+        SeasonDates season = SeasonLink.dates();
+        if (season.over()) return;
+        WorldBossConfig.Meteor meteor = config.meteorFor(season.running());
+        long last = !season.running() ? 0L : season.lastMeteorAtMillis() > 0L ? season.lastMeteorAtMillis()
+                : MeteorSchedule.lastArrival(season.startsAtMillis(), config.daily().zoneId());
+        MeteorSchedule.Calendar calendar = !season.running() ? MeteorSchedule.Calendar.OPEN
+                : MeteorSchedule.calendar(now, last, s.lastMeteorFallen(), SeasonLink.meteorsStopped(), meteor);
+        if (calendar == MeteorSchedule.Calendar.CLOSED) return;
+        boolean isLast = calendar == MeteorSchedule.Calendar.LAST;
+        if (!isLast && MeteorSchedule.needsDraw(s.meteorNextAtMillis())) {
             if (!s.active()) s.setMeteorNextAt(MeteorSchedule.nextArrival(now, meteor, ThreadLocalRandom.current()));
             return;
         }
         boolean clash = MeteorSchedule.clashesWithDaily(Instant.ofEpochMilli(now), meteor, config.daily(), config.dailyRenown(), s.dailyLastDay());
-        if (!MeteorSchedule.due(now, s.meteorNextAtMillis(), s.active(), clash)) return;
+        if (!MeteorSchedule.due(now, isLast ? last : s.meteorNextAtMillis(), s.active(), clash)) return;
         if (!WorldBossService.hasPlayerToPlaceAround(current, config)) return;   // waits quietly for the first player
-        WorldBossConfig.Meteor.Size size = MeteorSchedule.pickSize(meteor, ThreadLocalRandom.current());
-        String problem = WorldBossService.start(current, null, WorldBossKind.METEOR, null, size.id());
+        String size = isLast ? MeteorSchedule.lastSize(meteor) : MeteorSchedule.pickSize(meteor, ThreadLocalRandom.current()).id();
+        String problem = WorldBossService.start(current, null, WorldBossKind.METEOR, null, size);
         if (problem == null) {
             lastProblem = null;
+            if (isLast) s.markLastMeteor(last);
             s.setMeteorNextAt(0L);   // drawn again, from the end of this fight
         } else if (!problem.equals(lastProblem)) {
             lastProblem = problem;
-            RaidLog.warn("A {} meteor could not fall yet (retrying every second): {}", size.id(), problem);
+            RaidLog.warn("A {} meteor could not fall yet (retrying every second): {}", size, problem);
         }
     }
 
@@ -83,7 +107,7 @@ public final class CelestialBoss {
      */
     public static String drop(MinecraftServer current, ServerPlayer near, String size) {
         WorldBossConfig config = WorldBossConfigManager.get();
-        String id = size != null ? size : MeteorSchedule.pickSize(config.meteor(), ThreadLocalRandom.current()).id();
+        String id = size != null ? size : MeteorSchedule.pickSize(config.meteorFor(SeasonLink.on()), ThreadLocalRandom.current()).id();
         return WorldBossService.start(current, near, WorldBossKind.METEOR, null, id);
     }
 
@@ -132,12 +156,80 @@ public final class CelestialBoss {
         } catch (RuntimeException ex) {
             RaidLog.error("World Boss {} landed but its showpiece could not be spawned", s.bossId(), ex);
         }
+        if (!s.seasonRules()) return;
+        toldFull = false;
+        RaidFaultBarrier.guard("worldboss:meteor-landed", () -> {
+            for (ServerPlayer player : current.getPlayerList().getPlayers()) {
+                tellLanded(player, s);
+                if (!RaidSpawnAnnouncementService.isMuted(player)) StarRide.offer(player).ifPresent(player::sendSystemMessage);
+            }
+        });
+    }
+
+    // ---- what the player's guide is told (nothing without the season) ----
+
+    private static final UUID NOBODY = new UUID(0L, 0L);
+
+    /** Whether no meteor is in the air: the one that is up has struck. */
+    public static boolean landed() { return fallTicks == 0; }
+
+    private static void tellLanded(ServerPlayer player, WorldBossState s) {
+        JsonObject fields = new JsonObject();
+        fields.addProperty("size", s.meteorSize());
+        fields.addProperty("open", WorldBossService.openFor(player, s));
+        fields.addProperty("full", !WorldBossService.hasPlace(player.getUUID(), s));
+        String step = EntryCaps.stepFor(EntryCapsManager.get().requiredForMeteor(s.meteorSize()));
+        if (step != null) fields.addProperty("need", step);
+        fields.addProperty("world", s.dimension());
+        fields.addProperty("x", Math.round(s.x()));
+        fields.addProperty("y", Math.round(s.y()));
+        fields.addProperty("z", Math.round(s.z()));
+        fields.addProperty("endsAt", s.endsAtMillis());
+        SeasonLink.post(player, "meteor.landed", fields);
+    }
+
+    /** A player who logs in while a meteor stands hears of it too. */
+    public static void onLogin(ServerPlayer player) {
+        WorldBossState s = WorldBossState.get(player.server);
+        if (standing(s) && s.seasonRules() && landed()) tellLanded(player, s);
+    }
+
+    /** Once a second while a boss is up: tells the guide when the crater fills up or has room again. */
+    public static void tickSeason(MinecraftServer current, WorldBossState s) {
+        if (!standing(s) || !s.seasonRules() || !landed()) return;
+        boolean full = !WorldBossService.hasPlace(NOBODY, s);
+        boolean changed = toldFull == null ? full : toldFull != full;
+        toldFull = full;
+        if (!changed) return;
+        JsonObject fields = new JsonObject();
+        fields.addProperty("full", full);
+        for (ServerPlayer player : current.getPlayerList().getPlayers()) SeasonLink.post(player, "meteor.full", fields);
+    }
+
+    public static void gone(MinecraftServer current) {
+        toldFull = null;
+        for (ServerPlayer player : current.getPlayerList().getPlayers()) SeasonLink.post(player, "meteor.gone");
+    }
+
+    public static void joined(ServerPlayer player, int cap) {
+        JsonObject fields = new JsonObject();
+        fields.addProperty("cap", Math.min(MeteorFighters.TOP_CAP, cap));
+        SeasonLink.post(player, "meteor.join", fields);
+    }
+
+    /** @param why {@code fainted}, {@code over_cap} or {@code full} */
+    public static void refused(ServerPlayer player, String why, int cap) {
+        JsonObject fields = new JsonObject();
+        fields.addProperty("why", why);
+        fields.addProperty("cap", Math.min(MeteorFighters.TOP_CAP, cap));
+        SeasonLink.post(player, "meteor.refused", fields);
     }
 
     /** The World Pool for {@code present} players, by the meteor's size. */
     public static float pool(WorldBossConfig.Meteor meteor, String sizeId, int present) {
         WorldBossConfig.Meteor.Size size = meteor.size(sizeId);
-        return WorldBossScaling.dailyPool(meteor.duelHealth(), size == null ? 3f : size.winsPerPlayer(), present, meteor.minPlayers());
+        return WorldBossScaling.dailyPool(meteor.duelHealth(), size == null ? 3f : size.winsPerPlayer(), present,
+                size == null || size.minPlayers() == 0 ? meteor.minPlayers() : size.minPlayers());
     }
 
     public static int duelLevel(WorldBossConfig.Meteor meteor, int ownLevel) {
@@ -158,12 +250,16 @@ public final class CelestialBoss {
         damage.forEach((id, amount) -> {
             if (amount != null && amount > 0f) fighters.put(id, amount);
         });
+        if (s.seasonRules()) {
+            payBySeason(current, s, fighters);
+            return;
+        }
         // Before the fight is marked paid: AscensionLib pays once for each boss and player however often it is asked, so a crash in between only asks again.
         String size = s.meteorSize();
         Map<UUID, String> settled = new LinkedHashMap<>();
         RaidFaultBarrier.guard("worldboss:meteor-cores", () -> settled.putAll(
                 AscensionLibArming.settleMeteor("meteor:" + s.bossId(), size, fighters)));
-        RaidDefinition definition = WorldBossService.grantSharedReward(current, s, fighters);
+        RaidDefinition definition = WorldBossService.grantSharedReward(current, s, fighters, Set.of());
         if (definition == null) {
             RaidLog.warn("Meteor boss {} defeated, but nothing was paid: {}", s.bossId(),
                     fighters.isEmpty() ? "nobody dealt damage" : "definition " + s.definitionId() + " is not loaded");
@@ -179,6 +275,62 @@ public final class CelestialBoss {
         }
         RaidLog.info("Meteor boss {} ({}) defeated: {} player(s) given a {} reward; AscensionLib answered {}", s.bossId(), size, fighters.size(),
                 definition.id(), settled.isEmpty() ? "nothing (not installed or not paid)" : settled.values());
+    }
+
+    /**
+     * As {@link #pay} by the season's rules: each fighter is paid by the level cap they joined with ({@link MeteorPay}). The caps and what they
+     * fought are read from the saved state, so somebody who is offline now, or a payout finished after a restart, comes out the same.
+     */
+    private static void payBySeason(MinecraftServer current, WorldBossState s, Map<UUID, Float> fighters) {
+        String size = s.meteorSize();
+        Map<UUID, Integer> caps = s.fighters().caps(fighters.keySet());
+        Set<UUID> fought = new LinkedHashSet<>();
+        for (UUID id : fighters.keySet()) if (s.fighters().fought(id)) fought.add(id);
+        Map<UUID, String> settled = new LinkedHashMap<>();
+        // Before the fight is marked paid, as in pay().
+        RaidFaultBarrier.guard("worldboss:meteor-cores", () -> settled.putAll(
+                AscensionLibArming.settleMeteor("meteor:" + s.bossId(), size, fighters, caps, fought)));
+        double total = fighters.values().stream().mapToDouble(Float::doubleValue).sum();
+        Map<UUID, Float> paid = new LinkedHashMap<>();
+        Set<UUID> starters = new LinkedHashSet<>();
+        for (Map.Entry<UUID, Float> entry : fighters.entrySet()) {
+            UUID id = entry.getKey();
+            MeteorPay pay = MeteorPay.of(settled.get(id), caps.get(id), total <= 0 ? 0 : entry.getValue() / total, fighters.size(), fought.contains(id));
+            if (pay == MeteorPay.NONE) continue;
+            paid.put(id, entry.getValue());
+            if (pay == MeteorPay.EARLY) starters.add(id);
+            s.markPlayerPaid(id);   // saved together with the whole fight being paid; the season counts them by it
+        }
+        RaidDefinition definition = WorldBossService.grantSharedReward(current, s, paid, starters);
+        if (definition == null) {
+            RaidLog.warn("Meteor boss {} defeated, but no loot was paid: {}", s.bossId(),
+                    paid.isEmpty() ? "nobody did enough" : "definition " + s.definitionId() + " is not loaded");
+        }
+        RaidFaultBarrier.guard("worldboss:meteor-nova", () -> MeteorEffects.nova(current, s));
+        for (UUID id : fighters.keySet()) {
+            ServerPlayer online = current.getPlayerList().getPlayer(id);
+            if (online == null) continue;
+            String answer = settled.get(id);
+            if (!paid.containsKey(id)) {
+                WorldBossService.say(online, "The meteor boss has fallen. Fight for a minute or land 5 hits next time to earn a reward.", ChatFormatting.YELLOW);
+            } else if (definition != null) {
+                // An early Star Core is announced by AscensionLib, which knows how many it has been.
+                String cores = answer == null ? "" : switch (answer) {
+                    case "EARLY_FULL" -> " You have all your early Star Cores. Beat the Elite Four to earn more.";
+                    case "GRANTED", "ALREADY_GRANTED" -> " Your Star Cores have been delivered.";
+                    default -> "";
+                };
+                WorldBossService.say(online, "Your reward for the " + size + " meteor is ready." + cores, ChatFormatting.GREEN);
+            }
+            String told = MeteorPay.told(answer);
+            if (told == null) continue;
+            JsonObject fields = new JsonObject();
+            fields.addProperty("result", told);
+            SeasonLink.post(online, "meteor.paid", fields);
+        }
+        RaidLog.info("Meteor boss {} ({}) defeated by the season's rules: {} of {} player(s) paid, {} of them as after a starter raid; caps {}, AscensionLib answered {}",
+                s.bossId(), size, paid.size(), fighters.size(), starters.size(), caps.values(),
+                settled.isEmpty() ? "nothing (not installed or not paid)" : settled.values());
     }
 
     /** The meteor's fall, told to everyone online: its size, where it landed, how many may fight and what it drops. */
@@ -199,7 +351,7 @@ public final class CelestialBoss {
             message.append(Component.literal(" The fight opens in " + countdown + " s: join now and everyone goes in together.")
                     .withStyle(ChatFormatting.GREEN));
         }
-        int cap = config.meteor().maxPlayers();
+        int cap = config.meteorFor(s.seasonRules()).maxPlayers();
         if (cap > 0) message.append(Component.literal(" Up to " + cap + " players.").withStyle(ChatFormatting.YELLOW));
         if (arena) {
             message.append(Component.literal("\n» ").withStyle(ChatFormatting.DARK_AQUA))

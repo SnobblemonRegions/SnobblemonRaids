@@ -75,6 +75,7 @@ public final class RaidLobbyManager {
                 com.cobbleraids.raid.LevelCapHook.capFor(player),
                 com.cobbleraids.config.EntryCapsManager.get().requiredFor(definition.rarityTier()));
         if (locked != null) {
+            com.cobbleraids.raid.SeasonLink.capRefused(player, "raid", com.cobbleraids.config.EntryCapsManager.get().requiredFor(definition.rarityTier()));
             player.sendSystemMessage(Component.literal(locked).withStyle(ChatFormatting.RED));
             return JoinResult.UNAVAILABLE;
         }
@@ -109,6 +110,7 @@ public final class RaidLobbyManager {
             return JoinResult.FULL;
         }
         if (!lobby.join(player.getUUID())) return JoinResult.UNAVAILABLE;
+        com.cobbleraids.raid.SeasonLink.post(player, "raid.join");
         final RaidLobby joined = lobby;
         final boolean opened = created;
         RaidFaultBarrier.guard("stats:lobby-join", () -> com.cobbleraids.stats.RaidStatsLog.lobbyJoined(player, definition, joined.id(), opened, joined.joinedCount()));

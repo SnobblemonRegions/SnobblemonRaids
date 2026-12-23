@@ -35,7 +35,7 @@ public enum MeteorPay {
     public static String told(String answer) {
         if (answer == null) return null;
         return switch (answer) {
-            case "EARLY", "GRANTED" -> "GRANTED";
+            case "EARLY", "GRANTED", "ALREADY_GRANTED" -> "GRANTED";
             case "EARLY_FULL", "CORES_FULL" -> "CORES_FULL";
             case "TOO_SMALL" -> "TOO_SMALL";
             default -> null;

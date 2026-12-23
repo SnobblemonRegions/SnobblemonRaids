@@ -35,4 +35,14 @@ public final class ArenaSpot {
         }
         return Optional.empty();
     }
+
+    /** Whether nothing {@code harmful} is under, at or beside someone standing with their feet in {@code feet}: three blocks each way. */
+    public static boolean clear(BlockPos feet, java.util.function.Predicate<BlockPos> harmful) {
+        for (int dx = -1; dx <= 1; dx++) {
+            for (int dy = -1; dy <= 1; dy++) {
+                for (int dz = -1; dz <= 1; dz++) if (harmful.test(feet.offset(dx, dy, dz))) return false;
+            }
+        }
+        return true;
+    }
 }

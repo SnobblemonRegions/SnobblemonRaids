@@ -91,6 +91,7 @@ public final class CobbleRaids implements ModInitializer {
         com.cobbleraids.stats.RaidStatsHooks.install();
         WebUi.register();
         RaidBossInteractionListener.register();
+        com.cobbleraids.worldboss.MeteorGuard.register();
         com.cobbleraids.story.PrivateFight.register();
         RaidPlaceholders.registerIfPresent();
         // Each subsystem gets its own barrier rather than one around the whole block: a lobby that
@@ -210,6 +211,9 @@ public final class CobbleRaids implements ModInitializer {
         ServerPlayConnectionEvents.JOIN.register((handler, sender, server) ->
                 RaidFaultBarrier.guard("player-join:raid-reconnect",
                         () -> RaidReconnectService.onPlayerJoin(handler.getPlayer(), server)));
+        ServerPlayConnectionEvents.JOIN.register((handler, sender, server) ->
+                RaidFaultBarrier.guard("player-join:meteor",
+                        () -> com.cobbleraids.celestialboss.CelestialBoss.onLogin(handler.getPlayer())));
         // Re-applies a selected title's scoreboard team on every join -- team membership does not
         // survive a relog, unlike the record it is derived from.
         ServerPlayConnectionEvents.JOIN.register((handler, sender, server) ->

@@ -29,6 +29,8 @@ public final class WorldBossCommand {
                         .then(Commands.literal("join").executes(WorldBossCommand::join))
                         .then(Commands.literal("leave").executes(WorldBossCommand::leave))
                         .then(Commands.literal("warp").executes(WorldBossCommand::warp))
+                        .then(Commands.literal("ride").executes(ctx -> ride(ctx, false))
+                                .then(Commands.literal("ask").executes(ctx -> ride(ctx, true))))
                         .then(Commands.literal("return").executes(WorldBossCommand::returnHome))
                         .then(Commands.literal("arena")
                                 .requires(source -> source.hasPermission(ADMIN_PERMISSION_LEVEL))
@@ -73,6 +75,17 @@ public final class WorldBossCommand {
     private static int warp(CommandContext<CommandSourceStack> ctx) throws com.mojang.brigadier.exceptions.CommandSyntaxException {
         ServerPlayer player = ctx.getSource().getPlayerOrException();
         String problem = WorldBossService.warp(player);
+        if (problem != null) {
+            player.sendSystemMessage(Component.literal(problem).withStyle(ChatFormatting.RED));
+            return 0;
+        }
+        return 1;
+    }
+
+    /** The star ride to a meteor in the open, or the question to the player's party. */
+    private static int ride(CommandContext<CommandSourceStack> ctx, boolean ask) throws com.mojang.brigadier.exceptions.CommandSyntaxException {
+        ServerPlayer player = ctx.getSource().getPlayerOrException();
+        String problem = ask ? StarRide.ask(player) : StarRide.ride(player);
         if (problem != null) {
             player.sendSystemMessage(Component.literal(problem).withStyle(ChatFormatting.RED));
             return 0;

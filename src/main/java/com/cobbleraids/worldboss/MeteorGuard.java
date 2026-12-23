@@ -1,0 +1,84 @@
+package com.cobbleraids.worldboss;
+
+import com.cobbleraids.fault.RaidFaultBarrier;
+import net.fabricmc.fabric.api.event.player.UseBlockCallback;
+import net.fabricmc.fabric.api.event.player.UseItemCallback;
+import net.minecraft.ChatFormatting;
+import net.minecraft.core.BlockPos;
+import net.minecraft.network.chat.Component;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.InteractionResult;
+import net.minecraft.world.InteractionResultHolder;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.BlockItem;
+import net.minecraft.world.item.BucketItem;
+import net.minecraft.world.item.FireChargeItem;
+import net.minecraft.world.item.FlintAndSteelItem;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
+import net.minecraft.world.item.PlaceOnWaterBlockItem;
+import net.minecraft.world.level.Level;
+
+/**
+ * Nobody builds at a fallen star: while a meteor of the season is up, blocks, fluids and fire cannot be placed near it, so nobody arriving by
+ * star ride lands in a trap. Operators in creative may. Two events rather than one, because a bucket and a lily pad are used on the air.
+ */
+public final class MeteorGuard {
+
+    static final int RADIUS = 32;
+    /** A bucket is aimed, so its player may stand further off than the block it fills. */
+    private static final int REACH = 6;
+
+    private MeteorGuard() {}
+
+    public static void register() {
+        UseBlockCallback.EVENT.register((player, level, hand, hit) -> {
+            try {
+                if (!places(player.getItemInHand(hand)) || !guarded(player, level, hit.getBlockPos(), RADIUS)) return InteractionResult.PASS;
+                // A chest or a machine still opens with a block in hand; sneaking is what would place it.
+                if (!player.isSecondaryUseActive() && level.getBlockState(hit.getBlockPos()).getMenuProvider(level, hit.getBlockPos()) != null) {
+                    return InteractionResult.PASS;
+                }
+                refuse((ServerPlayer) player);
+                return InteractionResult.FAIL;
+            } catch (Exception ex) {
+                RaidFaultBarrier.report("meteor:no-building", ex);
+                return InteractionResult.PASS;
+            }
+        });
+        UseItemCallback.EVENT.register((player, level, hand) -> {
+            ItemStack held = player.getItemInHand(hand);
+            try {
+                boolean aimed = held.getItem() instanceof PlaceOnWaterBlockItem || pours(held);
+                if (!aimed || !guarded(player, level, player.blockPosition(), RADIUS + REACH)) return InteractionResultHolder.pass(held);
+                refuse((ServerPlayer) player);
+                return InteractionResultHolder.fail(held);
+            } catch (Exception ex) {
+                RaidFaultBarrier.report("meteor:no-pouring", ex);
+                return InteractionResultHolder.pass(held);
+            }
+        });
+    }
+
+    private static boolean places(ItemStack held) {
+        return held.getItem() instanceof BlockItem || held.getItem() instanceof FlintAndSteelItem || held.getItem() instanceof FireChargeItem
+                || pours(held);
+    }
+
+    private static boolean pours(ItemStack held) {
+        return held.getItem() instanceof BucketItem && !held.is(Items.BUCKET);
+    }
+
+    private static boolean guarded(Player player, Level level, BlockPos pos, int radius) {
+        if (level.isClientSide() || !(player instanceof ServerPlayer) || (player.isCreative() && player.hasPermissions(2))) return false;
+        WorldBossState s = WorldBossService.seasonMeteor();
+        return s != null && level.dimension().location().toString().equals(s.dimension())
+                && WorldBossBorder.inside(s.x(), s.z(), radius, pos.getX() + 0.5, pos.getZ() + 0.5);
+    }
+
+    /** The client has already shown the item used up; vanilla tells it about the block, this about the item. */
+    private static void refuse(ServerPlayer player) {
+        player.containerMenu.sendAllDataToRemote();
+        player.displayClientMessage(Component.literal("You cannot build near a fallen star.").withStyle(ChatFormatting.GOLD), true);
+    }
+}
