@@ -1,6 +1,7 @@
 package com.cobbleraids.story;
 
 import com.cobbleraids.RaidLog;
+import com.cobbleraids.raid.PartnerMethod;
 import java.lang.reflect.Method;
 import net.fabricmc.loader.api.FabricLoader;
 
@@ -33,13 +34,8 @@ final class HubPlace {
         if (!resolved) {
             resolved = true;
             if (FabricLoader.getInstance().isModLoaded("cobbletowers")) {
-                try {
-                    Class<?> hub = Class.forName(CLASS);
-                    world = hub.getMethod("placeWorld");
-                    place = hub.getMethod("place", String.class);
-                } catch (ReflectiveOperationException | LinkageError ex) {
-                    place = null;
-                }
+                world = PartnerMethod.find("CobbleTowers", CLASS, "placeWorld");
+                place = world == null ? null : PartnerMethod.find("CobbleTowers", CLASS, "place", String.class);
             }
         }
         return place != null;

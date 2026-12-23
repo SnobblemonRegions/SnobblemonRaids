@@ -2,6 +2,7 @@ package com.cobbleraids.worldboss;
 
 import com.cobbleraids.RaidLog;
 import com.cobbleraids.celestialboss.CelestialBoss;
+import com.cobbleraids.raid.PartnerMethod;
 import com.cobbleraids.worldboss.arena.ArenaSpot;
 import com.cobblemon.mod.common.Cobblemon;
 import java.lang.reflect.Method;
@@ -148,11 +149,7 @@ public final class StarRide {
     private static List<UUID> party(UUID player) {
         if (!partyLooked) {
             partyLooked = true;
-            try {
-                partyMembers = Class.forName("com.cobbletowers.season.PartyLookup").getMethod("members", UUID.class);
-            } catch (ReflectiveOperationException | LinkageError absent) {
-                partyMembers = null;
-            }
+            partyMembers = PartnerMethod.find("CobbleTowers", "com.cobbletowers.season.PartyLookup", "members", UUID.class);
         }
         if (partyMembers == null) return List.of();
         try {

@@ -288,23 +288,12 @@ public final class AscensionLibArming {
                     threatEnabled = null;
                     settleRaid = null;
                 }
-                try {
-                    settleMeteor = Class.forName("com.ascensionlib.AscensionRewards")
-                            .getMethod("settleMeteor", String.class, String.class, Map.class);
-                } catch (ReflectiveOperationException ignored) {
-                    settleMeteor = null;   // an older library: meteors still pay the raid reward, just no cores
-                }
-                try {
-                    settleMeteorByCap = Class.forName("com.ascensionlib.AscensionRewards")
-                            .getMethod("settleMeteor", String.class, String.class, Map.class, Map.class, Collection.class);
-                } catch (ReflectiveOperationException ignored) {
-                    settleMeteorByCap = null;
-                }
-                try {
-                    store = Class.forName("com.ascensionlib.AscensionApi").getMethod("store");
-                } catch (ReflectiveOperationException ignored) {
-                    store = null;
-                }
+                // With an older library meteors still pay the raid reward, just no cores, or none below the full level cap.
+                String rewards = "com.ascensionlib.AscensionRewards";
+                settleMeteor = PartnerMethod.find("AscensionLib", rewards, "settleMeteor", String.class, String.class, Map.class);
+                settleMeteorByCap = PartnerMethod.find("AscensionLib", rewards, "settleMeteor", String.class, String.class, Map.class, Map.class,
+                        Collection.class);
+                store = PartnerMethod.find("AscensionLib", "com.ascensionlib.AscensionApi", "store");
             } catch (ReflectiveOperationException | LinkageError ex) {
                 declare = null;
                 arm = null;

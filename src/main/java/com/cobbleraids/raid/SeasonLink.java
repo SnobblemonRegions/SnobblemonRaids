@@ -37,11 +37,7 @@ public final class SeasonLink {
         synchronized Object ask(Object absent, Object... arguments) {
             if (!looked) {
                 looked = true;
-                try {
-                    method = Class.forName(type).getMethod(name, parameters);
-                } catch (ReflectiveOperationException | LinkageError missing) {
-                    method = null;
-                }
+                method = PartnerMethod.find(type.equals(FACTS) ? "SnobblemonServer" : "AscensionLib", type, name, parameters);
             }
             threw = false;
             if (method == null) return absent;
