@@ -348,4 +348,74 @@ class RaidProgressTest {
                 "every point of damage dealt must be credited to exactly one player");
         assertEquals(RaidOutcome.VICTORY, progress.outcome());
     }
+
+    @Test
+    @DisplayName("health shared with others follows the pool it mirrors")
+    void sharedHealthFollowsItsPool() {
+        RaidProgress progress = active();
+        progress.shareHealth(5000f, 1200f);
+        assertEquals(5000f, progress.maxHealth());
+        assertEquals(1200f, progress.currentHealth());
+        assertEquals(200f, progress.damage(alice, 200f));
+        assertEquals(1000f, progress.currentHealth());
+    }
+
+    @Test
+    @DisplayName("mirroring never leaves a raid that is still being fought on no health")
+    void sharedHealthStaysAboveZeroUntilItIsHit() {
+        RaidProgress progress = active();
+        progress.shareHealth(5000f, 0f);
+        assertEquals(1f, progress.currentHealth());
+        assertEquals(RaidSession.Status.ACTIVE, progress.status());
+    }
+
+    @Test
+    @DisplayName("shared health cannot be healed here: only its owner moves it up")
+    void sharedHealthIsNotHealed() {
+        RaidProgress progress = active();
+        progress.shareHealth(5000f, 1200f);
+        assertEquals(0f, progress.heal(500f));
+        assertEquals(1200f, progress.currentHealth());
+    }
+
+    @Test
+    @DisplayName("a finished raid ignores shared health")
+    void sharedHealthDoesNotReopenAFinishedRaid() {
+        RaidProgress progress = active();
+        progress.damage(alice, MAX_HEALTH);
+        progress.shareHealth(5000f, 4000f);
+        assertEquals(0f, progress.currentHealth());
+    }
+
+    @Test
+    @DisplayName("a removed time limit never expires")
+    void aRemovedTimeLimitNeverExpires() {
+        RaidProgress progress = new RaidProgress(MAX_HEALTH, 1, List.of(alice));
+        progress.activate();
+        progress.removeTimeLimit();
+        for (int i = 0; i < 100; i++) assertFalse(progress.tickCombatTimer(), "expired on tick " + i);
+        assertFalse(progress.isTimed());
+    }
+
+    @Test
+    @DisplayName("in a shared fight with one player, whatever comes off the bar is theirs")
+    void unnamedDamageInASharedFightIsItsPlayers() {
+        RaidProgress progress = new RaidProgress(MAX_HEALTH, NO_TIME_LIMIT, List.of(alice));
+        progress.activate();
+        progress.shareHealth(5000f, 5000f);
+        assertEquals(alice, progress.creditFor(null), "poison and burn have no attacker");
+        assertEquals(alice, progress.creditFor(bob), "recoil names the boss, and is still theirs");
+        assertEquals(alice, progress.creditFor(alice));
+    }
+
+    @Test
+    @DisplayName("unnamed damage stays unnamed in an ordinary raid, or with more than one player")
+    void unnamedDamageIsOtherwiseNobodys() {
+        RaidProgress alone = new RaidProgress(MAX_HEALTH, NO_TIME_LIMIT, List.of(alice));
+        alone.activate();
+        assertNull(alone.creditFor(null));
+        RaidProgress two = active();
+        two.shareHealth(5000f, 5000f);
+        assertNull(two.creditFor(null));
+    }
 }

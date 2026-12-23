@@ -130,7 +130,10 @@ Answers: chain mode on with a 30 second breather, 45 seconds when every Pokemon 
 
 - Settings are `config/cobbleraids/world_boss.json` (created on first run, **`enabled: false`**), not a datapack folder. `/cr worldboss reload` and `/reload` re-read it.
 - Added `spawn.interval_minutes` (gap between bosses in the window) and `spawn.lifetime_minutes` (how long one boss stays), so the event can recur through the weekend.
-- Duels keep health and PP (`withCarryover(true, true)`): fainted Pokemon stay fainted, which is what makes the 45 second breather meaningful. The duel time limit is enforced by the service.
+- Duels keep health and PP (`withCarryover(true, true)`): fainted Pokemon stay fainted, which is what makes the 45 second breather meaningful.
+- A duel is one long battle (14 Dec): its health mirrors the World Pool, it has no time limit and no `duel.boss_health`, leaving the zone ends
+  it, and its copy is always invisible. So that Toxic cannot snowball, the boss burns it off after 4 hurts and cannot be poisoned for 3 turns.
+  This replaces the small, short duel pool of the sections above.
 - Rewards: Raid Points are paid at most once (flag saved first); `WorldBossListener.onDefeated` is at least once (flag saved after), so other mods key on the boss id.
 - After a defeat, duels already running are allowed to finish; their hits no longer count (the pool is empty).
 
@@ -289,3 +292,40 @@ Rig: Fabric 1.21.1, Cobblemon 1.8.2, CobbleRaids 0.8.191, 4 cores shared with th
 No CobbleRaids errors in any run; the only server errors were Cobblemon's `BattleSelectActionsHandler` NPE for a bot answering after its duel ended. Server RSS about 2.9 GB.
 
 Not covered: real clients, real damage per player-minute (bots deal about 800 per minute, so `pool.damage_per_player_minute` is still a guess), multi-Pokemon parties (a forced switch stalls a bot until the duel time limit), a real arena sized for 40 duel boss copies, and a restart at 40 players.
+
+## 12e. Meteors: a celestial boss in a crater (2026-12-11, wipe build)
+
+Code: `com.cobbleraids.celestialboss` (`CelestialBoss` is the entry point). It calls `WorldBossService` for the pool, duels, zone and save;
+the `meteor` config block and saved fields stay with the World Boss.
+
+**Look and level (2026-12-12, owner).** A meteor draws none of the event boss's Halloween look: no glass dome, no soul wall, no event
+music, and a purple bar with a starlight name instead of the event's. Its own effects are the meteor's sprites (`tools/meteor_art.py`, served in this mod's pack) shown as
+full-bright item displays that are never added to the world, with vanilla particles for trails, sparks and dust (`MeteorSky` places
+both, `MeteorEffects` sends them): a molten rock falls for 2.5 s and strikes with a shockwave (the boss stands up only then), a
+seven-star constellation and three comets turn over the crater, stars shimmer along the zone's edge (`border_particles` turns that
+off), and a burst marks the defeat. The floor under it is its own too (2026-12-13, owner): a galaxy in
+place of the daily boss's gold seal (`tools/meteor_floor_art.py`, 2048 px), in moonlight while players gather, starlight once the fight
+opens and nova pink when the boss burns low; the daily boss keeps the gold. Duel copies fight at `meteor.duel_level` (100; 0 for
+the boss's own raid level, which is 25 for a starter).
+
+Owner direction, 11 Dec 2026 (Season 1, "Fallen Star"): during a season, meteors fall at random times and a **celestial boss** stands in each
+crater; its cores are the season's crafting material for stars (AscensionLib `docs/STARS-DESIGN.md`). Built as a third World Boss kind,
+`WorldBossKind.METEOR`, so it reuses the spawn finder, dome, seal, shared pool, duel spots, bar and payout machinery.
+
+- **Fights like the daily boss**: shared World Pool sized by the players present (`meteor.duel_health` x `wins_per_player` x players, never under
+  `meteor.min_players`), a cap (`meteor.max_players`), the same presence grace. `WorldBossKind.pooled()` is the shared predicate.
+- **Three sizes** (`meteor.sizes`: small, medium, large), drawn by `weight`. Each has its own `wins_per_player`, `lifetime_minutes` and the rarity
+  `tiers` its boss is drawn from. The boss is named "Celestial <Species>"; it is never renowned and carries no affix or capture.
+- **Schedule** (`MeteorSchedule`, pure): off by default (`meteor.enabled`). The wait is drawn between `min_minutes` and `max_minutes`, counted
+  from the end of the last boss. A meteor never starts within `quiet_before_daily_minutes` of the daily slot or while that day's daily boss is
+  still due; a running boss is never interrupted. It waits quietly while nobody is online.
+- **Pay**: the World Boss raid reward to everyone who dealt damage, plus AscensionLib's `AscensionRewards.settleMeteor` (reached by reflection):
+  Star Cores by size and share, and now and then Voidglass (`MeteorRewards`). With an older library, or none, only the raid reward is paid.
+- **Admin**: `/cobbleraids worldboss start meteor [small|medium|large]` drops one now without using up the schedule.
+- **State**: `meteor_size` and `meteor_next_at` saved with the World Boss state; the next wait is drawn again after each meteor.
+
+Not built: the sky streak and crater, a larger dome for large meteors, a celestial look beyond the name, per-size loot tables.
+
+When a hit comes off the shared health, everyone else mid-duel is sent `cobbleraids:boss_hit` (name, damage, a spot over the boss). The
+Snobblemon client mod draws it over the boss, or above the hotbar with an arrow when the boss is off screen. Players without that client
+see nothing extra.

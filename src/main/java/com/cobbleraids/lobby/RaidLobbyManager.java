@@ -71,6 +71,13 @@ public final class RaidLobbyManager {
             player.sendSystemMessage(Component.literal("Finish the raid you are in first.").withStyle(ChatFormatting.RED));
             return JoinResult.UNAVAILABLE;
         }
+        String locked = com.cobbleraids.config.EntryCaps.refusal(definition.rarityTier().displayName() + " raids",
+                com.cobbleraids.raid.LevelCapHook.capFor(player),
+                com.cobbleraids.config.EntryCapsManager.get().requiredFor(definition.rarityTier()));
+        if (locked != null) {
+            player.sendSystemMessage(Component.literal(locked).withStyle(ChatFormatting.RED));
+            return JoinResult.UNAVAILABLE;
+        }
         if (!hasCharge(player)) return JoinResult.NO_CHARGES;
 
         long now = boss.level().getGameTime();
@@ -196,7 +203,7 @@ public final class RaidLobbyManager {
 
         // Level first: the health pool is scaled by the level the boss ends up at, so a party that
         // raises a boss also raises what it has to chew through.
-        int bossLevel = applyDynamicLevel(boss, definition, eligible);
+        int bossLevel = fitToCaps(boss, definition, eligible, applyDynamicLevel(boss, definition, eligible));
         long scaledHealth = withRenownHealth(boss, RaidScalingPolicy.maxHealth(definition, eligible.size(), bossLevel));
         try {
             // Balance phase 3: every ordinary raid is fought as duels against one shared pool (RaidDuelService); the pool is sized by
@@ -250,8 +257,10 @@ public final class RaidLobbyManager {
 
             List<Integer> levels = new ArrayList<>();
             for (ServerPlayer player : eligible) {
+                int cap = com.cobbleraids.raid.LevelCapHook.capFor(player);
                 for (BattlePokemon member : Cobblemon.INSTANCE.getStorage().getParty(player).toBattleTeam(true, false)) {
-                    levels.add(member.getEffectedPokemon().getLevel());
+                    // A Pokemon that will sit out must not raise the boss.
+                    if (member.getEffectedPokemon().getLevel() <= cap) levels.add(member.getEffectedPokemon().getLevel());
                 }
             }
 
@@ -287,6 +296,24 @@ public final class RaidLobbyManager {
     }
 
     /**
+     * Brings a starter or powerhouse boss down to the best level cap in the group when nobody there can reach it, and puts it
+     * back for a later group that can. Guarded like the level: a cap that cannot be read leaves the boss as it was.
+     */
+    private static int fitToCaps(PokemonEntity boss, RaidDefinition definition, List<ServerPlayer> eligible, int level) {
+        int[] applied = { level };
+        RaidFaultBarrier.guard("lobby:cap-level", () -> {
+            int highest = eligible.stream().mapToInt(com.cobbleraids.raid.LevelCapHook::capFor).max().orElse(Integer.MAX_VALUE);
+            int fitted = com.cobbleraids.config.EntryCaps.fittedLevel(definition.rarityTier(), level, highest);
+            applied[0] = fitted;
+            if (fitted == boss.getPokemon().getLevel()) return;
+            PokemonLeveling.applyLevel(boss.getPokemon(), fitted);
+            RaidLog.info("{} set to level {}: the best level cap among {} player(s) is {}",
+                    definition.id(), fitted, eligible.size(), highest);
+        });
+        return applied[0];
+    }
+
+    /**
      * Enlarges the pool of a renowned boss whose epithet carries the hp_pool boon.
      *
      * <p>Guarded like the level: a boon that cannot be read leaves an ordinary fight, never a raid
@@ -317,6 +344,12 @@ public final class RaidLobbyManager {
         if (!isWithinRecruitmentRadius(player, boss, definition.recruitment().radius())) return false;
         if (Cobblemon.INSTANCE.getBattleRegistry().getBattleByParticipatingPlayer(player) != null) return false;
         if (com.cobbleraids.duel.RaidDuelService.isInRaid(player.getUUID())) return false;
+        // Left out here, not at the battle: one player with nothing to field would otherwise cancel the raid for everyone.
+        String capped = com.cobbleraids.raid.LevelCapHook.refusal(player);
+        if (capped != null) {
+            player.sendSystemMessage(Component.literal(capped).withStyle(ChatFormatting.RED));
+            return false;
+        }
         return !Cobblemon.INSTANCE.getStorage().getParty(player).toBattleTeam(true, false).isEmpty();
     }
 

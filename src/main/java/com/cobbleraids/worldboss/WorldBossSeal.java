@@ -12,6 +12,7 @@ import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.particles.DustParticleOptions;
 import net.minecraft.core.particles.ParticleOptions;
 import net.minecraft.core.particles.ParticleTypes;
+import net.minecraft.core.particles.SimpleParticleType;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.nbt.CompoundTag;
@@ -45,7 +46,9 @@ import org.joml.Quaternionf;
 import org.joml.Vector3f;
 
 /**
- * Draws the Daily Boss's seal ({@link DailySeal}) on the ground under the boss.
+ * Draws the floor under a pooled World Boss ({@link DailySeal}): the Daily Boss's gold seal, or a galaxy under a celestial (meteor) boss.
+ * What follows describes the seal; the galaxy ({@code tools/meteor_floor_art.py}) works the same way in moonlight, starlight and nova pink,
+ * with sparks to match and its core turning with its arms.
  *
  * <p>The seal itself is two flat, full-bright display panels lying on the ground (art: {@code tools/daily_seal_art.py}): an outer panel with
  * the rims, runes and spokes, and an inner one with the inner ring and core. They are drawn as rows of glowing dots, so the seal reads as a
@@ -60,7 +63,7 @@ import org.joml.Vector3f;
  */
 final class WorldBossSeal {
 
-    /** The panels' models, registered by {@link DailyArenaPack}: "outer_gold" and so on, to a vanilla item and custom model number. */
+    /** The panels' models, registered by {@link DailyArenaPack}: "daily_seal_outer_gold" and so on, to a vanilla item and model number. */
     private static final Map<String, Model> MODELS = new HashMap<>();
 
     record Model(Item item, int number) {}
@@ -74,9 +77,19 @@ final class WorldBossSeal {
     private static final double LIFT = 0.04;
     private static final float OUTER_SIZE = 62f;
     private static final float INNER_SIZE = 28f;
-    /** The inner panel turns this fast against the outer one, the other way. */
-    private static final double INNER_RATE = -0.6;
-    private static final Vector3f COMET = new Vector3f(1.0f, 0.90f, 0.62f);
+
+    /**
+     * The loose particles that ride on a floor: the gathering comet's dust, the glints, and what lifts off a boss burning low. A null dust
+     * means the comet trails full-bright motes: dust is lit by the world, which at night turns a pale blue into dull squares.
+     */
+    private record Sparks(Vector3f comet, SimpleParticleType glint, SimpleParticleType ember) {
+        static Sparks of(DailySeal.Theme theme) {
+            return theme == DailySeal.Theme.GALAXY ? STARLIGHT : GOLD;
+        }
+    }
+
+    private static final Sparks GOLD = new Sparks(new Vector3f(1.0f, 0.90f, 0.62f), ParticleTypes.WAX_ON, ParticleTypes.SMALL_FLAME);
+    private static final Sparks STARLIGHT = new Sparks(null, ParticleTypes.WAX_OFF, ParticleTypes.WITCH);
 
     private static String builtFor = "";
     private static ServerLevel level;
@@ -94,15 +107,6 @@ final class WorldBossSeal {
 
     static void registerModel(String key, Item item, int number) {
         MODELS.put(key, new Model(item, number));
-    }
-
-    /** The panel models the pack must provide: outer and inner, in bronze, gold and ember. */
-    static List<String> modelKeys() {
-        List<String> keys = new ArrayList<>();
-        for (String part : new String[] {"outer", "inner"}) {
-            for (String colour : new String[] {"bronze", "gold", "ember"}) keys.add(part + "_" + colour);
-        }
-        return keys;
     }
 
     /** The vanilla item the panels borrow (the pack maps custom model numbers on it to the seal's models). */
@@ -126,11 +130,8 @@ final class WorldBossSeal {
 
         float share = state.pool().max() <= 0f ? 0f : state.pool().current() / state.pool().max();
         DailySeal.Phase phase = DailySeal.phase(gatherSecondsLeft, countdownSeconds, share);
-        String want = switch (phase.stage()) {
-            case GATHER -> "bronze";
-            case OPEN -> "gold";
-            case LOW -> "ember";
-        };
+        DailySeal.Theme theme = DailySeal.Theme.of(state.kind());
+        String want = theme.model("outer", phase.stage());
         boolean ignite = lastStage == DailySeal.Stage.GATHER && phase.stage() != DailySeal.Stage.GATHER;
         boolean showInner = phase.stage() != DailySeal.Stage.GATHER || phase.progress() >= 0.5;
         boolean restyle = !want.equals(colouring) || showInner != innerShown;
@@ -138,21 +139,21 @@ final class WorldBossSeal {
         if (turn) {
             double step = DailySeal.angle(phase.stage(), TURN_EVERY);
             outerTurn += step;
-            innerTurn += step * INNER_RATE;
+            innerTurn += step * theme.innerRate();
         }
         if (restyle || turn) {
             int glide = restyle ? 30 : TURN_EVERY;
             colouring = want;
             innerShown = showInner;
-            dress(outer, "outer_" + want, OUTER_SIZE, outerTurn, glide);
-            dress(inner, "inner_" + want, showInner ? INNER_SIZE : 0.01f, innerTurn, glide);
+            dress(outer, want, OUTER_SIZE, outerTurn, glide);
+            dress(inner, theme.model("inner", phase.stage()), showInner ? INNER_SIZE : 0.01f, innerTurn, glide);
             sendData(server, outer);
             sendData(server, inner);
         }
         lastStage = phase.stage();
         if (ticks % VIEWERS_EVERY == 0 || VIEWERS.isEmpty()) updateViewers(server, state);
-        if (ignite) ignite(server, state);
-        sparks(server, state, phase);
+        if (ignite) ignite(server, state, Sparks.of(theme));
+        sparks(server, state, phase, Sparks.of(theme));
     }
 
     /** Takes the seal away from everyone: the boss left or fell, or the zone visuals were turned off. */
@@ -260,13 +261,13 @@ final class WorldBossSeal {
     // ---- particles on top ----
 
     /** The moment the fight opens: a ring of sparks bursts up off the rim, with a chime and a low whoomp for everyone near. */
-    private static void ignite(MinecraftServer server, WorldBossState state) {
+    private static void ignite(MinecraftServer server, WorldBossState state, Sparks look) {
         List<Packet<? super ClientGamePacketListener>> burst = new ArrayList<>();
         for (int i = 0; i < 160; i++) {
             double a = 2 * Math.PI * i / 160;
             double x = state.x() + DailySeal.RADIUS * Math.sin(a);
             double z = state.z() + DailySeal.RADIUS * Math.cos(a);
-            burst.add(particle(ParticleTypes.WAX_ON, x, state.y() + 0.4, z, 0.6f, 0.9f));
+            burst.add(particle(look.glint(), x, state.y() + 0.4, z, 0.6f, 0.9f));
             if (i % 4 == 0) burst.add(particle(ParticleTypes.END_ROD, x, state.y() + 0.3, z, 0.10f, 1f));
         }
         for (UUID id : VIEWERS) {
@@ -282,7 +283,7 @@ final class WorldBossSeal {
     }
 
     /** Gathering: a comet running round the rim as the countdown. Open: sparks twinkling over the seal. Low: more sparks and rising flames. */
-    private static void sparks(MinecraftServer server, WorldBossState state, DailySeal.Phase phase) {
+    private static void sparks(MinecraftServer server, WorldBossState state, DailySeal.Phase phase, Sparks look) {
         if (VIEWERS.isEmpty()) return;
         ThreadLocalRandom random = ThreadLocalRandom.current();
         List<Packet<? super ClientGamePacketListener>> packets = new ArrayList<>();
@@ -294,8 +295,9 @@ final class WorldBossSeal {
                 double b = a - k * 0.012;
                 double x = state.x() + DailySeal.RADIUS * Math.sin(b);
                 double z = state.z() + DailySeal.RADIUS * Math.cos(b);
-                packets.add(particle(new DustParticleOptions(COMET, 4.0f - k * 0.6f), x, y, z, 0f, 0f));
-                if (k == 0) packets.add(particle(ParticleTypes.WAX_ON, x, y + 0.2, z, 0f, 0f));
+                if (look.comet() != null) packets.add(particle(new DustParticleOptions(look.comet(), 4.0f - k * 0.6f), x, y, z, 0f, 0f));
+                else if (k == 0) packets.add(particle(ParticleTypes.END_ROD, x, y, z, 0f, 0f));
+                if (k == 0) packets.add(particle(look.glint(), x, y + 0.2, z, 0f, 0f));
             }
             if (ticks % 6 == 0) {
                 double x = state.x() + DailySeal.RADIUS * Math.sin(a);
@@ -308,14 +310,14 @@ final class WorldBossSeal {
             for (int k = 0; k < (low ? 26 : 18); k++) {
                 double a = random.nextDouble() * 2 * Math.PI;
                 double r = random.nextDouble() < 0.7 ? DailySeal.RADIUS - random.nextDouble() * 2.6 : 12.0 + random.nextDouble() * 0.6;
-                packets.add(particle(ParticleTypes.WAX_ON, state.x() + r * Math.sin(a), y, state.z() + r * Math.cos(a), 0f, 0f));
+                packets.add(particle(look.glint(), state.x() + r * Math.sin(a), y, state.z() + r * Math.cos(a), 0f, 0f));
             }
             if (low) {
                 for (int k = 0; k < 10; k++) {
                     double a = random.nextDouble() * 2 * Math.PI;
                     double x = state.x() + DailySeal.RADIUS * Math.sin(a);
                     double z = state.z() + DailySeal.RADIUS * Math.cos(a);
-                    packets.add(particle(ParticleTypes.SMALL_FLAME, x, state.y() + 0.2, z, 0.04f + random.nextFloat() * 0.05f, 1f));
+                    packets.add(particle(look.ember(), x, state.y() + 0.2, z, 0.04f + random.nextFloat() * 0.05f, 1f));
                 }
             }
         }

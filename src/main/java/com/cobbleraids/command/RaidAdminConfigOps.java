@@ -29,10 +29,11 @@ final class RaidAdminConfigOps {
         boolean configOk = reloadOne(source, "CobbleRaids config", CobbleRaidsConfigManager::reload);
         boolean policyOk = reloadOne(source, "reward policy", RaidRewardPolicyManager::reload);
         boolean catalogOk = reloadOne(source, "shop catalogue", ShopCatalogManager::reload);
+        boolean entryOk = reloadOne(source, "entry caps", com.cobbleraids.config.EntryCapsManager::load);
 
-        if (!(configOk && policyOk && catalogOk)) return 0;
-        source.sendSuccess(() -> Component.literal("Reloaded the CobbleRaids config, reward policy and shop"
-                + " catalogue from " + CobbleRaidsConfigManager.path().getParent()).withStyle(ChatFormatting.GREEN),
+        if (!(configOk && policyOk && catalogOk && entryOk)) return 0;
+        source.sendSuccess(() -> Component.literal("Reloaded the CobbleRaids config, reward policy, shop"
+                + " catalogue and entry caps from " + CobbleRaidsConfigManager.path().getParent()).withStyle(ChatFormatting.GREEN),
                 true);
         return 1;
     }

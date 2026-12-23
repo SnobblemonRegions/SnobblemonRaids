@@ -73,6 +73,8 @@ _Avoid_: perk, trait, modifier
 **World Boss**:
 A server-wide boss with one shared health pool, the **World Pool**. Each player fights it in a **Duel**,
 a solo owned encounter against a private copy of the boss, and every Duel's damage drains the World Pool.
+A Duel's health is the World Pool itself, so it is one battle until the boss falls, the team faints or the player leaves
+the zone, and its copy is never seen: players fight the big boss.
 One runs at a time. Not a raid. Its kind says how it starts and pays: the seasonal event boss, or the
 Daily Boss (a weekly boss is planned).
 _Avoid_: event boss (that is one kind of World Boss), raid boss

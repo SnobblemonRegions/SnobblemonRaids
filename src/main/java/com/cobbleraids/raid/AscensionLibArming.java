@@ -35,6 +35,7 @@ public final class AscensionLibArming {
     /** Optional (balance phase 1+): Threat bands and share-based raid pay. */
     private static Method threatEnabled;
     private static Method settleRaid;
+    private static Method settleMeteor;
 
     private AscensionLibArming() {}
 
@@ -141,6 +142,25 @@ public final class AscensionLibArming {
         }
     }
 
+    /**
+     * A defeated meteor boss paid through AscensionLib: Star Cores (and now and then Voidglass) by the meteor's size and each fighter's share of the
+     * damage. Returns what the library answered per player ({@code GRANTED}, {@code ALREADY_GRANTED}, {@code TOO_SMALL} and so on); empty when the
+     * library is not installed or has no {@code settleMeteor}, in which case nothing is paid.
+     */
+    public static Map<UUID, String> settleMeteor(String encounterId, String size, Map<UUID, ? extends Number> damage) {
+        if (!resolve() || settleMeteor == null) return Map.of();
+        Map<UUID, Double> shares = new java.util.LinkedHashMap<>();
+        com.cobbleraids.reward.ContributionMath.percentages(damage, damage.keySet()).forEach((id, pct) -> shares.put(id, pct / 100.0));
+        try {
+            @SuppressWarnings("unchecked")
+            Map<UUID, String> answer = (Map<UUID, String>) settleMeteor.invoke(null, encounterId, size, shares);
+            return answer == null ? Map.of() : answer;
+        } catch (ReflectiveOperationException | RuntimeException | LinkageError ex) {
+            RaidLog.error("Paying the meteor through AscensionLib failed", ex);
+            return Map.of();
+        }
+    }
+
     /** The ordinary raid's form of the above. */
     public static void settleVictory(UUID bossPokemonId, com.cobbleraids.config.RaidRarityTier tier, Map<UUID, ? extends Number> damage,
                                      Collection<UUID> victors) {
@@ -210,6 +230,12 @@ public final class AscensionLibArming {
                 } catch (ReflectiveOperationException ignored) {
                     threatEnabled = null;
                     settleRaid = null;
+                }
+                try {
+                    settleMeteor = Class.forName("com.ascensionlib.AscensionRewards")
+                            .getMethod("settleMeteor", String.class, String.class, Map.class);
+                } catch (ReflectiveOperationException ignored) {
+                    settleMeteor = null;   // an older library: meteors still pay the raid reward, just no cores
                 }
             } catch (ReflectiveOperationException | LinkageError ex) {
                 declare = null;

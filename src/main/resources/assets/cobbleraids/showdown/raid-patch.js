@@ -721,6 +721,17 @@ BattleStream.prototype._writeLine = function(type, message) {
     return true;
   }
 
+  // A long battle's limit on Toxic (conditions.js, raidboss): `<ticks> <immuneTurns>`. Sent by Java for a World Boss duel only.
+  if (type === 'raidvenom') {
+    const battle = this.battle;
+    if (battle.ended) return false;
+    const [ticks, immuneTurns] = String(message).trim().split(/\s+/).map(Number);
+    if (!(ticks >= 1) || !(immuneTurns >= 0)) return false;
+    battle.raidVenom = {ticks, immuneTurns};
+    battle.inputLog.push(`>raidvenom ${ticks} ${immuneTurns}`);
+    return true;
+  }
+
   if (type === 'raidwin') {
     const battle = this.battle;
     if (battle.ended) return false;

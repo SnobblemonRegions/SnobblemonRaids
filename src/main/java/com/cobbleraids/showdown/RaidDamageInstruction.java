@@ -24,7 +24,7 @@ public final class RaidDamageInstruction extends RaidPoolInstruction {
 
     @Override
     protected void applyToPool(RaidSession raid, PokemonBattle battle, float amount) {
-        UUID contributor = resolveContributor(battle);
+        UUID contributor = raid.creditFor(resolveContributor(battle));
         RaidPoolAffix poolAffix = CobbleRaidsConfigManager.get().renown().affixes().enabled()
                 ? raid.getPoolAffix() : RaidPoolAffix.none();
         boolean lastStandBefore = poolAffix.lastStandFired();
@@ -52,8 +52,7 @@ public final class RaidDamageInstruction extends RaidPoolInstruction {
                     .withStyle(ChatFormatting.GOLD));
         }
         float heal = poolAffix.healAfterDamage(raid.getCurrentHealth(), raid.getMaxHealth());
-        if (heal > 0f) {
-            raid.heal(heal);
+        if (heal > 0f && raid.heal(heal) > 0f) {   // a shared pool is not healed from one battle, so nothing to announce
             battle.broadcastChatMessage(Component.literal("The boss's " + name + " restored some of its health!")
                     .withStyle(ChatFormatting.GOLD));
         }
