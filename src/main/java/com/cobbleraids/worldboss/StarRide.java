@@ -9,8 +9,10 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Optional;
+import java.util.OptionalInt;
 import java.util.Set;
 import java.util.UUID;
+import java.util.function.Predicate;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -25,9 +27,12 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.tags.BlockTags;
+import net.minecraft.tags.FluidTags;
+import net.minecraft.world.entity.Pose;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.phys.Vec3;
 
 /**
  * The star ride: while the season is on, a click takes a player to the edge of a meteor's crater out in the open, once for each meteor, and
@@ -41,8 +46,8 @@ public final class StarRide {
     private static final int[] RINGS = {14, 18, 22, 26, 30, 10};
     private static final int VERTICAL = 24;
     private static final long ASK_AGAIN_MILLIS = 60_000L;
-    /** Worlds of a run that a player leaves by its own way out: towers, Charter islands. */
-    private static final Set<String> RUN_WORLDS = Set.of("cobbletowers", "ascensionlib");
+    /** How far below the saved place its ground may be: somebody who rode off in flight is set down. */
+    private static final int BACK_DROP = 24;
     private static final Set<Block> HARMFUL = Set.of(Blocks.MAGMA_BLOCK, Blocks.CACTUS, Blocks.SWEET_BERRY_BUSH, Blocks.WITHER_ROSE,
             Blocks.POWDER_SNOW, Blocks.LAVA_CAULDRON, Blocks.POINTED_DRIPSTONE, Blocks.NETHER_PORTAL, Blocks.END_PORTAL, Blocks.END_GATEWAY,
             Blocks.TNT, Blocks.TRIPWIRE);
@@ -109,7 +114,7 @@ public final class StarRide {
         if (!player.isAlive() || player.isSpectator()) return "You cannot ride right now.";
         if (Cobblemon.INSTANCE.getBattleRegistry().getBattleByParticipatingPlayer(player) != null
                 || com.cobbleraids.duel.RaidDuelService.isInRaid(player.getUUID())) return "Finish your current battle first.";
-        if (RUN_WORLDS.contains(player.level().dimension().location().getNamespace())) return "Finish or leave this run first.";
+        if (inRun(player)) return "Finish or leave this run first.";
         if (WorldBossService.atTheBoss(player, s)) return "You are already at the crater.";
         if (s.fighters().hasRidden(player.getUUID())) return "You already rode to this meteor. The star carries you once.";
         String locked = WorldBossService.meteorRefusal(player, s);
@@ -160,11 +165,38 @@ public final class StarRide {
         }
     }
 
+    static boolean inRun(ServerPlayer player) { return WorldBossRules.runWorld(player.level().dimension().location().getNamespace()); }
+
+    /** Where to set a player down who goes back to {@code saved}: there, or on the ground below it. Empty when it is walled up, or not safe. */
+    static Optional<Vec3> wayBackSpot(ServerPlayer player, ServerLevel level, Vec3 saved) {
+        for (int side = 0; side < 4; side++) {   // collisions are only seen in loaded chunks
+            level.getChunkAt(BlockPos.containing(saved.add((side & 1) * 2 - 1, 0, (side & 2) - 1)));
+        }
+        OptionalInt down = ArenaSpot.drop(BACK_DROP, fall -> {
+            Vec3 at = saved.subtract(0, fall, 0);
+            return at.y > level.getMinBuildHeight() && level.noCollision(player.getDimensions(Pose.STANDING).makeBoundingBox(at));
+        }, fall -> level.getFluidState(BlockPos.containing(saved.subtract(0, fall, 0))).is(FluidTags.WATER));
+        if (down.isEmpty()) return Optional.empty();
+        Vec3 spot = saved.subtract(0, down.getAsInt(), 0);
+        BlockPos feet = BlockPos.containing(spot);
+        boolean safe = spot.y - 1 > level.getMinBuildHeight() && ArenaSpot.clear(feet, pos -> hot(level.getBlockState(pos)))
+                && !HARMFUL.contains(level.getBlockState(feet).getBlock()) && !HARMFUL.contains(level.getBlockState(feet.below()).getBlock());
+        return safe ? Optional.of(spot) : Optional.empty();
+    }
+
+    private static boolean hot(BlockState state) { return state.getFluidState().is(FluidTags.LAVA) || state.is(BlockTags.FIRE); }
+
+    /** Under the open sky if there is such a place, so that a hill beside the crater does not put anybody in the cave inside it. */
     private static Optional<BlockPos> landing(ServerLevel level, BlockPos boss) {
+        Optional<BlockPos> open = landing(level, boss, level::canSeeSky);
+        return open.isPresent() ? open : landing(level, boss, feet -> true);
+    }
+
+    private static Optional<BlockPos> landing(ServerLevel level, BlockPos boss, Predicate<BlockPos> wanted) {
         return ArenaSpot.near(boss, RINGS, VERTICAL,
                 pos -> level.getBlockState(pos).isFaceSturdy(level, pos, Direction.UP) && level.getWorldBorder().isWithinBounds(pos),
                 pos -> level.getBlockState(pos).getCollisionShape(level, pos).isEmpty(),
-                feet -> ArenaSpot.clear(feet, pos -> harmful(level.getBlockState(pos))));
+                feet -> wanted.test(feet) && ArenaSpot.clear(feet, pos -> harmful(level.getBlockState(pos))));
     }
 
     /** Any fluid, fire, or a block that hurts, traps or moves whoever touches it. */

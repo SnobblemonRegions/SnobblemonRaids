@@ -156,6 +156,23 @@ class MeteorPayoutTest {
     }
 
     @Test
+    void afterTenMinutesItIsSetAsideAndStillPaidOnceLater() {
+        World world = new World();
+        world.open = false;
+        MeteorPayout payout = new MeteorPayout();
+        assertFalse(world.run(payout, 0L));
+        assertFalse(payout.setAside(599_999L));
+        assertFalse(world.run(payout, 600_000L));
+        assertTrue(payout.setAside(600_000L));
+        assertFalse(world.markedPaid);
+        world.open = true;
+        assertTrue(world.run(payout, 9_000_000L));
+        assertFalse(payout.setAside(9_000_001L));
+        assertEquals(1, world.cores);
+        assertEquals(1, world.loot);
+    }
+
+    @Test
     void theNextMeteorStartsAfresh() {
         World world = new World();
         world.settleFails = true;

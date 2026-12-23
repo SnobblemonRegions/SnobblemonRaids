@@ -83,4 +83,13 @@ class ArenaTest {
         assertTrue(ArenaSpot.near(boss, new int[] {14, 18}, 6, ground, air, feet -> ArenaSpot.clear(feet, p -> p.getY() == 9)).isEmpty(),
                 "a floor of lava all round: nobody is moved");
     }
+
+    @Test
+    void theWayBackEndsOnTheGroundOrInWaterAndNotInAWallOrTheVoid() {
+        assertEquals(java.util.OptionalInt.of(0), ArenaSpot.drop(24, fall -> fall < 1, fall -> false), "where they stood");
+        assertEquals(java.util.OptionalInt.of(9), ArenaSpot.drop(24, fall -> fall < 10, fall -> false), "set down from the air");
+        assertEquals(java.util.OptionalInt.of(3), ArenaSpot.drop(24, fall -> fall < 10, fall -> fall >= 3), "on the water");
+        assertTrue(ArenaSpot.drop(24, fall -> fall > 0, fall -> false).isEmpty(), "walled up");
+        assertTrue(ArenaSpot.drop(24, fall -> true, fall -> false).isEmpty(), "nothing below");
+    }
 }

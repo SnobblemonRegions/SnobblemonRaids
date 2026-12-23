@@ -90,6 +90,12 @@ public final class WorldBossRules {
         return damage > 0f && damage >= average * minOfAverage;
     }
 
+    /** Mods whose worlds are runs that a player leaves by their own way out: towers, Charter islands, dungeon dives (Fantasy names temporary worlds itself). */
+    private static final java.util.Set<String> RUN_WORLDS = java.util.Set.of("cobbletowers", "ascensionlib", "fantasy");
+
+    /** Whether a world of this namespace is a run, which neither the star ride nor {@code return} leads out of. */
+    public static boolean runWorld(String namespace) { return RUN_WORLDS.contains(namespace); }
+
     /** How long a warp's saved origin stays good: long enough for any fight, short enough that it is not a standing teleport. */
     public static final long ORIGIN_TTL_MILLIS = 6L * 60 * 60 * 1000;
 

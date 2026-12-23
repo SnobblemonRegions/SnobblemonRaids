@@ -1,6 +1,8 @@
 package com.cobbleraids.worldboss.arena;
 
 import java.util.Optional;
+import java.util.OptionalInt;
+import java.util.function.IntPredicate;
 import net.minecraft.core.BlockPos;
 
 /** Finds a place for a warping player to stand. Pure: the world is asked through two predicates, so it can be tested without one. */
@@ -34,6 +36,21 @@ public final class ArenaSpot {
             }
         }
         return Optional.empty();
+    }
+
+    /**
+     * How far somebody comes down from a place before they stand or swim, up to {@code depth} blocks. Empty when the place itself is not
+     * free, or when there is nothing to stand on within reach.
+     *
+     * @param free  whether a player fits that many blocks below the place
+     * @param water whether their feet would be in water there
+     */
+    public static OptionalInt drop(int depth, IntPredicate free, IntPredicate water) {
+        if (!free.test(0)) return OptionalInt.empty();
+        for (int fall = 0; fall <= depth; fall++) {
+            if (water.test(fall) || !free.test(fall + 1)) return OptionalInt.of(fall);
+        }
+        return OptionalInt.empty();
     }
 
     /** Whether nothing {@code harmful} is under, at or beside someone standing with their feet in {@code feet}: three blocks each way. */

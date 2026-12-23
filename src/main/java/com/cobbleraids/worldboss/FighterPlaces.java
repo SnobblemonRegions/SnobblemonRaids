@@ -1,6 +1,7 @@
 package com.cobbleraids.worldboss;
 
 import java.util.ArrayList;
+import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
@@ -38,6 +39,9 @@ public final class FighterPlaces {
         here.put(player, now);
     }
 
+    /** Their duel ended: they count for a while longer, so going in and out does not change the pool's size each time. */
+    public void duelEnded(UUID player, long now) { active.put(player, now); }
+
     /** Called often for each place holder. One never seen before (a restart forgets) starts their time away and their time without a hit now. */
     public void seen(UUID player, boolean atTheBoss, long now) {
         active.putIfAbsent(player, now);
@@ -47,10 +51,15 @@ public final class FighterPlaces {
 
     /** How many of {@code holders} the pool is sized for. */
     public int counting(Set<UUID> holders, Set<UUID> dueling, long now, long graceMillis) {
-        int counting = 0;
+        return who(holders, dueling, now, graceMillis).size();
+    }
+
+    /** The holders the pool is sized for. */
+    public Set<UUID> who(Set<UUID> holders, Set<UUID> dueling, long now, long graceMillis) {
+        Set<UUID> counting = new LinkedHashSet<>();
         for (UUID player : holders) {
             Long last = active.get(player);
-            if (dueling.contains(player) || (last != null && now - last <= graceMillis)) counting++;
+            if (dueling.contains(player) || (last != null && now - last <= graceMillis)) counting.add(player);
         }
         return counting;
     }

@@ -178,11 +178,108 @@ class SeasonMeteorFightTest {
     }
 
     @Test
+    void aPayoutSetAsideOutlivesTheNextBossAndARestart() {
+        WorldBossState state = smallMeteor(1_000f);
+        UUID boss = state.bossId();
+        state.fighters().join(low, 25);
+        for (int i = 0; i < 5; i++) state.fighters().hit(low);
+        state.pool().strike(low, 1_000f);
+        assertTrue(state.pool().claimDefeat());
+        state.owe();
+        state.finish(5L);
+        state = restart(state);
+        state.begin(WorldBossKind.DAILY, UUID.randomUUID(), "cobbleraids:mewtwo", "minecraft:overworld", 0, 0, 0, 0L, 0L, new WorldBossPool(1000f), false);
+        state = restart(state);
+        WorldBossState owed = state.owedPayout().orElseThrow();
+        assertEquals(boss, owed.bossId());
+        assertEquals("small", owed.meteorSize());
+        assertTrue(owed.seasonRules());
+        assertFalse(owed.rewardsPaid());
+        assertEquals(Map.of(low, 1_000f), owed.pool().contributions());
+        assertEquals(25, owed.fighters().cap(low, 100));
+        assertTrue(owed.fighters().fought(low));
+        assertEquals(WorldBossKind.DAILY, state.kind(), "the boss that is up is untouched");
+        state.owedPaid();
+        assertTrue(restart(state).owedPayout().isEmpty(), "paid once");
+    }
+
+    @Test
+    void towersIslandsAndDungeonsAreRuns() {
+        for (String world : List.of("cobbletowers:tower", "ascensionlib:atlas", "ascensionlib:legends_dusk", "fantasy:qwertz")) {
+            assertTrue(WorldBossRules.runWorld(ResourceLocation.parse(world).getNamespace()), world);
+        }
+        for (String world : List.of("minecraft:overworld", "minecraft:the_nether", "snobblemon:hub")) {
+            assertFalse(WorldBossRules.runWorld(ResourceLocation.parse(world).getNamespace()), world);
+        }
+    }
+
+    @Test
     void aStateThatNeverHadABossKeepsItsWaysBack() {
         WorldBossState state = new WorldBossState();
         assertFalse(state.save(new CompoundTag(), null).contains("ways_back"), "nothing is written without a rider");
         state.setWayBack(low, new WayBack("minecraft:overworld", 0, 0, 0, 0f, 0f, 5L), 5L);
         assertEquals(1, restart(state).waysBack().size());
+    }
+
+    /**
+     * One real fighter, and one who starts a duel, does nothing and leaves again. Seconds until the boss falls, or -1 when it still stands after
+     * {@code limit} seconds.
+     */
+    private int fight(int perMinute, int inDuel, int outside, int limit) {
+        WorldBossState state = smallMeteor(15_000f);
+        MeteorFighters fighters = state.fighters();
+        FighterPlaces places = new FighterPlaces();
+        Set<UUID> holders = Set.of(low, high);
+        for (UUID id : holders) places.joined(id, 0L);
+        for (int second = 1; second <= limit; second++) {
+            long now = second * 1_000L;
+            boolean dueling = inDuel > 0 && second % (inDuel + outside) < inDuel;
+            if (inDuel > 0 && second % (inDuel + outside) == inDuel) places.duelEnded(low, now);
+            places.hit(high, now);
+            fighters.size(state.pool(), places.who(holders, dueling ? Set.of(low, high) : Set.of(high), now, 180_000L), n -> 15_000.0 * Math.max(1, n));
+            state.pool().strike(high, perMinute / 60f);
+            if (state.pool().current() <= 0f) return second;
+        }
+        return -1;
+    }
+
+    @Test
+    void goingInAndOutOfDuelsDoesNotHealTheMeteor() {
+        int alone = fight(3_400, 0, 0, 3_600);
+        assertTrue(alone > 0);
+        for (int[] cycle : new int[][] {{5, 5}, {10, 10}, {30, 30}, {5, 190}, {60, 190}}) {
+            int beside = fight(3_400, cycle[0], cycle[1], 3_600);
+            assertTrue(beside > 0 && beside <= alone * 2 + 1, "in " + cycle[0] + " s, out " + cycle[1] + " s: " + beside + " s, alone " + alone);
+        }
+    }
+
+    @Test
+    void comingBackKeepsThePercentageAlsoAfterARestartAndSomebodyNewBringsAFullPart() {
+        WorldBossState state = smallMeteor(1_000f);
+        for (UUID id : List.of(low, high)) state.fighters().join(id, 25);
+        java.util.function.IntToDoubleFunction size = n -> 1_000.0 * Math.max(1, n);
+        state.fighters().size(state.pool(), Set.of(low, high), size);
+        assertEquals(2_000f, state.pool().current(), "both bring a full part the first time");
+        state.pool().strike(high, 1_000f);
+        for (int i = 0; i < 20; i++) {
+            state.fighters().size(state.pool(), Set.of(high), size);
+            assertEquals(500f, state.pool().current(), 0.5f);
+            state = restart(state);
+            state.fighters().size(state.pool(), Set.of(low, high), size);
+            assertEquals(2_000f, state.pool().max(), 0.5f);
+            assertEquals(1_000f, state.pool().current(), 0.5f, "half before, half after");
+        }
+        UUID late = new UUID(9, 9);
+        state.fighters().join(late, 25);
+        state.fighters().size(state.pool(), Set.of(low, high, late), size);
+        assertEquals(2_000f, state.pool().current(), 0.5f);
+        assertEquals(3_000f, state.pool().max(), 0.5f);
+        // One leaves in the same second as somebody new comes: the size stays, and the new part is still whole.
+        UUID later = new UUID(9, 10);
+        state.fighters().join(later, 25);
+        state.fighters().size(state.pool(), Set.of(low, high, later), size);
+        assertEquals(3_000f, state.pool().max(), 0.5f);
+        assertEquals(2_000f * 2 / 3 + 1_000f, state.pool().current(), 0.5f);
     }
 
     @Test

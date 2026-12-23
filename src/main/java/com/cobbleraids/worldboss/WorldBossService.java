@@ -188,12 +188,15 @@ public final class WorldBossService {
 
     /** A boss fell before the restart and its payout is not finished. */
     private static boolean replayDefeat;
+    /** A payout that was set aside may be tried. Off while one is being made, so one that breaks is not tried every second. */
+    private static boolean tryOwed;
 
     /** After the stale-boss sweep in RaidSpawnScheduler: resumes an event that survived a restart. */
     public static void onServerStarted(MinecraftServer started) {
         server = started;
         state = WorldBossState.get(started);
         showpieceId = null;
+        tryOwed = true;
         WorldBossState current = state;
         if (!current.active() || current.pool() == null) return;
         WorldBossPool pool = current.pool();
@@ -240,6 +243,7 @@ public final class WorldBossService {
         stateDirty = false;
         tickCounter = 0L;
         replayDefeat = false;
+        tryOwed = false;
         StarRide.reset();
         CelestialBoss.reset();
     }
@@ -292,6 +296,7 @@ public final class WorldBossService {
 
         if (!s.active()) {
             WorldBossMusic.stopAll(current);
+            if (tryOwed) RaidFaultBarrier.guard("worldboss:payout-owed", () -> payOwed(current, s));
             WorldBossRules.Window window = WorldBossRules.window(config, Instant.ofEpochMilli(now));
             if (!SeasonLink.isFinaleDay()
                     && WorldBossRules.shouldAutoStart(config, window, false, s.lastEndedAtMillis(), now) && isNightForSpawn(current, config)
@@ -563,10 +568,15 @@ public final class WorldBossService {
                 stateDirty = true;
             }
         }
-        float target = targetPool(config, 0, s);
         float before = s.pool().max();
-        if (Math.abs(target - before) < 0.5f) return;
-        s.pool().resizeTo(target);
+        if (seasonRules(s)) {
+            sizeMeteor(config, s, now);
+            if (Math.abs(s.pool().max() - before) < 0.5f) return;
+        } else {
+            float target = targetPool(config, 0, s);
+            if (Math.abs(target - before) < 0.5f) return;
+            s.pool().resizeTo(target);
+        }
         stateDirty = true;
         barDirty = true;
         int present = dailyPresent(s, config, now);
@@ -575,6 +585,13 @@ public final class WorldBossService {
             RaidLog.info("World Boss {}: {} of {} players present, pool {} -> {} (now {})", s.bossId(), present, s.participants().size(),
                     Math.round(before), Math.round(s.pool().max()), Math.round(s.pool().current()));
         }
+    }
+
+    /** Fits a season meteor's pool to who fights it now ({@link MeteorFighters#size}). */
+    private static void sizeMeteor(WorldBossConfig config, WorldBossState s, long now) {
+        WorldBossConfig.Meteor meteor = meteorOf(s, config);
+        s.fighters().size(s.pool(), PLACES.who(s.participants(), DUELS.keySet(), now, meteor.graceSeconds() * 1000L),
+                players -> CelestialBoss.pool(meteor, s.meteorSize(), players));
     }
 
     private static int dailyPresent(WorldBossState s, WorldBossConfig config, long now) {
@@ -858,7 +875,8 @@ public final class WorldBossService {
         long nowMillis = System.currentTimeMillis();
         LAST_DUEL_START.put(player.getUUID(), nowMillis);
         int active = WorldBossRules.activePlayers(LAST_DUEL_START, nowMillis, config.activeWindowSeconds() * 1000L);
-        s.pool().growTo(targetPool(config, active, s));
+        if (seasonRules(s)) sizeMeteor(config, s, nowMillis);
+        else s.pool().growTo(targetPool(config, active, s));
         s.touch();
         stateDirty = true;
         barDirty = true;
@@ -1027,6 +1045,7 @@ public final class WorldBossService {
         if (s == null || current == null || !s.active()) return;
         ServerPlayer player = current.getPlayerList().getPlayer(playerId);
         if (s.pool() != null && s.pool().isDefeated()) return;
+        if (seasonRules(s)) PLACES.duelEnded(playerId, System.currentTimeMillis());
         if (s.kind() == WorldBossKind.METEOR && result.outcome() == EncounterOutcome.DEFEAT) SeasonLink.post(player, "meteor.duel_lost");
         if (player == null || !WorldBossConfigManager.get().chain()) return;
         CHAIN.put(playerId, player.serverLevel().getGameTime());
@@ -1159,7 +1178,11 @@ public final class WorldBossService {
             if (!CelestialBoss.pay(current, s, damage)) {   // AscensionLib is not ready: tick() asks again, and nothing is marked until then
                 removeShowpiece(current);
                 clearBar();
-                return;
+                if (!CelestialBoss.payoutSetAside()) return;
+                // The payout is kept beside this fight, which ends here, so that the daily boss and the next meteor can come.
+                s.owe();
+                tryOwed = true;
+                RaidLog.warn("Meteor boss {}: its payout is set aside and made once AscensionLib can. Other World Bosses may start.", s.bossId());
             }
         } else if (!s.rewardsPaid()) {
             // Each player is marked paid and saved just before their own payment (at most once for them), and the whole step is marked done only
@@ -1221,7 +1244,9 @@ public final class WorldBossService {
         if (!s.defeatAnnounced()) {
             announceDefeat(current, damage, total);
             if (s.kind() == WorldBossKind.METEOR) CelestialBoss.gone(current);   // counted before it was paid
-            else RaidFaultBarrier.guard("worldboss:season-count", () -> countWin(s, damage, Set.of()));
+            else RaidFaultBarrier.guard("worldboss:season-count", () -> {
+                if (!countWin(s, damage, Set.of())) RaidLog.error("World Boss {}: the season did not take every count of this win", s.bossId());
+            });
             UUID bossId = s.bossId();
             String definitionId = s.definitionId();
             for (WorldBossListener listener : LISTENERS) {
@@ -1236,6 +1261,15 @@ public final class WorldBossService {
         sweepLeftovers(current);
         clearBar();
         CHAIN.clear();
+    }
+
+    /** Pays the oldest payout that was set aside. Only while no boss is up, because a payout ends every running duel. */
+    private static void payOwed(MinecraftServer current, WorldBossState s) {
+        tryOwed = false;
+        WorldBossState owed = s.owedPayout().orElse(null);
+        if (owed == null) return;
+        CelestialBoss.pay(current, owed, owed.pool().contributions());
+        tryOwed = !owed.rewardsPaid() || s.owedPayout().isPresent();
     }
 
     /**
@@ -1293,6 +1327,7 @@ public final class WorldBossService {
      */
     public static RaidDefinition grantSharedReward(MinecraftServer current, WorldBossState s, Map<UUID, Float> fighters, Set<UUID> starters) {
         s.markRewardsPaid();
+        if (s != state) state.owedPaid();   // one that was set aside: off the list in the same save, before anything is given
         flush(current);
         abortDuels();
         CHAIN.clear();
@@ -1699,7 +1734,11 @@ public final class WorldBossService {
         if (server == null) return "The server is not ready.";
         if (!player.isAlive() || player.isSpectator()) return "You cannot do that right now.";
         if (DUELS.containsKey(player.getUUID())) return "Finish your duel first.";
-        if (Cobblemon.INSTANCE.getBattleRegistry().getBattleByParticipatingPlayer(player) != null) return "Finish your current battle first.";
+        if (Cobblemon.INSTANCE.getBattleRegistry().getBattleByParticipatingPlayer(player) != null
+                || com.cobbleraids.duel.RaidDuelService.isInRaid(player.getUUID())) return "Finish your current battle first.";
+        // Not a way out of a tower, an island or a dungeon. The way back is kept for afterwards. An arena may stand in such a world.
+        if (StarRide.inRun(player) && (state == null || !state.arena()
+                || !state.dimension().equals(player.level().dimension().location().toString()))) return "Finish or leave this run first.";
         Origin origin = RETURN_TO.remove(player.getUUID());
         if (origin == null) origin = savedOrigin(player.getUUID());
         if (origin != null && WorldBossRules.originExpired(origin.savedAt(), System.currentTimeMillis())) origin = null;
@@ -1722,13 +1761,18 @@ public final class WorldBossService {
             arenaState.touch();
         }
         ServerLevel level = origin == null ? null : server.getLevel(origin.dimension());
-        if (level == null) {
+        Vec3 spot = level == null ? null : StarRide.wayBackSpot(player, level, new Vec3(origin.x(), origin.y(), origin.z())).orElse(null);
+        player.stopRiding();
+        if (spot == null) {
+            if (level != null) say(player, "The place you came from is not safe any more, so you are at the world spawn.", ChatFormatting.YELLOW);
             ServerLevel overworld = server.overworld();
             BlockPos spawn = overworld.getSharedSpawnPos();
             player.teleportTo(overworld, spawn.getX() + 0.5, spawn.getY(), spawn.getZ() + 0.5, player.getYRot(), 0f);
+            player.resetFallDistance();
             return null;
         }
-        player.teleportTo(level, origin.x(), origin.y(), origin.z(), origin.yaw(), origin.pitch());
+        player.teleportTo(level, spot.x, spot.y, spot.z, origin.yaw(), origin.pitch());
+        player.resetFallDistance();
         return null;
     }
 

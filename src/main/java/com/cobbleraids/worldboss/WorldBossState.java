@@ -5,9 +5,11 @@ import com.cobbleraids.renown.RaidRenown;
 import com.cobbleraids.renown.RenownAffix;
 import com.cobbleraids.renown.RenownBoon;
 import java.io.IOException;
+import java.util.ArrayList;
 import java.util.Collections;
 import java.util.LinkedHashMap;
 import java.util.LinkedHashSet;
+import java.util.List;
 import java.util.Map;
 import java.util.Optional;
 import java.util.Set;
@@ -70,6 +72,8 @@ public final class WorldBossState extends SavedData {
     private final MeteorFighters fighters = new MeteorFighters();
     /** Where each star rider came from. Outlives the meteor and the next boss: it goes stale by age ({@link WorldBossRules#originExpired}). */
     private final Map<UUID, WayBack> waysBack = new LinkedHashMap<>();
+    /** Fallen meteors whose payout still waits for AscensionLib, each as saved when it was set aside so that other bosses can come. */
+    private final List<CompoundTag> owed = new ArrayList<>();
     /** The season's last meteor that has fallen, by the time it was due; never cleared, so it cannot fall twice. */
     private long lastMeteorFallen;
     /** When the next meteor may fall, in epoch millis; 0 means not drawn yet (it is drawn the first time the system runs). */
@@ -201,6 +205,26 @@ public final class WorldBossState extends SavedData {
         if (changed || way != null) setDirty();
     }
 
+    /** Sets this fallen boss's payout aside, exactly as it stands, to be paid when it can be. */
+    public void owe() {
+        CompoundTag copy = save(new CompoundTag(), null);
+        copy.remove("owed");
+        copy.remove("ways_back");
+        owed.add(copy);
+        setDirty();
+    }
+
+    /** The oldest payout that was set aside, as a state of its own; empty when none is. */
+    public Optional<WorldBossState> owedPayout() {
+        return owed.isEmpty() ? Optional.empty() : Optional.of(load(owed.get(0), null));
+    }
+
+    /** That payout is being made now. Saved together with it being marked paid. */
+    public void owedPaid() {
+        if (!owed.isEmpty()) owed.remove(0);
+        setDirty();
+    }
+
     /** The saved ways back by player, stale ones too. */
     public Map<UUID, WayBack> waysBack() { return Collections.unmodifiableMap(waysBack); }
 
@@ -226,6 +250,8 @@ public final class WorldBossState extends SavedData {
             if (item.hasUUID("player")) state.waysBack.put(item.getUUID("player"), new WayBack(item.getString("dimension"), item.getDouble("x"),
                     item.getDouble("y"), item.getDouble("z"), item.getFloat("yaw"), item.getFloat("pitch"), item.getLong("saved_at")));
         }
+        ListTag waiting = tag.getList("owed", Tag.TAG_COMPOUND);
+        for (int i = 0; i < waiting.size(); i++) state.owed.add(waiting.getCompound(i).copy());
         if (!tag.contains("boss")) return state;
         state.kind = WorldBossKind.parse(tag.getString("kind"));
         if (tag.contains("renown_name")) {
@@ -250,7 +276,8 @@ public final class WorldBossState extends SavedData {
         for (int i = 0; i < fought.size(); i++) {
             CompoundTag item = fought.getCompound(i);
             if (item.hasUUID("player")) state.fighters.restore(item.getUUID("player"), new MeteorFighters.Entry(item.getInt("cap"),
-                    item.getInt("hits"), item.getInt("seconds"), item.getBoolean("rode"), item.getBoolean("returned")));
+                    item.getInt("hits"), item.getInt("seconds"), item.getBoolean("rode"), item.getBoolean("returned"),
+                    item.getBoolean("sized")));
         }
         state.bossId = tag.getUUID("boss");
         state.definitionId = tag.getString("definition");
@@ -305,6 +332,11 @@ public final class WorldBossState extends SavedData {
             });
             tag.put("ways_back", ways);
         }
+        if (!owed.isEmpty()) {
+            ListTag waiting = new ListTag();
+            for (CompoundTag one : owed) waiting.add(one.copy());
+            tag.put("owed", waiting);
+        }
         if (pool == null) return tag;
         tag.putString("kind", kind.serializedName());
         if (renown != null) {
@@ -331,6 +363,7 @@ public final class WorldBossState extends SavedData {
             item.putInt("seconds", entry.seconds());
             item.putBoolean("rode", entry.rode());
             item.putBoolean("returned", entry.returned());
+            item.putBoolean("sized", entry.sized());
             fought.add(item);
         });
         tag.put("fighters", fought);

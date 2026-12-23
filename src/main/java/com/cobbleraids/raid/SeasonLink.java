@@ -56,10 +56,9 @@ public final class SeasonLink {
             }
         }
 
-        /** For a method with no answer. @return false when it is there and threw */
+        /** For a method that answers whether it worked, or nothing. @return false when it is there and threw, or answered no */
         synchronized boolean tell(Object... arguments) {
-            ask(null, arguments);
-            return !threw;
+            return !Boolean.FALSE.equals(ask(null, arguments)) && !threw;
         }
     }
 

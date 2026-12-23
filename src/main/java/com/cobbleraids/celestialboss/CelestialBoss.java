@@ -278,6 +278,9 @@ public final class CelestialBoss {
     /** True while a fallen meteor waits for AscensionLib before it is paid. */
     public static boolean payoutWaits() { return payout.waiting(); }
 
+    /** True when that has taken so long that the payout is set aside for later ({@link WorldBossState#owe}). */
+    public static boolean payoutSetAside() { return payout.setAside(System.currentTimeMillis()); }
+
     /** Runs the payout's next step by {@link MeteorPayout}, and says once when it has to wait. */
     private static boolean attempt(MinecraftServer current, WorldBossState s, Map<UUID, Float> fighters, Supplier<Map<UUID, String>> settle,
                                    Predicate<Map<UUID, String>> count, Consumer<Map<UUID, String>> pay) {
@@ -299,8 +302,8 @@ public final class CelestialBoss {
         });
         if (paid || s.bossId().equals(toldWaiting)) return paid;
         toldWaiting = s.bossId();
-        RaidLog.warn("Meteor boss {} fell, but AscensionLib cannot pay its Star Cores yet. Nothing is paid until it can, and no other World Boss starts. "
-                + "\"/cobbleraids worldboss stop\" gives this payout up.", s.bossId());
+        RaidLog.warn("Meteor boss {} fell, but AscensionLib cannot pay its Star Cores yet. It is paid as soon as it can. Other World Bosses start again in {} minutes at the latest.",
+                s.bossId(), MeteorPayout.SET_ASIDE_MILLIS / 60_000L);
         for (UUID id : fighters.keySet()) {
             ServerPlayer online = current.getPlayerList().getPlayer(id);
             if (online != null) WorldBossService.say(online, "The meteor boss has fallen. Your reward comes a little later.", ChatFormatting.YELLOW);

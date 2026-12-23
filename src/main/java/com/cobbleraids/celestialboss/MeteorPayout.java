@@ -28,14 +28,19 @@ public final class MeteorPayout {
     /** A library that is ready but fails is asked this often before the loot is paid without it, so one broken payment does not hold up everybody's. */
     static final int TRIES = 5;
     static final long RETRY_MILLIS = 10_000L;
+    static final long SET_ASIDE_MILLIS = 600_000L;
 
     private UUID meteor;
     private boolean waiting;
+    private long waitingSince;
     private long nextTryAt;
     private int failures;
 
     /** True while a payout waits for its next try. */
     public boolean waiting() { return waiting; }
+
+    /** True when it has waited long enough: it is set aside, still owed, so that other bosses can come. */
+    public boolean setAside(long now) { return waiting && now - waitingSince >= SET_ASIDE_MILLIS; }
 
     /** True when the last tries failed so often that this payout went on without a good answer. */
     public boolean gaveUp() { return failures >= TRIES; }
@@ -49,6 +54,7 @@ public final class MeteorPayout {
     public boolean attempt(UUID bossId, long now, Library library, Consumer<Map<UUID, String>> pay) {
         if (!bossId.equals(meteor)) {
             meteor = bossId;
+            waitingSince = now;
             waiting = false;
             failures = 0;
         }
