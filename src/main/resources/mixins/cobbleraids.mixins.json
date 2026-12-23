@@ -23,7 +23,8 @@
     "battle.RaidBattleMessagePnxMixin",
     "battle.RaidPlayerTeleportLockMixin",
     "battle.RaidPacketTeleportLockMixin",
-    "compat.CobblemonCardsBinderGuardMixin"
+    "compat.CobblemonCardsBinderGuardMixin",
+    "story.PrivateStoryEntityMixin"
   ],
   "injectors": {
     "defaultRequire": 1

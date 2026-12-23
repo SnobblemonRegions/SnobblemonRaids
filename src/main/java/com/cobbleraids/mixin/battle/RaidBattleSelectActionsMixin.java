@@ -100,6 +100,11 @@ public abstract class RaidBattleSelectActionsMixin {
                     refusal = "Z-Moves are banned in raid battles and cannot be used.";
                 }
             } else if (response instanceof FleeAttemptActionResponse) {
+                // A story fight may always be left; it ends on the next tick.
+                if (com.cobbleraids.story.PrivateFight.ran(player)) {
+                    ci.cancel();
+                    return;
+                }
                 // The 1.8 client's Run button, shown because the boss actor is WILD. Cobblemon would
                 // refuse it with its own generic message; this one says where the exit actually is.
                 refusal = "You cannot run from a raid. Use /cobbleraids leave to leave it.";

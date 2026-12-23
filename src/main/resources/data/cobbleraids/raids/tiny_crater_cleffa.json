@@ -1,0 +1,28 @@
+{
+  "species": "cobblemon:cleffa",
+  "level": 5,
+  "base_health": 48,
+  "spawn": {
+    "enabled": false
+  },
+  "recruitment": {
+    "duration_seconds": 20,
+    "radius": 10.0,
+    "max_players": 1
+  },
+  "scaling": {
+    "health_per_extra_player": 0.0
+  },
+  "time_limit_seconds": 0,
+  "allow_flee": true,
+  "moves": [
+    "pound",
+    "splash"
+  ],
+  "rewards": {
+    "choices": {
+      "all": {}
+    }
+  },
+  "rarity_tier": "starter"
+}
