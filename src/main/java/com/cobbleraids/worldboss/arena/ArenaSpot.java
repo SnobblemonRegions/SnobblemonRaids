@@ -18,12 +18,18 @@ public final class ArenaSpot {
      */
     public static Optional<BlockPos> near(BlockPos center, int[] distances, int vertical, java.util.function.Predicate<BlockPos> solid,
                                           java.util.function.Predicate<BlockPos> passable) {
+        return near(center, distances, vertical, solid, passable, feet -> true);
+    }
+
+    /** As above, and only a spot {@code safe} agrees to (asked with the block the feet would be in). */
+    public static Optional<BlockPos> near(BlockPos center, int[] distances, int vertical, java.util.function.Predicate<BlockPos> solid,
+                                          java.util.function.Predicate<BlockPos> passable, java.util.function.Predicate<BlockPos> safe) {
         for (int distance : distances) {
             for (int[] d : DIRECTIONS) {
                 int x = center.getX() + d[0] * distance, z = center.getZ() + d[1] * distance;
                 for (int dy = vertical; dy >= -vertical; dy--) {
                     BlockPos feet = new BlockPos(x, center.getY() + dy, z);
-                    if (passable.test(feet) && passable.test(feet.above()) && solid.test(feet.below())) return Optional.of(feet);
+                    if (passable.test(feet) && passable.test(feet.above()) && solid.test(feet.below()) && safe.test(feet)) return Optional.of(feet);
                 }
             }
         }

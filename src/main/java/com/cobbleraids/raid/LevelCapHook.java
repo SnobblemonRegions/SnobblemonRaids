@@ -6,6 +6,7 @@ import com.cobbleraids.RaidLog;
 import java.lang.reflect.Method;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.UUID;
 import net.minecraft.server.level.ServerPlayer;
 
 /**
@@ -20,13 +21,33 @@ public final class LevelCapHook {
 
     private static final LevelCapMemory MEMORY = new LevelCapMemory();
 
+    private static volatile UUID pinned;
+    private static volatile int pinnedCap;
     private static boolean absent;
     private static Method getCapFor;
 
     private LevelCapHook() {}
 
+    /**
+     * Runs {@code action} with this player's cap taken as {@code cap}, whatever it is by now: a meteor duel is fought with the cap its player
+     * joined with. Server thread only, like the battle start it wraps.
+     */
+    public static <T> T withCap(ServerPlayer player, int cap, java.util.function.Supplier<T> action) {
+        UUID before = pinned;
+        int capBefore = pinnedCap;
+        pinnedCap = cap;
+        pinned = player.getUUID();
+        try {
+            return action.get();
+        } finally {
+            pinned = before;
+            pinnedCap = capBefore;
+        }
+    }
+
     /** The player's cap now; {@link LevelCapRules#NONE} only when no level cap mod is installed. */
     public static int capFor(ServerPlayer player) {
+        if (player.getUUID().equals(pinned)) return pinnedCap;
         if (absent) return LevelCapRules.NONE;
         if (getCapFor == null) {
             try {
@@ -49,12 +70,19 @@ public final class LevelCapHook {
 
     /** Why this player cannot enter a raid battle on account of the cap, or null when they can. */
     public static String refusal(ServerPlayer player) {
-        return LevelCapRules.refusal(party(player), capFor(player));
+        return refusal(player, capFor(player));
+    }
+
+    public static String refusal(ServerPlayer player, int cap) {
+        return LevelCapRules.refusal(party(player), cap);
     }
 
     /** Whether anybody in the party is healthy and within the cap. */
     public static boolean hasFighter(ServerPlayer player) {
-        int cap = capFor(player);
+        return hasFighter(player, capFor(player));
+    }
+
+    public static boolean hasFighter(ServerPlayer player, int cap) {
         return party(player).stream().anyMatch(member -> LevelCapRules.canFight(member, cap));
     }
 

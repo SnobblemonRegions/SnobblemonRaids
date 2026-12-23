@@ -65,6 +65,11 @@ public final class WorldBossState extends SavedData {
     private String dailyLastDay = "";
     /** The size of the meteor now falling ({@code small}, {@code medium}, {@code large}), or empty when the boss is not a meteor. */
     private String meteorSize = "";
+    /** The meteor now up is fought by the season's rules. Fixed when it falls, so switching the season off half way changes nothing for it. */
+    private boolean seasonRules;
+    private final MeteorFighters fighters = new MeteorFighters();
+    /** The season's last meteor that has fallen, by the time it was due; never cleared, so it cannot fall twice. */
+    private long lastMeteorFallen;
     /** When the next meteor may fall, in epoch millis; 0 means not drawn yet (it is drawn the first time the system runs). */
     private long meteorNextAtMillis;
 
@@ -109,6 +114,12 @@ public final class WorldBossState extends SavedData {
     public String dailyLastDay() { return dailyLastDay; }
     public String meteorSize() { return meteorSize; }
     public long meteorNextAtMillis() { return meteorNextAtMillis; }
+    public boolean seasonRules() { return seasonRules; }
+    /** Who fights the meteor now up, and with which cap. The caller marks the state changed ({@link #touch}). */
+    public MeteorFighters fighters() { return fighters; }
+    public long lastMeteorFallen() { return lastMeteorFallen; }
+    public void setSeasonRules(boolean on) { seasonRules = on; setDirty(); }
+    public void markLastMeteor(long due) { lastMeteorFallen = due; setDirty(); }
     public void setMeteorNextAt(long millis) { meteorNextAtMillis = millis; setDirty(); }
     public void setMeteorSize(String size) { meteorSize = size == null ? "" : size; setDirty(); }
 
@@ -128,6 +139,8 @@ public final class WorldBossState extends SavedData {
         this.affix = "";
         this.poolMultiplier = 1f;
         this.participants.clear();
+        this.seasonRules = false;
+        this.fighters.clear();
         this.bossId = bossId;
         this.definitionId = definitionId;
         this.dimension = dimension;
@@ -178,6 +191,8 @@ public final class WorldBossState extends SavedData {
         return added;
     }
 
+    public boolean wasPaid(UUID player) { return paidPlayers.contains(player); }
+
     /** The pool changed (damage or growth); the caller flushes on its own schedule. */
     public void touch() { setDirty(); }
 
@@ -193,6 +208,7 @@ public final class WorldBossState extends SavedData {
         state.dailyLastDay = tag.getString("daily_last_day");
         state.meteorSize = tag.getString("meteor_size");
         state.meteorNextAtMillis = tag.getLong("meteor_next_at");
+        state.lastMeteorFallen = tag.getLong("last_meteor");
         if (!tag.contains("boss")) return state;
         state.kind = WorldBossKind.parse(tag.getString("kind"));
         if (tag.contains("renown_name")) {
@@ -211,6 +227,13 @@ public final class WorldBossState extends SavedData {
         for (int i = 0; i < joined.size(); i++) {
             CompoundTag item = joined.getCompound(i);
             if (item.hasUUID("player")) state.participants.add(item.getUUID("player"));
+        }
+        state.seasonRules = tag.getBoolean("season_rules");
+        ListTag fought = tag.getList("fighters", Tag.TAG_COMPOUND);
+        for (int i = 0; i < fought.size(); i++) {
+            CompoundTag item = fought.getCompound(i);
+            if (item.hasUUID("player")) state.fighters.restore(item.getUUID("player"), new MeteorFighters.Entry(item.getInt("cap"),
+                    item.getInt("hits"), item.getInt("seconds"), item.getBoolean("rode"), item.getBoolean("returned")));
         }
         state.bossId = tag.getUUID("boss");
         state.definitionId = tag.getString("definition");
@@ -248,6 +271,7 @@ public final class WorldBossState extends SavedData {
         tag.putString("daily_last_day", dailyLastDay);
         tag.putString("meteor_size", meteorSize);
         tag.putLong("meteor_next_at", meteorNextAtMillis);
+        tag.putLong("last_meteor", lastMeteorFallen);
         if (pool == null) return tag;
         tag.putString("kind", kind.serializedName());
         if (renown != null) {
@@ -264,6 +288,19 @@ public final class WorldBossState extends SavedData {
             joined.add(item);
         }
         tag.put("participants", joined);
+        tag.putBoolean("season_rules", seasonRules);
+        ListTag fought = new ListTag();
+        fighters.entries().forEach((id, entry) -> {
+            CompoundTag item = new CompoundTag();
+            item.putUUID("player", id);
+            item.putInt("cap", entry.cap());
+            item.putInt("hits", entry.hits());
+            item.putInt("seconds", entry.seconds());
+            item.putBoolean("rode", entry.rode());
+            item.putBoolean("returned", entry.returned());
+            fought.add(item);
+        });
+        tag.put("fighters", fought);
         tag.putUUID("boss", bossId);
         tag.putString("definition", definitionId);
         tag.putString("dimension", dimension);

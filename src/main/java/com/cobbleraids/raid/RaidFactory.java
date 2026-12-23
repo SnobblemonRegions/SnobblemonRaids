@@ -99,7 +99,7 @@ public final class RaidFactory {
             List<java.util.UUID> playerIds = ordered.stream().map(ServerPlayer::getUUID).toList();
             boolean armed = AscensionLibArming.wanted(ownership) && AscensionLibArming.declareAndArm(playerIds, bossEntity.getPokemon().getUuid(),
                     bossEntity.getPokemon().getSpecies().getResourceIdentifier().toString(), bossEntity.getPokemon().getLevel(),
-                    AscensionLibArming.threatFor(definition.rarityTier()));
+                    AscensionLibArming.duelThreat(AscensionLibArming.threatFor(definition.rarityTier())));
             try {
                 result = BattleRegistry.startBattle(
                         format,
