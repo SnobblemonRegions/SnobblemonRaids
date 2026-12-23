@@ -69,4 +69,18 @@ class ArenaTest {
         CompoundTag tag = open.save(new CompoundTag(), null);
         assertTrue(tag.getBoolean("arena"), "the arena flag is saved so a restart keeps the smaller zone");
     }
+
+    @Test
+    void aStarRideNeverLandsBesideLavaOrFire() {
+        BlockPos boss = new BlockPos(0, 10, 0);
+        java.util.function.Predicate<BlockPos> ground = p -> p.getY() <= 9, air = p -> p.getY() >= 10;
+        // Lava set round the first spot the search would pick, one block beside where the feet would be.
+        var plain = ArenaSpot.near(boss, new int[] {14, 18}, 6, ground, air).orElseThrow();
+        BlockPos lava = plain.offset(1, -1, 0);
+        var safe = ArenaSpot.near(boss, new int[] {14, 18}, 6, ground, air, feet -> ArenaSpot.clear(feet, lava::equals)).orElseThrow();
+        assertFalse(safe.equals(plain));
+        assertTrue(ArenaSpot.clear(safe, lava::equals));
+        assertTrue(ArenaSpot.near(boss, new int[] {14, 18}, 6, ground, air, feet -> ArenaSpot.clear(feet, p -> p.getY() == 9)).isEmpty(),
+                "a floor of lava all round: nobody is moved");
+    }
 }

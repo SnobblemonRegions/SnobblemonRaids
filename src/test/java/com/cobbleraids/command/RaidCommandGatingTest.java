@@ -64,6 +64,8 @@ class RaidCommandGatingTest {
             "worldboss status",
             "worldboss me",
             "worldboss warp",
+            "worldboss ride",
+            "worldboss ride ask",
             "worldboss return");
 
     private static CommandSourceStack source(int permissionLevel) {

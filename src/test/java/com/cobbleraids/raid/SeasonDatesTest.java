@@ -14,9 +14,12 @@ class SeasonDatesTest {
             SeasonDates dates = SeasonDates.parse(true, "{\"phase\":\"" + phase + "\",\"startsAt\":1000}");
             assertTrue(dates.running(), phase);
             assertEquals(1000L, dates.startsAtMillis());
+            assertFalse(dates.over());
         }
         assertFalse(SeasonDates.parse(true, "{\"phase\":\"before\"}").running());
         assertFalse(SeasonDates.parse(true, "{\"phase\":\"after\"}").running());
+        assertTrue(SeasonDates.parse(true, "{\"phase\":\"after\"}").over());
+        assertEquals(77L, SeasonDates.parse(true, "{\"phase\":\"quiet\",\"lastMeteorAt\":77}").lastMeteorAtMillis());
     }
 
     @Test
