@@ -30,6 +30,9 @@ import java.util.Map;
 import java.util.Set;
 import java.util.UUID;
 import java.util.concurrent.ThreadLocalRandom;
+import java.util.function.Consumer;
+import java.util.function.Predicate;
+import java.util.function.Supplier;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.ClickEvent;
@@ -55,12 +58,16 @@ public final class CelestialBoss {
     private static String lastProblem;
     /** Whether the crater was full when the guide was last told, null before the first time. */
     private static Boolean toldFull;
+    private static MeteorPayout payout = new MeteorPayout();
+    private static UUID toldWaiting;
 
     public static void reset() {
         fallTicks = 0;
         ticks = 0L;
         lastProblem = null;
         toldFull = null;
+        payout = new MeteorPayout();
+        toldWaiting = null;
         MeteorEffects.reset();
     }
 
@@ -245,20 +252,65 @@ public final class CelestialBoss {
     }
 
     /** The Star Cores (the celestial boss's part), then the raid reward for everyone who dealt damage (the World Boss's), and the burst. */
-    public static void pay(MinecraftServer current, WorldBossState s, Map<UUID, Float> damage) {
+    public static boolean pay(MinecraftServer current, WorldBossState s, Map<UUID, Float> damage) {
         Map<UUID, Float> fighters = new LinkedHashMap<>();
         damage.forEach((id, amount) -> {
             if (amount != null && amount > 0f) fighters.put(id, amount);
         });
         if (s.seasonRules()) {
-            payBySeason(current, s, fighters);
-            return;
+            Map<UUID, Integer> caps = s.fighters().caps(fighters.keySet());
+            Set<UUID> fought = new LinkedHashSet<>();
+            for (UUID id : fighters.keySet()) if (s.fighters().fought(id)) fought.add(id);
+            return attempt(current, s, fighters, () -> AscensionLibArming.settleMeteor("meteor:" + s.bossId(), s.meteorSize(), fighters, caps, fought),
+                    settled -> {
+                        Set<UUID> early = new LinkedHashSet<>();
+                        shares(fighters, settled, caps, fought).forEach((id, pay) -> {
+                            if (pay == MeteorPay.EARLY) early.add(id);
+                        });
+                        return WorldBossService.countWin(s, fighters, early);
+                    },
+                    settled -> payBySeason(current, s, fighters, caps, fought, settled));
         }
-        // Before the fight is marked paid: AscensionLib pays once for each boss and player however often it is asked, so a crash in between only asks again.
+        return attempt(current, s, fighters, () -> AscensionLibArming.settleMeteor("meteor:" + s.bossId(), s.meteorSize(), fighters),
+                settled -> WorldBossService.countWin(s, fighters, Set.of()), settled -> payAlike(current, s, fighters, settled));
+    }
+
+    /** True while a fallen meteor waits for AscensionLib before it is paid. */
+    public static boolean payoutWaits() { return payout.waiting(); }
+
+    /** Runs the payout's next step by {@link MeteorPayout}, and says once when it has to wait. */
+    private static boolean attempt(MinecraftServer current, WorldBossState s, Map<UUID, Float> fighters, Supplier<Map<UUID, String>> settle,
+                                   Predicate<Map<UUID, String>> count, Consumer<Map<UUID, String>> pay) {
+        boolean paid = payout.attempt(s.bossId(), System.currentTimeMillis(), new MeteorPayout.Library() {
+            @Override public boolean ready() { return AscensionLibArming.storeReady(); }
+
+            @Override public Map<UUID, String> settle() { return settle.get(); }
+
+            @Override public boolean count(Map<UUID, String> settled) {
+                SeasonLink.lookAgain();   // the season opens together with the store, maybe only just now
+                return count.test(settled);
+            }
+        }, settled -> {
+            if (payout.gaveUp()) {
+                RaidLog.error("Meteor boss {}: AscensionLib did not take the payout after several tries, so the loot is paid without it. It answered {}",
+                        s.bossId(), settled);
+            }
+            pay.accept(settled);
+        });
+        if (paid || s.bossId().equals(toldWaiting)) return paid;
+        toldWaiting = s.bossId();
+        RaidLog.warn("Meteor boss {} fell, but AscensionLib cannot pay its Star Cores yet. Nothing is paid until it can, and no other World Boss starts. "
+                + "\"/cobbleraids worldboss stop\" gives this payout up.", s.bossId());
+        for (UUID id : fighters.keySet()) {
+            ServerPlayer online = current.getPlayerList().getPlayer(id);
+            if (online != null) WorldBossService.say(online, "The meteor boss has fallen. Your reward comes a little later.", ChatFormatting.YELLOW);
+        }
+        return false;
+    }
+
+    /** By the ordinary rules: everyone who dealt damage is paid alike. */
+    private static void payAlike(MinecraftServer current, WorldBossState s, Map<UUID, Float> fighters, Map<UUID, String> settled) {
         String size = s.meteorSize();
-        Map<UUID, String> settled = new LinkedHashMap<>();
-        RaidFaultBarrier.guard("worldboss:meteor-cores", () -> settled.putAll(
-                AscensionLibArming.settleMeteor("meteor:" + s.bossId(), size, fighters)));
         RaidDefinition definition = WorldBossService.grantSharedReward(current, s, fighters, Set.of());
         if (definition == null) {
             RaidLog.warn("Meteor boss {} defeated, but nothing was paid: {}", s.bossId(),
@@ -277,30 +329,29 @@ public final class CelestialBoss {
                 definition.id(), settled.isEmpty() ? "nothing (not installed or not paid)" : settled.values());
     }
 
+    /** What each fighter gets by the season's rules. */
+    private static Map<UUID, MeteorPay> shares(Map<UUID, Float> fighters, Map<UUID, String> settled, Map<UUID, Integer> caps, Set<UUID> fought) {
+        double total = fighters.values().stream().mapToDouble(Float::doubleValue).sum();
+        Map<UUID, MeteorPay> out = new LinkedHashMap<>();
+        fighters.forEach((id, dealt) -> out.put(id,
+                MeteorPay.of(settled.get(id), caps.get(id), total <= 0 ? 0 : dealt / total, fighters.size(), fought.contains(id))));
+        return out;
+    }
+
     /**
      * As {@link #pay} by the season's rules: each fighter is paid by the level cap they joined with ({@link MeteorPay}). The caps and what they
      * fought are read from the saved state, so somebody who is offline now, or a payout finished after a restart, comes out the same.
      */
-    private static void payBySeason(MinecraftServer current, WorldBossState s, Map<UUID, Float> fighters) {
+    private static void payBySeason(MinecraftServer current, WorldBossState s, Map<UUID, Float> fighters, Map<UUID, Integer> caps, Set<UUID> fought,
+                                    Map<UUID, String> settled) {
         String size = s.meteorSize();
-        Map<UUID, Integer> caps = s.fighters().caps(fighters.keySet());
-        Set<UUID> fought = new LinkedHashSet<>();
-        for (UUID id : fighters.keySet()) if (s.fighters().fought(id)) fought.add(id);
-        Map<UUID, String> settled = new LinkedHashMap<>();
-        // Before the fight is marked paid, as in pay().
-        RaidFaultBarrier.guard("worldboss:meteor-cores", () -> settled.putAll(
-                AscensionLibArming.settleMeteor("meteor:" + s.bossId(), size, fighters, caps, fought)));
-        double total = fighters.values().stream().mapToDouble(Float::doubleValue).sum();
         Map<UUID, Float> paid = new LinkedHashMap<>();
         Set<UUID> starters = new LinkedHashSet<>();
-        for (Map.Entry<UUID, Float> entry : fighters.entrySet()) {
-            UUID id = entry.getKey();
-            MeteorPay pay = MeteorPay.of(settled.get(id), caps.get(id), total <= 0 ? 0 : entry.getValue() / total, fighters.size(), fought.contains(id));
-            if (pay == MeteorPay.NONE) continue;
-            paid.put(id, entry.getValue());
+        shares(fighters, settled, caps, fought).forEach((id, pay) -> {
+            if (pay == MeteorPay.NONE) return;
+            paid.put(id, fighters.get(id));
             if (pay == MeteorPay.EARLY) starters.add(id);
-            s.markPlayerPaid(id);   // saved together with the whole fight being paid; the season counts them by it
-        }
+        });
         RaidDefinition definition = WorldBossService.grantSharedReward(current, s, paid, starters);
         if (definition == null) {
             RaidLog.warn("Meteor boss {} defeated, but no loot was paid: {}", s.bossId(),

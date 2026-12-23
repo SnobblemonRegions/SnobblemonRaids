@@ -156,8 +156,33 @@ class SeasonMeteorFightTest {
         assertEquals(Map.of(low, 25, high, 100), loaded.fighters().caps(List.of(low, high)));
         assertTrue(loaded.fighters().fought(low), "five hits");
         assertEquals(MeteorPay.EARLY, MeteorPay.of(null, 25, 0.001, 8, loaded.fighters().fought(low)), "paid beside seven strong players");
-        loaded.markPlayerPaid(low);
-        assertTrue(restart(loaded).wasPaid(low));
+    }
+
+    @Test
+    void theWayBackOutlivesARestartAndTheNextBossButNotItsAge() {
+        WayBack way = new WayBack("minecraft:the_nether", 1.5, 64, -7.25, 90f, -10f, 1_000L);
+        WorldBossState state = smallMeteor(15_000f);
+        state.setWayBack(low, way, 1_000L);
+        state.finish(5L);
+        WorldBossState loaded = restart(state);
+        assertEquals(Map.of(low, way), loaded.waysBack());
+        loaded.begin(WorldBossKind.DAILY, UUID.randomUUID(), "cobbleraids:mewtwo", "minecraft:overworld", 0, 0, 0, 0L, 0L, new WorldBossPool(1000f), false);
+        assertEquals(way, restart(loaded).waysBack().get(low), "the next boss does not strand anybody");
+
+        loaded.setWayBack(low, null, 2_000L);
+        assertTrue(restart(loaded).waysBack().isEmpty(), "used once, also across a restart");
+
+        loaded.setWayBack(low, way, 1_000L);
+        loaded.setWayBack(high, null, 1_000L + WorldBossRules.ORIGIN_TTL_MILLIS + 1);
+        assertTrue(loaded.waysBack().isEmpty(), "a stale one is dropped");
+    }
+
+    @Test
+    void aStateThatNeverHadABossKeepsItsWaysBack() {
+        WorldBossState state = new WorldBossState();
+        assertFalse(state.save(new CompoundTag(), null).contains("ways_back"), "nothing is written without a rider");
+        state.setWayBack(low, new WayBack("minecraft:overworld", 0, 0, 0, 0f, 0f, 5L), 5L);
+        assertEquals(1, restart(state).waysBack().size());
     }
 
     @Test

@@ -24,6 +24,7 @@ public final class SeasonLink {
         private final Class<?>[] parameters;
         private boolean looked;
         private boolean failed;
+        private boolean threw;
         private Method method;
 
         Call(String type, String name, Class<?>... parameters) {
@@ -42,15 +43,23 @@ public final class SeasonLink {
                     method = null;
                 }
             }
+            threw = false;
             if (method == null) return absent;
             try {
                 Object answer = method.invoke(null, arguments);
                 return answer == null ? absent : answer;
             } catch (ReflectiveOperationException | RuntimeException | LinkageError ex) {
+                threw = true;
                 if (!failed) RaidLog.error("The season's " + name + " failed; it is asked again but not logged again", ex);
                 failed = true;
                 return absent;
             }
+        }
+
+        /** For a method with no answer. @return false when it is there and threw */
+        synchronized boolean tell(Object... arguments) {
+            ask(null, arguments);
+            return !threw;
         }
     }
 
@@ -85,9 +94,15 @@ public final class SeasonLink {
 
     public static boolean meteorsStopped() { return Boolean.TRUE.equals(METEORS_STOPPED.ask(false)); }
 
-    /** Counts something a player did, once for each operation id however often it is sent. */
-    public static void count(String operationId, UUID player, String counter, String mark, int amount) {
-        if (on()) COUNT.ask(null, operationId, player, counter, mark, amount);
+    /** The dates are read again at the next question, for when AscensionLib may have opened its store only now. */
+    public static synchronized void lookAgain() { datesReadAt = 0L; }
+
+    /**
+     * Counts something a player did, once for each operation id however often it is sent.
+     * @return false when AscensionLib failed to take it; true also when there is no season to count for
+     */
+    public static boolean count(String operationId, UUID player, String counter, String mark, int amount) {
+        return !on() || COUNT.tell(operationId, player, counter, mark, amount);
     }
 
     /** Tells the guide a fact. It never pays anything, so losing one costs a hint at most. */

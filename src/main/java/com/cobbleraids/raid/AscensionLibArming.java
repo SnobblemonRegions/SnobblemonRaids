@@ -38,8 +38,20 @@ public final class AscensionLibArming {
     private static Method settleMeteor;
     /** Optional (season 1): the same with each fighter's level cap. */
     private static Method settleMeteorByCap;
+    /** Optional: whether the library has a store open for this world; an older one is taken to have. */
+    private static Method store;
 
     private AscensionLibArming() {}
+
+    /** False only while the library is installed and has no store open for this world (not started yet, or it refused the file). */
+    public static boolean storeReady() {
+        if (!resolve() || store == null) return true;
+        try {
+            return !(store.invoke(null) instanceof java.util.Optional<?> open) || open.isPresent();
+        } catch (ReflectiveOperationException | RuntimeException | LinkageError ex) {
+            return true;   // the payout itself will say what is wrong
+        }
+    }
 
     /** An ordinary raid is always armed; an owned encounter only when its policy asks. */
     static boolean wanted(RaidSession.Ownership ownership) {
@@ -163,7 +175,7 @@ public final class AscensionLibArming {
     /**
      * A defeated meteor boss paid through AscensionLib: Star Cores (and now and then Voidglass) by the meteor's size and each fighter's share of the
      * damage. Returns what the library answered per player ({@code GRANTED}, {@code ALREADY_GRANTED}, {@code TOO_SMALL} and so on); empty when the
-     * library is not installed or has no {@code settleMeteor}, in which case nothing is paid.
+     * library is not installed or has no {@code settleMeteor}, in which case nothing is paid. Null when the call failed: ask again.
      */
     public static Map<UUID, String> settleMeteor(String encounterId, String size, Map<UUID, ? extends Number> damage) {
         if (!resolve() || settleMeteor == null) return Map.of();
@@ -175,7 +187,7 @@ public final class AscensionLibArming {
             return answer == null ? Map.of() : answer;
         } catch (ReflectiveOperationException | RuntimeException | LinkageError ex) {
             RaidLog.error("Paying the meteor through AscensionLib failed", ex);
-            return Map.of();
+            return null;
         }
     }
 
@@ -202,7 +214,7 @@ public final class AscensionLibArming {
             return answer == null ? Map.of() : answer;
         } catch (ReflectiveOperationException | RuntimeException | LinkageError ex) {
             RaidLog.error("Paying the meteor through AscensionLib failed", ex);
-            return Map.of();
+            return null;
         }
     }
 
@@ -287,6 +299,11 @@ public final class AscensionLibArming {
                             .getMethod("settleMeteor", String.class, String.class, Map.class, Map.class, Collection.class);
                 } catch (ReflectiveOperationException ignored) {
                     settleMeteorByCap = null;
+                }
+                try {
+                    store = Class.forName("com.ascensionlib.AscensionApi").getMethod("store");
+                } catch (ReflectiveOperationException ignored) {
+                    store = null;
                 }
             } catch (ReflectiveOperationException | LinkageError ex) {
                 declare = null;

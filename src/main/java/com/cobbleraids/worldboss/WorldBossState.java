@@ -68,6 +68,8 @@ public final class WorldBossState extends SavedData {
     /** The meteor now up is fought by the season's rules. Fixed when it falls, so switching the season off half way changes nothing for it. */
     private boolean seasonRules;
     private final MeteorFighters fighters = new MeteorFighters();
+    /** Where each star rider came from. Outlives the meteor and the next boss: it goes stale by age ({@link WorldBossRules#originExpired}). */
+    private final Map<UUID, WayBack> waysBack = new LinkedHashMap<>();
     /** The season's last meteor that has fallen, by the time it was due; never cleared, so it cannot fall twice. */
     private long lastMeteorFallen;
     /** When the next meteor may fall, in epoch millis; 0 means not drawn yet (it is drawn the first time the system runs). */
@@ -191,7 +193,16 @@ public final class WorldBossState extends SavedData {
         return added;
     }
 
-    public boolean wasPaid(UUID player) { return paidPlayers.contains(player); }
+    /** Remembers a star rider's way back; null forgets it. Ways back that went stale are dropped with it. */
+    public void setWayBack(UUID player, WayBack way, long nowMillis) {
+        boolean changed = waysBack.values().removeIf(old -> WorldBossRules.originExpired(old.savedAt(), nowMillis));
+        changed |= waysBack.remove(player) != null;
+        if (way != null) waysBack.put(player, way);
+        if (changed || way != null) setDirty();
+    }
+
+    /** The saved ways back by player, stale ones too. */
+    public Map<UUID, WayBack> waysBack() { return Collections.unmodifiableMap(waysBack); }
 
     /** The pool changed (damage or growth); the caller flushes on its own schedule. */
     public void touch() { setDirty(); }
@@ -209,6 +220,12 @@ public final class WorldBossState extends SavedData {
         state.meteorSize = tag.getString("meteor_size");
         state.meteorNextAtMillis = tag.getLong("meteor_next_at");
         state.lastMeteorFallen = tag.getLong("last_meteor");
+        ListTag ways = tag.getList("ways_back", Tag.TAG_COMPOUND);
+        for (int i = 0; i < ways.size(); i++) {
+            CompoundTag item = ways.getCompound(i);
+            if (item.hasUUID("player")) state.waysBack.put(item.getUUID("player"), new WayBack(item.getString("dimension"), item.getDouble("x"),
+                    item.getDouble("y"), item.getDouble("z"), item.getFloat("yaw"), item.getFloat("pitch"), item.getLong("saved_at")));
+        }
         if (!tag.contains("boss")) return state;
         state.kind = WorldBossKind.parse(tag.getString("kind"));
         if (tag.contains("renown_name")) {
@@ -272,6 +289,22 @@ public final class WorldBossState extends SavedData {
         tag.putString("meteor_size", meteorSize);
         tag.putLong("meteor_next_at", meteorNextAtMillis);
         tag.putLong("last_meteor", lastMeteorFallen);
+        if (!waysBack.isEmpty()) {
+            ListTag ways = new ListTag();
+            waysBack.forEach((id, way) -> {
+                CompoundTag item = new CompoundTag();
+                item.putUUID("player", id);
+                item.putString("dimension", way.dimension());
+                item.putDouble("x", way.x());
+                item.putDouble("y", way.y());
+                item.putDouble("z", way.z());
+                item.putFloat("yaw", way.yaw());
+                item.putFloat("pitch", way.pitch());
+                item.putLong("saved_at", way.savedAt());
+                ways.add(item);
+            });
+            tag.put("ways_back", ways);
+        }
         if (pool == null) return tag;
         tag.putString("kind", kind.serializedName());
         if (renown != null) {
