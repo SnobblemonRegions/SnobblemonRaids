@@ -25,6 +25,7 @@
     "battle.RaidPacketTeleportLockMixin",
     "compat.CobblemonCardsBinderGuardMixin",
     "story.PrivateStoryEntityMixin",
+    "worldboss.MeteorBlockMixin",
     "worldboss.MeteorDispenserMixin"
   ],
   "injectors": {

@@ -10,20 +10,19 @@ import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.InteractionResultHolder;
 import net.minecraft.world.entity.player.Player;
-import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.BucketItem;
 import net.minecraft.world.item.FireChargeItem;
 import net.minecraft.world.item.FlintAndSteelItem;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.SolidBucketItem;
-import net.minecraft.world.item.PlaceOnWaterBlockItem;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 
 /**
  * Nobody builds at a fallen star: while a meteor of the season is up, blocks, fluids and fire cannot be placed near it, so nobody arriving by
- * star ride lands in a trap. Operators in creative may. Two events rather than one, because a bucket and a lily pad are used on the air.
+ * star ride lands in a trap. Operators in creative may. Blocks are refused where they are placed and
+ * not at the click, so doors, beds and machines work with one in hand; a bucket is used on the air, so it has an event of its own.
  * Dispensers that pour or burn stay shut there ({@code MeteorDispenserMixin}). Pistons work: they move neither fluids nor fire, stopping them would
  * break the doors and farms of whoever lives nearby, and a star ride looks at the ground when it lands.
  */
@@ -38,8 +37,8 @@ public final class MeteorGuard {
     public static void register() {
         UseBlockCallback.EVENT.register((player, level, hand, hit) -> {
             try {
-                if (!places(player.getItemInHand(hand)) || !guarded(player, level, hit.getBlockPos(), RADIUS)) return InteractionResult.PASS;
-                // A chest or a machine still opens with a block in hand; sneaking is what would place it.
+                if (!lights(player.getItemInHand(hand)) || !guarded(player, level, hit.getBlockPos(), RADIUS)) return InteractionResult.PASS;
+                // A chest or a machine still opens with a lighter in hand; sneaking is what would light it.
                 if (!player.isSecondaryUseActive() && level.getBlockState(hit.getBlockPos()).getMenuProvider(level, hit.getBlockPos()) != null) {
                     return InteractionResult.PASS;
                 }
@@ -53,8 +52,7 @@ public final class MeteorGuard {
         UseItemCallback.EVENT.register((player, level, hand) -> {
             ItemStack held = player.getItemInHand(hand);
             try {
-                boolean aimed = held.getItem() instanceof PlaceOnWaterBlockItem || pours(held);
-                if (!aimed || !guarded(player, level, player.blockPosition(), RADIUS + REACH)) return InteractionResultHolder.pass(held);
+                if (!pours(held) || !guarded(player, level, player.blockPosition(), RADIUS + REACH)) return InteractionResultHolder.pass(held);
                 refuse((ServerPlayer) player);
                 return InteractionResultHolder.fail(held);
             } catch (Exception ex) {
@@ -64,9 +62,15 @@ public final class MeteorGuard {
         });
     }
 
-    private static boolean places(ItemStack held) {
-        return held.getItem() instanceof BlockItem || held.getItem() instanceof FlintAndSteelItem || held.getItem() instanceof FireChargeItem
-                || pours(held);
+    /** Asked by {@code MeteorBlockMixin} when a player is about to place a block, after the block they clicked had its say. Refuses and tells them. */
+    public static boolean refusesBlock(Player player, Level level, BlockPos pos) {
+        if (player == null || !guarded(player, level, pos, RADIUS)) return false;
+        refuse((ServerPlayer) player);
+        return true;
+    }
+
+    private static boolean lights(ItemStack held) {
+        return held.getItem() instanceof FlintAndSteelItem || held.getItem() instanceof FireChargeItem;
     }
 
     private static boolean pours(ItemStack held) {
@@ -85,8 +89,7 @@ public final class MeteorGuard {
     }
 
     private static boolean poursOrBurns(ItemStack held) {
-        return pours(held) || held.getItem() instanceof SolidBucketItem || held.getItem() instanceof FlintAndSteelItem
-                || held.getItem() instanceof FireChargeItem;
+        return pours(held) || held.getItem() instanceof SolidBucketItem || lights(held);
     }
 
     private static boolean near(Level level, BlockPos pos, int radius) {
