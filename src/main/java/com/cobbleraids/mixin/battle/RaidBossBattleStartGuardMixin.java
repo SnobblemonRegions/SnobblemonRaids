@@ -57,7 +57,7 @@ public abstract class RaidBossBattleStartGuardMixin {
             if (boss == null) return;
 
             // For a story opponent this is its player's wish to fight it, and PrivateFight opens that battle.
-            if (!com.cobbleraids.story.PrivateFight.challenged(boss)) tellParticipants(boss, side1, side2);
+            if (!com.cobbleraids.story.PrivateFight.challenged(boss, side1, side2)) tellParticipants(boss, side1, side2);
         } catch (Exception ex) {
             // Fails open, which lets an unmanaged battle against a raid boss start. That is the
             // gameplay bug this guard exists to prevent, but it is recoverable and one raid wide;

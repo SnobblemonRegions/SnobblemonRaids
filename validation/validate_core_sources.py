@@ -14,8 +14,8 @@ EXPECTED_COUNTS = Counter({"starter": 27, "powerhouse": 12, "legendary": 71, "my
 # already has one, selected by a forced aspect. They are outside the natural-raid invariants below.
 SKIN_PREFIX = "worldboss_"
 # The season's story fights: started for one player by com.cobbleraids.story, never by a spawn.
-STORY_PREFIX = "tiny_crater_"
-STORY_FIGHTS = 1
+STORY_PREFIXES = ("tiny_crater_", "star_lesson_")
+STORY_FIGHTS = 2
 SKIN_VARIANTS = 0   # none ship at present (the Halloween skins were removed)
 
 
@@ -26,8 +26,8 @@ def load(path: Path):
 def validate_tree() -> None:
     all_raids = sorted((CORE_RESOURCES / "data/cobbleraids/raids").glob("*.json"))
     variants = [path for path in all_raids if path.stem.startswith(SKIN_PREFIX)]
-    raids = [path for path in all_raids if not path.stem.startswith((SKIN_PREFIX, STORY_PREFIX))]
-    stories = [path for path in all_raids if path.stem.startswith(STORY_PREFIX)]
+    raids = [path for path in all_raids if not path.stem.startswith((SKIN_PREFIX, *STORY_PREFIXES))]
+    stories = [path for path in all_raids if path.stem.startswith(STORY_PREFIXES)]
     assert len(stories) == STORY_FIGHTS, len(stories)
     for path in stories:
         assert load(path)["spawn"]["enabled"] is False, f"{path.name} must not join the natural spawns"

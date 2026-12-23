@@ -57,6 +57,20 @@ class StoryConfigTest {
     }
 
     @Test
+    @DisplayName("the Star Lesson carries a whole rule and says it, and its definition never spawns in the wild")
+    void starLesson() throws IOException {
+        StoryConfig.Fight lesson = StoryConfig.fromJson(StoryConfig.defaults().toJson()).fights().get(StoryConfig.STAR_LESSON);
+        assertEquals(java.util.List.of("on_grudge", "set_rain"), lesson.stars());
+        assertFalse(lesson.rule().isBlank());
+        assertTrue(lesson.cannotBeLost());
+        try (var in = getClass().getResourceAsStream("/data/cobbleraids/raids/star_lesson_clefable.json")) {
+            JsonObject json = JsonParser.parseReader(new InputStreamReader(in, StandardCharsets.UTF_8)).getAsJsonObject();
+            assertFalse(json.getAsJsonObject("spawn").get("enabled").getAsBoolean());
+            assertEquals("cobblemon:clefable", json.get("species").getAsString());
+        }
+    }
+
+    @Test
     @DisplayName("the methods other mods find by reflection keep their names and types")
     void contract() throws NoSuchMethodException {
         Class<?> api = PrivateFight.class;

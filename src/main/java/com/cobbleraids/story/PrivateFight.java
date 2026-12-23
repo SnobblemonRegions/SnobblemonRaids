@@ -20,7 +20,9 @@ import com.cobbleraids.spawn.RaidBossSpawner;
 import com.cobbleraids.worldboss.WorldBossRules;
 import com.cobbleraids.worldboss.WorldBossService;
 import com.cobblemon.mod.common.Cobblemon;
+import com.cobblemon.mod.common.api.battles.model.actor.BattleActor;
 import com.cobblemon.mod.common.battles.BattleRegistry;
+import com.cobblemon.mod.common.battles.BattleSide;
 import com.cobblemon.mod.common.entity.pokemon.PokemonEntity;
 import com.cobblemon.mod.common.net.messages.client.battle.BattleEndPacket;
 import com.cobblemon.mod.common.pokemon.Pokemon;
@@ -39,6 +41,8 @@ import net.fabricmc.fabric.api.event.lifecycle.v1.ServerLifecycleEvents;
 import net.fabricmc.fabric.api.event.player.UseEntityCallback;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.registries.Registries;
+import net.minecraft.nbt.ListTag;
+import net.minecraft.nbt.StringTag;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.ResourceLocation;
@@ -68,6 +72,7 @@ public final class PrivateFight {
     /** Owns the opponent that stands and waits. Owned, so a crash cannot leave one behind: EncounterService removes it when its chunk loads. */
     public static final ResourceLocation STANDING_OWNER = ResourceLocation.fromNamespaceAndPath("cobbleraids", "story_standing");
 
+    private static final String LENT_STARS = "ascensionlib_lent_stars";
     private static final ResourceLocation CLICK_PHASE = ResourceLocation.fromNamespaceAndPath("cobbleraids", "story_interaction");
     private static final ResourceLocation RAID_CLICK_PHASE = ResourceLocation.fromNamespaceAndPath("cobbleraids", "raid_boss_interaction");
     /** After a lost try the opponent stays this long for the next start. */
@@ -215,12 +220,20 @@ public final class PrivateFight {
 
     /**
      * Somebody tried to start an ordinary battle with a story opponent: Cobblemon's own battle key, or a thrown ball. For its own player that is
-     * the same wish as a click. True when it was one, so the caller says nothing about raids.
+     * the same wish as a click; anybody else, whose ball hit what they cannot see, changes nothing. True when it was a story opponent, so the
+     * caller says nothing about raids.
      */
-    public static boolean challenged(PokemonEntity opponent) {
+    public static boolean challenged(PokemonEntity opponent, BattleSide... sides) {
         if (!isStory(opponent)) return false;
-        Session session = SESSIONS.get(StoryEntities.ownerOf(opponent));
-        if (session != null) session.fight.ask();
+        UUID owner = StoryEntities.ownerOf(opponent);
+        Session session = owner == null ? null : SESSIONS.get(owner);
+        if (session == null) return true;
+        for (BattleSide side : sides) {
+            if (side == null) continue;
+            for (BattleActor actor : side.getActors()) {
+                for (UUID player : actor.getPlayerUUIDs()) if (owner.equals(player)) session.fight.ask();
+            }
+        }
         return true;
     }
 
@@ -413,6 +426,7 @@ public final class PrivateFight {
                 session.definition.level(), OptionalLong.of((long) health), EncounterPolicy.none(), EncounterRules.none());
         StartResult started = StoryEntities.creatingFor(session.player, () -> EncounterService.start(request, LISTENER, copy -> {
             session.copy = copy.getUUID();
+            wearStars(copy, session.config);
             StoryEntities.give(copy, session.player);
         }));
         if (started instanceof StartResult.Refused refused) {
@@ -426,11 +440,26 @@ public final class PrivateFight {
         session.encounter = encounter;
         BY_ENCOUNTER.put(encounter, session);
         session.fight.opened();
+        if (!session.config.rule().isEmpty()) {
+            player.sendSystemMessage(Component.literal("★ ").withStyle(ChatFormatting.GOLD)
+                    .append(Component.literal(session.config.rule()).withStyle(ChatFormatting.WHITE)));
+        }
         PokemonEntity copy = EncounterService.bossOf(encounter);
         if (copy != null) dress(copy, session.yaw);
         removeStanding(session);
         // Health that lives here: no time limit, no healing back, and what earlier tries took off is already gone.
         EncounterService.shareBattle(encounter, health, session.fight.remaining(), WorldBossRules.VENOM_TICKS, WorldBossRules.VENOM_IMMUNE_TURNS);
+    }
+
+    /**
+     * The stars the opponent fights with, left on the Pokemon as a note that AscensionLib reads when the battle is built. Without that mod, or
+     * with one that does not know the note, it is an ordinary fight. The copy is never caught or kept, so no star leaves the battle.
+     */
+    private static void wearStars(PokemonEntity copy, StoryConfig.Fight config) {
+        if (config.stars().isEmpty()) return;
+        ListTag stars = new ListTag();
+        config.stars().forEach(star -> stars.add(StringTag.valueOf(star)));
+        copy.getPokemon().getPersistentData().put(LENT_STARS, stars);
     }
 
     private static final EncounterListener LISTENER = new EncounterListener() {
