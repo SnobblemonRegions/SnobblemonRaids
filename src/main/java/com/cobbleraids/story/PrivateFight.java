@@ -72,6 +72,8 @@ public final class PrivateFight {
     /** Owns the opponent that stands and waits. Owned, so a crash cannot leave one behind: EncounterService removes it when its chunk loads. */
     public static final ResourceLocation STANDING_OWNER = ResourceLocation.fromNamespaceAndPath("cobbleraids", "story_standing");
 
+    /** On every story opponent's Pokemon. AscensionLib's season counters look for it and count nothing from such a fight, so the name is fixed. */
+    private static final String STORY_MARK = "cobbleraids_story";
     private static final String LENT_STARS = "ascensionlib_lent_stars";
     private static final ResourceLocation CLICK_PHASE = ResourceLocation.fromNamespaceAndPath("cobbleraids", "story_interaction");
     private static final ResourceLocation RAID_CLICK_PHASE = ResourceLocation.fromNamespaceAndPath("cobbleraids", "raid_boss_interaction");
@@ -393,6 +395,7 @@ public final class PrivateFight {
                 () -> RaidBossSpawner.spawnAt(level, session.at, session.definition, RenownRequest.NONE));
         StoryEntities.give(opponent, session.player);
         RaidBossEntityMarker.markOwned(opponent, STANDING_OWNER);
+        opponent.getPokemon().getPersistentData().putBoolean(STORY_MARK, true);
         opponent.setNoAi(true);
         dress(opponent, session.yaw);
         session.standing = opponent;
@@ -426,6 +429,7 @@ public final class PrivateFight {
                 session.definition.level(), OptionalLong.of((long) health), EncounterPolicy.none(), EncounterRules.none());
         StartResult started = StoryEntities.creatingFor(session.player, () -> EncounterService.start(request, LISTENER, copy -> {
             session.copy = copy.getUUID();
+            copy.getPokemon().getPersistentData().putBoolean(STORY_MARK, true);
             wearStars(copy, session.config);
             StoryEntities.give(copy, session.player);
         }));
