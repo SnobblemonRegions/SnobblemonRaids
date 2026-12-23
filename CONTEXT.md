@@ -85,6 +85,16 @@ Renowned Boss with an Affix, for up to 25 players. Everyone who dealt damage get
 capture attempt, the only way its Affix reaches a player.
 _Avoid_: daily raid, renowned raid
 
+**Meteor**:
+The World Boss kind that falls from the sky at drawn times and drops Star Cores. A Meteor that fell while the season was on is fought
+by the **season rules**, saved with it: each player's Duel is at the level cap they first joined with, and their hits are weighted so
+that every level takes the same slice of the World Pool.
+_Avoid_: comet, celestial raid
+
+**Star Ride**:
+The teleport to the edge of a Meteor's crater in the open, once each way per Meteor, only while its fight is open to that player.
+_Avoid_: warp (that is the way into an arena)
+
 **Raid Points**:
 The currency a raid pays out and the raid shop spends. Owned entirely by this mod rather than
 borrowed from a server economy mod — see [ADR 0001](docs/adr/0001-raid-points-owned-currency.md).
