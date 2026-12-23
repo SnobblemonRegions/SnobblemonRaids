@@ -123,6 +123,8 @@ public final class WorldBossService {
     private static final Set<String> DAILY_WARNED = ConcurrentHashMap.newKeySet();
     /** When each daily boss player was last seen taking part (online and in the zone, in a duel, or between chained duels). */
     private static final Map<UUID, Long> DAILY_SEEN = new ConcurrentHashMap<>();
+    /** A meteor's fighters: who its pool is sized for, and whose place is free again. The daily boss uses {@link #DAILY_SEEN}. */
+    private static final FighterPlaces PLACES = new FighterPlaces();
     /** How many were present at the last resize, so a change is logged once. */
     private static int dailyPresentLogged = -1;
     /** The last reason the daily boss could not start, so a retry every second logs it once rather than every time. */
@@ -210,6 +212,7 @@ public final class WorldBossService {
         DUELS.clear();
         DUEL_PLAYER.clear();
         DAILY_SEEN.clear();
+        PLACES.clear();
         dailyPresentLogged = -1;
         CHAIN.clear();
         LAST_DUEL_START.clear();
@@ -452,6 +455,7 @@ public final class WorldBossService {
         DUELS.clear();
         DUEL_PLAYER.clear();
         DAILY_SEEN.clear();
+        PLACES.clear();
         dailyPresentLogged = -1;
         CHAIN.clear();
         GATHERED.clear();
@@ -520,15 +524,23 @@ public final class WorldBossService {
 
     /**
      * Fits the daily boss's pool to the players still taking part. Someone who left the zone or disconnected keeps counting for
-     * {@code daily.grace_seconds}; after that the pool shrinks, keeping its percentage, and grows back by their full share when they return.
+     * {@code daily.grace_seconds} (a meteor counts by hits instead, see {@link FighterPlaces}); after that the pool shrinks, keeping its percentage, and grows back by their full share when they return.
      */
     private static void tickDailyPresence(MinecraftServer current, WorldBossConfig config, WorldBossState s, long now) {
         if (s.pool() == null || s.pool().isDefeated()) return;
+        boolean meteor = s.kind() == WorldBossKind.METEOR;
         for (UUID id : s.participants()) {
             ServerPlayer player = current.getPlayerList().getPlayer(id);
             boolean taking = player != null && (DUELS.containsKey(id) || CHAIN.containsKey(id) || inRange(player, s, config));
-            if (taking) DAILY_SEEN.put(id, now);
+            if (meteor) PLACES.seen(id, taking, now);
+            else if (taking) DAILY_SEEN.put(id, now);
             else DAILY_SEEN.putIfAbsent(id, now);   // after a restart: everyone gets the grace to come back
+        }
+        if (meteor) {
+            for (UUID gone : PLACES.release(s.participants(), s.pool().contributions().keySet(), DUELS.keySet(), now)) {
+                s.removeParticipant(gone);
+                stateDirty = true;
+            }
         }
         float target = targetPool(config, 0, s);
         float before = s.pool().max();
@@ -539,14 +551,16 @@ public final class WorldBossService {
         int present = dailyPresent(s, config, now);
         if (present != dailyPresentLogged) {
             dailyPresentLogged = present;
-            RaidLog.info("Daily World Boss {}: {} of {} players present, pool {} -> {} (now {})", s.bossId(), present, s.participants().size(),
+            RaidLog.info("World Boss {}: {} of {} players present, pool {} -> {} (now {})", s.bossId(), present, s.participants().size(),
                     Math.round(before), Math.round(s.pool().max()), Math.round(s.pool().current()));
         }
     }
 
     private static int dailyPresent(WorldBossState s, WorldBossConfig config, long now) {
-        int grace = s.kind() == WorldBossKind.METEOR ? config.meteor().graceSeconds() : config.daily().graceSeconds();
-        return WorldBossRules.present(s.participants(), DAILY_SEEN, now, grace * 1000L);
+        if (s.kind() == WorldBossKind.METEOR) {
+            return PLACES.counting(s.participants(), DUELS.keySet(), now, config.meteor().graceSeconds() * 1000L);
+        }
+        return WorldBossRules.present(s.participants(), DAILY_SEEN, now, config.daily().graceSeconds() * 1000L);
     }
 
     /** The World Pool for {@code active} players, made bigger by the boss's renown (a share of 1 for none). */
@@ -648,9 +662,10 @@ public final class WorldBossService {
         }
         String why = cannotDuel(player, s, config);
         if (why != null) return why;
-        // The place is taken at the first join and kept, so leaving to heal never costs it.
+        // The place is taken at the first join and kept, so leaving to heal never costs it (a meteor's is given back after a while without damage).
         if (s.addParticipant(player.getUUID())) stateDirty = true;
         DAILY_SEEN.put(player.getUUID(), System.currentTimeMillis());
+        PLACES.joined(player.getUUID(), System.currentTimeMillis());
         CHAIN.remove(player.getUUID());
         int gatherLeft = joinSecondsLeft(s, config);
         if (gatherLeft > 0) {
@@ -831,6 +846,7 @@ public final class WorldBossService {
         if (s == null || current == null || !s.active() || s.pool() == null) return;
         float dealt = s.pool().strike(playerId, applied);
         if (dealt <= 0f) return;
+        PLACES.hit(playerId, System.currentTimeMillis());
         s.touch();
         stateDirty = true;
         barDirty = true;
@@ -1341,6 +1357,7 @@ public final class WorldBossService {
         DUELS.clear();
         DUEL_PLAYER.clear();
         DAILY_SEEN.clear();
+        PLACES.clear();
         dailyPresentLogged = -1;
     }
 

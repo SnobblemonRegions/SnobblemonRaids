@@ -58,7 +58,8 @@ public final class WorldBossState extends SavedData {
     private String affix = "";
     /** How much bigger the World Pool is for the renown (1 for none). */
     private float poolMultiplier = 1f;
-    /** Everyone who has joined this boss; the daily boss's player cap counts them, and a place once taken is kept. */
+    /** Everyone who has joined this boss; the daily boss's player cap counts them, and a place once taken is kept (a meteor's is given
+     * back by {@link FighterPlaces}). */
     private final Set<UUID> participants = new LinkedHashSet<>();
     /** The last day (in the daily zone, {@code 2026-07-01}) a daily boss started; never cleared, so a day cannot run twice. */
     private String dailyLastDay = "";
@@ -156,6 +157,11 @@ public final class WorldBossState extends SavedData {
         boolean added = participants.add(player);
         if (added) setDirty();
         return added;
+    }
+
+    /** Gives a player's place back. Whatever damage they dealt stays theirs. */
+    public void removeParticipant(UUID player) {
+        if (participants.remove(player)) setDirty();
     }
 
     /** Marks a day's daily boss as started, before it is spawned, so a crash during the start cannot run the day again. */

@@ -75,7 +75,7 @@ public final class WorldBossRules {
 
     /**
      * Whether a player may take part in a boss that admits at most {@code max} players: always for someone already counted, otherwise only while a
-     * place is free. A place is taken at the first join and kept for the whole fight, so leaving to heal never costs it. {@code max} of 0 or less
+     * place is free. A place is taken at the first join and kept, so leaving to heal never costs it ({@link FighterPlaces} frees a meteor's). {@code max} of 0 or less
      * means no cap (the event bosses).
      */
     public static boolean hasRoom(java.util.Set<UUID> participants, UUID player, int max) {
