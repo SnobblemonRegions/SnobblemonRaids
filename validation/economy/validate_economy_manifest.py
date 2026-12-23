@@ -160,8 +160,8 @@ def main():
     # --- bosses -------------------------------------------------------------------------------
     definitions = {}
     for filename in sorted(os.listdir(RAIDS_DIR)):
-        # World Boss skin variants repeat a species that already has a definition; they are not extra bosses.
-        if filename.endswith(".json") and not filename.startswith("worldboss_"):
+        # World Boss skin variants repeat a species that already has a definition; they are not extra bosses. Nor are the story fights: they never spawn and pay no raid reward.
+        if filename.endswith(".json") and not filename.startswith(("worldboss_", "tiny_crater_", "star_lesson_")):
             definition = load_json(os.path.join(RAIDS_DIR, filename))
             definitions[filename[:-5]] = definition
 

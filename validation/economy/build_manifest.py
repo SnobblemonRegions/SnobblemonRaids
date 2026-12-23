@@ -171,7 +171,7 @@ def read_bosses():
     bosses = {}
     for filename in sorted(os.listdir(RAIDS_DIR)):
         # World Boss skin variants repeat a species that already has a definition; they are not extra bosses.
-        if not filename.endswith(".json") or filename.startswith("worldboss_"):
+        if not filename.endswith(".json") or filename.startswith(("worldboss_", "tiny_crater_", "star_lesson_")):
             continue
         with io.open(os.path.join(RAIDS_DIR, filename), encoding="utf-8") as handle:
             definition = json.load(handle)
