@@ -16,12 +16,16 @@ import net.minecraft.world.item.FireChargeItem;
 import net.minecraft.world.item.FlintAndSteelItem;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
+import net.minecraft.world.item.SolidBucketItem;
 import net.minecraft.world.item.PlaceOnWaterBlockItem;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.level.block.entity.BlockEntityType;
 
 /**
  * Nobody builds at a fallen star: while a meteor of the season is up, blocks, fluids and fire cannot be placed near it, so nobody arriving by
  * star ride lands in a trap. Operators in creative may. Two events rather than one, because a bucket and a lily pad are used on the air.
+ * Dispensers that pour or burn stay shut there ({@code MeteorDispenserMixin}). Pistons work: they move neither fluids nor fire, stopping them would
+ * break the doors and farms of whoever lives nearby, and a star ride looks at the ground when it lands.
  */
 public final class MeteorGuard {
 
@@ -71,6 +75,21 @@ public final class MeteorGuard {
 
     private static boolean guarded(Player player, Level level, BlockPos pos, int radius) {
         if (level.isClientSide() || !(player instanceof ServerPlayer) || (player.isCreative() && player.hasPermissions(2))) return false;
+        return near(level, pos, radius);
+    }
+
+    /** A dispenser here holds something that pours or burns. The field that knows whether a meteor is up is asked first, so elsewhere this costs nothing. */
+    public static boolean keepsShut(Level level, BlockPos dispenser) {
+        return near(level, dispenser, RADIUS + 1)   // it fills the block in front of it
+                && level.getBlockEntity(dispenser, BlockEntityType.DISPENSER).map(holder -> holder.hasAnyMatching(MeteorGuard::poursOrBurns)).orElse(false);
+    }
+
+    private static boolean poursOrBurns(ItemStack held) {
+        return pours(held) || held.getItem() instanceof SolidBucketItem || held.getItem() instanceof FlintAndSteelItem
+                || held.getItem() instanceof FireChargeItem;
+    }
+
+    private static boolean near(Level level, BlockPos pos, int radius) {
         WorldBossState s = WorldBossService.seasonMeteor();
         return s != null && level.dimension().location().toString().equals(s.dimension())
                 && WorldBossBorder.inside(s.x(), s.z(), radius, pos.getX() + 0.5, pos.getZ() + 0.5);

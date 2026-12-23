@@ -24,7 +24,8 @@
     "battle.RaidPlayerTeleportLockMixin",
     "battle.RaidPacketTeleportLockMixin",
     "compat.CobblemonCardsBinderGuardMixin",
-    "story.PrivateStoryEntityMixin"
+    "story.PrivateStoryEntityMixin",
+    "worldboss.MeteorDispenserMixin"
   ],
   "injectors": {
     "defaultRequire": 1
