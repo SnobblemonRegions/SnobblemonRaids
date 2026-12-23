@@ -42,6 +42,21 @@ public final class WorldBossDaily {
         return Optional.empty();
     }
 
+    /** How long before a slot the day of a boss that must not run is marked used. */
+    static final int SKIP_MARK_MINUTES = 60;
+
+    /**
+     * The day to mark as used on a day the daily boss must not run (the season's finale), from {@link #SKIP_MARK_MINUTES} before its slot until
+     * its late start is over. Marked rather than only skipped, so it cannot start late either once that day is over or its date is moved.
+     */
+    public static Optional<String> dayToSkip(Instant now, WorldBossConfig.Daily daily, String lastDay) {
+        LocalDate date = now.atZone(daily.zoneId()).toLocalDate();
+        Instant slot = slotOn(date, daily);
+        boolean near = !now.isBefore(slot.minus(Duration.ofMinutes(SKIP_MARK_MINUTES)))
+                && now.isBefore(slot.plus(Duration.ofMinutes(daily.lateStartMinutes())));
+        return near && !date.toString().equals(lastDay) ? Optional.of(date.toString()) : Optional.empty();
+    }
+
     /**
      * The warning to send now, if any: the nearest configured step that has been reached and not yet sent, before the next slot of a day that
      * has not run. A server that comes up three minutes before the slot sends one warning saying three minutes, not a stale fifteen.

@@ -278,7 +278,8 @@ public final class WorldBossService {
         if (!s.active()) {
             WorldBossMusic.stopAll(current);
             WorldBossRules.Window window = WorldBossRules.window(config, Instant.ofEpochMilli(now));
-            if (WorldBossRules.shouldAutoStart(config, window, false, s.lastEndedAtMillis(), now) && isNightForSpawn(current, config)
+            if (!com.cobbleraids.raid.SeasonLink.isFinaleDay()
+                    && WorldBossRules.shouldAutoStart(config, window, false, s.lastEndedAtMillis(), now) && isNightForSpawn(current, config)
                     && hasPlayerToPlaceAround(current, config)) {
                 String problem = start(current, null);
                 if (problem != null) RaidLog.warn("World Boss could not start by itself: {}", problem);
@@ -308,6 +309,15 @@ public final class WorldBossService {
     private static void tickDaily(MinecraftServer current, WorldBossConfig config, WorldBossState s, long now) {
         if (!config.dailyRenown()) return;
         Instant instant = Instant.ofEpochMilli(now);
+        if (com.cobbleraids.raid.SeasonLink.isFinaleDay()) {
+            Optional<String> skipped = WorldBossDaily.dayToSkip(instant, config.daily(), s.dailyLastDay());
+            if (skipped.isPresent()) {
+                s.markDailyDay(skipped.get());
+                flush(current);
+                RaidLog.info("The daily World Boss of {} does not run: it is the season's finale.", skipped.get());
+            }
+            return;
+        }
         Optional<WorldBossDaily.Warning> warning = WorldBossDaily.warningDue(instant, config.daily(), s.dailyLastDay(), DAILY_WARNED);
         if (warning.isPresent()) {
             DAILY_WARNED.add(warning.get().key());
