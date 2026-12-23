@@ -255,6 +255,7 @@ public final class CobbleRaids implements ModInitializer {
             RaidFaultBarrier.guard("shutdown:lobbies", () -> counts[1] = RaidLobbyManager.onServerStopped());
             RaidFaultBarrier.guard("shutdown:lifecycle", RaidLifecycleCoordinator::onServerStopped);
             RaidFaultBarrier.guard("shutdown:world-boss-state", com.cobbleraids.worldboss.WorldBossService::onServerStopped);
+            RaidFaultBarrier.guard("shutdown:level-caps", com.cobbleraids.raid.LevelCapHook::onServerStopped);
             RaidFaultBarrier.guard("shutdown:encounters", com.cobbleraids.encounter.EncounterService::onServerStopped);
             RaidFaultBarrier.guard("shutdown:deferred-discards", com.cobbleraids.spawn.RaidDeferredDiscard::onServerStopped);
             RaidFaultBarrier.guard("shutdown:combat-rules", RaidCombatRuleService::onServerStopped);

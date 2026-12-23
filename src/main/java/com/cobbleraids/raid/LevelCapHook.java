@@ -11,38 +11,41 @@ import net.minecraft.server.level.ServerPlayer;
 /**
  * Reads a player's level cap from CobbleLvlCap ({@code com.floye.LevelCapService.getCapFor}).
  *
- * <p>Reached by reflection, as the AscensionLib hooks are: the mod is optional. Without it, or if the call fails, there is no
- * cap and raids are fought as before.
+ * <p>Reached by reflection, as the AscensionLib hooks are: the mod is optional, and without it there is no cap. When it is installed and a
+ * read fails, that player keeps their last cap or counts as the lowest one ({@link LevelCapMemory}): the check is never switched off.
  */
 public final class LevelCapHook {
 
     private static final String CLASS = "com.floye.LevelCapService";
 
-    private static boolean resolved;
+    private static final LevelCapMemory MEMORY = new LevelCapMemory();
+
+    private static boolean absent;
     private static Method getCapFor;
 
     private LevelCapHook() {}
 
+    /** The player's cap now; {@link LevelCapRules#NONE} only when no level cap mod is installed. */
     public static int capFor(ServerPlayer player) {
-        if (!resolved) {
-            resolved = true;
+        if (absent) return LevelCapRules.NONE;
+        if (getCapFor == null) {
             try {
-                getCapFor = Class.forName(CLASS).getMethod("getCapFor", ServerPlayer.class);
-            } catch (ClassNotFoundException absent) {
-                getCapFor = null;
-            } catch (ReflectiveOperationException | LinkageError ex) {
-                RaidLog.error("CobbleLvlCap is installed but its cap cannot be read; raids will not apply it", ex);
+                Class.forName(CLASS, false, LevelCapHook.class.getClassLoader());
+            } catch (ClassNotFoundException notInstalled) {
+                absent = true;
+                return LevelCapRules.NONE;
+            } catch (LinkageError broken) {
+                // Installed but broken: read() below fails the same way, and the player counts as the lowest cap.
             }
         }
-        if (getCapFor == null) return LevelCapRules.NONE;
-        try {
-            return ((Integer) getCapFor.invoke(null, player)).intValue();
-        } catch (ReflectiveOperationException | RuntimeException ex) {
-            RaidLog.error("Reading the level cap of {} failed; raids will not apply it", player.getGameProfile().getName(), ex);
-            getCapFor = null;
-            return LevelCapRules.NONE;
-        }
+        return MEMORY.read(player.getUUID(), () -> {
+            if (getCapFor == null) getCapFor = Class.forName(CLASS).getMethod("getCapFor", ServerPlayer.class);
+            return (Integer) getCapFor.invoke(null, player);
+        }, System.currentTimeMillis(), (failure, used) -> RaidLog.error("Reading the level cap of {} failed; {} is used for them until it answers",
+                player.getGameProfile().getName(), used, failure));
     }
+
+    public static void onServerStopped() { MEMORY.clear(); }
 
     /** Why this player cannot enter a raid battle on account of the cap, or null when they can. */
     public static String refusal(ServerPlayer player) {
