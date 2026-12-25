@@ -5,9 +5,11 @@ import com.cobbleraids.renown.RaidRenown;
 import com.cobbleraids.renown.RenownAffix;
 import com.cobbleraids.renown.RenownBoon;
 import java.io.IOException;
+import java.util.ArrayList;
 import java.util.Collections;
 import java.util.LinkedHashMap;
 import java.util.LinkedHashSet;
+import java.util.List;
 import java.util.Map;
 import java.util.Optional;
 import java.util.Set;
@@ -58,12 +60,22 @@ public final class WorldBossState extends SavedData {
     private String affix = "";
     /** How much bigger the World Pool is for the renown (1 for none). */
     private float poolMultiplier = 1f;
-    /** Everyone who has joined this boss; the daily boss's player cap counts them, and a place once taken is kept. */
+    /** Everyone who has joined this boss; the daily boss's player cap counts them, and a place once taken is kept (a meteor's is given
+     * back by {@link FighterPlaces}). */
     private final Set<UUID> participants = new LinkedHashSet<>();
     /** The last day (in the daily zone, {@code 2026-07-01}) a daily boss started; never cleared, so a day cannot run twice. */
     private String dailyLastDay = "";
     /** The size of the meteor now falling ({@code small}, {@code medium}, {@code large}), or empty when the boss is not a meteor. */
     private String meteorSize = "";
+    /** The meteor now up is fought by the season's rules. Fixed when it falls, so switching the season off half way changes nothing for it. */
+    private boolean seasonRules;
+    private final MeteorFighters fighters = new MeteorFighters();
+    /** Where each star rider came from. Outlives the meteor and the next boss: it goes stale by age ({@link WorldBossRules#originExpired}). */
+    private final Map<UUID, WayBack> waysBack = new LinkedHashMap<>();
+    /** Fallen meteors whose payout still waits for AscensionLib, each as saved when it was set aside so that other bosses can come. */
+    private final List<CompoundTag> owed = new ArrayList<>();
+    /** The season's last meteor that has fallen, by the time it was due; never cleared, so it cannot fall twice. */
+    private long lastMeteorFallen;
     /** When the next meteor may fall, in epoch millis; 0 means not drawn yet (it is drawn the first time the system runs). */
     private long meteorNextAtMillis;
 
@@ -108,6 +120,12 @@ public final class WorldBossState extends SavedData {
     public String dailyLastDay() { return dailyLastDay; }
     public String meteorSize() { return meteorSize; }
     public long meteorNextAtMillis() { return meteorNextAtMillis; }
+    public boolean seasonRules() { return seasonRules; }
+    /** Who fights the meteor now up, and with which cap. The caller marks the state changed ({@link #touch}). */
+    public MeteorFighters fighters() { return fighters; }
+    public long lastMeteorFallen() { return lastMeteorFallen; }
+    public void setSeasonRules(boolean on) { seasonRules = on; setDirty(); }
+    public void markLastMeteor(long due) { lastMeteorFallen = due; setDirty(); }
     public void setMeteorNextAt(long millis) { meteorNextAtMillis = millis; setDirty(); }
     public void setMeteorSize(String size) { meteorSize = size == null ? "" : size; setDirty(); }
 
@@ -127,6 +145,8 @@ public final class WorldBossState extends SavedData {
         this.affix = "";
         this.poolMultiplier = 1f;
         this.participants.clear();
+        this.seasonRules = false;
+        this.fighters.clear();
         this.bossId = bossId;
         this.definitionId = definitionId;
         this.dimension = dimension;
@@ -158,6 +178,11 @@ public final class WorldBossState extends SavedData {
         return added;
     }
 
+    /** Gives a player's place back. Whatever damage they dealt stays theirs. */
+    public void removeParticipant(UUID player) {
+        if (participants.remove(player)) setDirty();
+    }
+
     /** Marks a day's daily boss as started, before it is spawned, so a crash during the start cannot run the day again. */
     public void markDailyDay(String day) { dailyLastDay = day; setDirty(); }
 
@@ -171,6 +196,37 @@ public final class WorldBossState extends SavedData {
         if (added) setDirty();
         return added;
     }
+
+    /** Remembers a star rider's way back; null forgets it. Ways back that went stale are dropped with it. */
+    public void setWayBack(UUID player, WayBack way, long nowMillis) {
+        boolean changed = waysBack.values().removeIf(old -> WorldBossRules.originExpired(old.savedAt(), nowMillis));
+        changed |= waysBack.remove(player) != null;
+        if (way != null) waysBack.put(player, way);
+        if (changed || way != null) setDirty();
+    }
+
+    /** Sets this fallen boss's payout aside, exactly as it stands, to be paid when it can be. */
+    public void owe() {
+        CompoundTag copy = save(new CompoundTag(), null);
+        copy.remove("owed");
+        copy.remove("ways_back");
+        owed.add(copy);
+        setDirty();
+    }
+
+    /** The oldest payout that was set aside, as a state of its own; empty when none is. */
+    public Optional<WorldBossState> owedPayout() {
+        return owed.isEmpty() ? Optional.empty() : Optional.of(load(owed.get(0), null));
+    }
+
+    /** That payout is being made now. Saved together with it being marked paid. */
+    public void owedPaid() {
+        if (!owed.isEmpty()) owed.remove(0);
+        setDirty();
+    }
+
+    /** The saved ways back by player, stale ones too. */
+    public Map<UUID, WayBack> waysBack() { return Collections.unmodifiableMap(waysBack); }
 
     /** The pool changed (damage or growth); the caller flushes on its own schedule. */
     public void touch() { setDirty(); }
@@ -187,6 +243,15 @@ public final class WorldBossState extends SavedData {
         state.dailyLastDay = tag.getString("daily_last_day");
         state.meteorSize = tag.getString("meteor_size");
         state.meteorNextAtMillis = tag.getLong("meteor_next_at");
+        state.lastMeteorFallen = tag.getLong("last_meteor");
+        ListTag ways = tag.getList("ways_back", Tag.TAG_COMPOUND);
+        for (int i = 0; i < ways.size(); i++) {
+            CompoundTag item = ways.getCompound(i);
+            if (item.hasUUID("player")) state.waysBack.put(item.getUUID("player"), new WayBack(item.getString("dimension"), item.getDouble("x"),
+                    item.getDouble("y"), item.getDouble("z"), item.getFloat("yaw"), item.getFloat("pitch"), item.getLong("saved_at")));
+        }
+        ListTag waiting = tag.getList("owed", Tag.TAG_COMPOUND);
+        for (int i = 0; i < waiting.size(); i++) state.owed.add(waiting.getCompound(i).copy());
         if (!tag.contains("boss")) return state;
         state.kind = WorldBossKind.parse(tag.getString("kind"));
         if (tag.contains("renown_name")) {
@@ -205,6 +270,14 @@ public final class WorldBossState extends SavedData {
         for (int i = 0; i < joined.size(); i++) {
             CompoundTag item = joined.getCompound(i);
             if (item.hasUUID("player")) state.participants.add(item.getUUID("player"));
+        }
+        state.seasonRules = tag.getBoolean("season_rules");
+        ListTag fought = tag.getList("fighters", Tag.TAG_COMPOUND);
+        for (int i = 0; i < fought.size(); i++) {
+            CompoundTag item = fought.getCompound(i);
+            if (item.hasUUID("player")) state.fighters.restore(item.getUUID("player"), new MeteorFighters.Entry(item.getInt("cap"),
+                    item.getInt("hits"), item.getInt("seconds"), item.getBoolean("rode"), item.getBoolean("returned"),
+                    item.getBoolean("sized")));
         }
         state.bossId = tag.getUUID("boss");
         state.definitionId = tag.getString("definition");
@@ -242,6 +315,28 @@ public final class WorldBossState extends SavedData {
         tag.putString("daily_last_day", dailyLastDay);
         tag.putString("meteor_size", meteorSize);
         tag.putLong("meteor_next_at", meteorNextAtMillis);
+        tag.putLong("last_meteor", lastMeteorFallen);
+        if (!waysBack.isEmpty()) {
+            ListTag ways = new ListTag();
+            waysBack.forEach((id, way) -> {
+                CompoundTag item = new CompoundTag();
+                item.putUUID("player", id);
+                item.putString("dimension", way.dimension());
+                item.putDouble("x", way.x());
+                item.putDouble("y", way.y());
+                item.putDouble("z", way.z());
+                item.putFloat("yaw", way.yaw());
+                item.putFloat("pitch", way.pitch());
+                item.putLong("saved_at", way.savedAt());
+                ways.add(item);
+            });
+            tag.put("ways_back", ways);
+        }
+        if (!owed.isEmpty()) {
+            ListTag waiting = new ListTag();
+            for (CompoundTag one : owed) waiting.add(one.copy());
+            tag.put("owed", waiting);
+        }
         if (pool == null) return tag;
         tag.putString("kind", kind.serializedName());
         if (renown != null) {
@@ -258,6 +353,20 @@ public final class WorldBossState extends SavedData {
             joined.add(item);
         }
         tag.put("participants", joined);
+        tag.putBoolean("season_rules", seasonRules);
+        ListTag fought = new ListTag();
+        fighters.entries().forEach((id, entry) -> {
+            CompoundTag item = new CompoundTag();
+            item.putUUID("player", id);
+            item.putInt("cap", entry.cap());
+            item.putInt("hits", entry.hits());
+            item.putInt("seconds", entry.seconds());
+            item.putBoolean("rode", entry.rode());
+            item.putBoolean("returned", entry.returned());
+            item.putBoolean("sized", entry.sized());
+            fought.add(item);
+        });
+        tag.put("fighters", fought);
         tag.putUUID("boss", bossId);
         tag.putString("definition", definitionId);
         tag.putString("dimension", dimension);

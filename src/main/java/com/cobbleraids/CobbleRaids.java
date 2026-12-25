@@ -91,6 +91,9 @@ public final class CobbleRaids implements ModInitializer {
         com.cobbleraids.stats.RaidStatsHooks.install();
         WebUi.register();
         RaidBossInteractionListener.register();
+        com.cobbleraids.worldboss.MeteorGuard.register();
+        com.cobbleraids.story.PrivateFight.register();
+        com.cobbleraids.finale.FinaleFights.register();
         RaidPlaceholders.registerIfPresent();
         // Each subsystem gets its own barrier rather than one around the whole block: a lobby that
         // throws must not also cost that tick's spawn check, combat clock and glow refresh. The
@@ -103,8 +106,12 @@ public final class CobbleRaids implements ModInitializer {
             RaidFaultBarrier.safeTick("deferred-discard", server, com.cobbleraids.spawn.RaidDeferredDiscard::tick);
             RaidFaultBarrier.safeTick("rewards", server, RaidRewardService::tick);
             RaidFaultBarrier.safeTick("reward-reminders", server, RaidRewardService::remindTick);
+            // Before the World Boss, which does not start while the finale's show runs.
+            RaidFaultBarrier.safeTick("finale-fights", server, com.cobbleraids.finale.FinaleFights::tick);
             RaidFaultBarrier.safeTick("world-boss", server, com.cobbleraids.worldboss.WorldBossService::tick);
             RaidFaultBarrier.safeTick("duel-raids", server, com.cobbleraids.duel.RaidDuelService::tick);
+            RaidFaultBarrier.safeTick("showdown-warmup", server, com.cobbleraids.showdown.ShowdownWarmup::tick);
+            RaidFaultBarrier.safeTick("story-fights", server, com.cobbleraids.story.PrivateFight::tick);
             RaidFaultBarrier.safeTick("raid-edge", server, com.cobbleraids.presentation.RaidEdgeService::tick);
             RaidFaultBarrier.safeTick("capture-sessions", server, RaidCaptureSessionService::tick);
             RaidFaultBarrier.safeTick("reconnect-grace", server, RaidReconnectService::tick);
@@ -208,6 +215,9 @@ public final class CobbleRaids implements ModInitializer {
         ServerPlayConnectionEvents.JOIN.register((handler, sender, server) ->
                 RaidFaultBarrier.guard("player-join:raid-reconnect",
                         () -> RaidReconnectService.onPlayerJoin(handler.getPlayer(), server)));
+        ServerPlayConnectionEvents.JOIN.register((handler, sender, server) ->
+                RaidFaultBarrier.guard("player-join:meteor",
+                        () -> com.cobbleraids.celestialboss.CelestialBoss.onLogin(handler.getPlayer())));
         // Re-applies a selected title's scoreboard team on every join -- team membership does not
         // survive a relog, unlike the record it is derived from.
         ServerPlayConnectionEvents.JOIN.register((handler, sender, server) ->
@@ -255,6 +265,7 @@ public final class CobbleRaids implements ModInitializer {
             RaidFaultBarrier.guard("shutdown:lobbies", () -> counts[1] = RaidLobbyManager.onServerStopped());
             RaidFaultBarrier.guard("shutdown:lifecycle", RaidLifecycleCoordinator::onServerStopped);
             RaidFaultBarrier.guard("shutdown:world-boss-state", com.cobbleraids.worldboss.WorldBossService::onServerStopped);
+            RaidFaultBarrier.guard("shutdown:level-caps", com.cobbleraids.raid.LevelCapHook::onServerStopped);
             RaidFaultBarrier.guard("shutdown:encounters", com.cobbleraids.encounter.EncounterService::onServerStopped);
             RaidFaultBarrier.guard("shutdown:deferred-discards", com.cobbleraids.spawn.RaidDeferredDiscard::onServerStopped);
             RaidFaultBarrier.guard("shutdown:combat-rules", RaidCombatRuleService::onServerStopped);

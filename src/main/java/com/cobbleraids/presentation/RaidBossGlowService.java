@@ -163,7 +163,9 @@ public final class RaidBossGlowService {
             }
 
             // A duel raid's copy is hidden so its player sees only the boss they walked up to; an outline would draw it back in.
-            if (RaidBossEntityMarker.isOwnedBy(boss, com.cobbleraids.duel.RaidDuelService.OWNER)) {
+            // A story opponent and the finale's star are no raids, so they have no tier to show.
+            if (RaidBossEntityMarker.isOwnedBy(boss, com.cobbleraids.duel.RaidDuelService.OWNER)
+                    || com.cobbleraids.story.PrivateFight.isStory(boss) || com.cobbleraids.finale.FinaleFights.isStar(boss)) {
                 if (boss.hasEffect(MobEffects.GLOWING)) boss.removeEffect(MobEffects.GLOWING);
                 return;
             }

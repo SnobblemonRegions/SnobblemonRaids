@@ -158,4 +158,61 @@ class MeteorScheduleTest {
         assertEquals("", loaded.meteorSize());
         assertTrue(MeteorSchedule.needsDraw(loaded.meteorNextAtMillis()));
     }
+
+    @Test
+    void theSeasonHasMoreAndSmallerMeteorsAndRoomForForty() {
+        WorldBossConfig.Meteor season = WorldBossConfig.defaults().meteorFor(true);
+        assertFalse(season.enabled(), "the season does not switch meteors on by itself");
+        assertEquals(60, season.minMinutes());
+        assertEquals(150, season.maxMinutes());
+        assertEquals(40, season.maxPlayers());
+        assertEquals(List.of(80, 15, 5), season.sizes().stream().map(WorldBossConfig.Meteor.Size::weight).toList());
+        assertEquals(List.of(1, 2, 3), season.sizes().stream().map(WorldBossConfig.Meteor.Size::minPlayers).toList());
+        assertEquals(15_000f, CelestialBoss.pool(season, "small", 1));
+        assertEquals(2 * 5_000f * 6f, CelestialBoss.pool(season, "medium", 1));
+        assertEquals(METEOR, WorldBossConfig.defaults().meteorFor(false), "without it nothing changes");
+        assertEquals(25, METEOR.maxPlayers());
+        assertEquals(90, METEOR.minMinutes());
+    }
+
+    @Test
+    void theSeasonsSettingsAreReadWrittenAndChecked() {
+        WorldBossConfig d = WorldBossConfig.defaults();
+        assertEquals(d.meteor(), WorldBossConfig.fromJson(d.toJson()).meteor());
+        WorldBossConfig.Meteor custom = WorldBossConfig.fromJson(JsonParser.parseString("{\"meteor\":{\"season\":{\"max_minutes\":200,"
+                + "\"weights\":{\"large\":9},\"hit_weights\":{\"25\":8,\"100\":1}}}}").getAsJsonObject()).meteor();
+        assertEquals(200, custom.season().maxMinutes());
+        assertEquals(60, custom.season().minMinutes());
+        assertEquals(Map.of("small", 80, "medium", 15, "large", 9), custom.season().weights());
+        assertEquals(Map.of(25, 8f, 100, 1f), custom.season().hitWeights());
+        for (String bad : List.of("{\"max_players\":41}", "{\"min_minutes\":200}", "{\"hit_weights\":{\"25\":0.5}}", "{\"hit_weights\":{\"x\":2}}")) {
+            assertThrows(RuntimeException.class, () -> WorldBossConfig.fromJson(
+                    JsonParser.parseString("{\"meteor\":{\"season\":" + bad + "}}").getAsJsonObject()), bad);
+        }
+    }
+
+    @Test
+    void theLastMeteorFallsOnMondayOfWeekElevenAtSix() {
+        long opened = Instant.parse("2027-01-11T23:00:00Z").toEpochMilli();   // a Monday, 18:00 in New York
+        long last = MeteorSchedule.lastArrival(opened, DAILY.zoneId());
+        assertEquals(Instant.parse("2027-03-22T22:00:00Z"), Instant.ofEpochMilli(last), "18:00 there, in summer time by then");
+        assertEquals(0L, MeteorSchedule.lastArrival(0L, DAILY.zoneId()));
+    }
+
+    @Test
+    void noneFallsJustBeforeTheLastMeteorAndNoneAfterIt() {
+        WorldBossConfig.Meteor season = WorldBossConfig.defaults().meteorFor(true);
+        long last = Instant.parse("2027-03-22T22:00:00Z").toEpochMilli();
+        long minute = 60_000L;
+        assertEquals(MeteorSchedule.Calendar.OPEN, MeteorSchedule.calendar(last - 46 * minute, last, 0L, false, season));
+        assertEquals(MeteorSchedule.Calendar.CLOSED, MeteorSchedule.calendar(last - 45 * minute, last, 0L, false, season), "a large one could still be up");
+        assertEquals(MeteorSchedule.Calendar.LAST, MeteorSchedule.calendar(last, last, 0L, true, season), "the last one falls though the season says stop");
+        assertEquals(MeteorSchedule.Calendar.LAST, MeteorSchedule.calendar(last + 359 * minute, last, 0L, true, season), "a server that was down");
+        assertEquals(MeteorSchedule.Calendar.CLOSED, MeteorSchedule.calendar(last + 360 * minute, last, 0L, true, season));
+        assertEquals(MeteorSchedule.Calendar.CLOSED, MeteorSchedule.calendar(last + minute, last, last, true, season), "it has fallen");
+        assertEquals(MeteorSchedule.Calendar.OPEN, MeteorSchedule.calendar(last, 0L, 0L, false, season), "no date known");
+        assertEquals(MeteorSchedule.Calendar.CLOSED, MeteorSchedule.calendar(last, 0L, 0L, true, season));
+        assertEquals("small", MeteorSchedule.lastSize(season));
+        assertFalse(MeteorSchedule.clashesWithDaily(Instant.ofEpochMilli(last), season, DAILY, true, ""), "it is clear of the daily boss's quiet time");
+    }
 }

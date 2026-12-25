@@ -36,8 +36,22 @@ public final class AscensionLibArming {
     private static Method threatEnabled;
     private static Method settleRaid;
     private static Method settleMeteor;
+    /** Optional (season 1): the same with each fighter's level cap. */
+    private static Method settleMeteorByCap;
+    /** Optional: whether the library has a store open for this world; an older one is taken to have. */
+    private static Method store;
 
     private AscensionLibArming() {}
+
+    /** False only while the library is installed and has no store open for this world (not started yet, or it refused the file). */
+    public static boolean storeReady() {
+        if (!resolve() || store == null) return true;
+        try {
+            return !(store.invoke(null) instanceof java.util.Optional<?> open) || open.isPresent();
+        } catch (ReflectiveOperationException | RuntimeException | LinkageError ex) {
+            return true;   // the payout itself will say what is wrong
+        }
+    }
 
     /** An ordinary raid is always armed; an owned encounter only when its policy asks. */
     static boolean wanted(RaidSession.Ownership ownership) {
@@ -63,6 +77,22 @@ public final class AscensionLibArming {
     }
 
     public static final int WORLD_BOSS_THREAT = 7;
+
+    /** The Threat of the duel being started now, or 0 for its boss's own; see {@link #withThreat}. */
+    private static int pinnedThreat;
+
+    /** Runs {@code start} with the battle it builds declared at {@code threat} instead of its tier's. Server thread only. */
+    public static <T> T withThreat(int threat, java.util.function.Supplier<T> start) {
+        int before = pinnedThreat;
+        pinnedThreat = threat;
+        try {
+            return start.get();
+        } finally {
+            pinnedThreat = before;
+        }
+    }
+
+    static int duelThreat(int ofTier) { return pinnedThreat > 0 ? pinnedThreat : ofTier; }
 
     /** The enemy tier to declare: {@code threat_N} while the library's Threat system is on, the old {@code boss} otherwise. */
     static String enemyTier(int threat) {
@@ -145,7 +175,7 @@ public final class AscensionLibArming {
     /**
      * A defeated meteor boss paid through AscensionLib: Star Cores (and now and then Voidglass) by the meteor's size and each fighter's share of the
      * damage. Returns what the library answered per player ({@code GRANTED}, {@code ALREADY_GRANTED}, {@code TOO_SMALL} and so on); empty when the
-     * library is not installed or has no {@code settleMeteor}, in which case nothing is paid.
+     * library is not installed or has no {@code settleMeteor}, in which case nothing is paid. Null when the call failed: ask again.
      */
     public static Map<UUID, String> settleMeteor(String encounterId, String size, Map<UUID, ? extends Number> damage) {
         if (!resolve() || settleMeteor == null) return Map.of();
@@ -157,7 +187,34 @@ public final class AscensionLibArming {
             return answer == null ? Map.of() : answer;
         } catch (ReflectiveOperationException | RuntimeException | LinkageError ex) {
             RaidLog.error("Paying the meteor through AscensionLib failed", ex);
-            return Map.of();
+            return null;
+        }
+    }
+
+    /**
+     * As above by the season's rules: {@code caps} is each fighter's level cap at their first join and {@code fought} those who fought for long
+     * enough, for the pay of players below {@link com.cobbleraids.worldboss.MeteorFighters#FULL_CAP}. A library without that form pays only the
+     * others, by the old one: it would give a low player what is meant for level 100.
+     */
+    public static Map<UUID, String> settleMeteor(String encounterId, String size, Map<UUID, ? extends Number> damage, Map<UUID, Integer> caps,
+                                                 Collection<UUID> fought) {
+        if (!resolve()) return Map.of();
+        if (settleMeteorByCap == null) {
+            Map<UUID, Number> full = new java.util.LinkedHashMap<>();
+            damage.forEach((id, amount) -> {
+                if (caps.getOrDefault(id, 0) >= com.cobbleraids.worldboss.MeteorFighters.FULL_CAP) full.put(id, amount);
+            });
+            return full.isEmpty() ? Map.of() : settleMeteor(encounterId, size, full);
+        }
+        Map<UUID, Double> shares = new java.util.LinkedHashMap<>();
+        com.cobbleraids.reward.ContributionMath.percentages(damage, damage.keySet()).forEach((id, pct) -> shares.put(id, pct / 100.0));
+        try {
+            @SuppressWarnings("unchecked")
+            Map<UUID, String> answer = (Map<UUID, String>) settleMeteorByCap.invoke(null, encounterId, size, shares, caps, fought);
+            return answer == null ? Map.of() : answer;
+        } catch (ReflectiveOperationException | RuntimeException | LinkageError ex) {
+            RaidLog.error("Paying the meteor through AscensionLib failed", ex);
+            return null;
         }
     }
 
@@ -231,12 +288,12 @@ public final class AscensionLibArming {
                     threatEnabled = null;
                     settleRaid = null;
                 }
-                try {
-                    settleMeteor = Class.forName("com.ascensionlib.AscensionRewards")
-                            .getMethod("settleMeteor", String.class, String.class, Map.class);
-                } catch (ReflectiveOperationException ignored) {
-                    settleMeteor = null;   // an older library: meteors still pay the raid reward, just no cores
-                }
+                // With an older library meteors still pay the raid reward, just no cores, or none below the full level cap.
+                String rewards = "com.ascensionlib.AscensionRewards";
+                settleMeteor = PartnerMethod.find("AscensionLib", rewards, "settleMeteor", String.class, String.class, Map.class);
+                settleMeteorByCap = PartnerMethod.find("AscensionLib", rewards, "settleMeteor", String.class, String.class, Map.class, Map.class,
+                        Collection.class);
+                store = PartnerMethod.find("AscensionLib", "com.ascensionlib.AscensionApi", "store");
             } catch (ReflectiveOperationException | LinkageError ex) {
                 declare = null;
                 arm = null;

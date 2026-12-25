@@ -116,19 +116,33 @@ public record WorldBossConfig(
      * @param minPlayers              the pool is never smaller than for this many players
      * @param graceSeconds            how long a player who left the zone still counts toward the pool
      * @param sizes                   the sizes that can fall, with their odds and strength
+     * @param season                  what changes while the season is on ({@link #inSeason})
      */
     public record Meteor(boolean enabled, int minMinutes, int maxMinutes, int quietBeforeDailyMinutes, int maxPlayers, int duelLevel,
-                         long duelHealth, int minPlayers, int graceSeconds, List<Size> sizes) {
+                         long duelHealth, int minPlayers, int graceSeconds, List<Size> sizes, Season season) {
+        /** With the season's own defaults. */
+        public Meteor(boolean enabled, int minMinutes, int maxMinutes, int quietBeforeDailyMinutes, int maxPlayers, int duelLevel,
+                      long duelHealth, int minPlayers, int graceSeconds, List<Size> sizes) {
+            this(enabled, minMinutes, maxMinutes, quietBeforeDailyMinutes, maxPlayers, duelLevel, duelHealth, minPlayers, graceSeconds, sizes,
+                    Season.defaults());
+        }
+
         /**
          * One meteor size. {@code id} is {@code small}, {@code medium} or {@code large} (the ids AscensionLib pays by); {@code weight} is its share of
-         * the draw; {@code winsPerPlayer} sizes the pool as for the daily boss; {@code tiers} are the rarity tiers its boss is drawn from.
+         * the draw; {@code winsPerPlayer} sizes the pool as for the daily boss; {@code tiers} are the rarity tiers its boss is drawn from;
+         * {@code minPlayers} is the size's own smallest crowd, 0 for the meteor's.
          */
-        public record Size(String id, int weight, float winsPerPlayer, int lifetimeMinutes, List<String> tiers) {
+        public record Size(String id, int weight, float winsPerPlayer, int lifetimeMinutes, List<String> tiers, int minPlayers) {
+            public Size(String id, int weight, float winsPerPlayer, int lifetimeMinutes, List<String> tiers) {
+                this(id, weight, winsPerPlayer, lifetimeMinutes, tiers, 0);
+            }
+
             public Size {
                 require(id != null && List.of("small", "medium", "large").contains(id), "meteor.sizes.id", "must be small, medium or large");
                 require(weight >= 0 && weight <= 1000, "meteor.sizes.weight", "must be 0 to 1000");
                 require(Float.isFinite(winsPerPlayer) && winsPerPlayer > 0f && winsPerPlayer <= 100f, "meteor.sizes.wins_per_player", "must be above 0, at most 100");
                 require(lifetimeMinutes >= 1 && lifetimeMinutes <= 240, "meteor.sizes.lifetime_minutes", "must be 1 to 240");
+                require(minPlayers >= 0 && minPlayers <= 200, "meteor.sizes.min_players", "must be 0 to 200");
                 require(tiers != null && !tiers.isEmpty(), "meteor.sizes.tiers", "must name at least one tier");
                 tiers = tiers.stream().map(t -> t == null ? "" : t.trim().toLowerCase(java.util.Locale.ROOT)).distinct().toList();
                 for (String tier : tiers) {
@@ -138,7 +152,50 @@ public record WorldBossConfig(
             }
         }
 
+        /**
+         * What meteors are like while the season is on: more of them, mostly small, open to players far below level 100, who each fight at the
+         * level of their own cap.
+         *
+         * @param weights     each size's share of the draw
+         * @param minPlayers  each size's smallest crowd
+         * @param hitWeights  how much a hit counts for by the level of its duel ({@link MeteorWeights})
+         */
+        public record Season(int minMinutes, int maxMinutes, int maxPlayers, java.util.Map<String, Integer> weights,
+                             java.util.Map<String, Integer> minPlayers, java.util.Map<Integer, Float> hitWeights) {
+            public Season {
+                require(minMinutes >= 1 && minMinutes <= 10_080, "meteor.season.min_minutes", "must be 1 to 10080");
+                require(maxMinutes >= minMinutes && maxMinutes <= 10_080, "meteor.season.max_minutes", "must be at least min_minutes, at most 10080");
+                require(maxPlayers >= 1 && maxPlayers <= WorldBossRules.MAX_PLAYERS, "meteor.season.max_players", "must be 1 to " + WorldBossRules.MAX_PLAYERS);
+                weights = java.util.Map.copyOf(weights);
+                minPlayers = java.util.Map.copyOf(minPlayers);
+                hitWeights = java.util.Map.copyOf(hitWeights);
+                weights.forEach((id, weight) -> require(weight >= 0 && weight <= 1000, "meteor.season.weights." + id, "must be 0 to 1000"));
+                minPlayers.forEach((id, least) -> require(least >= 1 && least <= 200, "meteor.season.min_players." + id, "must be 1 to 200"));
+                require(!hitWeights.isEmpty(), "meteor.season.hit_weights", "must list at least one level");
+                hitWeights.forEach((level, weight) -> {
+                    require(level >= 1 && level <= 100, "meteor.season.hit_weights", "levels must be 1 to 100");
+                    require(Float.isFinite(weight) && weight >= 1f && weight <= 100f, "meteor.season.hit_weights." + level, "must be 1 to 100");
+                });
+            }
+
+            public static Season defaults() {
+                return new Season(60, 150, 40, java.util.Map.of("small", 80, "medium", 15, "large", 5),
+                        java.util.Map.of("small", 1, "medium", 2, "large", 3), MeteorWeights.DEFAULTS);
+            }
+        }
+
+        /** These settings with the season's in place of the ones it changes. */
+        public Meteor inSeason() {
+            List<Size> changed = sizes.stream().map(one -> new Size(one.id(), season.weights().getOrDefault(one.id(), one.weight()), one.winsPerPlayer(),
+                    one.lifetimeMinutes(), one.tiers(), season.minPlayers().getOrDefault(one.id(), one.minPlayers()))).toList();
+            // Weights that leave nothing to draw (an operator lists only one size) keep the ordinary odds.
+            boolean drawable = changed.stream().mapToInt(Size::weight).sum() > 0;
+            return new Meteor(enabled, season.minMinutes(), season.maxMinutes(), quietBeforeDailyMinutes, season.maxPlayers(), duelLevel, duelHealth,
+                    minPlayers, graceSeconds, drawable ? changed : sizes, season);
+        }
+
         public Meteor {
+            if (season == null) season = Season.defaults();
             require(minMinutes >= 1 && minMinutes <= 10_080, "meteor.min_minutes", "must be 1 to 10080");
             require(maxMinutes >= minMinutes && maxMinutes <= 10_080, "meteor.max_minutes", "must be at least min_minutes, at most 10080");
             require(quietBeforeDailyMinutes >= 0 && quietBeforeDailyMinutes <= 180, "meteor.quiet_before_daily_minutes", "must be 0 to 180");
@@ -443,6 +500,9 @@ public record WorldBossConfig(
     /** Whether the daily renowned World Boss runs, and so owns renown: while true, wild raids are never renowned. */
     public boolean dailyRenown() { return enabled && daily.enabled(); }
 
+    /** The meteor settings in force: the season's while it is on. */
+    public Meteor meteorFor(boolean season) { return season ? meteor.inSeason() : meteor; }
+
     /** Whether meteors fall. */
     public boolean meteorsOn() { return enabled && meteor.enabled(); }
 
@@ -540,7 +600,7 @@ public record WorldBossConfig(
                         (long) num(meteorJson, "meteor.duel_health", dm2.duelHealth()),
                         (int) num(meteorJson, "meteor.min_players", dm2.minPlayers()),
                         (int) num(meteorJson, "meteor.grace_seconds", dm2.graceSeconds()),
-                        meteorSizes(meteorJson, dm2.sizes())));
+                        meteorSizes(meteorJson, dm2.sizes()), meteorSeason(obj(meteorJson, "season"))));
     }
 
     private static List<Meteor.Size> meteorSizes(JsonObject meteorJson, List<Meteor.Size> fallback) {
@@ -556,8 +616,28 @@ public record WorldBossConfig(
             out.add(new Meteor.Size(id, (int) num(one, "meteor.sizes.weight", seed.weight()),
                     num(one, "meteor.sizes.wins_per_player", seed.winsPerPlayer()),
                     (int) num(one, "meteor.sizes.lifetime_minutes", seed.lifetimeMinutes()),
-                    idList(one, "meteor.sizes.tiers", seed.tiers())));
+                    idList(one, "meteor.sizes.tiers", seed.tiers()), (int) num(one, "meteor.sizes.min_players", seed.minPlayers())));
         }
+        return out;
+    }
+
+    /** A key that is missing keeps its default, one size or level at a time for the odds and crowds; a hit weight table replaces the whole one. */
+    private static Meteor.Season meteorSeason(JsonObject json) {
+        Meteor.Season d = Meteor.Season.defaults();
+        java.util.Map<Integer, Float> hits = new java.util.TreeMap<>();
+        JsonObject table = obj(json, "hit_weights");
+        for (String level : table.keySet()) {
+            if (!level.matches("[0-9]{1,3}")) throw new IllegalArgumentException("meteor.season.hit_weights must have levels as keys, not " + level);
+            hits.put(Integer.parseInt(level), num(table, "meteor.season.hit_weights." + level, 1f));
+        }
+        return new Meteor.Season((int) num(json, "meteor.season.min_minutes", d.minMinutes()), (int) num(json, "meteor.season.max_minutes", d.maxMinutes()),
+                (int) num(json, "meteor.season.max_players", d.maxPlayers()), bySize(obj(json, "weights"), "meteor.season.weights.", d.weights()),
+                bySize(obj(json, "min_players"), "meteor.season.min_players.", d.minPlayers()), hits.isEmpty() ? d.hitWeights() : hits);
+    }
+
+    private static java.util.Map<String, Integer> bySize(JsonObject json, String path, java.util.Map<String, Integer> fallback) {
+        java.util.Map<String, Integer> out = new java.util.LinkedHashMap<>();
+        fallback.forEach((id, value) -> out.put(id, (int) num(json, path + id, value)));
         return out;
     }
 
@@ -699,9 +779,26 @@ public record WorldBossConfig(
             com.google.gson.JsonArray sizeTiers = new com.google.gson.JsonArray();
             one.tiers().forEach(sizeTiers::add);
             entry.add("tiers", sizeTiers);
+            if (one.minPlayers() > 0) entry.addProperty("min_players", one.minPlayers());
             sizesOut.add(entry);
         }
         meteorOut.add("sizes", sizesOut);
+        JsonObject seasonOut = new JsonObject();
+        seasonOut.addProperty("min_minutes", meteor.season().minMinutes());
+        seasonOut.addProperty("max_minutes", meteor.season().maxMinutes());
+        seasonOut.addProperty("max_players", meteor.season().maxPlayers());
+        JsonObject oddsOut = new JsonObject();
+        JsonObject crowdsOut = new JsonObject();
+        for (String id : List.of("small", "medium", "large")) {
+            oddsOut.addProperty(id, meteor.season().weights().get(id));
+            crowdsOut.addProperty(id, meteor.season().minPlayers().get(id));
+        }
+        seasonOut.add("weights", oddsOut);
+        seasonOut.add("min_players", crowdsOut);
+        JsonObject hitsOut = new JsonObject();
+        new java.util.TreeMap<>(meteor.season().hitWeights()).forEach((level, weight) -> hitsOut.addProperty(String.valueOf(level), weight));
+        seasonOut.add("hit_weights", hitsOut);
+        meteorOut.add("season", seasonOut);
         root.add("meteor", meteorOut);
         return root;
     }

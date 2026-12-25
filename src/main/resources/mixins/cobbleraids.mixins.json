@@ -14,6 +14,7 @@
     "battle.BattleCloneNoDeathDropsMixin",
     "battle.RaidBossAttributeResetMixin",
     "battle.RaidBattleSelectActionsMixin",
+    "battle.RaidHandItemMixin",
     "battle.SwitchBroadcastOfflinePlayerMixin",
     "battle.RaidMoveActionResponseMixin",
     "battle.RaidPokemonBattleMixin",
@@ -23,7 +24,10 @@
     "battle.RaidBattleMessagePnxMixin",
     "battle.RaidPlayerTeleportLockMixin",
     "battle.RaidPacketTeleportLockMixin",
-    "compat.CobblemonCardsBinderGuardMixin"
+    "compat.CobblemonCardsBinderGuardMixin",
+    "story.PrivateStoryEntityMixin",
+    "worldboss.MeteorBlockMixin",
+    "worldboss.MeteorDispenserMixin"
   ],
   "injectors": {
     "defaultRequire": 1

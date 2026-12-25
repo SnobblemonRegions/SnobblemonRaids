@@ -15,7 +15,8 @@ import java.util.UUID;
  * defeat is one-way and reported exactly once, because strikes arrive from many duels in the same
  * tick and every one of them must not be able to pay the reward. And damage already dealt is never
  * undone: when more players join the max rises by the difference; when the daily boss shrinks for
- * players who left ({@link #resizeTo}) it keeps the fraction of health left.
+ * players who left ({@link #resizeTo}) it keeps the fraction of health left. A meteor of the season adds
+ * the difference only for who is new to it ({@link MeteorFighters#size}).
  *
  * <p>Synchronised: strikes come from separate duels' Showdown handlers, the state is written by a
  * timer and read by commands.
@@ -78,6 +79,12 @@ public final class WorldBossPool {
             growTo(newMax);
             return;
         }
+        scaleTo(newMax);
+    }
+
+    /** Moves the max to {@code newMax}, up or down, and keeps the fraction of health left. */
+    public synchronized void scaleTo(float newMax) {
+        if (defeated || !(newMax > 0f) || Float.isInfinite(newMax) || newMax == max) return;
         float left = current / max;
         max = newMax;
         current = current <= 0f ? 0f : Math.max(Math.ulp(newMax), Math.min(newMax, newMax * left));

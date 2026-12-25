@@ -13,6 +13,9 @@ EXPECTED_COUNTS = Counter({"starter": 27, "powerhouse": 12, "legendary": 71, "my
 # World Boss skin variants (worldboss_<skin>_<species>.json): an extra definition of a species that
 # already has one, selected by a forced aspect. They are outside the natural-raid invariants below.
 SKIN_PREFIX = "worldboss_"
+# The season's story fights: started for one player by com.cobbleraids.story and com.cobbleraids.finale, never by a spawn.
+STORY_PREFIXES = ("tiny_crater_", "star_lesson_", "star_finale_")
+STORY_FIGHTS = 3
 SKIN_VARIANTS = 0   # none ship at present (the Halloween skins were removed)
 
 
@@ -23,7 +26,11 @@ def load(path: Path):
 def validate_tree() -> None:
     all_raids = sorted((CORE_RESOURCES / "data/cobbleraids/raids").glob("*.json"))
     variants = [path for path in all_raids if path.stem.startswith(SKIN_PREFIX)]
-    raids = [path for path in all_raids if not path.stem.startswith(SKIN_PREFIX)]
+    raids = [path for path in all_raids if not path.stem.startswith((SKIN_PREFIX, *STORY_PREFIXES))]
+    stories = [path for path in all_raids if path.stem.startswith(STORY_PREFIXES)]
+    assert len(stories) == STORY_FIGHTS, len(stories)
+    for path in stories:
+        assert load(path)["spawn"]["enabled"] is False, f"{path.name} must not join the natural spawns"
     assert len(raids) == 132, len(raids)
     assert len(variants) == SKIN_VARIANTS, len(variants)
     for path in variants:
@@ -114,7 +121,7 @@ def validate_jar(path: Path) -> None:
         assert "com/cobbleraids/config/RaidRarityTier.class" in names
         assert "com/cobbleraids/config/RaidTierWeights.class" in names
         assert "com/cobbleraids/spawn/RaidTierSelector.class" in names
-        assert len([name for name in names if name.startswith("data/cobbleraids/raids/") and name.endswith(".json")]) == 132 + SKIN_VARIANTS
+        assert len([name for name in names if name.startswith("data/cobbleraids/raids/") and name.endswith(".json")]) == 132 + SKIN_VARIANTS + STORY_FIGHTS
 
 
 def validate_reward_template() -> None:

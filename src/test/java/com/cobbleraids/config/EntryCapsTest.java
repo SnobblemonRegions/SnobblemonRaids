@@ -80,4 +80,22 @@ class EntryCapsTest {
         assertThrows(IllegalArgumentException.class,
                 () -> EntryCaps.fromJson(JsonParser.parseString("{\"starter\": -1}").getAsJsonObject()));
     }
+
+    @Test
+    @DisplayName("a meteor asks for a cap by its size, and a file from before the season gets the defaults")
+    void meteorCaps() {
+        assertEquals(25, DEFAULTS.requiredForMeteor("small"));
+        assertEquals(45, DEFAULTS.requiredForMeteor("medium"));
+        assertEquals(85, DEFAULTS.requiredForMeteor("large"));
+        assertEquals(85, DEFAULTS.requiredForMeteor(""), "a size nobody knows asks for the most");
+        EntryCaps custom = EntryCaps.fromJson(JsonParser.parseString("{\"meteor_small\": 32}").getAsJsonObject());
+        assertEquals(32, custom.requiredForMeteor("small"));
+        assertEquals(45, custom.requiredForMeteor("medium"));
+        assertEquals(custom, EntryCaps.fromJson(custom.toJson()));
+        assertThrows(IllegalArgumentException.class,
+                () -> EntryCaps.fromJson(JsonParser.parseString("{\"meteor_large\": 101}").getAsJsonObject()));
+        assertEquals("earn 1 badge", EntryCaps.stepFor(25));
+        assertEquals("earn 4 badges", EntryCaps.stepFor(45));
+        assertEquals("beat the Elite Four", EntryCaps.stepFor(85));
+    }
 }

@@ -75,7 +75,7 @@ public final class WorldBossRules {
 
     /**
      * Whether a player may take part in a boss that admits at most {@code max} players: always for someone already counted, otherwise only while a
-     * place is free. A place is taken at the first join and kept for the whole fight, so leaving to heal never costs it. {@code max} of 0 or less
+     * place is free. A place is taken at the first join and kept, so leaving to heal never costs it ({@link FighterPlaces} frees a meteor's). {@code max} of 0 or less
      * means no cap (the event bosses).
      */
     public static boolean hasRoom(java.util.Set<UUID> participants, UUID player, int max) {
@@ -89,6 +89,12 @@ public final class WorldBossRules {
     public static boolean qualifies(float damage, float average, float minOfAverage) {
         return damage > 0f && damage >= average * minOfAverage;
     }
+
+    /** Mods whose worlds are runs that a player leaves by their own way out: towers, Charter islands, dungeon dives (Fantasy names temporary worlds itself). */
+    private static final java.util.Set<String> RUN_WORLDS = java.util.Set.of("cobbletowers", "ascensionlib", "fantasy");
+
+    /** Whether a world of this namespace is a run, which neither the star ride nor {@code return} leads out of. */
+    public static boolean runWorld(String namespace) { return RUN_WORLDS.contains(namespace); }
 
     /** How long a warp's saved origin stays good: long enough for any fight, short enough that it is not a standing teleport. */
     public static final long ORIGIN_TTL_MILLIS = 6L * 60 * 60 * 1000;
@@ -234,6 +240,11 @@ public final class WorldBossRules {
         long end = startMillis + config.spawnLifetimeMinutes() * 60_000L;
         if (kind != WorldBossKind.DAILY && config.windowEnd().isPresent()) end = Math.min(end, config.windowEnd().get().toEpochMilli());
         return Math.max(end, startMillis + 60_000L);
+    }
+
+    /** Whether a player is told the news of the boss: everybody, but while it is {@code quiet} only who joined it or hit it. */
+    public static boolean hears(java.util.UUID player, boolean quiet, java.util.Set<java.util.UUID> joined, java.util.Set<java.util.UUID> hit) {
+        return !quiet || joined.contains(player) || hit.contains(player);
     }
 
     /** The {@code places} players who dealt the most damage (all of them when there are fewer); ties keep the earlier entry. */

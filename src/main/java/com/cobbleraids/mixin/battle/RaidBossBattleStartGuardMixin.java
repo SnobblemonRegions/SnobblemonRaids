@@ -56,7 +56,10 @@ public abstract class RaidBossBattleStartGuardMixin {
             PokemonEntity boss = findRaidBoss(side1, side2);
             if (boss == null) return;
 
-            tellParticipants(boss, side1, side2);
+            // For a story opponent this is its player's wish to fight it, and PrivateFight opens that battle.
+            // The finale's star is seen by the one player who fights it already, so whoever hit it hears nothing.
+            if (!com.cobbleraids.finale.FinaleFights.isStar(boss)
+                    && !com.cobbleraids.story.PrivateFight.challenged(boss, side1, side2)) tellParticipants(boss, side1, side2);
         } catch (Exception ex) {
             // Fails open, which lets an unmanaged battle against a raid boss start. That is the
             // gameplay bug this guard exists to prevent, but it is recoverable and one raid wide;

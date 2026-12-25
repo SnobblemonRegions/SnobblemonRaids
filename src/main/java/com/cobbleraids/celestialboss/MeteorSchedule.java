@@ -59,6 +59,47 @@ public final class MeteorSchedule {
         return nextAtMillis > 0L && nowMillis >= nextAtMillis && !bossActive && !clashes;
     }
 
+    /** What the season's calendar says about meteors at this moment. */
+    public enum Calendar {
+        /** Meteors fall by their waits. */
+        OPEN,
+        /** None may fall now: the last one is near, or has fallen, or the season is over. */
+        CLOSED,
+        /** The last meteor is due now. */
+        LAST
+    }
+
+    /** The last meteor falls on the first day of the eleventh week, at six in the evening. */
+    private static final int LAST_AFTER_DAYS = 70;
+    private static final java.time.LocalTime LAST_AT = java.time.LocalTime.of(18, 0);
+    /** A last meteor that could not fall on time (the server was down, a boss was up) may still fall this long after. */
+    private static final Duration LAST_LATE = Duration.ofHours(6);
+
+    /** When the last meteor of a season that opened at {@code startsAtMillis} falls, or 0 when the opening is not known. */
+    public static long lastArrival(long startsAtMillis, java.time.ZoneId zone) {
+        if (startsAtMillis <= 0L) return 0L;
+        LocalDate opened = Instant.ofEpochMilli(startsAtMillis).atZone(zone).toLocalDate();
+        return opened.plusDays(LAST_AFTER_DAYS).atTime(LAST_AT).atZone(zone).toInstant().toEpochMilli();
+    }
+
+    /**
+     * @param lastArrival {@link #lastArrival}, 0 when not known
+     * @param lastFallen  the last arrival whose meteor has fallen, 0 for none
+     * @param stopped     the season itself says there are no more meteors; only asked when the last arrival is not known
+     */
+    public static Calendar calendar(long nowMillis, long lastArrival, long lastFallen, boolean stopped, WorldBossConfig.Meteor meteor) {
+        if (lastArrival <= 0L) return stopped ? Calendar.CLOSED : Calendar.OPEN;
+        int longest = meteor.sizes().stream().mapToInt(WorldBossConfig.Meteor.Size::lifetimeMinutes).max().orElse(0);
+        if (nowMillis < lastArrival - Duration.ofMinutes(longest).toMillis()) return Calendar.OPEN;
+        boolean due = nowMillis >= lastArrival && nowMillis < lastArrival + LAST_LATE.toMillis() && lastFallen != lastArrival;
+        return due ? Calendar.LAST : Calendar.CLOSED;
+    }
+
+    /** The size of the last meteor: small, or the first one there is when no size is called that. */
+    public static String lastSize(WorldBossConfig.Meteor meteor) {
+        return meteor.size("small") != null ? "small" : meteor.sizes().get(0).id();
+    }
+
     /** Whether the first wait has not been drawn yet (a fresh world, or a state saved before meteors existed). */
     public static boolean needsDraw(long nextAtMillis) { return nextAtMillis <= 0L; }
 }
