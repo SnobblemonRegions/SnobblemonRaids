@@ -6,7 +6,7 @@ import java.lang.reflect.Method;
 import net.fabricmc.loader.api.FabricLoader;
 
 /**
- * Where CobbleTowers built the tiny crater in the hub, for a fight whose place nobody has set. Reached by reflection: that mod is optional, and
+ * Where CobbleTowers built the tiny crater in the hub, for a fight whose place nobody has set, and where Tamsin stands. Reached by reflection: that mod is optional, and
  * an older one has no such place. A place in story.json always comes first.
  */
 final class HubPlace {
@@ -17,15 +17,20 @@ final class HubPlace {
 
     private HubPlace() {}
 
-    static StoryConfig.Place crater() {
+    static StoryConfig.Place crater() { return at("crater"); }
+
+    /** Tamsin is drawn for the players and is no entity of the server, so nobody finds her by looking for one. Null without her. */
+    static StoryConfig.Place tamsin() { return at("tamsin"); }
+
+    private static StoryConfig.Place at(String id) {
         if (!resolve()) return null;
         try {
-            double[] at = (double[]) place.invoke(null, "crater");
+            double[] at = (double[]) place.invoke(null, id);
             String dimension = (String) world.invoke(null);
             return at == null || at.length < 3 || dimension == null ? null : new StoryConfig.Place(dimension, at[0], at[1], at[2], 0f);
         } catch (ReflectiveOperationException | RuntimeException | LinkageError ex) {
             place = null;   // once is enough
-            RaidLog.warn("The crater's place could not be read from CobbleTowers, set it with /cobbleraids story place: {}", ex.toString());
+            RaidLog.warn("A place in the hub could not be read from CobbleTowers, set the crater's with /cobbleraids story place: {}", ex.toString());
             return null;
         }
     }

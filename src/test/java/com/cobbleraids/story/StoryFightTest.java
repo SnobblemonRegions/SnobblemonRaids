@@ -234,6 +234,26 @@ class StoryFightTest {
     }
 
     @Test
+    @DisplayName("an opponent without a place of its own is left behind when the player walks off or a wall stays between them")
+    void leavingTheRoom() {
+        Rules beside = new Rules(48f, true, 3, 0, true);
+        Look inRoom = new Look(true, true, true, 6, true, false, true), wall = new Look(true, true, true, 6, true, false, false);
+        StoryFight fight = new StoryFight(beside, null, false);
+        for (int i = 0; i < StoryFight.LANDING_TICKS; i++) fight.tick(inRoom);
+        for (int round = 0; round < 3; round++) {   // behind a pillar for a while is not gone
+            for (int i = 1; i < StoryFight.UNSEEN_TICKS; i++) assertEquals(Step.NONE, fight.tick(wall));
+            assertEquals(Step.NONE, fight.tick(inRoom));
+        }
+        for (int i = 1; i < StoryFight.UNSEEN_TICKS; i++) fight.tick(wall);
+        assertEquals(Step.FINISHED, fight.tick(wall));
+        assertEquals(Result.LEFT, fight.result());
+
+        StoryFight away = new StoryFight(beside, null, true);
+        assertEquals(Step.NONE, away.tick(new Look(true, true, true, 20, true, true)));
+        assertEquals(Step.FINISHED, away.tick(new Look(true, true, true, 20.1, true, true)));
+    }
+
+    @Test
     void rulesRefuseNonsense() {
         assertThrows(IllegalArgumentException.class, () -> new Rules(0f, true, 3, 0));
         assertThrows(IllegalArgumentException.class, () -> new Rules(Float.NaN, true, 3, 0));

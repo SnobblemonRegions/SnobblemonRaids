@@ -33,8 +33,16 @@ public final class StoryFight {
      * @param cannotBeLost keep the damage between tries and make sure the last one wins
      * @param lossesToWin  with {@code cannotBeLost}: this loss is reported as a win
      * @param autoTicks    ticks a player stands close before the battle opens by itself; 0 waits for the click
+     * @param besidePlayer the opponent has no place of its own and stands where the player was: it waits for them there and no further
      */
-    public record Rules(float health, boolean cannotBeLost, int lossesToWin, int autoTicks) {
+    public record Rules(float health, boolean cannotBeLost, int lossesToWin, int autoTicks, boolean besidePlayer) {
+        public Rules(float health, boolean cannotBeLost, int lossesToWin, int autoTicks) {
+            this(health, cannotBeLost, lossesToWin, autoTicks, false);
+        }
+
+        /** How far away the player may be while the opponent waits. */
+        public double waitingLeash() { return besidePlayer ? BESIDE_LEASH : STANDING_LEASH; }
+
         public Rules {
             if (!(health >= 1f) || Float.isInfinite(health)) throw new IllegalArgumentException("health must be at least 1, got " + health);
             if (lossesToWin < 1) throw new IllegalArgumentException("lossesToWin must be at least 1, got " + lossesToWin);
@@ -45,8 +53,15 @@ public final class StoryFight {
     /** What is kept of a fight that was lost or left, for the next try. */
     public record Saved(float remaining, int losses) {}
 
-    /** What the service sees of the player this tick. {@code distance} is to the place of the fight, in blocks. */
-    public record Look(boolean online, boolean alive, boolean sameWorld, double distance, boolean hasPokemon, boolean busy) {
+    /**
+     * What the service sees of the player this tick. {@code distance} is to the place of the fight, in blocks; {@code inSight} is whether no wall
+     * stands between the player and the opponent, wherever the player looks.
+     */
+    public record Look(boolean online, boolean alive, boolean sameWorld, double distance, boolean hasPokemon, boolean busy, boolean inSight) {
+        public Look(boolean online, boolean alive, boolean sameWorld, double distance, boolean hasPokemon, boolean busy) {
+            this(online, alive, sameWorld, distance, hasPokemon, busy, true);
+        }
+
         public static final Look OFFLINE = new Look(false, false, false, 0, false, false);
     }
 
@@ -54,6 +69,10 @@ public final class StoryFight {
     public static final int RETRY_TICKS = 20;
     /** Before the battle a player may stay this far away: the rock is seen landing from the house. */
     public static final double STANDING_LEASH = 96.0;
+    /** An opponent that stands in the middle of somewhere is left behind sooner: the player has walked off, or out of the house. */
+    public static final double BESIDE_LEASH = 20.0;
+    /** And so it is when a wall has been between the two for this long. */
+    public static final int UNSEEN_TICKS = 200;
     /** The same leash a raid has. */
     public static final double BATTLE_LEASH = 48.0;
     /** A battle opens only for a player who is really there. */
@@ -67,6 +86,7 @@ public final class StoryFight {
     private int losses;
     private int phaseTicks;
     private int closeTicks;
+    private int unseenTicks;
     private boolean asked;
     private boolean retry;
     private boolean autoOff;
@@ -84,6 +104,7 @@ public final class StoryFight {
         this.remaining = keep && saved.remaining() > 0f ? Math.min(rules.health(), saved.remaining()) : rules.health();
     }
 
+    public Rules rules() { return rules; }
     public Phase phase() { return phase; }
     /** Null until the fight is over. */
     public Result result() { return result; }
@@ -104,10 +125,12 @@ public final class StoryFight {
     public Step tick(Look look) {
         if (phase == Phase.OVER) return Step.NONE;
         if (!look.online()) return leave();
-        double leash = phase == Phase.BATTLE ? BATTLE_LEASH : STANDING_LEASH;
+        double leash = phase == Phase.BATTLE ? BATTLE_LEASH : rules.waitingLeash();
         // Written so that a distance that is not a number counts as too far.
         if (!look.sameWorld() || !(look.distance() <= leash)) return leave();
         if (phase == Phase.BATTLE) return look.alive() ? Step.NONE : leave();
+        unseenTicks = look.inSight() ? 0 : unseenTicks + 1;
+        if (rules.besidePlayer() && unseenTicks >= UNSEEN_TICKS) return leave();
         phaseTicks++;
         if (phase == Phase.LANDING) {
             if (phaseTicks < LANDING_TICKS) return Step.NONE;

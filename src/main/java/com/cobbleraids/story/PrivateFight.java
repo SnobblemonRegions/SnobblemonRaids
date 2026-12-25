@@ -18,7 +18,6 @@ import com.cobbleraids.showdown.ShowdownIntegrationInstaller;
 import com.cobbleraids.spawn.RaidBossEntityMarker;
 import com.cobbleraids.spawn.RaidBossSpawner;
 import com.cobbleraids.worldboss.WorldBossRules;
-import com.cobbleraids.worldboss.WorldBossService;
 import com.cobblemon.mod.common.Cobblemon;
 import com.cobblemon.mod.common.api.battles.model.actor.BattleActor;
 import com.cobblemon.mod.common.battles.BattleRegistry;
@@ -81,7 +80,10 @@ public final class PrivateFight {
     private static final int LINGER_TICKS = 2 * 60 * 20;
     private static final int KEEP_DAMAGE_TICKS = 60 * 60 * 20;
     /** Closer than this and the copy stands beside the player instead: Cobblemon divides by the distance between the two. */
-    private static final double MIN_COPY_DISTANCE = 1.5;
+    private static final double MIN_COPY_DISTANCE = StorySpot.NEAREST;
+    /** Shorter than the three seconds a line over the hotbar stays. */
+    private static final int HINT_TICKS = 40;
+    private static final double REACH = 3.5;
 
     private static final class Session {
         final UUID player;
@@ -97,6 +99,8 @@ public final class PrivateFight {
         UUID encounter;
         UUID copy;
         boolean teamLeft;
+        /** No hint over an answer the player has just been given. */
+        long quietUntil;
         int age;
         /** The player as of this tick, for the last effect only. */
         ServerPlayer online;
@@ -283,7 +287,7 @@ public final class PrivateFight {
         KeptDamage kept = DAMAGE.get(key(id, fightId));
         StoryFight.Saved saved = kept == null || kept.until() < now ? null : kept.saved();
         StoryFight.Rules rules = new StoryFight.Rules(Math.max(1f, definition.baseHealth()), fight.cannotBeLost(), fight.lossesToWin(),
-                fight.autoStartSeconds() * 20);
+                fight.autoStartSeconds() * 20, placeOf(fightId, fight) == null);
         Lingering lingering = LINGERING.remove(id);
         if (lingering != null && !(lingering.session().fightId.equals(fightId) && near(player, lingering.session()))) {
             removeStanding(lingering.session());
@@ -296,7 +300,10 @@ public final class PrivateFight {
             session.standing = last.standing;
         } else {
             Session planned = placed(player, fightId, fight, definition, new StoryFight(rules, saved, false));
-            if (planned == null) return "there is no room in front of the player";
+            if (planned == null) {
+                say(player, "There is no room for a battle here. Try again from another spot.");
+                return "no free floor in the player's sight";
+            }
             if (!near(player, planned)) return "the player is too far from the place of the fight";
             session = planned;
         }
@@ -307,17 +314,25 @@ public final class PrivateFight {
         return null;
     }
 
+    /** Null for a fight that has no place of its own: its opponent stands near the player. */
+    private static StoryConfig.Place placeOf(String fightId, StoryConfig.Fight fight) {
+        return fight.place() == null && fightId.equals(StoryConfig.TINY_CRATER) ? HubPlace.crater() : fight.place();
+    }
+
     private static Session placed(ServerPlayer player, String fightId, StoryConfig.Fight fight, RaidDefinition definition, StoryFight rules) {
-        StoryConfig.Place place = fight.place() == null && fightId.equals(StoryConfig.TINY_CRATER) ? HubPlace.crater() : fight.place();
+        StoryConfig.Place place = placeOf(fightId, fight);
         if (place != null) {
             ResourceLocation dimension = ResourceLocation.parse(place.dimension());
             return new Session(player.getUUID(), fightId, fight, definition, rules, ResourceKey.create(Registries.DIMENSION, dimension),
                     new Vec3(place.x(), place.y(), place.z()), place.yaw());
         }
-        Vec3 spot = WorldBossService.duelPosition(player);
+        Vec3 spot = StoryGround.spot(player, definition, null);
         if (spot == null) return null;
-        float towardsPlayer = (float) Math.toDegrees(Math.atan2(-(player.getX() - spot.x), player.getZ() - spot.z));
-        return new Session(player.getUUID(), fightId, fight, definition, rules, player.level().dimension(), spot, towardsPlayer);
+        return new Session(player.getUUID(), fightId, fight, definition, rules, player.level().dimension(), spot, towards(player, spot));
+    }
+
+    private static float towards(ServerPlayer player, Vec3 spot) {
+        return (float) Math.toDegrees(Math.atan2(-(player.getX() - spot.x), player.getZ() - spot.z));
     }
 
     /** Registered in CobbleRaids with the other ticks. */
@@ -365,6 +380,7 @@ public final class PrivateFight {
                 CraterEffects.sparkle(player, session.at, now, calm);
                 if (step == StoryFight.Step.OPEN_BATTLE) openBattle(session, player);
                 else if (step == StoryFight.Step.CANNOT_OPEN) tellWhyNot(player, session);
+                else hint(player, session);
             }
             case BATTLE -> {
                 CraterEffects.sparkle(player, session.at, now, calm);
@@ -378,12 +394,17 @@ public final class PrivateFight {
         if (player == null || player.hasDisconnected()) return StoryFight.Look.OFFLINE;
         return new StoryFight.Look(true, player.isAlive() && !player.isSpectator(), player.level().dimension().equals(session.world),
                 player.position().distanceTo(session.at), Cobblemon.INSTANCE.getStorage().getParty(player).iterator().hasNext(),
-                BattleRegistry.getBattleByParticipatingPlayer(player) != null);
+                BattleRegistry.getBattleByParticipatingPlayer(player) != null,
+                !session.fight.rules().besidePlayer() || session.fight.phase() == StoryFight.Phase.BATTLE || inSight(player, session));
+    }
+
+    private static boolean inSight(ServerPlayer player, Session session) {
+        return StoryGround.inSight(player, session.at.add(0, 0.8, 0));
     }
 
     private static boolean near(ServerPlayer player, Session session) {
         return player.level().dimension().equals(session.world)
-                && player.position().distanceTo(session.at) <= StoryFight.STANDING_LEASH;
+                && player.position().distanceTo(session.at) <= session.fight.rules().waitingLeash();
     }
 
     private static void stand(MinecraftServer server, Session session) {
@@ -416,13 +437,18 @@ public final class PrivateFight {
         String capped = LevelCapHook.refusal(player);
         if (capped != null || !LevelCapHook.hasFighter(player)) {
             session.fight.openFailed();
-            say(player, capped != null ? capped : "None of your Pokémon can fight. Heal them first.");
+            answer(player, session, capped != null ? capped : "None of your Pokémon can fight. Heal them first.");
             return;
         }
         double dx = player.getX() - session.at.x;
         double dz = player.getZ() - session.at.z;
-        Vec3 spot = Math.hypot(dx, dz) >= MIN_COPY_DISTANCE ? session.at : WorldBossService.duelPosition(player);
-        if (spot == null) spot = session.at.add(MIN_COPY_DISTANCE + 1, 0, 0);
+        boolean stays = Math.hypot(dx, dz) >= MIN_COPY_DISTANCE && (!session.fight.rules().besidePlayer() || inSight(player, session));
+        Vec3 spot = stays ? session.at : StoryGround.spot(player, session.definition, session.standing);
+        if (spot == null) {
+            session.fight.openFailed();
+            answer(player, session, "Take a few steps back, then try again.");
+            return;
+        }
         UUID encounter = UUID.randomUUID();
         float health = Math.max(1f, session.definition.baseHealth());
         EncounterRequest request = new EncounterRequest(OWNER, encounter, List.of(player), session.definition.id(), player.serverLevel(), spot,
@@ -438,7 +464,7 @@ public final class PrivateFight {
             session.copy = null;
             session.fight.openFailed();
             RaidLog.warn("Story fight {} of {} could not open its battle: {}", session.fightId, player.getGameProfile().getName(), refused.reason());
-            say(player, "The battle could not start. Try again in a moment.");
+            answer(player, session, "The battle could not start. Try again in a moment.");
             return;
         }
         session.encounter = encounter;
@@ -449,7 +475,7 @@ public final class PrivateFight {
                     .append(Component.literal(session.config.rule()).withStyle(ChatFormatting.WHITE)));
         }
         PokemonEntity copy = EncounterService.bossOf(encounter);
-        if (copy != null) dress(copy, session.yaw);
+        if (copy != null) dress(copy, stays ? session.yaw : towards(player, spot));
         removeStanding(session);
         // Health that lives here: no time limit, no healing back, and what earlier tries took off is already gone.
         EncounterService.shareBattle(encounter, health, session.fight.remaining(), WorldBossRules.VENOM_TICKS, WorldBossRules.VENOM_IMMUNE_TURNS);
@@ -595,9 +621,26 @@ public final class PrivateFight {
     private static String key(UUID player, String fightId) { return player + "|" + fightId; }
 
     private static void tellWhyNot(ServerPlayer player, Session session) {
-        if (BattleRegistry.getBattleByParticipatingPlayer(player) != null) say(player, "Finish your other battle first.");
-        else if (!Cobblemon.INSTANCE.getStorage().getParty(player).iterator().hasNext()) say(player, "You need a Pokémon first.");
-        else if (player.position().distanceTo(session.at) > StoryFight.OPEN_RANGE) say(player, "Come a little closer.");
+        if (BattleRegistry.getBattleByParticipatingPlayer(player) != null) answer(player, session, "Finish your other battle first.");
+        else if (!Cobblemon.INSTANCE.getStorage().getParty(player).iterator().hasNext()) answer(player, session, "You need a Pokémon first.");
+        else if (player.position().distanceTo(session.at) > StoryFight.OPEN_RANGE) answer(player, session, "Come a little closer.");
+    }
+
+    /** What to do, said again and again while the opponent waits: nothing else tells a player who walked past the words of the scene. */
+    private static void hint(ServerPlayer player, Session session) {
+        if (session.age % HINT_TICKS != 0 || now < session.quietUntil || !player.isAlive() || player.isSpectator()) return;
+        if (BattleRegistry.getBattleByParticipatingPlayer(player) != null || !Cobblemon.INSTANCE.getStorage().getParty(player).iterator().hasNext()) return;
+        double distance = player.position().distanceTo(session.at);
+        if (distance > StoryFight.BESIDE_LEASH || session.standing == null) return;
+        Component name = session.standing.getPokemon().getSpecies().getTranslatedName();
+        Component text = distance > REACH ? Component.literal("Walk up to ").append(name).append(" and right-click it.")
+                : Component.literal("Right-click ").append(name).append(" to battle.");
+        player.displayClientMessage(text.copy().withStyle(ChatFormatting.YELLOW), true);
+    }
+
+    private static void answer(ServerPlayer player, Session session, String text) {
+        session.quietUntil = now + 60;
+        say(player, text);
     }
 
     private static void say(ServerPlayer player, String text) {
