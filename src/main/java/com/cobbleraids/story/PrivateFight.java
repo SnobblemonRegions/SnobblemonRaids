@@ -161,6 +161,7 @@ public final class PrivateFight {
 
     /**
      * Starts {@code fightId} for this player: the opponent lands and stands, and the battle opens when the player clicks it or stays beside it.
+     * Once a battle of the fight was fought, the next try waits for the click only; after a loss the opponent still stands there.
      * {@code result} hears {@code win}, {@code loss} or {@code left} exactly once, from a server tick, never from inside this call; {@code left}
      * also when the fight cannot start. A second start of the same fight while it runs starts nothing: both callers hear the one result.
      */

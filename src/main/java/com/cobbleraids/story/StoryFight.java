@@ -32,7 +32,7 @@ public final class StoryFight {
      * @param health       the health of the whole fight, over every try
      * @param cannotBeLost keep the damage between tries and make sure the last one wins
      * @param lossesToWin  with {@code cannotBeLost}: this loss is reported as a win
-     * @param autoTicks    ticks a player stands close before the battle opens by itself; 0 waits for the click
+     * @param autoTicks    ticks a player stands close before the first battle opens by itself; 0 waits for the click, and so does every later try
      * @param besidePlayer the opponent has no place of its own and stands where the player was: it waits for them there and no further
      */
     public record Rules(float health, boolean cannotBeLost, int lossesToWin, int autoTicks, boolean besidePlayer) {
@@ -50,8 +50,10 @@ public final class StoryFight {
         }
     }
 
-    /** What is kept of a fight that was lost or left, for the next try. */
-    public record Saved(float remaining, int losses) {}
+    /** What is kept of a fight that was lost or left, for the next try; {@code fought} is whether a battle was opened at all. */
+    public record Saved(float remaining, int losses, boolean fought) {
+        public Saved(float remaining, int losses) { this(remaining, losses, true); }
+    }
 
     /**
      * What the service sees of the player this tick. {@code distance} is to the place of the fight, in blocks; {@code inSight} is whether no wall
@@ -66,7 +68,6 @@ public final class StoryFight {
     }
 
     public static final int LANDING_TICKS = 30;
-    public static final int RETRY_TICKS = 20;
     /** Before the battle a player may stay this far away: the rock is seen landing from the house. */
     public static final double STANDING_LEASH = 96.0;
     /** An opponent that stands in the middle of somewhere is left behind sooner: the player has walked off, or out of the house. */
@@ -88,17 +89,19 @@ public final class StoryFight {
     private int closeTicks;
     private int unseenTicks;
     private boolean asked;
-    private boolean retry;
+    private boolean fought;
     private boolean autoOff;
 
     /**
      * @param saved    what an earlier try left, or null
-     * @param standing the opponent already stands there from a lost try: no landing, and the battle opens again by itself
+     * @param standing the opponent already stands there from a lost try: no landing. A fight that was fought before opens its next battle only
+     *                 when the player asks
      */
     public StoryFight(Rules rules, Saved saved, boolean standing) {
         this.rules = rules;
         this.phase = standing ? Phase.WAITING : Phase.LANDING;
-        this.retry = standing;
+        this.fought = standing || saved != null && saved.fought();
+        this.autoOff = fought;
         boolean keep = saved != null && rules.cannotBeLost();
         this.losses = keep ? Math.max(0, saved.losses()) : 0;
         this.remaining = keep && saved.remaining() > 0f ? Math.min(rules.health(), saved.remaining()) : rules.health();
@@ -114,7 +117,7 @@ public final class StoryFight {
 
     /** What the next try starts from, or null when nothing is kept. */
     public Saved saved() {
-        return rules.cannotBeLost() && result != Result.WIN ? new Saved(remaining, losses) : null;
+        return rules.cannotBeLost() && result != Result.WIN ? new Saved(remaining, losses, fought) : null;
     }
 
     /** The player clicked the opponent. Answered on the next tick; ignored while it is still falling or already fighting. */
@@ -151,7 +154,6 @@ public final class StoryFight {
             closeTicks = 0;
             return Step.NONE;
         }
-        if (retry) return phaseTicks >= RETRY_TICKS ? Step.OPEN_BATTLE : Step.NONE;
         if (look.distance() > CLOSE_RANGE || rules.autoTicks() == 0) {
             closeTicks = 0;
             return Step.NONE;
@@ -164,13 +166,12 @@ public final class StoryFight {
         if (phase != Phase.WAITING) return;
         phase = Phase.BATTLE;
         phaseTicks = 0;
-        retry = false;
+        fought = true;
     }
 
     /** It could not start. From here only a click tries again, so a reason that stays is told once and not every few seconds. */
     public void openFailed() {
         closeTicks = 0;
-        retry = false;
         autoOff = true;
     }
 

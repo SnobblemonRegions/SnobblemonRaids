@@ -110,7 +110,7 @@ class StoryFightTest {
     }
 
     @Test
-    @DisplayName("the team faints: the damage stays and the next try opens by itself without a landing")
+    @DisplayName("the team faints: the damage stays, and the next try stands there and waits for the click")
     void faintedTeamKeepsTheDamage() {
         StoryFight first = fighting(KIND, null);
         first.damage(30f);
@@ -120,8 +120,57 @@ class StoryFightTest {
 
         StoryFight second = new StoryFight(KIND, first.saved(), true);
         assertEquals(18f, second.remaining());
-        for (int i = 1; i < StoryFight.RETRY_TICKS; i++) assertEquals(Step.NONE, second.tick(BESIDE));
+        assertEquals(Phase.WAITING, second.phase());
+        waitsForTheClick(second);
+    }
+
+    /** Ten minutes beside it open nothing and end nothing. */
+    private static void waitsForTheClick(StoryFight fight) {
+        for (int i = 0; i < 12_000; i++) assertEquals(Step.NONE, fight.tick(BESIDE));
+        assertEquals(Phase.WAITING, fight.phase());
+        fight.ask();
+        assertEquals(Step.OPEN_BATTLE, fight.tick(BESIDE));
+    }
+
+    @Test
+    @DisplayName("a battle that was left also waits for the click when it lands again")
+    void leftBattleWaits() {
+        StoryFight first = fighting(KIND, null);
+        first.leave();
+        assertEquals(new Saved(48f, 0, true), first.saved());
+        waitsForTheClick(landed(KIND, first.saved()));
+
+        // and still does when that second try is left before a battle
+        StoryFight second = landed(KIND, first.saved());
+        second.leave();
+        waitsForTheClick(landed(KIND, second.saved()));
+    }
+
+    @Test
+    @DisplayName("left before any battle, the next landing is a first try again and opens by itself")
+    void leftBeforeTheBattle() {
+        StoryFight first = landed(KIND, null);
+        first.leave();
+        assertEquals(new Saved(48f, 0, false), first.saved());
+        StoryFight second = landed(KIND, first.saved());
+        for (int i = 0; i < 199; i++) assertEquals(Step.NONE, second.tick(BESIDE));
         assertEquals(Step.OPEN_BATTLE, second.tick(BESIDE));
+    }
+
+    @Test
+    @DisplayName("a retry that waits is left behind like a first try")
+    void leavingARetry() {
+        StoryFight crater = new StoryFight(KIND, new Saved(18f, 1), true);
+        assertEquals(Step.NONE, crater.tick(at(96)));
+        assertEquals(Step.FINISHED, crater.tick(at(96.1)));
+        assertEquals(Result.LEFT, crater.result());
+        assertEquals(new Saved(18f, 1), crater.saved());
+
+        StoryFight room = new StoryFight(new Rules(48f, true, 3, 0, true), new Saved(18f, 1), true);
+        Look wall = new Look(true, true, true, 6, true, false, false);
+        for (int i = 1; i < StoryFight.UNSEEN_TICKS; i++) assertEquals(Step.NONE, room.tick(wall));
+        assertEquals(Step.FINISHED, room.tick(wall));
+        assertEquals(Result.LEFT, room.result());
     }
 
     @Test

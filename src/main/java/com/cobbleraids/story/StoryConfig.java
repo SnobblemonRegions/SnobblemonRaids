@@ -34,7 +34,7 @@ public record StoryConfig(boolean enabled, Map<String, Fight> fights) {
      * @param place            null: the crater in CobbleTowers' hub, or without one a few blocks in front of the player
      * @param cannotBeLost     damage is kept between tries and the {@code lossesToWin}th loss is a win
      * @param healTeam         heal the player's team when nobody in it can fight
-     * @param autoStartSeconds standing close for this long opens the battle without a click; 0 never does
+     * @param autoStartSeconds standing close for this long opens the first battle without a click; 0 never does, and a later try always waits
      * @param stars            AscensionLib star ids the opponent fights with, one When and one Then star for a whole rule; empty for none
      * @param rule             that rule in words, shown to the player when the battle opens
      */
