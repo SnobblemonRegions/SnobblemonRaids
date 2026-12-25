@@ -110,6 +110,7 @@ public final class CobbleRaids implements ModInitializer {
             RaidFaultBarrier.safeTick("finale-fights", server, com.cobbleraids.finale.FinaleFights::tick);
             RaidFaultBarrier.safeTick("world-boss", server, com.cobbleraids.worldboss.WorldBossService::tick);
             RaidFaultBarrier.safeTick("duel-raids", server, com.cobbleraids.duel.RaidDuelService::tick);
+            RaidFaultBarrier.safeTick("showdown-warmup", server, com.cobbleraids.showdown.ShowdownWarmup::tick);
             RaidFaultBarrier.safeTick("story-fights", server, com.cobbleraids.story.PrivateFight::tick);
             RaidFaultBarrier.safeTick("raid-edge", server, com.cobbleraids.presentation.RaidEdgeService::tick);
             RaidFaultBarrier.safeTick("capture-sessions", server, RaidCaptureSessionService::tick);

@@ -2,9 +2,12 @@ package com.cobbleraids.showdown;
 
 import com.cobbleraids.RaidLog;
 import com.cobbleraids.battle.RaidBattleType;
+import com.cobbleraids.raid.SeasonLink;
 import com.cobblemon.mod.common.battles.BattleFormat;
 import com.cobblemon.mod.common.battles.runner.ShowdownService;
 import java.util.Collections;
+import java.util.function.BooleanSupplier;
+import net.minecraft.server.MinecraftServer;
 
 /**
  * Opens and throws away a raid battle inside the simulator. The very first battle after a server start takes a second or more, because the
@@ -18,7 +21,35 @@ public final class ShowdownWarmup {
 
     private static final String ID = "cobbleraids-warmup";
 
+    /** The first battle is the dear one; the next few let the simulator compile what it runs again and again. */
+    static final int TIMES = 5;
+    private static final int SECOND = 20;
+
+    private static int done;
+    private static int ticks;
+    private static long millis;
+
     private ShowdownWarmup() {}
+
+    /**
+     * Warms the simulator up once for each server run, for the season's story fights: they open one by one, in the middle of an ordinary evening,
+     * and the first would hold the server for half a second. A warm-up holds it just as long and cannot be cut in pieces, so it only runs while
+     * nobody is online, which is the first tick after a start.
+     */
+    public static void tick(MinecraftServer server) {
+        if (done >= TIMES) return;
+        if (!due(done, ticks++, server.getPlayerCount(), ShowdownIntegrationInstaller::isReady, SeasonLink::on)) return;
+        done++;
+        long started = System.nanoTime();
+        once();
+        millis += (System.nanoTime() - started) / 1_000_000L;
+        if (done == TIMES) RaidLog.info("The simulator is warm for the season's battles: {} ms, while nobody was online", millis);
+    }
+
+    /** One battle a tick once it has begun; before that the season is asked once a second, as AscensionLib may open its store later than this. */
+    static boolean due(int done, int tick, int players, BooleanSupplier ready, BooleanSupplier season) {
+        return done < TIMES && players == 0 && (done > 0 || tick % SECOND == 0) && ready.getAsBoolean() && season.getAsBoolean();
+    }
 
     /** One throwaway battle. Never throws; a failure is told in the log and costs nothing but the warmth. */
     public static void once() {

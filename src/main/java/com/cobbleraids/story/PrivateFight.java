@@ -82,6 +82,8 @@ public final class PrivateFight {
     private static final int KEEP_DAMAGE_TICKS = 60 * 60 * 20;
     /** Closer than this and the copy stands beside the player instead: Cobblemon divides by the distance between the two. */
     private static final double MIN_COPY_DISTANCE = StorySpot.NEAREST;
+    /** A battle that takes longer than this to open says in the log which part did. */
+    private static final long SLOW_MILLIS = 100;
     /** Shorter than the three seconds a line over the hotbar stays. */
     private static final int HINT_TICKS = 40;
     private static final double REACH = 3.5;
@@ -471,7 +473,10 @@ public final class PrivateFight {
         float health = Math.max(1f, session.definition.baseHealth());
         EncounterRequest request = new EncounterRequest(OWNER, encounter, List.of(player), session.definition.id(), player.serverLevel(), spot,
                 session.definition.level(), OptionalLong.of((long) health), EncounterPolicy.none(), EncounterRules.none());
+        long asked = System.nanoTime();
+        long[] made = {asked};
         StartResult started = StoryEntities.creatingFor(session.player, () -> EncounterService.start(request, LISTENER, copy -> {
+            made[0] = System.nanoTime();
             session.copy = copy.getUUID();
             copy.getPokemon().getPersistentData().putBoolean(STORY_MARK, true);
             wearStars(copy, session.config);
@@ -484,6 +489,11 @@ public final class PrivateFight {
             RaidLog.warn("Story fight {} of {} could not open its battle: {}", session.fightId, player.getGameProfile().getName(), refused.reason());
             answer(player, session, "The battle could not start. Try again in a moment.");
             return;
+        }
+        long whole = (System.nanoTime() - asked) / 1_000_000L;
+        if (whole > SLOW_MILLIS) {
+            long copying = (made[0] - asked) / 1_000_000L;
+            RaidLog.warn("A story battle was slow to open: {} ms to make the opponent, {} ms to start the battle", copying, whole - copying);
         }
         session.encounter = encounter;
         BY_ENCOUNTER.put(encounter, session);
