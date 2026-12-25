@@ -61,7 +61,8 @@ import net.minecraft.world.phys.Vec3;
  * that lives here, so what was dealt stays dealt when the team faints. The rules are {@link StoryFight}; this class only connects them to the
  * game. Everything is in memory: after a restart the caller starts the fight again. Server thread only.
  *
- * <p>Other mods reach {@link #available}, {@link #start}, {@link #state}, {@link #stop} and {@link #calm} by reflection, so their signatures
+ * <p>Other mods reach {@link #available}, {@link #start}, {@link #state}, {@link #stop}, {@link #calm},
+ * {@link #guided} and {@link #opponent} by reflection, so their signatures
  * are fixed.
  */
 public final class PrivateFight {
@@ -127,6 +128,7 @@ public final class PrivateFight {
     private static final Map<UUID, Lingering> LINGERING = new HashMap<>();
     private static final Map<String, KeptDamage> DAMAGE = new HashMap<>();
     private static final Set<UUID> CALM = new HashSet<>();
+    private static final Set<UUID> GUIDED = new HashSet<>();
     /** Results wait for the end of the next tick, so a listener never runs inside {@link #start} or inside a battle packet. */
     private static List<Answer> answers = new ArrayList<>();
     private static long now;
@@ -199,6 +201,22 @@ public final class PrivateFight {
         if (player == null) return;
         if (on) CALM.add(player.getUUID());
         else CALM.remove(player.getUUID());
+    }
+
+    /** For this player another mod shows where the opponent is and what to do, so the line over the hotbar stays away. Kept until the server stops. */
+    public static void guided(ServerPlayer player, boolean on) {
+        if (player == null) return;
+        if (on) GUIDED.add(player.getUUID());
+        else GUIDED.remove(player.getUUID());
+    }
+
+    /** x, y, z of the opponent's feet while it lands or waits for this player, always in the player's own world; else null. */
+    public static double[] opponent(ServerPlayer player) {
+        Session session = player == null ? null : SESSIONS.get(player.getUUID());
+        if (session == null || !player.level().dimension().equals(session.world)) return null;
+        StoryFight.Phase phase = session.fight.phase();
+        if (phase != StoryFight.Phase.LANDING && phase != StoryFight.Phase.WAITING) return null;
+        return new double[] {session.at.x, session.at.y, session.at.z};
     }
 
     // ---- hooks ----
@@ -609,6 +627,7 @@ public final class PrivateFight {
         LINGERING.clear();
         DAMAGE.clear();
         CALM.clear();
+        GUIDED.clear();
         answers = new ArrayList<>();
         StoryEntities.clear();
     }
@@ -628,7 +647,7 @@ public final class PrivateFight {
 
     /** What to do, said again and again while the opponent waits: nothing else tells a player who walked past the words of the scene. */
     private static void hint(ServerPlayer player, Session session) {
-        if (session.age % HINT_TICKS != 0 || now < session.quietUntil || !player.isAlive() || player.isSpectator()) return;
+        if (GUIDED.contains(session.player) || session.age % HINT_TICKS != 0 || now < session.quietUntil || !player.isAlive() || player.isSpectator()) return;
         if (BattleRegistry.getBattleByParticipatingPlayer(player) != null || !Cobblemon.INSTANCE.getStorage().getParty(player).iterator().hasNext()) return;
         double distance = player.position().distanceTo(session.at);
         if (distance > StoryFight.BESIDE_LEASH || session.standing == null) return;
