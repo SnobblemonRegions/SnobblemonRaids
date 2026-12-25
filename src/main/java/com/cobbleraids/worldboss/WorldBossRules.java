@@ -242,6 +242,11 @@ public final class WorldBossRules {
         return Math.max(end, startMillis + 60_000L);
     }
 
+    /** Whether a player is told the news of the boss: everybody, but while it is {@code quiet} only who joined it or hit it. */
+    public static boolean hears(java.util.UUID player, boolean quiet, java.util.Set<java.util.UUID> joined, java.util.Set<java.util.UUID> hit) {
+        return !quiet || joined.contains(player) || hit.contains(player);
+    }
+
     /** The {@code places} players who dealt the most damage (all of them when there are fewer); ties keep the earlier entry. */
     public static java.util.Set<java.util.UUID> topDamage(Map<java.util.UUID, Float> damage, int places) {
         java.util.Set<java.util.UUID> out = new java.util.LinkedHashSet<>();

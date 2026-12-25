@@ -95,6 +95,9 @@ public final class CelestialBoss {
         if (!MeteorSchedule.due(now, isLast ? last : s.meteorNextAtMillis(), s.active(), clash)) return;
         if (!WorldBossService.hasPlayerToPlaceAround(current, config)) return;   // waits quietly for the first player
         String size = isLast ? MeteorSchedule.lastSize(meteor) : MeteorSchedule.pickSize(meteor, ThreadLocalRandom.current()).id();
+        WorldBossConfig.Meteor.Size spec = meteor.size(size);
+        // Not one that could still lie there when the doors of the finale open. Asked again every second, so a smaller one may still fall.
+        if (spec != null && season.runsIntoShow(now, now + spec.lifetimeMinutes() * 60_000L)) return;
         String problem = WorldBossService.start(current, null, WorldBossKind.METEOR, null, size);
         if (problem == null) {
             lastProblem = null;

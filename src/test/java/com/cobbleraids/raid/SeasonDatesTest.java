@@ -22,6 +22,25 @@ class SeasonDatesTest {
         assertEquals(77L, SeasonDates.parse(true, "{\"phase\":\"quiet\",\"lastMeteorAt\":77}").lastMeteorAtMillis());
     }
 
+    /** The finale on Saturday 13 February 2027, 8 pm in New York; its second show is on Sunday at 2 pm. Doors half an hour before each. */
+    @Test
+    void nothingRunsIntoTheDoorsOfEitherShow() {
+        java.time.ZoneId zone = java.time.ZoneId.of("America/New_York");
+        java.util.function.Function<String, Long> at = time -> java.time.LocalDateTime.parse(time).atZone(zone).toInstant().toEpochMilli();
+        SeasonDates dates = SeasonDates.parse(true, "{\"phase\":\"after\",\"finaleAt\":" + at.apply("2027-02-13T20:00") + "}");
+        assertFalse(dates.runsIntoShow(at.apply("2027-02-13T17:00"), at.apply("2027-02-13T19:30")), "gone when the doors open");
+        assertTrue(dates.runsIntoShow(at.apply("2027-02-13T17:00"), at.apply("2027-02-13T19:31")));
+        assertTrue(dates.runsIntoShow(at.apply("2027-02-12T19:00"), at.apply("2027-02-15T19:00")));
+        assertFalse(dates.runsIntoShow(at.apply("2027-02-13T22:00"), at.apply("2027-02-14T13:30")));
+        assertTrue(dates.runsIntoShow(at.apply("2027-02-14T12:00"), at.apply("2027-02-14T14:00")));
+        assertFalse(dates.runsIntoShow(at.apply("2027-02-14T19:00"), at.apply("2027-02-14T21:00")), "after both shows");
+        // The night the clocks change is no longer or shorter for the second show.
+        SeasonDates march = SeasonDates.parse(true, "{\"finaleAt\":" + at.apply("2027-03-13T20:00") + "}");
+        assertFalse(march.runsIntoShow(at.apply("2027-03-14T09:00"), at.apply("2027-03-14T13:30")));
+        assertTrue(march.runsIntoShow(at.apply("2027-03-14T09:00"), at.apply("2027-03-14T13:31")));
+        assertFalse(SeasonDates.NONE.runsIntoShow(0L, Long.MAX_VALUE), "no season, no show");
+    }
+
     @Test
     void switchedOffOrUnreadableIsNoSeason() {
         assertEquals(SeasonDates.NONE, SeasonDates.parse(false, "{\"phase\":\"running\",\"startsAt\":1}"));

@@ -299,7 +299,7 @@ public final class WorldBossService {
             WorldBossMusic.stopAll(current);
             if (tryOwed) RaidFaultBarrier.guard("worldboss:payout-owed", () -> payOwed(current, s));
             WorldBossRules.Window window = WorldBossRules.window(config, Instant.ofEpochMilli(now));
-            if (!SeasonLink.isFinaleDay() && !FinaleFights.showRunning()
+            if (!SeasonLink.isFinaleDay() && !FinaleFights.showRunning() && !runsIntoShow(config, WorldBossKind.EVENT, now)
                     && WorldBossRules.shouldAutoStart(config, window, false, s.lastEndedAtMillis(), now) && isNightForSpawn(current, config)
                     && hasPlayerToPlaceAround(current, config)) {
                 String problem = start(current, null);
@@ -346,7 +346,7 @@ public final class WorldBossService {
         }
         if (FinaleFights.showRunning()) return;   // neither announced nor started; its late start may still bring it afterwards
         Optional<WorldBossDaily.Warning> warning = WorldBossDaily.warningDue(instant, config.daily(), s.dailyLastDay(), DAILY_WARNED);
-        if (warning.isPresent()) {
+        if (warning.isPresent() && !runsIntoShow(config, WorldBossKind.DAILY, now + warning.get().minutesLeft() * 60_000L)) {
             DAILY_WARNED.add(warning.get().key());
             int minutes = warning.get().minutesLeft();
             String cap = config.daily().maxPlayers() > 0 ? " Up to " + config.daily().maxPlayers() + " players can fight it together." : "";
@@ -355,7 +355,7 @@ public final class WorldBossService {
         }
         if (s.active()) return;
         Optional<String> day = WorldBossDaily.dueDay(instant, config.daily(), s.dailyLastDay());
-        if (day.isEmpty()) return;
+        if (day.isEmpty() || runsIntoShow(config, WorldBossKind.DAILY, now)) return;
         String problem = start(current, null, WorldBossKind.DAILY, day.get(), null);
         if (problem == null) {
             lastDailyProblem = null;
@@ -365,6 +365,11 @@ public final class WorldBossService {
         }
     }
 
+
+    /** Whether a boss that starts by itself at {@code start} could still stand when the doors of a finale show open. Staff may start one all the same. */
+    private static boolean runsIntoShow(WorldBossConfig config, WorldBossKind kind, long start) {
+        return SeasonLink.dates().runsIntoShow(start, WorldBossRules.endMillis(config, start, kind));
+    }
 
     private static net.minecraft.network.chat.MutableComponent dailyPrefix() {
         return Component.literal("[Daily Boss] ").withStyle(ChatFormatting.GOLD, ChatFormatting.BOLD);
@@ -1826,8 +1831,13 @@ public final class WorldBossService {
         return path.isEmpty() ? path : Character.toUpperCase(path.charAt(0)) + path.substring(1);
     }
 
+    /** To everybody; during a finale show only to those who take part in this boss, so that one from before the doors does not talk into it. */
     public static void broadcast(MinecraftServer current, Component message) {
+        WorldBossState s = state;
+        boolean quiet = FinaleFights.quiet();
         for (ServerPlayer player : current.getPlayerList().getPlayers()) {
+            if (!WorldBossRules.hears(player.getUUID(), quiet, s == null ? Set.of() : s.participants(),
+                    s == null || s.pool() == null ? Set.of() : s.pool().contributions().keySet())) continue;
             if (!RaidSpawnAnnouncementService.isMuted(player)) player.sendSystemMessage(message);
         }
     }

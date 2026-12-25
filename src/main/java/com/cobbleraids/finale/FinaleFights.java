@@ -70,6 +70,7 @@ public final class FinaleFights {
     private static final ResourceLocation STAR = ResourceLocation.fromNamespaceAndPath("cobbleraids", "star_finale_minior");
     /** AscensionLib's season counters count nothing from a fight that carries it; the finale has its own counting there. */
     private static final String NOT_COUNTED = "cobbleraids_story";
+    private static final String NAME = "The Fallen Star";
     static final String JOIN = "/cobbleraids finale join";
 
     private static final int SECOND = 20;
@@ -155,6 +156,7 @@ public final class FinaleFights {
         if (!show.mayJoin()) return "There is no star to battle right now.";
         if (!FinaleHub.contains(player)) return "Come to the hub to battle the star.";
         UUID id = player.getUUID();
+        if (FinaleTower.climbing(id)) return "You are in a tower run. Finish or leave it first to battle the star.";
         if (BATTLES.containsKey(id)) return "You are in your battle already.";
         boolean first = TURNS.join(id);
         if (!show.inRound()) {
@@ -262,7 +264,7 @@ public final class FinaleFights {
         if (second) {
             for (UUID id : List.copyOf(AGAIN)) {
                 ServerPlayer player = server.getPlayerList().getPlayer(id);
-                if (player != null && FinaleHub.contains(player)) continue;
+                if (player != null && FinaleHub.contains(player) && !FinaleTower.climbing(id)) continue;
                 AGAIN.remove(id);
                 TURNS.ended(id, StarTurns.End.AWAY, now);
             }
@@ -293,7 +295,8 @@ public final class FinaleFights {
     private static boolean ready(ServerPlayer player) {
         return !player.hasDisconnected() && player.isAlive() && !player.isSpectator()
                 && BattleRegistry.getBattleByParticipatingPlayer(player) == null
-                && !RaidDuelService.isInRaid(player.getUUID()) && !RaidLobbyManager.isInLobby(player.getUUID()) && FinaleHub.contains(player);
+                && !RaidDuelService.isInRaid(player.getUUID()) && !RaidLobbyManager.isInLobby(player.getUUID()) && FinaleHub.contains(player)
+                && !FinaleTower.climbing(player.getUUID());
     }
 
     // ---- one battle ----
@@ -368,7 +371,7 @@ public final class FinaleFights {
         BATTLES.put(battle.player, battle);
         BY_ENCOUNTER.put(battle.encounter, battle);
         PokemonEntity copy = EncounterService.bossOf(battle.encounter);
-        if (copy != null) copy.setCustomName(Component.literal("The Fallen Star").withStyle(ChatFormatting.GOLD));
+        if (copy != null) copy.setCustomName(Component.literal(NAME).withStyle(ChatFormatting.GOLD));
         // No time limit but the round's, and the health is the show's bar.
         EncounterService.shareBattle(battle.encounter, max(weight), left(weight), WorldBossRules.VENOM_TICKS, WorldBossRules.VENOM_IMMUNE_TURNS);
         return null;
@@ -383,6 +386,8 @@ public final class FinaleFights {
         }
         for (Stat strike : List.of(Stats.ATTACK, Stats.SPECIAL_ATTACK, Stats.SPEED)) star.setIV(strike, look.strikeIv());
         star.setScaleModifier(StarLook.SCALE);
+        // For the battle tile and its lines. This Pokemon exists for this battle only and nobody can catch it.
+        star.setNickname(Component.literal(NAME));
     }
 
     /** The bar in the size of this battle's own hits, as at the season's meteors. */
@@ -492,10 +497,11 @@ public final class FinaleFights {
 
     // ---- people ----
 
-    /** Everybody in the hub who is not in a battle: a battle fights with copies of the team as it was. */
+    /** Everybody in the hub who is not in a battle or a tower run: a battle fights with copies of the team as it was. */
     private static void healAll(MinecraftServer server) {
         for (ServerPlayer player : server.getPlayerList().getPlayers()) {
-            if (BattleRegistry.getBattleByParticipatingPlayer(player) == null && FinaleHub.contains(player)) heal(player);
+            if (BattleRegistry.getBattleByParticipatingPlayer(player) == null && FinaleHub.contains(player)
+                    && !FinaleTower.climbing(player.getUUID())) heal(player);
         }
     }
 
@@ -508,7 +514,7 @@ public final class FinaleFights {
         Set<UUID> asked = WATCH.show().inRound() ? ASKED : ASKED_EARLY;
         for (ServerPlayer player : server.getPlayerList().getPlayers()) {
             UUID id = player.getUUID();
-            if (asked.contains(id) || TURNS.inLine(id) || !FinaleHub.contains(player)) continue;
+            if (asked.contains(id) || TURNS.inLine(id) || !FinaleHub.contains(player) || FinaleTower.climbing(id)) continue;
             asked.add(id);
             player.sendSystemMessage(prefix().append(Component.literal("Do you want to battle the star? You meet it at your own level.\n")
                     .withStyle(ChatFormatting.YELLOW)).append(button()));
