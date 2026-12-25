@@ -34,7 +34,7 @@ public final class StoryEntities {
     }
 
     /** Runs {@code create}, in which every new raid boss belongs to {@code player} alone. Server thread. */
-    static <T> T creatingFor(UUID player, Supplier<T> create) {
+    public static <T> T creatingFor(UUID player, Supplier<T> create) {
         UUID before = creatingFor;
         creatingFor = player;
         try {
@@ -44,11 +44,11 @@ public final class StoryEntities {
         }
     }
 
-    static void give(Entity entity, UUID player) { OWNER.put(entity.getUUID(), player); }
+    public static void give(Entity entity, UUID player) { OWNER.put(entity.getUUID(), player); }
 
-    static UUID ownerOf(Entity entity) { return entity == null ? null : OWNER.get(entity.getUUID()); }
+    public static UUID ownerOf(Entity entity) { return entity == null ? null : OWNER.get(entity.getUUID()); }
 
-    static void forget(UUID entityId) { if (entityId != null) OWNER.remove(entityId); }
+    public static void forget(UUID entityId) { if (entityId != null) OWNER.remove(entityId); }
 
     static void clear() {
         OWNER.clear();
