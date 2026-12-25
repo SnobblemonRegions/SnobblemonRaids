@@ -77,7 +77,7 @@ public final class CelestialBoss {
      * The season has its own waits and odds, a last meteor on a set date, and none after it.
      */
     public static void tickSchedule(MinecraftServer current, WorldBossConfig config, WorldBossState s, long now) {
-        if (!config.meteorsOn()) return;
+        if (!config.meteorsOn() || com.cobbleraids.finale.FinaleFights.showRunning()) return;
         SeasonDates season = SeasonLink.dates();
         if (season.over()) return;
         WorldBossConfig.Meteor meteor = config.meteorFor(season.running());

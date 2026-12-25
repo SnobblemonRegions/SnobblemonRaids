@@ -58,6 +58,7 @@ public final class RaidSpawnAnnouncementService {
             ResourceLocation dimensionId,
             RaidRarityTier tier
     ) {
+        if (com.cobbleraids.finale.FinaleFights.quiet()) return;   // the raid is there all the same, and a Raidio finds it
         CobbleRaidsConfig.AnnouncementPrecision precision =
                 CobbleRaidsConfigManager.get().naturalSpawning().announcementPrecision();
         if (precision == CobbleRaidsConfig.AnnouncementPrecision.DISABLED) return;

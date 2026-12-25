@@ -66,7 +66,10 @@ class RaidCommandGatingTest {
             "worldboss warp",
             "worldboss ride",
             "worldboss ride ask",
-            "worldboss return");
+            "worldboss return",
+            // The season's finale: get in line for a battle, and out of it.
+            "finale join",
+            "finale leave");
 
     private static CommandSourceStack source(int permissionLevel) {
         return new CommandSourceStack(CommandSource.NULL, Vec3.ZERO, Vec2.ZERO, null, permissionLevel,

@@ -100,8 +100,8 @@ public abstract class RaidBattleSelectActionsMixin {
                     refusal = "Z-Moves are banned in raid battles and cannot be used.";
                 }
             } else if (response instanceof FleeAttemptActionResponse) {
-                // A story fight may always be left; it ends on the next tick.
-                if (com.cobbleraids.story.PrivateFight.ran(player)) {
+                // A story fight and a finale battle may always be left; they end on the next tick.
+                if (com.cobbleraids.story.PrivateFight.ran(player) || com.cobbleraids.finale.FinaleFights.ran(player)) {
                     ci.cancel();
                     return;
                 }

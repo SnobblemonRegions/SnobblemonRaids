@@ -91,6 +91,12 @@ by the **season rules**, saved with it: each player's Duel is at the level cap t
 that every level takes the same slice of the World Pool.
 _Avoid_: comet, celestial raid
 
+**Finale Battle**:
+One player's own fight against the star in a round of the season's finale, at their own level cap, on copies of their team. It costs and
+pays nothing. Its hits count for the show's bar, which AscensionLib keeps. Not a World Boss Duel: it uses no World Pool and no World Boss slot.
+At most 40 run at once, each in a **Place** of that round.
+_Avoid_: finale raid, boss duel
+
 **Star Ride**:
 The teleport to the edge of a Meteor's crater in the open, once each way per Meteor, only while its fight is open to that player.
 _Avoid_: warp (that is the way into an arena)

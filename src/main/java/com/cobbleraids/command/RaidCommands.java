@@ -46,6 +46,7 @@ public final class RaidCommands {
         com.cobbleraids.worldboss.WorldBossCommand.build(dispatcher);
         RaidNotifyCommand.build(dispatcher);
         com.cobbleraids.story.StoryCommand.build(dispatcher);
+        com.cobbleraids.finale.FinaleCommand.build(dispatcher);
         alias(dispatcher);                     // last: points at the finished tree
     }
 

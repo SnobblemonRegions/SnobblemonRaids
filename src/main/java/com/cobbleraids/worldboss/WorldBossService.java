@@ -23,6 +23,7 @@ import com.cobbleraids.config.RaidDefinition;
 import com.cobbleraids.config.RaidDefinitionRegistry;
 import com.cobbleraids.encounter.EncounterService;
 import com.cobbleraids.fault.RaidFaultBarrier;
+import com.cobbleraids.finale.FinaleFights;
 import com.cobbleraids.catching.RaidCaptureSessionService;
 import com.cobbleraids.config.CobbleRaidsConfig;
 import com.cobbleraids.config.CobbleRaidsConfigManager;
@@ -298,7 +299,7 @@ public final class WorldBossService {
             WorldBossMusic.stopAll(current);
             if (tryOwed) RaidFaultBarrier.guard("worldboss:payout-owed", () -> payOwed(current, s));
             WorldBossRules.Window window = WorldBossRules.window(config, Instant.ofEpochMilli(now));
-            if (!SeasonLink.isFinaleDay()
+            if (!SeasonLink.isFinaleDay() && !FinaleFights.showRunning()
                     && WorldBossRules.shouldAutoStart(config, window, false, s.lastEndedAtMillis(), now) && isNightForSpawn(current, config)
                     && hasPlayerToPlaceAround(current, config)) {
                 String problem = start(current, null);
@@ -343,6 +344,7 @@ public final class WorldBossService {
             }
             return;
         }
+        if (FinaleFights.showRunning()) return;   // neither announced nor started; its late start may still bring it afterwards
         Optional<WorldBossDaily.Warning> warning = WorldBossDaily.warningDue(instant, config.daily(), s.dailyLastDay(), DAILY_WARNED);
         if (warning.isPresent()) {
             DAILY_WARNED.add(warning.get().key());
@@ -422,6 +424,7 @@ public final class WorldBossService {
                 + WorldBossConfigManager.path().getFileName() + ")";
         if (state == null) return "the World Boss system has not started yet";
         if (state.active()) return "a World Boss is already active";
+        if (FinaleFights.showRunning()) return "the season's finale is running; no World Boss starts until it is over";
         boolean season = kind == WorldBossKind.METEOR && SeasonLink.on();
         WorldBossConfig.Meteor.Size meteorSpec = kind == WorldBossKind.METEOR ? config.meteorFor(season).size(meteorSize) : null;
         if (kind == WorldBossKind.METEOR && meteorSpec == null) return CelestialBoss.unknownSize(config, meteorSize);

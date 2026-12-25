@@ -93,6 +93,7 @@ public final class CobbleRaids implements ModInitializer {
         RaidBossInteractionListener.register();
         com.cobbleraids.worldboss.MeteorGuard.register();
         com.cobbleraids.story.PrivateFight.register();
+        com.cobbleraids.finale.FinaleFights.register();
         RaidPlaceholders.registerIfPresent();
         // Each subsystem gets its own barrier rather than one around the whole block: a lobby that
         // throws must not also cost that tick's spawn check, combat clock and glow refresh. The
@@ -105,6 +106,8 @@ public final class CobbleRaids implements ModInitializer {
             RaidFaultBarrier.safeTick("deferred-discard", server, com.cobbleraids.spawn.RaidDeferredDiscard::tick);
             RaidFaultBarrier.safeTick("rewards", server, RaidRewardService::tick);
             RaidFaultBarrier.safeTick("reward-reminders", server, RaidRewardService::remindTick);
+            // Before the World Boss, which does not start while the finale's show runs.
+            RaidFaultBarrier.safeTick("finale-fights", server, com.cobbleraids.finale.FinaleFights::tick);
             RaidFaultBarrier.safeTick("world-boss", server, com.cobbleraids.worldboss.WorldBossService::tick);
             RaidFaultBarrier.safeTick("duel-raids", server, com.cobbleraids.duel.RaidDuelService::tick);
             RaidFaultBarrier.safeTick("story-fights", server, com.cobbleraids.story.PrivateFight::tick);

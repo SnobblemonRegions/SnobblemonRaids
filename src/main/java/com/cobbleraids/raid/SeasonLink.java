@@ -63,9 +63,12 @@ public final class SeasonLink {
     private static final Call FINALE_DAY = new Call(SEASON, "isFinaleDay");
     private static final Call METEORS_STOPPED = new Call(SEASON, "meteorsStopped");
     private static final Call COUNT = new Call(SEASON, "count", String.class, UUID.class, String.class, String.class, int.class);
+    private static final Call FINALE_SHOW = new Call(SEASON, "finaleShow");
+    private static final Call FINALE_HIT = new Call(SEASON, "finaleHit", UUID.class, double.class);
     private static final Call POST = new Call(FACTS, "post", ServerPlayer.class, String.class, String.class);
 
     private static SeasonDates dates = SeasonDates.NONE;
+    private static boolean enabled;
     private static long datesReadAt;
 
     private SeasonLink() {}
@@ -75,7 +78,7 @@ public final class SeasonLink {
         long now = System.currentTimeMillis();
         if (now - datesReadAt >= DATES_MILLIS || now < datesReadAt) {
             datesReadAt = now;
-            boolean enabled = Boolean.TRUE.equals(ENABLED.ask(false));
+            enabled = Boolean.TRUE.equals(ENABLED.ask(false));
             dates = enabled ? SeasonDates.parse(true, String.valueOf(CALENDAR.ask(""))) : SeasonDates.NONE;
         }
         return dates;
@@ -88,6 +91,15 @@ public final class SeasonLink {
     public static boolean isFinaleDay() { return Boolean.TRUE.equals(FINALE_DAY.ask(false)); }
 
     public static boolean meteorsStopped() { return Boolean.TRUE.equals(METEORS_STOPPED.ask(false)); }
+
+    /** The finale's show as JSON; {@code {}} while none runs. Asked whenever the season is switched on, so that staff can test it in any week. */
+    public static synchronized String finaleShow() {
+        dates();
+        return enabled ? String.valueOf(FINALE_SHOW.ask("{}")) : "{}";
+    }
+
+    /** One hit on the finale's star, weighted as an early meteor's is. */
+    public static void finaleHit(UUID player, double weighted) { FINALE_HIT.ask(null, player, weighted); }
 
     /** The dates are read again at the next question, for when AscensionLib may have opened its store only now. */
     public static synchronized void lookAgain() { datesReadAt = 0L; }
