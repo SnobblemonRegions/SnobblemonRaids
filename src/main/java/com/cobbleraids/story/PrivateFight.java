@@ -19,6 +19,7 @@ import com.cobbleraids.spawn.RaidBossEntityMarker;
 import com.cobbleraids.spawn.RaidBossSpawner;
 import com.cobbleraids.worldboss.WorldBossRules;
 import com.cobblemon.mod.common.Cobblemon;
+import com.cobblemon.mod.common.api.battles.model.PokemonBattle;
 import com.cobblemon.mod.common.api.battles.model.actor.BattleActor;
 import com.cobblemon.mod.common.battles.BattleRegistry;
 import com.cobblemon.mod.common.battles.BattleSide;
@@ -62,8 +63,7 @@ import net.minecraft.world.phys.Vec3;
  * game. Everything is in memory: after a restart the caller starts the fight again. Server thread only.
  *
  * <p>Other mods reach {@link #available}, {@link #start}, {@link #state}, {@link #stop}, {@link #calm},
- * {@link #guided} and {@link #opponent} by reflection, so their signatures
- * are fixed.
+ * {@link #guided}, {@link #opponent}, {@link #starLit} and {@link #dismiss} by reflection, so their signatures are fixed.
  */
 public final class PrivateFight {
 
@@ -102,6 +102,11 @@ public final class PrivateFight {
         UUID encounter;
         UUID copy;
         boolean teamLeft;
+        /** This try goes on from an earlier one: its damage was kept. */
+        final boolean again;
+        /** The simulator's battle, kept until the fight is closed: its last messages are read after it has ended. */
+        PokemonBattle battle;
+        int messagesRead;
         /** No hint over an answer the player has just been given. */
         long quietUntil;
         int age;
@@ -109,12 +114,13 @@ public final class PrivateFight {
         ServerPlayer online;
 
         Session(UUID player, String fightId, StoryConfig.Fight config, RaidDefinition definition, StoryFight fight,
-                ResourceKey<Level> world, Vec3 at, float yaw) {
+                boolean again, ResourceKey<Level> world, Vec3 at, float yaw) {
             this.player = player;
             this.fightId = fightId;
             this.config = config;
             this.definition = definition;
             this.fight = fight;
+            this.again = again;
             this.world = world;
             this.at = at;
             this.yaw = yaw;
@@ -129,6 +135,8 @@ public final class PrivateFight {
     private static final Map<UUID, Session> BY_ENCOUNTER = new HashMap<>();
     private static final Map<UUID, Lingering> LINGERING = new HashMap<>();
     private static final Map<String, KeptDamage> DAMAGE = new HashMap<>();
+    /** Player to the fight in which the opponent's star has lit. */
+    private static final Map<UUID, String> LIT = new HashMap<>();
     private static final Set<UUID> CALM = new HashSet<>();
     private static final Set<UUID> GUIDED = new HashSet<>();
     /** Results wait for the end of the next tick, so a listener never runs inside {@link #start} or inside a battle packet. */
@@ -219,6 +227,36 @@ public final class PrivateFight {
         StoryFight.Phase phase = session.fight.phase();
         if (phase != StoryFight.Phase.LANDING && phase != StoryFight.Phase.WAITING) return null;
         return new double[] {session.at.x, session.at.y, session.at.z};
+    }
+
+    /**
+     * Whether the opponent's star has lit in this player's latest story fight, or in an earlier try of it whose damage was kept. Right when the
+     * result is heard; kept until the next fresh battle opens or the player logs out.
+     */
+    public static boolean starLit(ServerPlayer player) {
+        return player != null && LIT.containsKey(player.getUUID());
+    }
+
+    /**
+     * The opponent that still stands after a loss leaves with a small sparkle, and the damage kept for that fight is forgotten. Does nothing
+     * when none stands there, or while a fight runs.
+     */
+    public static void dismiss(ServerPlayer player) {
+        MinecraftServer server = player == null ? null : player.getServer();
+        if (server == null) return;
+        if (!server.isSameThread()) {
+            server.execute(() -> dismiss(player));
+            return;
+        }
+        UUID id = player.getUUID();
+        Lingering lingering = SESSIONS.containsKey(id) ? null : LINGERING.get(id);
+        if (lingering == null) return;
+        Session session = lingering.session();
+        DAMAGE.remove(key(id, session.fightId));
+        dropLingering(id);
+        if (player.level().dimension().equals(session.world)) {
+            RaidFaultBarrier.guard("story:dismiss", () -> CraterEffects.leaving(player, session.at, CALM.contains(id)));
+        }
     }
 
     // ---- hooks ----
@@ -316,10 +354,10 @@ public final class PrivateFight {
         Session session;
         if (lingering != null) {
             Session last = lingering.session();
-            session = new Session(id, fightId, fight, definition, new StoryFight(rules, saved, true), last.world, last.at, last.yaw);
+            session = new Session(id, fightId, fight, definition, new StoryFight(rules, saved, true), saved != null, last.world, last.at, last.yaw);
             session.standing = last.standing;
         } else {
-            Session planned = placed(player, fightId, fight, definition, new StoryFight(rules, saved, false));
+            Session planned = placed(player, fightId, fight, definition, new StoryFight(rules, saved, false), saved != null);
             if (planned == null) {
                 say(player, "There is no room for a battle here. Try again from another spot.");
                 return "no free floor in the player's sight";
@@ -339,16 +377,17 @@ public final class PrivateFight {
         return fight.place() == null && fightId.equals(StoryConfig.TINY_CRATER) ? HubPlace.crater() : fight.place();
     }
 
-    private static Session placed(ServerPlayer player, String fightId, StoryConfig.Fight fight, RaidDefinition definition, StoryFight rules) {
+    private static Session placed(ServerPlayer player, String fightId, StoryConfig.Fight fight, RaidDefinition definition, StoryFight rules,
+            boolean again) {
         StoryConfig.Place place = placeOf(fightId, fight);
         if (place != null) {
             ResourceLocation dimension = ResourceLocation.parse(place.dimension());
-            return new Session(player.getUUID(), fightId, fight, definition, rules, ResourceKey.create(Registries.DIMENSION, dimension),
-                    new Vec3(place.x(), place.y(), place.z()), place.yaw());
+            return new Session(player.getUUID(), fightId, fight, definition, rules, again,
+                    ResourceKey.create(Registries.DIMENSION, dimension), new Vec3(place.x(), place.y(), place.z()), place.yaw());
         }
         Vec3 spot = StoryGround.spot(player, definition, null);
         if (spot == null) return null;
-        return new Session(player.getUUID(), fightId, fight, definition, rules, player.level().dimension(), spot, towards(player, spot));
+        return new Session(player.getUUID(), fightId, fight, definition, rules, again, player.level().dimension(), spot, towards(player, spot));
     }
 
     private static float towards(ServerPlayer player, Vec3 spot) {
@@ -371,6 +410,7 @@ public final class PrivateFight {
             }
         }
         if (!LINGERING.isEmpty()) tickLingering(server);
+        if (!LIT.isEmpty()) LIT.keySet().removeIf(id -> server.getPlayerList().getPlayer(id) == null);
         if (now % 1200 == 0) DAMAGE.values().removeIf(kept -> kept.until() < now);
         deliver();
     }
@@ -379,6 +419,7 @@ public final class PrivateFight {
         ServerPlayer player = server.getPlayerList().getPlayer(session.player);
         session.online = player;
         session.age++;
+        watchStar(session);
         if (session.teamLeft) session.fight.leave();
         // The battle ended and its owner was never told: do not keep the player in a fight that does not exist.
         if (session.fight.phase() == StoryFight.Phase.BATTLE && !EncounterService.isActive(session.encounter)) {
@@ -498,6 +539,8 @@ public final class PrivateFight {
         session.encounter = encounter;
         BY_ENCOUNTER.put(encounter, session);
         session.fight.opened();
+        if (!session.again || !session.fightId.equals(LIT.get(session.player))) LIT.remove(session.player);
+        session.battle = BattleRegistry.getBattleByParticipatingPlayer(player);
         if (!session.config.rule().isEmpty()) {
             player.sendSystemMessage(Component.literal("★ ").withStyle(ChatFormatting.GOLD)
                     .append(Component.literal(session.config.rule()).withStyle(ChatFormatting.WHITE)));
@@ -518,6 +561,16 @@ public final class PrivateFight {
         ListTag stars = new ListTag();
         config.stars().forEach(star -> stars.add(StringTag.valueOf(star)));
         copy.getPokemon().getPersistentData().put(LENT_STARS, stars);
+    }
+
+    /** Reads what the simulator has said since the last look. */
+    private static void watchStar(Session session) {
+        if (session.battle == null || session.config.stars().isEmpty()) return;
+        List<String> messages = session.battle.getShowdownMessages();
+        String opponent = session.definition.species().getPath();
+        while (session.messagesRead < messages.size()) {
+            if (StoryStar.lit(messages.get(session.messagesRead++), opponent)) LIT.put(session.player, session.fightId);
+        }
     }
 
     private static final EncounterListener LISTENER = new EncounterListener() {
@@ -561,6 +614,8 @@ public final class PrivateFight {
     /** The fight is over, whatever the reason: nothing of it stays but the kept damage and, after a lost try, the opponent. */
     private static void close(Session session) {
         if (!SESSIONS.remove(session.player, session)) return;
+        RaidFaultBarrier.guard("story:star", () -> watchStar(session));
+        session.battle = null;
         StoryFight.Result result = session.fight.result() == null ? StoryFight.Result.LEFT : session.fight.result();
         for (Consumer<String> listener : session.listeners) answers.add(new Answer(listener, result.id()));
 
@@ -636,6 +691,7 @@ public final class PrivateFight {
         BY_ENCOUNTER.clear();
         LINGERING.clear();
         DAMAGE.clear();
+        LIT.clear();
         CALM.clear();
         GUIDED.clear();
         answers = new ArrayList<>();

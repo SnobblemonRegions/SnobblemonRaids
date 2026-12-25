@@ -52,6 +52,13 @@ final class CraterEffects {
         chime(player, at, 0.7f, 1.5f);
     }
 
+    /** The opponent goes without a win. {@code calm} leaves out the points that fly off. */
+    static void leaving(ServerPlayer player, Vec3 at, boolean calm) {
+        send(player, GOLD, at.add(0, 0.6, 0), 8, 0.35, 0);
+        if (!calm) send(player, ParticleTypes.END_ROD, at.add(0, 0.6, 0), 3, 0.2, 0.02);
+        chime(player, at, 0.5f, 1.0f);
+    }
+
     private static void point(ServerPlayer player, Vec3 at, double angle, double height, ParticleOptions kind) {
         send(player, kind, at.add(Math.cos(angle) * RADIUS, height, Math.sin(angle) * RADIUS), 1, 0, 0);
     }

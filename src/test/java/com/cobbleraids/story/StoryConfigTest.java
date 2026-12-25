@@ -81,5 +81,7 @@ class StoryConfigTest {
         assertEquals(void.class, api.getMethod("calm", ServerPlayer.class, boolean.class).getReturnType());
         assertEquals(void.class, api.getMethod("guided", ServerPlayer.class, boolean.class).getReturnType());
         assertEquals(double[].class, api.getMethod("opponent", ServerPlayer.class).getReturnType());
+        assertEquals(boolean.class, api.getMethod("starLit", ServerPlayer.class).getReturnType());
+        assertEquals(void.class, api.getMethod("dismiss", ServerPlayer.class).getReturnType());
     }
 }
