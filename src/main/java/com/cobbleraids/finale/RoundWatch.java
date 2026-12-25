@@ -8,7 +8,10 @@ final class RoundWatch {
 
     static final long PATIENCE_MILLIS = 2_000L;
 
-    /** @param roundEnded comes before {@code roundBegan} when both are true */
+    /**
+     * @param showBegan  a show runs that did not at the last look: everything of the one before is forgotten, also when its end was never told
+     * @param roundEnded comes before {@code roundBegan} when both are true
+     */
     record Change(boolean showBegan, boolean roundEnded, boolean roundBegan, boolean showEnded) {}
 
     private FinaleShow show = FinaleShow.NONE;
@@ -25,8 +28,9 @@ final class RoundWatch {
         }
         FinaleShow before = show;
         show = next;
-        boolean otherRound = before.inRound() != next.inRound() || before.round() != next.round();
-        return new Change(!before.running() && next.running(), before.inRound() && otherRound, next.inRound() && otherRound,
+        boolean anotherShow = next.isAnotherShowThan(before);
+        boolean otherRound = anotherShow || before.inRound() != next.inRound() || before.round() != next.round();
+        return new Change(anotherShow || !before.running() && next.running(), before.inRound() && otherRound, next.inRound() && otherRound,
                 before.running() && !next.running());
     }
 

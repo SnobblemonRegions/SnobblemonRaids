@@ -11,10 +11,13 @@ import com.google.gson.JsonParser;
  * @param round 1 to 3 in the beat {@code round}
  * @param size  the whole bar, in weighted damage
  * @param left  what is left of it
+ * @param since when this part began, in millis; 0 when it was not told
  */
-public record FinaleShow(String beat, int round, double size, double left) {
+public record FinaleShow(String beat, int round, double size, double left, long since) {
 
-    public static final FinaleShow NONE = new FinaleShow("", 0, 0, 0);
+    public static final FinaleShow NONE = new FinaleShow("", 0, 0, 0, 0L);
+    /** The parts in the order they are played. */
+    private static final java.util.List<String> ORDER = java.util.List.of("doors", "gather", "keepers", "round", "still", "ending", "party", "done");
 
     private static final int ROUNDS = 3;
     /** The bar's own formula (CHALLENGES 5), for an AscensionLib that tells only the share that is left. */
@@ -35,7 +38,7 @@ public record FinaleShow(String beat, int round, double size, double left) {
                 size = Math.max(1, ROUNDS + 1 - round) * MINUTES * people;
             }
             double left = number(root, "left", number(root, "bar", 1) * size);
-            return new FinaleShow(beat.getAsString(), round, size, Math.clamp(left, 0, size));
+            return new FinaleShow(beat.getAsString(), round, size, Math.clamp(left, 0, size), (long) number(root, "since", 0));
         } catch (RuntimeException unreadable) {
             return NONE;
         }
@@ -55,6 +58,23 @@ public record FinaleShow(String beat, int round, double size, double left) {
     public boolean quiet() { return running() && !beat.equals("doors"); }
 
     public boolean inRound() { return beat.equals("round") && round > 0; }
+
+    /**
+     * Whether this answer can only come from another show than {@code before}, although both run: a show never goes back, and a part of it begins
+     * once. Staff may stop a show and open the next in the same moment, so that nobody ever hears of the end of the first.
+     */
+    boolean isAnotherShowThan(FinaleShow before) {
+        if (!running() || !before.running()) return false;
+        int now = place(), then = before.place();
+        if (now < 0 || then < 0) return false;   // a part this mod does not know says nothing
+        return now < then || now == then && since > 0 && before.since > 0 && since != before.since;
+    }
+
+    /** Where in the show this is; below 0 for a part that is not known. */
+    private int place() {
+        int part = ORDER.indexOf(beat);
+        return part < 0 ? -1 : part * 10 + (inRound() ? round : 0);
+    }
 
     /** Whether people may say now that they want to battle. */
     public boolean mayJoin() { return beat.equals("gather") || beat.equals("keepers") || inRound(); }

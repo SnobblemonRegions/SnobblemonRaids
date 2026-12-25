@@ -885,7 +885,7 @@ public final class WorldBossService {
         barDirty = true;
 
         UUID encounterId = UUID.randomUUID();
-        Vec3 position = duelPosition(player);
+        Vec3 position = seasonRules(s) ? clearDuelPosition(player) : duelPosition(player);
         if (position == null) return "The duel cannot start from where you are standing.";
         EncounterPolicy policy = EncounterPolicy.none().withCarryover(true, true).withAscensionEffects(true);
         // The daily boss fights at full strength: the boss's own level (renown adds its bonus on top).
@@ -983,6 +983,39 @@ public final class WorldBossService {
         }
         double[] fallback = spots.isEmpty() ? null : spots.get(0);
         return fallback == null ? null : new Vec3(fallback[0], player.getY(), fallback[1]);
+    }
+
+    /**
+     * As {@link #duelPosition}, for a boss that is to be seen: the first place with room for a boss of three blocks and nothing between it and the
+     * player's eyes ({@link ClearSpot}). A hedge is no such place, though the height map calls it ground. {@link #duelPosition} when there is none.
+     */
+    public static Vec3 clearDuelPosition(ServerPlayer player) {
+        ServerLevel level = player.serverLevel();
+        Vec3 look = player.getLookAngle();
+        Vec3 eyes = player.getEyePosition();
+        double[] spot = ClearSpot.find(player.getX(), player.getY(), player.getZ(), look.x, look.z, new ClearSpot.Ground() {
+            @Override
+            public boolean free(int x, int y, int z) {
+                BlockPos at = new BlockPos(x, y, z);
+                if (!level.hasChunkAt(at) || !level.getFluidState(at).isEmpty()) return false;
+                var shape = level.getBlockState(at).getCollisionShape(level, at);
+                return shape.isEmpty() || shape.max(net.minecraft.core.Direction.Axis.Y) <= 0.25;
+            }
+
+            @Override
+            public boolean holds(int x, int y, int z) {
+                BlockPos at = new BlockPos(x, y, z);
+                return level.hasChunkAt(at) && !level.getBlockState(at).getCollisionShape(level, at).isEmpty();
+            }
+
+            @Override
+            public boolean seen(double x, double y, double z) {
+                return level.clip(new net.minecraft.world.level.ClipContext(eyes, new Vec3(x, y, z),
+                        net.minecraft.world.level.ClipContext.Block.COLLIDER, net.minecraft.world.level.ClipContext.Fluid.NONE, player))
+                        .getType() == net.minecraft.world.phys.HitResult.Type.MISS;
+            }
+        });
+        return spot == null ? duelPosition(player) : new Vec3(spot[0], spot[1], spot[2]);
     }
 
     private static final EncounterListener DUEL_LISTENER = new EncounterListener() {

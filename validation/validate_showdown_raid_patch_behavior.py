@@ -30,6 +30,7 @@ BUILD_GRADLE = ROOT / "build.gradle"
 RAID_PATCH = ROOT / "src/main/resources/assets/cobbleraids/showdown/raid-patch.js"
 TEST_SCRIPT = ROOT / "validation/showdown_raid_patch_test.js"
 VENOM_TEST_SCRIPT = ROOT / "validation/showdown_raid_venom_test.js"
+STAR_TEST_SCRIPT = ROOT / "validation/showdown_finale_star_test.js"
 
 
 def find_cobblemon_jar() -> Path | None:
@@ -91,7 +92,7 @@ def main() -> None:
         install_raid_integration(tmp_path)
 
         results = [subprocess.run(["node", str(script), str(tmp_path)], capture_output=True, text=True)
-                   for script in (TEST_SCRIPT, VENOM_TEST_SCRIPT)]
+                   for script in (TEST_SCRIPT, VENOM_TEST_SCRIPT, STAR_TEST_SCRIPT)]
 
     for result in results:
         if result.returncode != 0:

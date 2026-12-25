@@ -18,12 +18,16 @@ import com.cobbleraids.lobby.RaidLobbyManager;
 import com.cobbleraids.raid.LevelCapHook;
 import com.cobbleraids.raid.SeasonLink;
 import com.cobbleraids.showdown.ShowdownIntegrationInstaller;
+import com.cobbleraids.showdown.ShowdownWarmup;
 import com.cobbleraids.story.StoryEntities;
 import com.cobbleraids.worldboss.MeteorWeights;
 import com.cobbleraids.worldboss.WorldBossConfigManager;
 import com.cobbleraids.worldboss.WorldBossRules;
 import com.cobbleraids.worldboss.WorldBossService;
 import com.cobblemon.mod.common.Cobblemon;
+import com.cobblemon.mod.common.api.pokemon.PokemonProperties;
+import com.cobblemon.mod.common.api.pokemon.stats.Stat;
+import com.cobblemon.mod.common.api.pokemon.stats.Stats;
 import com.cobblemon.mod.common.battles.BattleRegistry;
 import com.cobblemon.mod.common.entity.pokemon.PokemonEntity;
 import com.cobblemon.mod.common.net.messages.client.battle.BattleEndPacket;
@@ -62,8 +66,8 @@ public final class FinaleFights {
 
     /** Owns the copies. Owned, so one left by a crash is removed when its chunk loads (EncounterService). */
     public static final ResourceLocation OWNER = ResourceLocation.fromNamespaceAndPath("cobbleraids", "finale");
-    /** Named so that it sorts behind the wild Jirachi raid: a search by species finds the first (RaidDefinitionRegistry.findSpecies). */
-    private static final ResourceLocation STAR = ResourceLocation.fromNamespaceAndPath("cobbleraids", "star_finale_jirachi");
+    /** A Minior, because it has a model (not every species has one). Named so that a wild raid of the species, should there be one, sorts before it. */
+    private static final ResourceLocation STAR = ResourceLocation.fromNamespaceAndPath("cobbleraids", "star_finale_minior");
     /** AscensionLib's season counters count nothing from a fight that carries it; the finale has its own counting there. */
     private static final String NOT_COUNTED = "cobbleraids_story";
     static final String JOIN = "/cobbleraids finale join";
@@ -71,8 +75,10 @@ public final class FinaleFights {
     private static final int SECOND = 20;
     /** While a show runs it is asked for this often, so battles end within a quarter of a second of their round. */
     private static final int ASK_TICKS = 5;
-    /** Forty battles do not open in one tick. */
-    private static final int OPEN_PER_TICK = 4;
+    /** Throwaway battles in the simulator, one a second: when the doors open, half an hour early, and some more just before the rounds. */
+    private static final int WARM_UPS_AT_DOORS = 3, WARM_UPS = 5;
+    /** An opening that takes longer than this is told in the log, with where the time went. */
+    private static final long SLOW_NANOS = 100_000_000L;
 
     private static final class Battle {
         final UUID player;
@@ -102,6 +108,7 @@ public final class FinaleFights {
     private static final Set<UUID> ASKED_EARLY = new HashSet<>(), ASKED = new HashSet<>();
     private static long ticks;
     private static boolean complained;
+    private static int warmed;
 
     private FinaleFights() {}
 
@@ -203,6 +210,10 @@ public final class FinaleFights {
                 TURNS.ended(battle.player, StarTurns.End.OUT, now);
             }
         }
+        if (second && !WATCH.show().inRound() && warmed < (WATCH.show().quiet() ? WARM_UPS : WARM_UPS_AT_DOORS)) {
+            warmed++;
+            ShowdownWarmup.once();
+        }
         if (second && WATCH.show().mayJoin()) RaidFaultBarrier.guard("finale:ask", () -> askAll(server));
         if (WATCH.show().inRound() && WATCH.show().left() > 0) fill(server, second, now);
     }
@@ -248,11 +259,6 @@ public final class FinaleFights {
                 tell(server, id, "Somebody else gets a turn now. Bring sparks to a lamp!");
             }
         }
-        for (UUID id : List.copyOf(AGAIN)) {
-            if (!ready(server, id)) continue;   // the last battle is still closing; one who left is let go below
-            AGAIN.remove(id);
-            open(server.getPlayerList().getPlayer(id), false, now);
-        }
         if (second) {
             for (UUID id : List.copyOf(AGAIN)) {
                 ServerPlayer player = server.getPlayerList().getPlayer(id);
@@ -261,7 +267,21 @@ public final class FinaleFights {
                 TURNS.ended(id, StarTurns.End.AWAY, now);
             }
         }
-        for (UUID id : TURNS.next(other -> ready(server, other), now, OPEN_PER_TICK)) open(server.getPlayerList().getPlayer(id), true, now);
+        OpenPace.run(() -> nextOne(server, now), one -> open(server.getPlayerList().getPlayer(one.id()), one.turn(), now), System::nanoTime);
+    }
+
+    /** @param turn see {@link #open} */
+    private record Next(UUID id, boolean turn) {}
+
+    /** Whose battle opens next, their place taken; null when nobody's can. Those whose star fell a moment before the bar did go first. */
+    private static Next nextOne(MinecraftServer server, long now) {
+        for (UUID id : AGAIN) {
+            if (!ready(server, id)) continue;   // the last battle is still closing; one who left is let go in fill
+            AGAIN.remove(id);
+            return new Next(id, false);
+        }
+        List<UUID> next = TURNS.next(other -> ready(server, other), now, 1);
+        return next.isEmpty() ? null : new Next(next.getFirst(), true);
     }
 
     private static boolean ready(MinecraftServer server, UUID id) {
@@ -315,7 +335,10 @@ public final class FinaleFights {
         RaidDefinition star = star();
         int level = Math.min(star.level(), cap);
         float weight = MeteorWeights.weight(WorldBossConfigManager.get().meteor().season().hitWeights(), level);
-        Vec3 spot = WorldBossService.duelPosition(player);
+        long began = System.nanoTime();
+        Vec3 spot = WorldBossService.clearDuelPosition(player);
+        long placed = System.nanoTime();
+        long[] spawned = {placed};
         if (spot == null) return "there is no room around the player";
         Battle battle = new Battle(player.getUUID(), UUID.randomUUID(), weight);
         EncounterRequest request = new EncounterRequest(OWNER, battle.encounter, List.of(player), star.id(), player.serverLevel(), spot, level,
@@ -323,9 +346,11 @@ public final class FinaleFights {
         StartResult started;
         try {
             started = StoryEntities.creatingFor(battle.player, () -> EncounterService.start(request, LISTENER, copy -> {
+                spawned[0] = System.nanoTime();
                 battle.copy = copy.getUUID();
                 copy.getPokemon().getPersistentData().putBoolean(NOT_COUNTED, true);
                 StoryEntities.give(copy, battle.player);
+                dress(copy.getPokemon(), StarLook.of(WATCH.show().round()));
             }));
         } catch (RuntimeException ex) {
             StoryEntities.forget(battle.copy);
@@ -335,6 +360,11 @@ public final class FinaleFights {
             StoryEntities.forget(battle.copy);
             return refused.reason();
         }
+        long ended = System.nanoTime();
+        if (ended - began > SLOW_NANOS) {
+            RaidLog.warn("A finale battle was slow to open: {} ms to find a place, {} ms to make the star, {} ms to start the battle",
+                    (placed - began) / 1_000_000L, (spawned[0] - placed) / 1_000_000L, (ended - spawned[0]) / 1_000_000L);
+        }
         BATTLES.put(battle.player, battle);
         BY_ENCOUNTER.put(battle.encounter, battle);
         PokemonEntity copy = EncounterService.bossOf(battle.encounter);
@@ -342,6 +372,17 @@ public final class FinaleFights {
         // No time limit but the round's, and the health is the show's bar.
         EncounterService.shareBattle(battle.encounter, max(weight), left(weight), WorldBossRules.VENOM_TICKS, WorldBossRules.VENOM_IMMUNE_TURNS);
         return null;
+    }
+
+    /** Its look in this round. Before the battle is built, and before the level is applied: a look is a form, with stats of its own. */
+    private static void dress(Pokemon star, StarLook look) {
+        PokemonProperties.Companion.parse(look.properties()).apply(star);
+        for (Stat guard : List.of(Stats.DEFENCE, Stats.SPECIAL_DEFENCE)) {
+            star.setIV(guard, look.guardIv());
+            star.setEV(guard, look.guardEv());
+        }
+        for (Stat strike : List.of(Stats.ATTACK, Stats.SPECIAL_ATTACK, Stats.SPEED)) star.setIV(strike, look.strikeIv());
+        star.setScaleModifier(StarLook.SCALE);
     }
 
     /** The bar in the size of this battle's own hits, as at the season's meteors. */
@@ -437,6 +478,7 @@ public final class FinaleFights {
         ASKED_EARLY.clear();
         ASKED.clear();
         complained = false;
+        warmed = 0;
     }
 
     private static void clear() {

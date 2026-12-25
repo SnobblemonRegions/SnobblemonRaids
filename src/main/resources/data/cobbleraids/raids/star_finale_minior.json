@@ -1,5 +1,5 @@
 {
-  "species": "cobblemon:jirachi",
+  "species": "cobblemon:minior",
   "level": 100,
   "base_health": 1000,
   "spawn": {
@@ -17,10 +17,14 @@
   "allow_flee": true,
   "moves": [
     "swift",
-    "psychic",
+    "rockthrow",
     "dazzlinggleam",
-    "meteormash"
+    "aircutter"
   ],
+  "traits": {
+    "nature": "hardy",
+    "ability": "illuminate"
+  },
   "rewards": {
     "choices": {
       "all": {}
