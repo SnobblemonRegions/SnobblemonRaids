@@ -39,6 +39,14 @@ class SeasonDatesTest {
         assertFalse(march.runsIntoShow(at.apply("2027-03-14T09:00"), at.apply("2027-03-14T13:30")));
         assertTrue(march.runsIntoShow(at.apply("2027-03-14T09:00"), at.apply("2027-03-14T13:31")));
         assertFalse(SeasonDates.NONE.runsIntoShow(0L, Long.MAX_VALUE), "no season, no show");
+        // Staff moved the first show past midnight, and the calendar tells the second: not the day after the first.
+        SeasonDates moved = SeasonDates.parse(true, "{\"finaleAt\":" + at.apply("2027-02-14T00:30") + ",\"encoreAt\":" + at.apply("2027-02-14T15:00") + "}");
+        assertTrue(moved.runsIntoShow(at.apply("2027-02-13T23:00"), at.apply("2027-02-14T00:01")));
+        assertFalse(moved.runsIntoShow(at.apply("2027-02-14T09:00"), at.apply("2027-02-14T14:30")));
+        assertTrue(moved.runsIntoShow(at.apply("2027-02-14T09:00"), at.apply("2027-02-14T14:31")));
+        assertFalse(moved.runsIntoShow(at.apply("2027-02-15T12:00"), at.apply("2027-02-15T14:00")), "nothing on Monday");
+        assertTrue(SeasonDates.parse(true, "{\"encoreAt\":" + at.apply("2027-02-14T14:00") + "}")
+                .runsIntoShow(at.apply("2027-02-14T12:00"), at.apply("2027-02-14T14:00")), "only the second is known");
     }
 
     @Test
